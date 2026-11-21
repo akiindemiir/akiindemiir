@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>El Buse’yi Kurtarma</title>
+<meta name="description" content="Erciyes Dağı’nda mahsur kalan dağcı Buse’yi kurtarmak için Akın’ı zirveye taşıyan mobil hayatta kalma oyunu.">
+<meta name="theme-color" content="#0d1a2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- APP:START -->
+<div id="app">
+  <canvas id="game" aria-label="Oyun alanı"></canvas>
+
+  <div id="hud" hidden>
+    <div class="hud-top">
+      <div class="alt-box">
+        <div class="alt"><span id="altVal">2.200</span><small>m</small></div>
+        <div class="zone" id="zoneName">Ardıç Eteği</div>
+      </div>
+      <div class="buse-box" id="buseBox">
+        <div class="buse-row"><span class="buse-name">Buse</span><span id="buseVal">%100</span></div>
+        <div class="bar buse-bar"><i id="buseBar"></i></div>
+        <div class="buse-row sub"><span>Telsiz açık</span><span id="timeVal">00:00</span></div>
+      </div>
+      <button id="pauseBtn" class="icon-btn" aria-label="Duraklat"><span></span><span></span></button>
+    </div>
+
+    <div class="stats">
+      <div class="stat hp" id="hpStat"><label>Can</label><div class="bar"><i id="hpBar"></i></div></div>
+      <div class="stat temp" id="tempStat"><label>Isı <b id="tempVal">37,0 °C</b></label><div class="bar"><i id="tempBar"></i></div></div>
+      <div class="stat food" id="foodStat"><label>Tokluk</label><div class="bar"><i id="foodBar"></i></div></div>
+    </div>
+    <div class="status-row">
+      <span class="gear" id="gearKrampon"><canvas></canvas>Krampon</span>
+      <span class="gear" id="gearKazma"><canvas></canvas>Kazma</span>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div id="buseMark" aria-hidden="true"><b>▲</b> Buse <span id="buseDist">1.550 m</span></div>
+
+    <div id="progress" aria-hidden="true">
+      <div class="fill"></div>
+      <i class="dot-buse"></i>
+      <i class="dot-akin"></i>
+    </div>
+
+    <div id="toasts" aria-live="polite"></div>
+
+    <div id="banner"><strong id="bannerTitle"></strong><span id="bannerSub"></span></div>
+
+    <div id="radio" aria-live="polite">
+      <div class="radio-head"><i class="led"></i><b id="radioWho">Merkez</b><span>Telsiz</span></div>
+      <p id="radioText"></p>
+    </div>
+
+    <button id="mashBtn" aria-label="Kurtulmak için hızlıca dokun">
+      <span class="ring"></span>
+      <strong>ÇIK!</strong>
+      <em id="mashLabel">Saplandın</em>
+    </button>
+
+    <div id="controls">
+      <button class="act" data-item="food" aria-label="Azık ye ya da ayıya at"><canvas></canvas><span class="cnt">2</span><em id="foodLabel">Azık</em><kbd>1</kbd></button>
+      <button class="act" data-item="tea" aria-label="Termostan çay iç"><canvas></canvas><span class="cnt">2</span><em>Termos</em><kbd>2</kbd></button>
+      <button class="act" data-item="flare" aria-label="İşaret fişeği yak"><canvas></canvas><span class="cnt">2</span><em>Fişek</em><kbd>3</kbd></button>
+      <button class="act" data-item="med" aria-label="İlk yardım çantasını kullan"><canvas></canvas><span class="cnt">1</span><em>İlk yardım</em><kbd>4</kbd></button>
+    </div>
+  </div>
+
+  <div id="joy" aria-hidden="true"><div id="joyKnob"></div></div>
+
+  <section id="menu" class="screen menu">
+    <header class="menu-head">
+      <p class="eyebrow">Erciyes Dağı · Kuzey sırtı · 3.917 m</p>
+      <h1 class="title"><span class="t-el">El</span><span class="t-name">Buse’yi</span><span class="t-verb">Kurtarma</span></h1>
+    </header>
+    <div class="menu-body">
+      <p class="lede">Dağcı <b>Buse</b> tırmanış sırasında 3.750 metrede mahsur kaldı. Fırtına yaklaşıyor. Kurtarma timinden <b>Akın</b> sırt çantasını kuşanıp yola çıkıyor.</p>
+      <div class="seg" role="radiogroup" aria-label="Zorluk">
+        <button type="button" role="radio" data-diff="kolay">Kolay</button>
+        <button type="button" role="radio" data-diff="normal">Normal</button>
+        <button type="button" role="radio" data-diff="zor">Zor</button>
+      </div>
+      <button id="startBtn" class="btn primary" type="button">Yola çık</button>
+      <div class="row">
+        <button id="howBtn" class="btn ghost" type="button">Nasıl oynanır</button>
+        <button class="btn ghost" type="button" data-sound>Ses: Açık</button>
+      </div>
+      <p id="bestLine" class="best"></p>
+    </div>
+  </section>
+
+  <section id="howScreen" class="screen sheet" hidden>
+    <div class="card">
+      <p class="eyebrow">Saha el kitabı</p>
+      <h2>Nasıl oynanır</h2>
+      <ul class="how">
+        <li><span class="how-ico move"></span><div><b>Yürü</b>Ekranın boş bir yerine parmağını koy ve kaydır. Az kaydırırsan yavaş ve sessiz yürürsün. Klavyede ok tuşları, yavaş yürümek için Shift.</div></li>
+        <li><canvas data-icon="food"></canvas><div><b>Azık</b>Tokluğu doldurur. Uyanık bir ayı yakınındaysa azık ona atılır ve ayı peşini bırakır.</div></li>
+        <li><canvas data-icon="tea"></canvas><div><b>Termos</b>Sıcak çay vücut ısısını yükseltir ve bir süre üşümeyi yavaşlatır.</div></li>
+        <li><canvas data-icon="flare"></canvas><div><b>İşaret fişeği</b>Kurtları ve ayıları korkutup kaçırır, biraz da ısıtır.</div></li>
+        <li><canvas data-icon="med"></canvas><div><b>İlk yardım</b>Kaybettiğin canın bir kısmını geri verir.</div></li>
+        <li><canvas data-icon="krampon"></canvas><div><b>Krampon</b>Buzda kaymanı önler. Kaybedersen buzda kayar, eğimden aşağı sürüklenirsin.</div></li>
+        <li><canvas data-icon="kazma"></canvas><div><b>Kazma</b>Saplandığında ya da çığ altında kaldığında çok daha çabuk çıkarsın.</div></li>
+        <li><span class="how-ico snow"></span><div><b>Derin kar</b>Mavi halka dolarsa saplanırsın. Hızlı hızlı dokunarak çık.</div></li>
+        <li><span class="how-ico aval"></span><div><b>Çığ</b>Kırmızı alandan çık ya da yeşil işaretli büyük kayanın alt tarafına sığın.</div></li>
+        <li><span class="how-ico beast"></span><div><b>Kurt ve ayı</b>Kurt saldırmadan önce çömelir, ayı kırmızı bir hücum çizgisi çizer. O an yana kaç; kayaya çarpan ayı sersemler.</div></li>
+        <li><span class="how-ico camp"></span><div><b>Kamplar</b>Ateş ısıtır, can yeniler ve kontrol noktasıdır. Ama her saniye Buse’nin durumu kötüleşir.</div></li>
+      </ul>
+      <button id="howClose" class="btn primary" type="button">Anladım</button>
+    </div>
+  </section>
+
+  <section id="pauseScreen" class="screen sheet" hidden>
+    <div class="card narrow">
+      <p class="eyebrow">Telsiz beklemede</p>
+      <h2>Mola</h2>
+      <button id="resumeBtn" class="btn primary" type="button">Devam et</button>
+      <button id="pauseHowBtn" class="btn" type="button">Nasıl oynanır</button>
+      <button class="btn" type="button" data-sound>Ses: Açık</button>
+      <button id="restartBtn" class="btn ghost" type="button">Baştan başla</button>
+      <button id="quitBtn" class="btn ghost" type="button">Ana menü</button>
+    </div>
+  </section>
+
+  <section id="overScreen" class="screen sheet" hidden>
+    <div class="card narrow">
+      <p class="eyebrow danger" id="overEyebrow">Akın bayıldı</p>
+      <h2 id="overTitle">Akın dondu</h2>
+      <p id="overText" class="muted"></p>
+      <button id="contBtn" class="btn primary" type="button">Son kamptan devam et <small>Buse −%12</small></button>
+      <button id="retryBtn" class="btn" type="button">Baştan başla</button>
+      <button id="overMenuBtn" class="btn ghost" type="button">Ana menü</button>
+    </div>
+  </section>
+
+  <section id="winScreen" class="screen sheet win" hidden>
+    <div class="card">
+      <p class="eyebrow good">Helikopter havalandı</p>
+      <h2>Buse kurtarıldı</h2>
+      <div id="winStars" class="stars" data-stars="3" role="img" aria-label="3 yıldız"><i></i><i></i><i></i></div>
+      <p id="winRating" class="muted"></p>
+      <dl id="winStats" class="stats-list"></dl>
+      <button id="againBtn" class="btn primary" type="button">Yeniden oyna</button>
+      <button id="winMenuBtn" class="btn ghost" type="button">Ana menü</button>
+    </div>
+  </section>
+</div>
+<!-- APP:END -->
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
