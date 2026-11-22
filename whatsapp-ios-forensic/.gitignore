@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+# İnceleme çıktıları ve test verileri asla depoya girmemeli (kişisel veri / delil)
+WhatsApp_Adli_Rapor_*/
+fixtures/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

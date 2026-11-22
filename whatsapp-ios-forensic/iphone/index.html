@@ -1,0 +1,847 @@
+<title>Sohbet Delil Dökümü</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Yerleşim: tek sütun, dört adımlı delil akışı (Kaynak → Bütünlük → Sohbetler → Rapor); kimlik: delil torbası etiketi */
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --sunk: #f6f8fa;
+  --ink: #13202d;
+  --muted: #56687a;
+  --line: #d2dae2;
+  --tag: #b86e00;
+  --tag-ink: #ffffff;
+  --ok: #1d7448;
+  --danger: #b3261e;
+  --me: #e4f2ea;
+  --rec: #fbe3df;
+  --focus: #2f6fd6;
+  --f-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e141b; --surface: #16202a; --sunk: #111a23; --ink: #e4ebf1; --muted: #93a4b4; --line: #2a3746;
+    --tag: #f0a43c; --tag-ink: #1a1206; --ok: #59c48c; --danger: #f08a80; --me: #173328; --rec: #43211f;
+    --focus: #7fb0ff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e141b; --surface: #16202a; --sunk: #111a23; --ink: #e4ebf1; --muted: #93a4b4; --line: #2a3746;
+  --tag: #f0a43c; --tag-ink: #1a1206; --ok: #59c48c; --danger: #f08a80; --me: #173328; --rec: #43211f;
+  --focus: #7fb0ff; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 18px; }
+h1, h2 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: 0.01em; }
+h1 { font-size: 2.1rem; line-height: 1.1; }
+h2 { font-size: 1.25rem; }
+p { margin: 0; }
+.mono { font-family: var(--f-mono); }
+.muted { color: var(--muted); }
+.small { font-size: 0.82rem; }
+
+.masthead { display: grid; gap: 10px; padding-block: 6px 4px; }
+.evtag {
+  justify-self: start; display: inline-flex; gap: 10px; align-items: center;
+  background: var(--tag); color: var(--tag-ink); font: 500 0.72rem/1 var(--f-mono);
+  letter-spacing: 0.12em; text-transform: uppercase; padding: 7px 12px 7px 10px; border-radius: 3px;
+}
+.evtag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--bg); }
+.lede { max-width: 62ch; color: var(--muted); }
+
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.step-head { display: flex; align-items: center; gap: 12px; }
+.num {
+  flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid var(--ink); font: 600 0.9rem var(--f-mono);
+}
+.step.done .num { background: var(--ink); color: var(--surface); }
+
+.picker {
+  display: grid; gap: 4px; border: 1.5px dashed var(--line); border-radius: 8px; padding: 18px;
+  background: var(--sunk); cursor: pointer; text-align: left;
+}
+.picker:hover { border-color: var(--tag); }
+.picker strong { font-size: 1.05rem; }
+#file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#file:focus-visible + .picker { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+details.how { border-top: 1px solid var(--line); padding-top: 10px; }
+details.how summary { cursor: pointer; font-weight: 600; }
+details.how ol, details.how ul { margin: 8px 0 0; padding-left: 1.3em; display: grid; gap: 4px; }
+
+.notice { border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; background: var(--sunk); border: 1px solid var(--line); }
+.notice.sample { border-left: 4px solid var(--tag); }
+.notice.err { border-left: 4px solid var(--danger); color: var(--danger); }
+.notice.ok { border-left: 4px solid var(--ok); }
+
+.tablewrap { overflow-x: auto; }
+table.kv { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+table.kv th, table.kv td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+table.kv th { color: var(--muted); font-weight: 500; width: 30%; white-space: nowrap; }
+table.kv td.hash { font-family: var(--f-mono); font-size: 0.76rem; word-break: break-all; }
+.evcard { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.evcard + .evcard { margin-top: 10px; }
+.evcard h3 { margin: 0; font: 600 0.9rem var(--f-mono); padding: 8px 10px; background: var(--sunk); border-bottom: 1px solid var(--line); word-break: break-all; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toolbar input[type=search], .field input, .field select, .toolbar select {
+  font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-width: 0;
+}
+.toolbar input[type=search] { flex: 1 1 180px; }
+button {
+  font: 600 0.92rem var(--f-body); color: var(--ink); background: var(--surface); border: 1px solid var(--ink);
+  border-radius: 6px; padding: 9px 14px; cursor: pointer;
+}
+button.primary { background: var(--ink); color: var(--surface); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, .chatrow:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+button.link { border: 0; padding: 4px 6px; background: none; color: var(--muted); text-decoration: underline; font-weight: 500; }
+
+.chatlist { display: grid; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.chatrow { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); min-width: 0; }
+.chatrow:last-child { border-bottom: 0; }
+.chatrow.active { background: var(--sunk); }
+.chatrow input { width: 20px; height: 20px; accent-color: var(--ink); }
+.chatrow .name { font-weight: 600; overflow-wrap: anywhere; cursor: pointer; background: none; border: 0; padding: 0; text-align: left; color: var(--ink); font-size: 0.95rem; }
+.chatrow .meta { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pill { font: 500 0.7rem var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px; color: var(--muted); white-space: nowrap; }
+
+.preview { border: 1px solid var(--line); border-radius: 8px; background: var(--sunk); padding: 12px; display: grid; gap: 8px; max-height: 460px; overflow-y: auto; min-width: 0; }
+.bubble { max-width: 86%; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; min-width: 0; }
+.bubble.me { justify-self: end; background: var(--me); }
+.bubble.sys { justify-self: center; background: transparent; border-style: dashed; font-size: 0.82rem; color: var(--muted); text-align: center; }
+.bubble .who { font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bubble .txt { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.field { display: grid; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+.field input, .field select { font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+#status { min-height: 1.5em; }
+
+.legal { font-size: 0.8rem; color: var(--muted); display: grid; gap: 6px; padding-inline: 4px; }
+@media (max-width: 420px) { h1 { font-size: 1.75rem; } .step { padding: 14px; } table.kv th { white-space: normal; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <span class="evtag">Delil · iOS · WhatsApp</span>
+    <h1>Sohbet Delil Dökümü</h1>
+    <p class="lede">iPhone'unuzdaki WhatsApp sohbetini hash değerleri, sayfa numaraları ve delil bilgileriyle PDF ve Word raporuna dönüştürür. Dosya bu cihazdan dışarı gönderilmez; bütün işlem Safari'nin içinde yapılır.</p>
+  </header>
+
+  <section class="step" id="s1" aria-labelledby="h-s1">
+    <div class="step-head"><span class="num">1</span><h2 id="h-s1">Kaynak dosya</h2></div>
+    <input type="file" id="file" multiple>
+    <label class="picker" for="file">
+      <strong>Dosya seç</strong>
+      <span class="muted small">WhatsApp dışa aktarımı (.zip ya da _chat.txt) veya ChatStorage.sqlite. ChatStorage ile birlikte -wal dosyasını da seçerseniz son değişiklikler de okunur.</span>
+    </label>
+    <div id="notice" class="notice sample" role="status"></div>
+    <details class="how">
+      <summary>iPhone'da sohbet nasıl dışa aktarılır?</summary>
+      <ol>
+        <li>WhatsApp'ta sohbeti açın, üstteki kişi ya da grup adına dokunun.</li>
+        <li>Aşağı kaydırıp <b>Sohbeti Dışa Aktar</b>'a dokunun.</li>
+        <li><b>Medya Olmadan</b> (hızlı) ya da <b>Medya Ekle</b> seçin.</li>
+        <li>Paylaşım menüsünde <b>Dosyalar'a Kaydet</b>'i seçin.</li>
+        <li>Bu sayfada <b>Dosya seç</b>'e dokunup kaydettiğiniz .zip dosyasını seçin.</li>
+      </ol>
+    </details>
+    <details class="how">
+      <summary>Silinmiş mesajlar ve ChatStorage.sqlite</summary>
+      <ul>
+        <li>iOS, uygulamaların birbirinin verisine erişmesine izin vermez. ChatStorage.sqlite bu yüzden doğrudan telefondan değil, bilgisayara alınan iPhone yedeğinden çıkarılır.</li>
+        <li>Silinmiş mesajların kurtarılması (WAL, serbest sayfa ve ayrılmamış alan taraması) bilgisayardaki <b>WA-iOS Adli Analiz Aracı</b> ile yapılır. Bu sayfa, o aracın çıkardığı ChatStorage.sqlite dosyasını da açabilir.</li>
+        <li>Dışa aktarma dosyası yalnızca o an telefonda görünen mesajları içerir; silinmiş mesajlar dışa aktarımda yer almaz.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="step" id="s2" aria-labelledby="h-s2">
+    <div class="step-head"><span class="num">2</span><h2 id="h-s2">Delil bütünlüğü</h2></div>
+    <p class="muted small">Seçilen her dosyanın SHA-256 ve SHA-1 değeri, dosya okunur okunmaz hesaplanır ve rapora yazılır. Aynı dosyayı başka bir araçla hash'leyerek değişmediğini doğrulayabilirsiniz.</p>
+    <div id="evidence"></div>
+  </section>
+
+  <section class="step" id="s3" aria-labelledby="h-s3">
+    <div class="step-head"><span class="num">3</span><h2 id="h-s3">Sohbetler</h2></div>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Sohbet ara" aria-label="Sohbet ara">
+      <button class="link" id="all" type="button">Tümünü seç</button>
+      <button class="link" id="none" type="button">Hiçbiri</button>
+    </div>
+    <div class="toolbar" id="ownerbar" hidden>
+      <label for="owner" class="small muted">Cihaz sahibi (sağda gösterilir):</label>
+      <select id="owner"></select>
+    </div>
+    <div class="chatlist" id="chats" role="list"></div>
+    <div class="preview" id="preview" aria-live="polite"></div>
+  </section>
+
+  <section class="step" id="s4" aria-labelledby="h-s4">
+    <div class="step-head"><span class="num">4</span><h2 id="h-s4">Rapor</h2></div>
+    <div class="fields">
+      <label class="field" for="caseno">Dosya / soruşturma no<input id="caseno" autocomplete="off" placeholder="örn. 2026/1234"></label>
+      <label class="field" for="examiner">İnceleyen<input id="examiner" autocomplete="off" placeholder="Ad Soyad"></label>
+      <label class="field" for="tz">Saat dilimi (ChatStorage için)
+        <select id="tz">
+          <option value="0">UTC+00:00</option><option value="60">UTC+01:00</option><option value="120">UTC+02:00</option>
+          <option value="180" selected>UTC+03:00 (Türkiye)</option><option value="240">UTC+04:00</option>
+          <option value="-300">UTC−05:00</option><option value="-240">UTC−04:00</option>
+        </select>
+      </label>
+    </div>
+    <div class="actions">
+      <button class="primary" id="pdf" type="button">PDF indir</button>
+      <button id="docx" type="button">Word (.docx) indir</button>
+      <button id="csv" type="button">CSV indir</button>
+    </div>
+    <p id="status" class="small muted" role="status"></p>
+  </section>
+
+  <footer class="legal">
+    <p>Bu araç yalnızca size ait ya da incelemeye yetkili olduğunuz veriler için kullanılmalıdır. Başkasının cihazına veya mesajlarına rızası ya da yetki olmadan erişmek 5237 sayılı TCK m.132–136 ve 243–245 kapsamında suç oluşturabilir; hukuka aykırı elde edilen deliller yargılamada kullanılamaz (Anayasa m.38/6, CMK m.206/2-a, HMK m.189/2).</p>
+    <p>Dışa aktarma dosyasındaki saatler, dışa aktarımın yapıldığı telefonun saat dilimindedir. ChatStorage saatleri UTC olarak saklanır ve seçilen saat dilimine çevrilir.</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script>
+"use strict";
+const SQLJS_URL = "https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-asm-memory-growth.js";
+const FONT_URL = "DejaVuSans-tr.ttf";
+const GLYPHS = [[32,126],[160,591],[768,847],[849,851],[855,856],[858,858],[860,866],[880,887],[890,895],[900,906],[908,908],[910,929],[931,1279],[7680,7931],[8192,8292],[8298,8303],[8352,8373],[8376,8378],[8381,8381],[8448,8457],[8459,8521],[8523,8523],[8526,8526],[8592,8977],[8984,8985],[8988,8993],[8996,9000],[9003,9004],[9075,9077],[9082,9082],[9085,9085],[9095,9095],[9108,9108],[9115,9134],[9166,9167],[9187,9187],[9189,9189],[9192,9192],[9312,9321],[9472,9884],[9886,9912],[9920,9923],[9954,9954],[9985,9988],[9990,9993],[9996,10023],[10025,10059],[10061,10061],[10063,10066],[10070,10070],[10072,10078],[10081,10132],[10136,10159],[10161,10174],[64256,64262]];
+const COCOA = 978307200;
+const TOOL = "Sohbet Delil Dökümü (tarayıcı sürümü 1.0)";
+
+const SAMPLE = `[03.11.2026 09:14:02] Örnek Kişi: ‎Mesajlar ve aramalar uçtan uca şifrelidir.
+[03.11.2026 09:14:02] Örnek Kişi: Günaydın, kira sözleşmesinin son halini gönderebilir misin?
+[03.11.2026 09:15:40] Ben: Günaydın. Öğleden sonra gönderiyorum, iki maddede değişiklik var.
+[03.11.2026 09:16:11] Örnek Kişi: Tamam. Depozito 2 kira bedeli olarak kalsın, ₺48.000.
+[03.11.2026 13:02:57] Ben: ‎<ekli: 00000004-DOCUMENT-2026-11-03-13-02-57.pdf>
+[03.11.2026 13:03:20] Ben: Sözleşme ekte. 7. madde: tahliye bildirimi 60 gün.
+Ayrıca aidat kiracıya ait.
+[03.11.2026 18:45:09] Örnek Kişi: İnceledim, imzalıyorum 👍
+[04.11.2026 10:01:33] Örnek Kişi: ‎<ekli: 00000006-PHOTO-2026-11-04-10-01-33.jpg>
+[04.11.2026 10:01:50] Örnek Kişi: İmzalı nüsha bu.`;
+
+const $ = (id) => document.getElementById(id);
+const state = { sources: [], attachments: [], chats: [], origin: "sample", owner: "", selected: new Set(), preview: null, tzMin: 180 };
+
+/* ------------------------------------------------------------------ yardımcılar */
+function fmtBytes(n) { return n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(1) + " KB" : (n / 1048576).toFixed(2) + " MB"; }
+function hex(buf) { return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+async function digests(buf) {
+  if (!globalThis.crypto || !crypto.subtle) throw new Error("Bu tarayıcı güvenli hash hesaplamasını desteklemiyor. Sayfayı Safari'de https bağlantısıyla açın.");
+  const [s256, s1] = await Promise.all([crypto.subtle.digest("SHA-256", buf), crypto.subtle.digest("SHA-1", buf)]);
+  return { sha256: hex(s256), sha1: hex(s1) };
+}
+const pad = (n) => String(n).padStart(2, "0");
+function fmtParts(p) { return `${pad(p.d)}.${pad(p.mo)}.${p.y} ${pad(p.h)}:${pad(p.mi)}:${pad(p.s)}`; }
+function fmtUtc(ms, tzMin) {
+  const d = new Date(ms + tzMin * 60000);
+  return `${pad(d.getUTCDate())}.${pad(d.getUTCMonth() + 1)}.${d.getUTCFullYear()} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;
+}
+function tzLabel(min) { const s = min < 0 ? "−" : "+"; const a = Math.abs(min); return `UTC${s}${pad(Math.floor(a / 60))}:${pad(a % 60)}`; }
+function msgTime(m) { return m.parts ? fmtParts(m.parts) : m.ms != null ? fmtUtc(m.ms, state.tzMin) : "—"; }
+function nowStamp() { const d = new Date(); return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}`; }
+function setStatus(t, kind) { const s = $("status"); s.textContent = t; s.style.color = kind === "err" ? "var(--danger)" : kind === "ok" ? "var(--ok)" : ""; }
+function notice(html, kind) { const n = $("notice"); n.className = "notice " + (kind || ""); n.innerHTML = html; }
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function isMe(m) { return m.fromMe || (state.owner && m.sender === state.owner); }
+
+/* ------------------------------------------------------------------ dışa aktarım ayrıştırıcı */
+const RX_IOS = /^[‎‏﻿]*\[(\d{1,4})[.\/-](\d{1,2})[.\/-](\d{1,4}),?\s+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?[\s  ]*([AaPp]\.?\s?[Mm]\.?|ÖÖ|ÖS)?\]\s?(.*)$/;
+const RX_AND = /^[‎‏﻿]*(\d{1,4})[.\/-](\d{1,2})[.\/-](\d{1,4}),?\s+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?[\s  ]*([AaPp]\.?\s?[Mm]\.?|ÖÖ|ÖS)?\s[-–]\s(.*)$/;
+const RX_ATT = /<(?:ekli|ek|attached|adjunto|anexo|angehängt|joint|allegato|bijgevoegd|прикреплено)\s*:\s*([^>]+)>/i;
+const RX_OMIT = /^(?:görüntü|video|ses|çıkartma|gif|belge|image|video|audio|sticker|document|GIF)\s+(?:dahil edilmedi|eklenmedi|atlandı|omitted)$/i;
+
+function parseExport(text, chatName) {
+  text = text.replace(/\r\n?/g, "\n");
+  const raw = [];
+  for (const line of text.split("\n")) {
+    const m = RX_IOS.exec(line) || RX_AND.exec(line);
+    if (m) raw.push({ a: m[1], b: +m[2], c: m[3], h: +m[4], mi: +m[5], s: +(m[6] || 0), ap: m[7] || "", rest: m[8] });
+    else if (raw.length) raw[raw.length - 1].rest += "\n" + line;
+  }
+  if (!raw.length) throw new Error("Dosyada WhatsApp mesaj satırı bulunamadı. Dosyanın WhatsApp'ın 'Sohbeti Dışa Aktar' çıktısı olduğundan emin olun.");
+  const yearFirst = raw.some((r) => r.a.length === 4);
+  let dayFirst = true;
+  if (!yearFirst) {
+    if (raw.some((r) => +r.a > 12)) dayFirst = true;
+    else if (raw.some((r) => r.b > 12)) dayFirst = false;
+  }
+  const senders = new Map();
+  const messages = raw.map((r, i) => {
+    let y, mo, d;
+    if (yearFirst) { y = +r.a; mo = r.b; d = +r.c; }
+    else { y = +r.c; if (y < 100) y += 2000; if (dayFirst) { d = +r.a; mo = r.b; } else { mo = +r.a; d = r.b; } }
+    let h = r.h; const ap = r.ap.toUpperCase().replace(/[.\s]/g, "");
+    if ((ap === "PM" || ap === "ÖS") && h < 12) h += 12;
+    if ((ap === "AM" || ap === "ÖÖ") && h === 12) h = 0;
+    let rest = r.rest.replace(/^[‎‏]+/, "");
+    let sender = "", body = rest;
+    const idx = rest.indexOf(": ");
+    if (idx > 0 && idx < 90) { sender = rest.slice(0, idx); body = rest.slice(idx + 2); }
+    body = body.replace(/^[‎‏]+/, "");
+    const att = RX_ATT.exec(body);
+    let kind = sender ? "text" : "sys";
+    if (att || RX_OMIT.test(body.trim())) kind = "media";
+    if (sender && sender === chatName && /uçtan uca şifreli|end-to-end encrypted/i.test(body)) kind = "sys";
+    if (sender && kind !== "sys") senders.set(sender, (senders.get(sender) || 0) + 1);
+    return { n: i + 1, parts: { y, mo, d, h, mi: r.mi, s: r.s }, sender: sender || "Sistem", text: body, kind, attachment: att ? att[1].trim() : null, fromMe: false };
+  });
+  return { messages, senders: [...senders.entries()].sort((x, y) => y[1] - x[1]).map((e) => e[0]) };
+}
+
+function chatNameFrom(fileName) {
+  const base = fileName.replace(/\.(zip|txt)$/i, "");
+  const m = /^(?:WhatsApp\s+(?:Chat|Sohbeti|Sohbet)\s*[-–]\s*)(.+)$/i.exec(base);
+  return (m ? m[1] : base).replace(/^_chat$/i, "Dışa aktarılan sohbet").trim() || "Dışa aktarılan sohbet";
+}
+
+/* ------------------------------------------------------------------ ChatStorage.sqlite */
+let sqlPromise = null;
+function loadSqlJs() {
+  if (!sqlPromise) {
+    sqlPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = SQLJS_URL;
+      s.onload = () => window.initSqlJs().then(resolve, reject);
+      s.onerror = () => reject(new Error("SQLite motoru yüklenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin."));
+      document.head.appendChild(s);
+    });
+  }
+  return sqlPromise;
+}
+
+function applyWal(dbBytes, walBytes) {
+  const dv = new DataView(walBytes.buffer, walBytes.byteOffset, walBytes.byteLength);
+  if (walBytes.length < 32) return { bytes: dbBytes, frames: 0 };
+  const magic = dv.getUint32(0);
+  if (magic !== 0x377f0682 && magic !== 0x377f0683) return { bytes: dbBytes, frames: 0 };
+  const ps = dv.getUint32(8), s1 = dv.getUint32(16), s2 = dv.getUint32(20);
+  const frames = [];
+  for (let off = 32; off + 24 + ps <= walBytes.length; off += 24 + ps) {
+    const ok = dv.getUint32(off + 8) === s1 && dv.getUint32(off + 12) === s2;
+    if (!ok) break;
+    frames.push({ pg: dv.getUint32(off), commit: dv.getUint32(off + 4), data: off + 24 });
+  }
+  let last = -1;
+  frames.forEach((f, i) => { if (f.commit) last = i; });
+  if (last < 0) return { bytes: dbBytes, frames: 0 };
+  const pages = frames[last].commit;
+  const out = new Uint8Array(Math.max(pages * ps, 0));
+  out.set(dbBytes.subarray(0, Math.min(dbBytes.length, out.length)));
+  for (let i = 0; i <= last; i++) {
+    const f = frames[i];
+    if (f.pg >= 1 && f.pg <= pages) out.set(walBytes.subarray(f.data, f.data + ps), (f.pg - 1) * ps);
+  }
+  return { bytes: out, frames: last + 1 };
+}
+
+async function parseChatStorage(dbBytes, walBytes) {
+  let walInfo = "";
+  if (walBytes) { const r = applyWal(dbBytes, walBytes); dbBytes = r.bytes; walInfo = `WAL'dan ${r.frames} işlenmiş çerçeve uygulandı.`; }
+  else dbBytes = new Uint8Array(dbBytes);
+  dbBytes[18] = 1; dbBytes[19] = 1; // bellekte açmak için WAL kipini kapat (kopya üzerinde)
+  const SQL = await loadSqlJs();
+  const db = new SQL.Database(dbBytes);
+  try {
+    const rows = (sql) => { const r = db.exec(sql); if (!r.length) return []; const { columns, values } = r[0]; return values.map((v) => Object.fromEntries(columns.map((c, i) => [c, v[i]]))); };
+    const tables = new Set(rows("SELECT name FROM sqlite_master WHERE type='table'").map((r) => r.name));
+    if (!tables.has("ZWAMESSAGE")) throw new Error("Bu dosya WhatsApp iOS ChatStorage.sqlite değil (ZWAMESSAGE tablosu yok).");
+    const cols = (t) => new Set(rows(`PRAGMA table_info("${t}")`).map((r) => r.name));
+    const pick = (t, want) => { const c = cols(t); return want.filter((w) => c.has(w)).join(",") || "*"; };
+    const sessions = new Map(), members = new Map(), push = new Map(), media = new Map();
+    if (tables.has("ZWACHATSESSION")) for (const s of rows(`SELECT ${pick("ZWACHATSESSION", ["Z_PK", "ZCONTACTJID", "ZPARTNERNAME", "ZSESSIONTYPE", "ZARCHIVED"])} FROM ZWACHATSESSION`)) sessions.set(s.Z_PK, s);
+    if (tables.has("ZWAGROUPMEMBER")) for (const g of rows(`SELECT ${pick("ZWAGROUPMEMBER", ["Z_PK", "ZMEMBERJID", "ZCONTACTNAME", "ZFIRSTNAME"])} FROM ZWAGROUPMEMBER`)) members.set(g.Z_PK, g);
+    if (tables.has("ZWAPROFILEPUSHNAME")) for (const p of rows("SELECT ZJID, ZPUSHNAME FROM ZWAPROFILEPUSHNAME")) push.set(p.ZJID, p.ZPUSHNAME);
+    if (tables.has("ZWAMEDIAITEM")) for (const m of rows(`SELECT ${pick("ZWAMEDIAITEM", ["ZMESSAGE", "ZMEDIALOCALPATH", "ZTITLE", "ZVCARDNAME", "ZLATITUDE", "ZLONGITUDE", "ZFILESIZE"])} FROM ZWAMEDIAITEM`)) if (m.ZMESSAGE != null) media.set(m.ZMESSAGE, m);
+    const person = (jid, fallback) => {
+      if (!jid) return fallback || "Bilinmiyor";
+      const nm = push.get(jid) || fallback; const num = String(jid).split("@")[0];
+      return nm && /^\d+$/.test(num) ? `${nm} (+${num})` : nm || jid;
+    };
+    const label = (s) => {
+      const jid = s.ZCONTACTJID || "", nm = s.ZPARTNERNAME || "", num = jid.split("@")[0];
+      if (jid === "status@broadcast") return "Durum (Status) güncellemeleri";
+      return nm && /^\d+$/.test(num) ? `${nm} (+${num})` : nm || jid || "Adsız sohbet";
+    };
+    const TYPES = { 1: "Fotoğraf", 2: "Video", 3: "Ses kaydı", 4: "Kişi kartı", 5: "Konum", 6: "Grup/sistem olayı", 8: "Belge", 11: "GIF", 15: "Çıkartma" };
+    const msgs = rows(`SELECT ${pick("ZWAMESSAGE", ["Z_PK", "ZCHATSESSION", "ZMESSAGEDATE", "ZISFROMME", "ZFROMJID", "ZGROUPMEMBER", "ZTEXT", "ZMESSAGETYPE", "ZGROUPEVENTTYPE", "ZPUSHNAME", "ZSORT"])} FROM ZWAMESSAGE ORDER BY ZCHATSESSION, ZMESSAGEDATE, ZSORT`);
+    const chats = new Map();
+    for (const m of msgs) {
+      const sid = m.ZCHATSESSION;
+      if (!chats.has(sid)) {
+        const s = sessions.get(sid);
+        const jid = s?.ZCONTACTJID || "";
+        chats.set(sid, { id: "c" + sid, name: s ? label(s) : `Bilinmeyen sohbet #${sid}`, jid, type: jid.endsWith("@g.us") ? "Grup" : jid === "status@broadcast" ? "Durum" : "Birebir", messages: [], senders: [] });
+      }
+      const chat = chats.get(sid), s = sessions.get(sid);
+      let sender;
+      if (m.ZISFROMME === 1) sender = "Cihaz sahibi (ben)";
+      else if (m.ZGROUPMEMBER && members.get(m.ZGROUPMEMBER)) { const g = members.get(m.ZGROUPMEMBER); sender = person(g.ZMEMBERJID, g.ZCONTACTNAME || g.ZFIRSTNAME); }
+      else sender = person(m.ZFROMJID, (s && m.ZFROMJID === s.ZCONTACTJID ? s.ZPARTNERNAME : null) || (typeof m.ZPUSHNAME === "string" ? m.ZPUSHNAME : null));
+      const t = m.ZMESSAGETYPE, md = media.get(m.Z_PK);
+      const parts = [];
+      let kind = "text";
+      if (t === 14) { parts.push("[Bu mesaj silindi – cihazdaki yer tutucu]"); kind = "sys"; }
+      else if (t === 6) { parts.push(`[Grup/sistem olayı, kod ${m.ZGROUPEVENTTYPE ?? "?"}]`); kind = "sys"; }
+      else if (t && t !== 0 && t !== 7) { parts.push(`[${TYPES[t] || "Tür " + t}]`); kind = "media"; }
+      if (md) {
+        if (t === 5 && md.ZLATITUDE != null) parts.push(`Konum: ${(+md.ZLATITUDE).toFixed(6)}, ${(+md.ZLONGITUDE).toFixed(6)}`);
+        if (md.ZVCARDNAME) parts.push("Kişi: " + md.ZVCARDNAME);
+        if (md.ZTITLE) parts.push("Başlık: " + md.ZTITLE);
+        if (md.ZMEDIALOCALPATH) parts.push("Dosya: " + md.ZMEDIALOCALPATH);
+      }
+      if (m.ZTEXT && t !== 14) parts.push(m.ZTEXT);
+      const ms = m.ZMESSAGEDATE != null ? (m.ZMESSAGEDATE + COCOA) * 1000 : null;
+      chat.messages.push({ n: chat.messages.length + 1, ms, pk: m.Z_PK, sender, text: parts.join("\n") || "[içerik yok]", kind, fromMe: m.ZISFROMME === 1, attachment: null });
+    }
+    const list = [...chats.values()].sort((a, b) => (b.messages.at(-1)?.ms || 0) - (a.messages.at(-1)?.ms || 0));
+    return { chats: list, info: `${list.length} sohbet, ${msgs.length} mesaj okundu. ${walInfo}`.trim() };
+  } finally { db.close(); }
+}
+
+/* ------------------------------------------------------------------ dosya girişi */
+function kindOf(bytes, name) {
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b) return "zip";
+  const head = new TextDecoder().decode(bytes.subarray(0, 16));
+  if (head === "SQLite format 3\u0000") return "sqlite";
+  if (bytes.length >= 4) { const m = new DataView(bytes.buffer, bytes.byteOffset).getUint32(0); if (m === 0x377f0682 || m === 0x377f0683) return "wal"; }
+  if (/-shm$/i.test(name)) return "shm";
+  return "text";
+}
+const KIND_LABEL = { zip: "WhatsApp dışa aktarım arşivi (ZIP)", text: "WhatsApp dışa aktarım metni", sqlite: "ChatStorage.sqlite (SQLite veritabanı)", wal: "SQLite WAL (önceden yazma günlüğü)", shm: "SQLite paylaşımlı bellek dizini" };
+
+async function handleFiles(files) {
+  if (!files.length) return;
+  setStatus("");
+  notice("Dosyalar okunuyor ve hash değerleri hesaplanıyor…", "");
+  try {
+    const sources = [], loaded = [];
+    for (const f of files) {
+      const buf = await f.arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      const kind = kindOf(bytes, f.name);
+      const h = await digests(buf);
+      sources.push({ name: f.name, size: f.size, modified: f.lastModified ? new Date(f.lastModified).toLocaleString("tr-TR") : "—", kind, ...h, readAt: new Date().toISOString() });
+      loaded.push({ f, bytes, kind });
+    }
+    let chats = [], attachments = [], info = "", origin = "export";
+    const dbf = loaded.find((x) => x.kind === "sqlite");
+    if (dbf) {
+      origin = "sqlite";
+      notice("SQLite motoru yükleniyor ve veritabanı okunuyor… Büyük dosyalarda bu bir dakika sürebilir.", "");
+      const wal = loaded.find((x) => x.kind === "wal");
+      const r = await parseChatStorage(dbf.bytes, wal ? wal.bytes : null);
+      chats = r.chats; info = r.info;
+    } else {
+      for (const x of loaded) {
+        if (x.kind === "zip") {
+          const zip = await JSZip.loadAsync(x.bytes);
+          const entries = Object.values(zip.files).filter((e) => !e.dir);
+          const txt = entries.find((e) => /(^|\/)_chat\.txt$/i.test(e.name)) || entries.find((e) => /\.txt$/i.test(e.name));
+          if (!txt) throw new Error(`${x.f.name} içinde sohbet metni (_chat.txt) bulunamadı.`);
+          const name = chatNameFrom(x.f.name);
+          const p = parseExport(await txt.async("string"), name);
+          chats.push({ id: "z" + chats.length, name, jid: "", type: p.senders.length > 2 ? "Grup" : "Birebir", messages: p.messages, senders: p.senders });
+          for (const e of entries) {
+            if (e === txt) continue;
+            const data = await e.async("uint8array");
+            const d = await crypto.subtle.digest("SHA-256", data);
+            attachments.push({ archive: x.f.name, name: e.name, size: data.length, sha256: hex(d) });
+          }
+        } else if (x.kind === "text") {
+          const name = chatNameFrom(x.f.name);
+          const p = parseExport(new TextDecoder().decode(x.bytes), name);
+          chats.push({ id: "t" + chats.length, name, jid: "", type: p.senders.length > 2 ? "Grup" : "Birebir", messages: p.messages, senders: p.senders });
+        }
+      }
+      if (!chats.length) throw new Error("Desteklenen bir dosya seçilmedi. WhatsApp dışa aktarımı (.zip/.txt) veya ChatStorage.sqlite seçin.");
+      const total = chats.reduce((a, c) => a + c.messages.length, 0);
+      info = `${chats.length} sohbet, ${total} mesaj okundu.` + (attachments.length ? ` Arşivde ${attachments.length} ek dosya bulundu ve hash'lendi.` : "");
+    }
+    Object.assign(state, { sources, attachments, chats, origin, owner: "", selected: new Set(chats.map((c) => c.id)), preview: chats[0]?.id || null });
+    notice(esc(info), "ok");
+    renderAll();
+  } catch (e) {
+    notice(esc(e.message || String(e)), "err");
+  }
+}
+
+/* ------------------------------------------------------------------ görünüm */
+function renderEvidence() {
+  const el = $("evidence");
+  el.replaceChildren();
+  if (!state.sources.length) {
+    const p = document.createElement("p");
+    p.className = "notice small";
+    p.textContent = "Örnek veride kaynak dosya yoktur. Dosya seçtiğinizde her dosyanın adı, boyutu, SHA-256 ve SHA-1 değeri burada listelenir.";
+    el.appendChild(p);
+  }
+  for (const s of state.sources) {
+    const card = document.createElement("div");
+    card.className = "evcard";
+    card.innerHTML = `<h3>${esc(s.name)}</h3><div class="tablewrap"><table class="kv"><tbody>
+      <tr><th>Tür</th><td>${esc(KIND_LABEL[s.kind] || s.kind)}</td></tr>
+      <tr><th>Boyut</th><td>${s.size.toLocaleString("tr-TR")} bayt (${fmtBytes(s.size)})</td></tr>
+      <tr><th>Dosya tarihi</th><td>${esc(s.modified)}</td></tr>
+      <tr><th>SHA-256</th><td class="hash">${s.sha256}</td></tr>
+      <tr><th>SHA-1</th><td class="hash">${s.sha1}</td></tr></tbody></table></div>`;
+    el.appendChild(card);
+  }
+  if (state.attachments.length) {
+    const p = document.createElement("p");
+    p.className = "small muted";
+    p.textContent = `Arşivdeki ${state.attachments.length} ek dosyanın her birinin SHA-256 değeri raporun ekine yazılır.`;
+    el.appendChild(p);
+  }
+  $("s2").classList.toggle("done", state.origin !== "sample");
+  $("s1").classList.toggle("done", state.origin !== "sample");
+}
+
+function renderChats() {
+  const q = $("q").value.trim().toLocaleLowerCase("tr");
+  const list = $("chats");
+  list.replaceChildren();
+  for (const c of state.chats) {
+    if (q && !c.name.toLocaleLowerCase("tr").includes(q)) continue;
+    const row = document.createElement("div");
+    row.className = "chatrow" + (state.preview === c.id ? " active" : "");
+    row.setAttribute("role", "listitem");
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.id = "cb-" + c.id; cb.checked = state.selected.has(c.id);
+    cb.setAttribute("aria-label", c.name + " rapora dahil");
+    cb.addEventListener("change", () => { cb.checked ? state.selected.add(c.id) : state.selected.delete(c.id); updateActions(); });
+    const mid = document.createElement("div");
+    mid.style.minWidth = "0";
+    const nb = document.createElement("button");
+    nb.type = "button"; nb.className = "name"; nb.textContent = c.name;
+    nb.addEventListener("click", () => { state.preview = c.id; renderChats(); renderPreview(); });
+    const first = c.messages[0], last = c.messages.at(-1);
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = `${c.messages.length.toLocaleString("tr-TR")} mesaj · ${first ? msgTime(first).slice(0, 10) : ""} – ${last ? msgTime(last).slice(0, 10) : ""}`;
+    mid.append(nb, meta);
+    const pill = document.createElement("span");
+    pill.className = "pill"; pill.textContent = c.type;
+    row.append(cb, mid, pill);
+    list.appendChild(row);
+  }
+  const chat = state.chats.find((c) => c.id === state.preview);
+  const ob = $("ownerbar");
+  ob.hidden = !(chat && chat.senders && chat.senders.length && state.origin !== "sqlite");
+  if (!ob.hidden) {
+    const sel = $("owner");
+    sel.replaceChildren(new Option("Belirtilmedi", ""));
+    const all = new Set(state.chats.flatMap((c) => c.senders || []));
+    for (const s of all) sel.add(new Option(s, s, false, s === state.owner));
+  }
+}
+
+function renderPreview() {
+  const pv = $("preview");
+  pv.replaceChildren();
+  const chat = state.chats.find((c) => c.id === state.preview);
+  if (!chat) { pv.textContent = "Önizleme için bir sohbet adına dokunun."; return; }
+  const LIMIT = 300;
+  const msgs = chat.messages.length > LIMIT ? chat.messages.slice(-LIMIT) : chat.messages;
+  if (chat.messages.length > LIMIT) {
+    const p = document.createElement("p"); p.className = "small muted";
+    p.textContent = `Önizlemede son ${LIMIT} mesaj gösteriliyor. Raporda ${chat.messages.length.toLocaleString("tr-TR")} mesajın tamamı yer alır.`;
+    pv.appendChild(p);
+  }
+  const frag = document.createDocumentFragment();
+  for (const m of msgs) {
+    const b = document.createElement("div");
+    b.className = "bubble" + (m.kind === "sys" ? " sys" : isMe(m) ? " me" : "");
+    const who = document.createElement("div"); who.className = "who"; who.textContent = `${msgTime(m)} · ${m.sender}`;
+    const t = document.createElement("div"); t.className = "txt"; t.textContent = m.attachment ? `[Ek: ${m.attachment}]` : m.text;
+    b.append(who, t);
+    frag.appendChild(b);
+  }
+  pv.appendChild(frag);
+  pv.scrollTop = pv.scrollHeight;
+}
+
+function updateActions() {
+  const none = state.selected.size === 0;
+  for (const id of ["pdf", "docx", "csv"]) $(id).disabled = none;
+  $("s3").classList.toggle("done", !none && state.origin !== "sample");
+}
+
+function renderAll() { renderEvidence(); renderChats(); renderPreview(); updateActions(); }
+
+/* ------------------------------------------------------------------ rapor içeriği */
+function reportModel() {
+  const chats = state.chats.filter((c) => state.selected.has(c.id));
+  const total = chats.reduce((a, c) => a + c.messages.length, 0);
+  const all = chats.flatMap((c) => c.messages);
+  const info = [
+    ["Dosya / soruşturma no", $("caseno").value.trim() || "—"],
+    ["İnceleyen", $("examiner").value.trim() || "—"],
+    ["Rapor tarihi", new Date().toLocaleString("tr-TR") + " (cihaz saati)"],
+    ["Araç", TOOL],
+    ["Kaynak türü", state.origin === "sqlite" ? "ChatStorage.sqlite (iOS WhatsApp veritabanı)" : state.origin === "sample" ? "ÖRNEK VERİ (gerçek delil değildir)" : "WhatsApp 'Sohbeti Dışa Aktar' çıktısı"],
+    ["Saatler", state.origin === "sqlite" ? `UTC'den ${tzLabel(state.tzMin)} olarak çevrildi` : "Dışa aktarımı yapan telefonun yerel saati (dosyada saat dilimi bilgisi yoktur)"],
+    ["Rapordaki sohbet", String(chats.length)],
+    ["Rapordaki mesaj", total.toLocaleString("tr-TR")],
+    ["İlk / son mesaj", all.length ? `${msgTime(all.reduce((a, b) => (key(a) < key(b) ? a : b)))} / ${msgTime(all.reduce((a, b) => (key(a) > key(b) ? a : b)))}` : "—"],
+    ["İnceleme cihazı", navigator.userAgent],
+  ];
+  return { chats, info, total };
+}
+function key(m) { return m.parts ? Date.UTC(m.parts.y, m.parts.mo - 1, m.parts.d, m.parts.h, m.parts.mi, m.parts.s) : m.ms || 0; }
+const METHOD = [
+  "Kaynak dosyalar cihazda seçildiği anda tarayıcının Web Crypto arabirimiyle SHA-256 ve SHA-1 değerleri hesaplanmıştır; dosyalar hiçbir sunucuya gönderilmemiş, değiştirilmemiştir.",
+  "Dışa aktarım metni satır satır ayrıştırılmış; tarih biçimi (gün/ay sırası, 12/24 saat) dosyanın tamamından otomatik belirlenmiştir. Çok satırlı mesajlar birleştirilmiştir.",
+  "ChatStorage.sqlite kaynağında, -wal dosyası verildiyse yalnızca işlenmiş (commit edilmiş) çerçeveler bellekteki kopyaya uygulanmış; Apple/Cocoa zaman damgaları (2001-01-01 UTC esaslı) seçilen saat dilimine çevrilmiştir.",
+  "Silinmiş kayıt kurtarma bu tarayıcı sürümünde yapılmaz; WAL/serbest sayfa/ayrılmamış alan taraması bilgisayar sürümüyle (WA-iOS Adli Analiz Aracı) yapılır.",
+];
+const DISCLAIMER = "Bu rapor otomatik olarak üretilmiştir. Dışa aktarma dosyaları kullanıcı tarafından düzenlenebilir metin dosyalarıdır; delil değeri bakımından kaynak dosyanın hash değeri ile birlikte saklanması ve gerektiğinde cihazdan bilirkişi incelemesiyle doğrulanması önerilir. Kişisel verilerin işlenmesi ve delil olarak kullanılması 6698 sayılı KVKK, 5237 sayılı TCK m.132–136 ve 243–245, 5271 sayılı CMK m.134 ve 6100 sayılı HMK m.189 çerçevesinde hukuka uygun olmalıdır.";
+
+/* ------------------------------------------------------------------ PDF */
+let fontB64 = null;
+async function getFont() {
+  if (fontB64) return fontB64;
+  const r = await fetch(FONT_URL);
+  if (!r.ok) throw new Error("PDF yazı tipi yüklenemedi.");
+  const b = new Uint8Array(await r.arrayBuffer());
+  let s = "";
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  fontB64 = btoa(s);
+  return fontB64;
+}
+function hasGlyph(cp) { let lo = 0, hi = GLYPHS.length - 1; while (lo <= hi) { const m = (lo + hi) >> 1; if (cp < GLYPHS[m][0]) hi = m - 1; else if (cp > GLYPHS[m][1]) lo = m + 1; else return true; } return false; }
+function pdfSafe(s) {
+  let out = "";
+  for (const ch of String(s ?? "")) {
+    const cp = ch.codePointAt(0);
+    if (ch === "\n") out += "\n";
+    else if (ch === "\t") out += "    ";
+    else if (cp === 0x200d || cp === 0xfe0f || cp === 0xfe0e || (cp >= 0x1f3fb && cp <= 0x1f3ff) || (cp >= 0x200b && cp <= 0x200f) || (cp >= 0x202a && cp <= 0x202e) || (cp >= 0x2066 && cp <= 0x2069)) continue;
+    else if (hasGlyph(cp)) out += ch;
+    else out += `[U+${cp.toString(16).toUpperCase().padStart(4, "0")}]`;
+  }
+  return out;
+}
+
+async function buildPdf() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
+  doc.addFileToVFS("DejaVuSans-tr.ttf", await getFont());
+  doc.addFont("DejaVuSans-tr.ttf", "DV", "normal");
+  const W = 210, H = 297, M = 15, CW = W - 2 * M, BOTTOM = H - 16;
+  const INK = [19, 32, 45], MUTED = [86, 104, 122], TAG = [184, 110, 0], OK = [29, 116, 72], LINE = [210, 218, 226];
+  const pt = 0.3528;
+  let y = M;
+  const need = (h) => { if (y + h > BOTTOM) { doc.addPage(); y = M; } };
+  const font = (size, color, face) => { doc.setFont(face || "DV", "normal"); doc.setFontSize(size); doc.setTextColor(...color); };
+  function para(str, size, color, x = M, width = CW, lh = 1.32, face) {
+    font(size, color, face);
+    const lines = doc.splitTextToSize(face ? String(str) : pdfSafe(str), width);
+    const step = size * pt * lh;
+    for (const ln of lines) { need(step); doc.text(ln, x, y + size * pt); y += step; }
+  }
+  function kv(rows, kw = 46) {
+    for (const [k, v, mono] of rows) {
+      font(8, MUTED);
+      const vl = mono ? (doc.setFont("courier", "normal"), doc.setFontSize(7.5), doc.splitTextToSize(String(v), CW - kw)) : (font(8.5, INK), doc.splitTextToSize(pdfSafe(v), CW - kw));
+      const h = Math.max(1, vl.length) * 8.5 * pt * 1.3 + 2.2;
+      need(h);
+      font(8, MUTED); doc.text(pdfSafe(k), M, y + 8 * pt);
+      if (mono) { doc.setFont("courier", "normal"); doc.setFontSize(7.5); doc.setTextColor(...INK); } else font(8.5, INK);
+      vl.forEach((ln, i) => doc.text(ln, M + kw, y + 8.5 * pt + i * 8.5 * pt * 1.3));
+      y += h;
+      doc.setDrawColor(...LINE); doc.setLineWidth(0.2); doc.line(M, y - 1.1, W - M, y - 1.1);
+    }
+  }
+  function heading(t) { need(14); y += 3; para(t, 12.5, INK); y += 1.5; }
+
+  const model = reportModel();
+  // kapak
+  font(8, TAG); doc.text("DELİL · iOS · WHATSAPP", M, y + 8 * pt); y += 7;
+  para("WhatsApp Sohbet İnceleme Raporu", 19, INK); y += 2;
+  para(state.origin === "sample" ? "ÖRNEK VERİYLE ÜRETİLMİŞTİR – GERÇEK DELİL DEĞİLDİR" : "Kaynak dosya hash değerleriyle birlikte", 9, state.origin === "sample" ? [179, 38, 30] : MUTED);
+  y += 4;
+  heading("1. İnceleme bilgileri"); kv(model.info);
+  heading("2. Kaynak dosyalar ve bütünlük değerleri");
+  for (const s of state.sources) {
+    kv([["Dosya", s.name], ["Tür", KIND_LABEL[s.kind] || s.kind], ["Boyut", `${s.size.toLocaleString("tr-TR")} bayt`], ["Dosya tarihi", s.modified], ["SHA-256", s.sha256, true], ["SHA-1", s.sha1, true], ["Okunma (UTC)", s.readAt]]);
+    y += 2;
+  }
+  if (!state.sources.length) para("Örnek veri: kaynak dosya yok.", 9, MUTED);
+  heading("3. Yöntem");
+  for (const l of METHOD) para("• " + l, 8.5, INK);
+  heading("4. Sohbet listesi");
+  kv(model.chats.map((c, i) => [`${i + 1}. ${c.type}`, `${c.name} — ${c.messages.length.toLocaleString("tr-TR")} mesaj`]), 22);
+
+  for (const [ci, c] of model.chats.entries()) {
+    doc.addPage(); y = M;
+    para(`Sohbet ${ci + 1}: ${c.name}`, 13, INK);
+    para(`${c.type} · ${c.messages.length.toLocaleString("tr-TR")} mesaj${c.jid ? " · " + c.jid : ""} · Saatler: ${state.origin === "sqlite" ? tzLabel(state.tzMin) : "cihaz yerel saati"}`, 8, MUTED);
+    y += 3;
+    for (const m of c.messages) {
+      const me = isMe(m);
+      const body = m.attachment ? `[Ek dosya: ${m.attachment}]` + (m.text.replace(RX_ATT, "").trim() ? "\n" + m.text.replace(RX_ATT, "").trim() : "") : m.text;
+      font(9.5, INK);
+      const lines = doc.splitTextToSize(pdfSafe(body), CW - 6);
+      const headH = 7.5 * pt * 1.35, lineH = 9.5 * pt * 1.32;
+      need(headH + Math.min(lines.length, 3) * lineH + 2);
+      doc.setFillColor(...(m.kind === "sys" ? LINE : me ? OK : MUTED));
+      doc.rect(M, y + 0.4, 1.1, headH - 0.6, "F");
+      font(7.5, me ? OK : MUTED);
+      doc.text(pdfSafe(`#${m.n}   ${msgTime(m)}   ${m.sender}${me && !m.fromMe ? " (cihaz sahibi)" : ""}`), M + 3, y + 7.5 * pt);
+      y += headH;
+      font(9.5, m.kind === "sys" ? MUTED : INK);
+      for (const ln of lines) { need(lineH); doc.text(ln, M + 3, y + 9.5 * pt); y += lineH; }
+      y += 2.2;
+    }
+  }
+  if (state.attachments.length) {
+    doc.addPage(); y = M;
+    heading("Ek: Arşivdeki dosyalar ve SHA-256 değerleri");
+    kv(state.attachments.map((a) => [`${a.name} (${fmtBytes(a.size)})`, a.sha256, true]), 70);
+  }
+  y += 4; para(DISCLAIMER, 7.5, MUTED);
+
+  const n = doc.getNumberOfPages();
+  const caseNo = $("caseno").value.trim() || "—";
+  for (let i = 1; i <= n; i++) {
+    doc.setPage(i);
+    font(7, MUTED);
+    doc.text(pdfSafe(`Dosya no: ${caseNo} · WhatsApp sohbet inceleme raporu`), M, H - 9);
+    doc.text(`Sayfa ${i} / ${n}`, W - M, H - 9, { align: "right" });
+  }
+  doc.setProperties({ title: "WhatsApp Sohbet İnceleme Raporu", creator: TOOL, author: $("examiner").value.trim() });
+  return doc.output("blob");
+}
+
+/* ------------------------------------------------------------------ DOCX (Office Open XML, elle) */
+const XML_BAD = /[\u0000-\u0008\u000b\u000c\u000e-\u001f￾￿]/g;
+const x = (s) => String(s ?? "").replace(XML_BAD, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function run(text, o = {}) {
+  const pr = `<w:rPr>${o.font ? `<w:rFonts w:ascii="${o.font}" w:hAnsi="${o.font}" w:cs="${o.font}"/>` : ""}${o.bold ? "<w:b/>" : ""}${o.color ? `<w:color w:val="${o.color}"/>` : ""}<w:sz w:val="${o.size || 19}"/><w:szCs w:val="${o.size || 19}"/></w:rPr>`;
+  return String(text ?? "").split("\n").map((t, i) => `<w:r>${pr}${i ? "<w:br/>" : ""}<w:t xml:space="preserve">${x(t)}</w:t></w:r>`).join("");
+}
+function para(runs, o = {}) {
+  return `<w:p><w:pPr>${o.keepNext ? "<w:keepNext/>" : ""}${o.pageBreak ? "<w:pageBreakBefore/>" : ""}${o.shade ? `<w:shd w:val="clear" w:color="auto" w:fill="${o.shade}"/>` : ""}${o.indent ? `<w:ind w:left="${o.indent}"/>` : ""}<w:spacing w:before="${o.before || 0}" w:after="${o.after ?? 80}"/></w:pPr>${runs}</w:p>`;
+}
+function table(rows) {
+  const b = `<w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map((s) => `<w:${s} w:val="single" w:sz="4" w:color="D2DAE2"/>`).join("")}</w:tblBorders>`;
+  const tr = rows.map(([k, v, mono]) => `<w:tr><w:tc><w:tcPr><w:tcW w:w="2800" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="F1F4F7"/></w:tcPr>${para(run(k, { size: 16, color: "56687A" }), { after: 20 })}</w:tc><w:tc><w:tcPr><w:tcW w:w="7070" w:type="dxa"/></w:tcPr>${para(run(v, { size: mono ? 15 : 17, font: mono ? "Consolas" : null }), { after: 20 })}</w:tc></w:tr>`).join("");
+  return `<w:tbl><w:tblPr><w:tblW w:w="9870" w:type="dxa"/>${b}<w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="2800"/><w:gridCol w:w="7070"/></w:tblGrid>${tr}</w:tbl>${para("", { after: 120 })}`;
+}
+async function buildDocx() {
+  const model = reportModel();
+  const H = (t, o = {}) => para(run(t, { size: 26, bold: true, color: "13202D" }), { before: 200, after: 100, keepNext: true, ...o });
+  const body = [];
+  body.push(para(run("DELİL · iOS · WHATSAPP", { size: 15, color: "B86E00" }), { after: 40 }));
+  body.push(para(run("WhatsApp Sohbet İnceleme Raporu", { size: 40, bold: true }), { after: 60 }));
+  if (state.origin === "sample") body.push(para(run("ÖRNEK VERİYLE ÜRETİLMİŞTİR – GERÇEK DELİL DEĞİLDİR", { size: 18, color: "B3261E", bold: true })));
+  body.push(H("1. İnceleme bilgileri"), table(model.info));
+  body.push(H("2. Kaynak dosyalar ve bütünlük değerleri"));
+  for (const s of state.sources) body.push(table([["Dosya", s.name], ["Tür", KIND_LABEL[s.kind] || s.kind], ["Boyut", `${s.size.toLocaleString("tr-TR")} bayt`], ["Dosya tarihi", s.modified], ["SHA-256", s.sha256, true], ["SHA-1", s.sha1, true], ["Okunma (UTC)", s.readAt]]));
+  body.push(H("3. Yöntem"));
+  for (const l of METHOD) body.push(para(run("• " + l, { size: 17 })));
+  body.push(H("4. Sohbet listesi"), table(model.chats.map((c, i) => [`${i + 1}. ${c.type}`, `${c.name} — ${c.messages.length} mesaj`])));
+  for (const [ci, c] of model.chats.entries()) {
+    body.push(H(`Sohbet ${ci + 1}: ${c.name}`, { pageBreak: true }));
+    body.push(para(run(`${c.type} · ${c.messages.length} mesaj${c.jid ? " · " + c.jid : ""} · Saatler: ${state.origin === "sqlite" ? tzLabel(state.tzMin) : "cihaz yerel saati"}`, { size: 16, color: "56687A" }), { after: 160 }));
+    for (const m of c.messages) {
+      const me = isMe(m);
+      const text = m.attachment ? `[Ek dosya: ${m.attachment}]` : m.text;
+      body.push(para(run(`#${m.n}  ${msgTime(m)}  ${m.sender}`, { size: 15, color: me ? "1D7448" : "56687A", bold: true }), { after: 0, keepNext: true, shade: me ? "E4F2EA" : null }));
+      body.push(para(run(text, { size: 19, color: m.kind === "sys" ? "56687A" : null }), { after: 110, shade: me ? "E4F2EA" : null }));
+    }
+  }
+  if (state.attachments.length) {
+    body.push(H("Ek: Arşivdeki dosyalar ve SHA-256 değerleri", { pageBreak: true }));
+    body.push(table(state.attachments.map((a) => [`${a.name} (${fmtBytes(a.size)})`, a.sha256, true])));
+  }
+  body.push(para(run(DISCLAIMER, { size: 15, color: "56687A" }), { before: 200 }));
+  const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body.join("")}<w:sectPr><w:footerReference w:type="default" r:id="rIdF"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1020" w:right="1020" w:bottom="1020" w:left="1020" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const caseNo = $("caseno").value.trim() || "—";
+  const footer = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ${W}><w:p><w:pPr><w:jc w:val="right"/></w:pPr>${run(`Dosya no: ${caseNo} · Sayfa `, { size: 14, color: "56687A" })}<w:fldSimple w:instr="PAGE"><w:r><w:rPr><w:sz w:val="14"/></w:rPr><w:t>1</w:t></w:r></w:fldSimple>${run(" / ", { size: 14, color: "56687A" })}<w:fldSimple w:instr="NUMPAGES"><w:r><w:rPr><w:sz w:val="14"/></w:rPr><w:t>1</w:t></w:r></w:fldSimple></w:p></w:ftr>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/><w:sz w:val="19"/><w:szCs w:val="19"/><w:lang w:val="tr-TR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>`;
+  const core = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>WhatsApp Sohbet İnceleme Raporu</dc:title><dc:creator>${x($("examiner").value.trim() || TOOL)}</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().replace(/\.\d+Z$/, "Z")}</dcterms:created></cp:coreProperties>`;
+  const zip = new JSZip();
+  zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`);
+  zip.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`);
+  zip.file("word/_rels/document.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rIdF" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>`);
+  zip.file("word/document.xml", docXml);
+  zip.file("word/styles.xml", styles);
+  zip.file("word/footer1.xml", footer);
+  zip.file("docProps/core.xml", core);
+  return zip.generateAsync({ type: "blob", compression: "DEFLATE", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+}
+
+/* ------------------------------------------------------------------ CSV */
+function buildCsv() {
+  const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const lines = [["sohbet", "sira", "tarih_saat", "saat_dilimi", "gonderen", "cihaz_sahibi", "tur", "icerik", "ek_dosya"].join(";")];
+  for (const c of reportModel().chats) for (const m of c.messages)
+    lines.push([c.name, m.n, msgTime(m), state.origin === "sqlite" ? tzLabel(state.tzMin) : "cihaz yerel", m.sender, isMe(m) ? "evet" : "hayır", m.kind, m.text, m.attachment || ""].map(q).join(";"));
+  return "﻿" + lines.join("\r\n");
+}
+
+/* ------------------------------------------------------------------ indirme */
+async function offer(kind) {
+  const btn = $(kind);
+  btn.disabled = true;
+  try {
+    const downloads = window.claude?.use ? await window.claude.use("downloads") : null;
+    if (!downloads) { setStatus("Bu görünümde dosya indirilemiyor. Sayfayı claude.ai'de ya da Claude uygulamasında açıp yeniden deneyin.", "err"); return; }
+    setStatus(kind === "pdf" ? "PDF hazırlanıyor…" : kind === "docx" ? "Word belgesi hazırlanıyor…" : "CSV hazırlanıyor…");
+    const caseNo = ($("caseno").value.trim() || "rapor").replace(/[^\p{L}\p{N}_-]+/gu, "-");
+    const base = `WhatsApp_Rapor_${caseNo}_${nowStamp()}`;
+    const data = kind === "pdf" ? await buildPdf() : kind === "docx" ? await buildDocx() : buildCsv();
+    await downloads.save({ filename: `${base}.${kind}`, data });
+    setStatus(`${base}.${kind} kaydedildi.`, "ok");
+  } catch (e) {
+    const code = e && e.code;
+    if (code === "declined") setStatus("Kaydetme iptal edildi.");
+    else if (code === "rate_limited") setStatus("Açık bir kaydetme onayı var; onu tamamlayıp tekrar deneyin.", "err");
+    else if (code === "unavailable" || code === "not_granted" || code === "capability_disabled") setStatus("Bu görünümde dosya indirilemiyor. Sayfayı claude.ai'de açın.", "err");
+    else setStatus("Rapor oluşturulamadı: " + (e && e.message ? e.message : String(e)), "err");
+  } finally { btn.disabled = state.selected.size === 0; }
+}
+
+/* ------------------------------------------------------------------ başlangıç */
+$("file").addEventListener("change", (e) => { handleFiles([...e.target.files]); e.target.value = ""; });
+$("q").addEventListener("input", renderChats);
+$("all").addEventListener("click", () => { state.chats.forEach((c) => state.selected.add(c.id)); renderChats(); updateActions(); });
+$("none").addEventListener("click", () => { state.selected.clear(); renderChats(); updateActions(); });
+$("owner").addEventListener("change", (e) => { state.owner = e.target.value; renderPreview(); });
+$("tz").addEventListener("change", (e) => { state.tzMin = +e.target.value; renderChats(); renderPreview(); });
+for (const k of ["pdf", "docx", "csv"]) $(k).addEventListener("click", () => offer(k));
+
+(function boot() {
+  const p = parseExport(SAMPLE, "Örnek Kişi");
+  state.chats = [{ id: "sample", name: "Örnek Kişi (örnek veri)", jid: "", type: "Birebir", messages: p.messages, senders: p.senders }];
+  state.selected = new Set(["sample"]);
+  state.preview = "sample";
+  state.owner = "Ben";
+  notice("<b>Örnek veri gösteriliyor.</b> Kendi sohbetinizi incelemek için yukarıdan dosya seçin. Örnekteki kişi ve mesajlar uydurmadır.", "sample");
+  renderAll();
+  $("owner").value = "Ben";
+})();
+</script>
