@@ -85,6 +85,8 @@ SV.rutbe = rutbe;
 function mahkum(id) { for (var i = 0; i < S.mahkumlar.length; i++) if (S.mahkumlar[i].id === id) return S.mahkumlar[i]; return null; }
 function personel(id) { for (var i = 0; i < S.personel.length; i++) if (S.personel[i].id === id) return S.personel[i]; return null; }
 SV.mahkum = mahkum; SV.personelBul = personel;
+SV.KANCA = SV.KANCA || { yeniOyun: [], gunBasi: [], gunSonu: [] };
+function kanca(ad) { var a = [].slice.call(arguments, 1); (SV.KANCA[ad] || []).forEach(function (f) { f.apply(null, a); }); }
 function kapsamBloklari() { return S.oyuncu.rol === 'memur' ? [S.oyuncu.blok] : SV.BLOK_ID.slice(); }
 SV.kapsamBloklari = kapsamBloklari;
 function kapsamda(id) { return kapsamBloklari().indexOf(id) >= 0; }
@@ -186,6 +188,7 @@ SV.yeniOyun = function (ad, rolId, blokId) {
     kodlu: K('kodlu', 'Kodlu Haberleşme Hattı', 'D', 'Necati Ulu', 6)
   };
   for (var i = 0; i < 3; i++) dilekceUret();
+  kanca('yeniOyun', S);
   log('Kontrol Merkezi', 'Vardiya devir teslimi yapıldı. Kurum mevcudu ' + toplamMevcut() + ', kapasite ' + kapasite() + '.');
   return S;
 };
@@ -193,8 +196,11 @@ function kapasite() { var t = 0; SV.BLOK_ID.forEach(function (id) { t += S.blokl
 SV.kapasite = kapasite;
 
 /* ---------- personel ve nöbet ---------- */
+var VARDIYA = { '24': { kap: 1, yor: 1, moral: 0, gider: 0 }, '12': { kap: 0.93, yor: 0.8, moral: 0.3, gider: 1500 }, '8': { kap: 0.86, yor: 0.6, moral: 0.6, gider: 3000 } };
+SV.VARDIYA = VARDIYA;
+function vd() { return VARDIYA[(S && S.pol.vardiya) || '24'] || VARDIYA['24']; }
 function etkinlik(p) {
-  return (0.75 + Math.min(p.deneyim, 15) / 60) * (1 - Math.max(0, p.yor - 60) / 80) * (p.moral < 30 ? 0.8 : 1);
+  return vd().kap * (0.75 + Math.min(p.deneyim, 15) / 60) * (1 - Math.max(0, p.yor - 60) / 80) * (p.moral < 30 ? 0.8 : 1);
 }
 SV.etkinlik = etkinlik;
 function kapsama(id) {
@@ -358,6 +364,11 @@ function etkiUygula(ef, c) {
   if (ef.mevcut && b) b.mevcut = Math.max(0, b.mevcut + ef.mevcut);
   if (ef.ep) { S.ep = Math.max(0, S.ep - ef.ep); S.epKul += ef.ep; d.push({ e: 'Eylem puanı', v: -ef.ep }); }
   if (ef.tatbikat) S.tatbikat += ef.tatbikat;
+  if (ef.altyapi) { var oa = S.altyapi; S.altyapi = kis((S.altyapi || 50) + ef.altyapi); d.push({ e: 'Bina ve tesis durumu', v: S.altyapi - oa }); }
+  if (ef.mevcutB) Object.keys(ef.mevcutB).forEach(function (id) { S.bloklar[id].mevcut += ef.mevcutB[id]; });
+  if (ef.kabulEkle && SV.kabulEkle) { SV.kabulEkle(ef.kabulEkle); d.push({ e: 'Kabul bekleyen yeni dosya', v: ef.kabulEkle, adet: true }); }
+  if (ef.personelEkle) { for (var pe = 0; pe < ef.personelEkle; pe++) S.personel.push({ id: 'P' + (S.seq++), ad: sec(SV.ADLAR) + ' ' + sec(SV.SOYADLAR), deneyim: 0, ozellik: 'Aday memur', kadin: false, gorev: null, izinli: false, yor: 5, moral: 78, durustluk: RI(60, 95), guven: 25, izinGun: 0, egitim: 0, supheli: false, ayrildi: false }); d.push({ e: 'Yeni aday memur', v: ef.personelEkle, adet: true }); }
+  if (ef.pTayin && c.p) { c.p.ayrildi = true; c.p.gorev = null; d.push({ e: c.p.ad + ' tayin oldu', v: 0, bilgi: true }); }
   sonKontrol();
   return d;
 }
@@ -440,6 +451,7 @@ SV.disiplinKarar = function (fid, karar) {
   else ef = { hukuk: -4, sicil: -1, ger: 2 };
   ef.rel = { m: cz.id === 'hucre' ? [-8, 5] : [-3, 3] };
   if (cz.id === 'hucre' && m) { m.hucre = S.gun + Math.min(karar.sure || 1, 20); }
+  if (cz.id === 'ziyaret' && m) { m.ziyaretYasak = S.gun + (karar.sure || 1) * 30; }
   if (m) { m.iyiHal = kis(m.iyiHal - sid * 4); m.gecmis.push(SV.tarihYazi(S.gun, true) + ': ' + ey.ad + ' → ' + cz.ad + (cz.sure ? ' (' + karar.sure + ' ' + cz.birim + ')' : '')); }
   var d = etkiUygula(ef, c);
   S.disiplin = S.disiplin.filter(function (x) { return x.id !== fid; });
@@ -1134,6 +1146,7 @@ SV.gunBasla = function () {
     S.kriz.saglik = kis(S.kriz.saglik - (S.kriz.tibbi ? 3 : 5.5));
     if (!S.kriz.npc && kapsamda('D')) S.kuyruk.unshift({ id: 'aclik_gun', c: { blok: 'D', m: S.kriz.lider } });
   }
+  kanca('gunBasi', S);
   if (S.kuyruk.length < 2 && Math.random() < 0.85) { var o = olaySec(); if (o) { S.bugun.olay++; S.kuyruk.push(o); } }
   var sayim = SV.BLOK_ID.map(function (id) { var b = S.bloklar[id]; return { id: id, ad: b.ad, mevcut: b.mevcut, kap: b.kap, eksik: b.eksik || 0 }; });
   SV.BLOK_ID.forEach(function (id) { S.bloklar[id].eksik = 0; });
@@ -1178,10 +1191,11 @@ SV.gunuBitir = function () {
     if (S.pol.havalandirma === 'ayri' && id === 'C') d -= 0.8;
     if (gorus.indexOf(id) >= 0 && programAktif('aile', id)) d -= 1;
     b.ger = kis(b.ger + d);
-    var giren = 0.6;
+    var giren = S.don.antidrone ? 0.3 : 0.6;
+    if (gorus.indexOf(id) >= 0 && S.don.cocukGorus) b.ger = kis(b.ger - 0.5);
     if (gorus.indexOf(id) >= 0) {
       giren += (3 + (100 - S.k.guv) / 20) * (cumartesi ? 0.6 : 1);
-      giren *= aramaCarpan * (S.don.xray ? 0.6 : 1) * (S.don.tarayici ? 0.7 : 1) * (giris < 0.8 ? 1.3 : 1) * (gorusK < 0.8 ? 1.25 : 1) * (S.bugun.bayrak.gorusNezaret ? 0.5 : 1) * ((S.bugun.bayrak.gorusPlan || S.bayrak.gorusPlan === S.gun) ? 0.6 : 1);
+      giren *= aramaCarpan * (S.don.xray ? 0.6 : 1) * (S.don.tarayici ? 0.7 : 1) * (giris < 0.8 ? 1.3 : 1) * (gorusK < 0.8 ? 1.25 : 1) * (S.bugun.bayrak.gorusNezaret ? 0.5 : 1) * ((S.bugun.bayrak.gorusPlan || S.bayrak.gorusPlan === S.gun) ? 0.6 : 1) * (S.bugun.bayrak.gorusKabul ? 0.6 : 1);
     }
     if (yz && (yz.gorev === id || (id === 'C' && ['giris', 'gorus'].indexOf(yz.gorev) >= 0)) && S.komplo.rusvet.aktif) giren += 3;
     if (programAktif('samba', id)) giren *= 0.8;
@@ -1269,8 +1283,8 @@ SV.gunuBitir = function () {
   S.personel.forEach(function (p) {
     if (p.ayrildi || p.egitim > S.gun) return;
     if (p.izinli || !p.gorev) p.yor = kis(p.yor - 35);
-    else p.yor = kis(p.yor + (['E', 'A', 'C'].indexOf(p.gorev) >= 0 ? 11 : 8) + ekGor);
-    p.moral = kis(p.moral + (p.yor > 75 ? -3 : 0.6) + (S.k.pm - 50) / 50);
+    else p.yor = kis(p.yor + ((['E', 'A', 'C'].indexOf(p.gorev) >= 0 ? 11 : 8) + ekGor) * vd().yor);
+    p.moral = kis(p.moral + (p.yor > 75 ? -3 : 0.6) + vd().moral + (S.k.pm - 50) / 50);
   });
   if (!yozlasmis() && Math.random() < 0.03) { var zayif = S.personel.filter(function (p) { return !p.ayrildi && p.moral < 35; })[0]; if (zayif) zayif.durustluk = RI(15, 30); }
 
@@ -1302,8 +1316,8 @@ SV.gunuBitir = function () {
   var yeniD = RI(1, 3); for (var i = 0; i < yeniD; i++) dilekceUret();
   var eski = S.dilekceler.filter(function (d) { return S.gun - d.gun > 4; }).length;
   var eskiDis = S.disiplin.filter(function (d) { return S.gun - d.gun > 5; }).length;
-  if (rutbe() !== 3) {
-    var npcD = rutbe() < 3 ? RI(1, 3) : RI(0, 2), npcF = rutbe() < 3 ? 2 : 1;
+  {
+    var npcD = rutbe() < 3 ? RI(1, 3) : rutbe() === 3 ? RI(0, 1) : RI(0, 2), npcF = rutbe() < 3 ? 2 : rutbe() === 3 ? 0 : 1;
     S.dilekceler.splice(0, Math.min(S.dilekceler.length, npcD));
     for (var nf = 0; nf < npcF && S.disiplin.length; nf++) { var f = S.disiplin.shift(); var fm = mahkum(f.mId); if (fm) fm.gecmis.push(SV.tarihYazi(S.gun, true) + ': ' + SV.DISIPLIN_EYLEM[f.eylem].ad + ' → kurul kararı'); }
   }
@@ -1321,15 +1335,17 @@ SV.gunuBitir = function () {
   var eksikNobet = postlar.filter(function (x) { return x < 0.5; }).length;
   var pmH = 82 - ortYor * 0.4 + (S.k.guv - 50) / 10 - eksikNobet * 1.5;
   S.k.pm = kis(S.k.pm + (pmH - S.k.pm) * 0.12 + (S.oyuncu.rol === 'basmemur' ? 1 : 0));
-  S.k.hukuk = kis(S.k.hukuk + (62 - S.k.hukuk) * 0.03 - eski * 0.4 - eskiDis * 0.4 - (S.pol.arama === 'cokSiki' ? 0.8 : 0) - (S.pol.sohbet === 'kapali' ? 0.5 : 0) + (S.don.tarayici ? 0.3 : 0) + (S.oyuncu.rol === 'idare' && S.dilekceler.length <= 3 ? 0.4 : 0));
+  S.k.hukuk = kis(S.k.hukuk + (62 - S.k.hukuk) * 0.03 - eski * 0.3 - eskiDis * 0.3 - (S.pol.arama === 'cokSiki' ? 0.8 : 0) - (S.pol.sohbet === 'kapali' ? 0.5 : 0) + (S.don.tarayici ? 0.3 : 0) + (S.oyuncu.rol === 'idare' && S.dilekceler.length <= 3 ? 0.4 : 0));
   var ortIyi = 0, nIyi = 0; S.mahkumlar.forEach(function (m) { if (m.aktif) { ortIyi += m.iyiHal; nIyi++; } });
-  var islahH = 22 + S.programlar.length * 7 + (S.don.kutuphane ? 6 : 0) + (S.don.atolye ? 8 : 0) + ({ az: -4, normal: 0, yogun: 5 })[S.pol.etkinlik] + ({ kapali: -4, '5': 0, '10': 5 })[S.pol.sohbet] + (S.pol.telefon === 'odul' ? 3 : 0) + (nIyi ? ortIyi / nIyi / 8 : 0);
+  var islahH = 22 + S.programlar.length * 7 + (S.don.kutuphane ? 6 : 0) + (S.don.atolye ? 8 : 0) + ({ az: -4, normal: 0, yogun: 5 })[S.pol.etkinlik] + ({ kapali: -4, '5': 0, '10': 5 })[S.pol.sohbet] + (S.pol.telefon === 'odul' ? 3 : 0) + (nIyi ? ortIyi / nIyi / 8 : 0) + (SV.calisanSayisi ? SV.calisanSayisi() * 1.2 : 0);
   S.k.islah = kis(S.k.islah + (islahH - S.k.islah) * 0.12 + (S.oyuncu.rol === 'ikinci' ? 1 : 0));
 
   // bütçe
-  var gider = 6000 + ({ az: 0, normal: 1500, yogun: 4000 })[S.pol.etkinlik] + ({ ucuz: 3000, standart: 0, yuksek: -2500 })[S.pol.kantin] - (S.don.atolye ? 9000 : 0);
+  var gider = 6000 + vd().gider + ({ az: 0, normal: 1500, yogun: 4000 })[S.pol.etkinlik] + ({ ucuz: 3000, standart: 0, yuksek: -2500 })[S.pol.kantin] - (S.don.atolye ? 9000 : 0);
   S.k.butce -= gider;
   rapor.gider = gider;
+
+  kanca('gunSonu', S, rapor);
 
   // salgın
   if (!(S.bayrak.salginKoruma > S.gun) && !S.bayrak.salginOldu && S.gun > 4 && Math.random() < (S.don.revir ? 0.03 : 0.06)) { S.bayrak.salginOldu = true; S.planli.push({ id: 'uyuz', gun: S.gun + 1 }); }
@@ -1422,9 +1438,11 @@ SV.donemUygula = function (ev) {
 var ANAHTAR = 'sayimVakti.kayit.v1', ROZET = 'sayimVakti.rozet.v1';
 SV.kaydet = function () { try { if (S) localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) { /* depolama yok */ } };
 SV.kayitVar = function () { try { return !!localStorage.getItem(ANAHTAR); } catch (e) { return false; } };
-SV.kayitYukle = function () { try { var x = JSON.parse(localStorage.getItem(ANAHTAR)); if (x && x.v === 1 && x.oyuncu) { S = x; return true; } } catch (e) { /* bozuk kayıt */ } return false; };
+SV.kayitYukle = function () { try { var x = JSON.parse(localStorage.getItem(ANAHTAR)); if (x && x.v === 1 && x.oyuncu) { S = x; if (SV.goc) SV.goc(S); return true; } } catch (e) { /* bozuk kayıt */ } return false; };
 SV.kayitSil = function () { try { localStorage.removeItem(ANAHTAR); } catch (e) { /* yok */ } };
-SV.durumAyarla = function (x) { if (x && x.v === 1 && x.oyuncu) { S = x; return true; } return false; };
+SV.durumAyarla = function (x) { if (x && x.v === 1 && x.oyuncu) { S = x; if (SV.goc) SV.goc(S); return true; } return false; };
+SV.mahkumUret = function (g, b) { return rastgeleMahkum(g, b); };
+SV.mahkumCikar = function (m, sebep) { mahkumCikar(m, sebep); };
 function rozetKaydet(rol, ustun) { try { var r = JSON.parse(localStorage.getItem(ROZET) || '{}'); r[rol] = Math.max(r[rol] || 0, ustun ? 2 : 1); localStorage.setItem(ROZET, JSON.stringify(r)); } catch (e) { /* yok */ } }
 SV.rozetler = function () { try { return JSON.parse(localStorage.getItem(ROZET) || '{}'); } catch (e) { return {}; } };
 

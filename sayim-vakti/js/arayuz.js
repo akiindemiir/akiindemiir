@@ -199,7 +199,7 @@ function gunBarCiz(s) {
 }
 function navCiz(s) {
   var tehdit = Object.keys(s.komplo).filter(function (k) { return s.komplo[k].aktif && s.komplo[k].bilgi >= 1; }).length;
-  var isler = (SV.rutbe() >= 3 ? s.dilekceler.length + s.disiplin.length : 0) + s.telefonlar.length;
+  var isler = (SV.rutbe() >= 3 ? s.dilekceler.length + s.disiplin.length + s.kabul.length : 0) + (SV.rutbe() >= 2 ? s.revir.length : 0) + s.telefonlar.length;
   var t = [['kurum', 'Kurum', 'plan', 0], ['dosya', 'Dosyalar', 'dosya', 0], ['personel', 'Personel', 'ekip', 0], ['gorev', 'Görevler', 'gorev', isler], ['pano', 'Pano', 'pano', tehdit]];
   return '<nav class="sekmeler" aria-label="Sekmeler">' + t.map(function (x) {
     return '<button class="sekme" data-a="sekme" data-x="' + x[0] + '"' + (U.sekme === x[0] ? ' aria-current="page"' : '') + '>' + ikon(x[2], 'b') + x[1] + (x[3] ? '<span class="say">' + x[3] + '</span>' : '') + '</button>';
@@ -236,7 +236,7 @@ function kurumCiz(s) {
   var dol = SV.toplamMevcut() / SV.kapasite();
   var plan = '<div class="plan">' + tesisKart(s, 'giris') + tesisKart(s, 'idare') + tesisKart(s, 'gorus') + blokKart(s, 'A') + tesisKart(s, 'kontrol') + blokKart(s, 'B') +
     blokKart(s, 'C') + '<div class="koridor" aria-hidden="true"><span>ANA KORİDOR</span></div>' + blokKart(s, 'D') + blokKart(s, 'E') + tesisKart(s, 'revir') + blokKart(s, 'K') +
-    tesisKart(s, 'atolye') + tesisKart(s, 'egitim') + tesisKart(s, 'spor') + '</div>';
+    tesisKart(s, 'atolye') + tesisKart(s, 'egitim') + tesisKart(s, 'spor') + tesisKart(s, 'kabul') + tesisKart(s, 'mutfak') + tesisKart(s, 'camasir') + '</div>';
   var gor = SV.gorusBugun();
   var li = [];
   li.push(['telsiz', gor.length ? (SV.haftaGunu(s.gun) === 6 ? 'Bugün açık görüş: tüm bloklar. Kaçak eşya için riskli gün.' : 'Bugün görüş günü: ' + gor.map(function (id) { return s.bloklar[id].ad; }).join(', ') + '.') : 'Bugün görüş yok.']);
@@ -247,8 +247,32 @@ function kurumCiz(s) {
   var pol = Object.keys(SV.POLITIKALAR).map(function (k) { return '<span class="cip">' + SV.POLITIKALAR[k].ad + ': ' + SV.polAd(k, s.pol[k]) + '</span>'; }).join('');
   return '<section class="bolum"><div class="bolum-bas"><h3>Kurum Planı</h3><small>' + SV.KURUM.kisa + '</small></div>' + plan +
     '<p class="satir-alt" style="margin:0;white-space:normal">Bloklara dokunarak ayrıntıları ve blok görevlerini açın. G: gerilim. Alt yarıdaki yeşil, kurum duvarlarının yağlı boyası.</p></section>' +
+    isleyisCiz(s) + akisCiz(s) +
     '<section class="bolum"><div class="bolum-bas"><h3>Bugün</h3><small>' + SV.tarihYazi(s.gun, true) + '</small></div><div class="panel"><ul class="bugun-liste">' + li.map(function (x) { return '<li>' + ikon(x[0], 'k') + '<span>' + x[1] + '</span></li>'; }).join('') + '</ul></div></section>' +
     '<section class="bolum"><div class="bolum-bas"><h3>Kurum Politikaları</h3><small>' + (SV.rutbe() >= 5 ? 'Görevler › Kurum Politikaları' : 'Müdürlük kararı') + '</small></div><div class="cipler" style="margin:0">' + pol + '</div></section>';
+}
+function akisCiz(s) {
+  var simdi = SV.saat(), gor = SV.gorusBugun(), hg = SV.haftaGunu(s.gun);
+  var aktifIdx = 0; SV.GUNLUK_AKIS.forEach(function (x, i) { if (x[0] <= simdi) aktifIdx = i; });
+  var satir = SV.GUNLUK_AKIS.map(function (x, i) {
+    var ek = '';
+    if (x[0] === '10:00') ek = gor.length ? (hg === 6 ? ' · açık görüş' : ' · görüş: ' + gor.map(function (id) { return s.bloklar[id].ad; }).join(', ')) : (hg === 0 ? ' · pazar: kurs yok' : '');
+    if (x[0] === '13:30' && hg === 5) ek = ' · cuma namazı (blok bazlı)';
+    return '<li class="' + (i === aktifIdx ? 'simdi' : i < aktifIdx ? 'gecti' : '') + '"><time>' + x[0] + '</time><span>' + x[1] + ek + '</span></li>';
+  }).join('');
+  return '<section class="bolum"><div class="bolum-bas"><h3>Kurumda Bir Gün</h3><small>Şu an ' + simdi + '</small></div><ol class="akis">' + satir + '</ol></section>';
+}
+function isleyisCiz(s) {
+  var r = SV.rutbe();
+  var yak = s.mahkumlar.filter(function (m) { return m.aktif && SV.kapsamda(m.blok) && ((m.statu === 'Tutuklu' && m.durusmaGun && m.durusmaGun - s.gun <= 5) || (m.statu !== 'Tutuklu' && m.kalanGun !== null && m.kalanGun !== undefined && m.kalanGun <= 10)); })
+    .sort(function (a, b) { var x = a.statu === 'Tutuklu' ? a.durusmaGun - s.gun : a.kalanGun, y = b.statu === 'Tutuklu' ? b.durusmaGun - s.gun : b.kalanGun; return x - y; }).slice(0, 6);
+  var kutu = function (b, et, alt, a) { return '<button class="isk" ' + (a ? 'data-a="eylem" data-x="' + a + '"' : 'data-a="olcer" data-x="altyapi"') + '><b>' + b + '</b><span>' + et + '</span>' + (alt ? '<small>' + alt + '</small>' : '') + '</button>'; };
+  return '<section class="bolum"><div class="bolum-bas"><h3>Kurum İşleyişi</h3><small>Vardiya ' + SV.polAd('vardiya', s.pol.vardiya) + '</small></div><div class="isleyis">' +
+    kutu(s.kabul.length, 'Kabul bekleyen', r >= 3 ? 'Kabul masası' : 'İdare işliyor', r >= 3 ? 'kabul' : null) +
+    kutu(s.revir.length, 'Revir başvurusu', r >= 2 ? 'Sevk kapasitesi ' + SV.sevkKapasite() : 'Tabip işliyor', r >= 2 ? 'revir_masa' : null) +
+    kutu(SV.calisanSayisi(), 'Görevli hükümlü', r >= 3 ? 'Görevlendir' : 'İdare belirliyor', r >= 3 ? 'calistirma' : null) +
+    '</div><div class="cubuklar"><span>Bina ve tesis</span>' + tekCubuk(s.altyapi, olcRenk(s.altyapi)) + '<span class="deger">' + Math.round(s.altyapi) + '</span></div>' +
+    (yak.length ? '<div class="etiket-k">Yaklaşan duruşma ve tahliyeler</div><div class="cipler" style="margin:0">' + yak.map(function (m) { return '<button class="cip ' + (m.statu === 'Tutuklu' ? 'sari' : 'iyi') + '" data-a="mahkumAc" data-x="' + m.id + '">' + m.ad + ' · ' + SV.kalanYazi(m) + '</button>'; }).join('') + '</div>' : '') + '</section>';
 }
 function blokModal(id) {
   var s = S(), b = s.bloklar[id], g = SV.GRUPLAR[b.grup], kap = SV.kapsama(id);
@@ -278,6 +302,10 @@ function tesisModal(id) {
   if (nob) { var kap = SV.kapsama(id); var ps = s.personel.filter(function (p) { return !p.ayrildi && p.gorev === id && !p.izinli; }).map(function (p) { return p.ad; }); govde += '<dl class="bilgi-tablo"><dt>Nöbet</dt><dd>' + (ps.join(', ') || '<span style="color:var(--kirmizi)">Boş</span>') + ' · %' + Math.round(kap * 100) + '</dd></dl>' + (nob.not ? '<p class="satir-alt" style="white-space:normal;margin:0">' + nob.not + '</p>' : ''); }
   if (don) govde += '<div class="panel"><div class="etiket-k">' + (s.don[don.id] ? 'Kurulu yatırım' : 'Olası yatırım · ' + SV.para(don.bedel)) + '</div><p style="margin:6px 0 0"><b>' + don.ad + '.</b> ' + don.acik + '</p></div>';
   if (id === 'idare') govde += '<p class="satir-alt" style="white-space:normal;margin:0">Bekleyen dilekçe: ' + s.dilekceler.length + ' · açık disiplin dosyası: ' + s.disiplin.length + '</p>';
+  var ilgili = { idare: ['dilekce', 'disiplin', 'uyap'], gorus: ['gorus_kabul', 'gorus_nezaret', 'gorus_plan'], revir: ['revir_masa', 'saglik', 'hijyen'], kabul: ['kabul', 'denetimli'], atolye: ['calistirma', 'program'], mutfak: ['calistirma'], camasir: ['calistirma', 'hijyen'], kontrol: ['kamera', 'nobet'], egitim: ['program', 'kurul'], spor: ['temsilci'], giris: ['gorus_plan', 'yatirim'] }[id];
+  if (id === 'kabul') govde += '<p style="margin:0">Kabulde bekleyen dosya: <b>' + s.kabul.length + '</b>. Her yeni gelen aranır, muayene edilir, hakları anlatılır ve suç türü ile riskine göre bloğuna yerleştirilir.</p>';
+  if (id === 'mutfak' || id === 'camasir') govde += '<p style="margin:0">Bu birimde görevli hükümlüler çalışır. Bloklar arasında dolaştıkları için yanlış kişi kurye olur.</p>';
+  if (ilgili) govde += '<div class="eylemler">' + ilgili.map(function (e) { return SV.EYLEM_MAP[e] ? eylemButon(e) : ''; }).join('') + '</div>';
   var alt = don && !s.don[don.id] && SV.rutbe() >= 5 ? '<button class="btn ana" data-a="uiAc" data-x="yatirim">Yatırım ekranı</button>' : '';
   modalAc(sheet(t.ad, govde, alt));
 }
@@ -288,6 +316,9 @@ function mahkumSatir(m) {
   if (m.lider) tags.push('<span class="cip sari">Lider</span>');
   if (m.hucre > s.gun) tags.push('<span class="cip kotu">Hücrede</span>');
   if (m.ozellik.indexOf('İntihar Riski') >= 0) tags.push('<span class="cip kotu">İntihar riski</span>');
+  if (m.statu === 'Tutuklu' && m.durusmaGun && m.durusmaGun - s.gun <= 5) tags.push('<span class="cip sari">' + SV.kalanYazi(m) + '</span>');
+  if (m.statu !== 'Tutuklu' && m.kalanGun !== null && m.kalanGun !== undefined && m.kalanGun <= 14) tags.push('<span class="cip iyi">Tahliye ' + m.kalanGun + ' gün</span>');
+  if (SV.isBul(m.id)) tags.push('<span class="cip">' + SV.IS_MAP[SV.isBul(m.id)].ad + '</span>');
   return '<button class="satir" data-a="mahkumAc" data-x="' + m.id + '">' + avatar(m) + '<span style="min-width:0;display:flex;flex-direction:column;gap:2px"><span class="satir-ad">' + m.ad + (m.lakap ? ' <em>“' + m.lakap + '”</em>' : '') + '</span><span class="satir-alt">' + s.bloklar[m.blok].ad + ' · ' + m.suc + '</span>' + (tags.length ? '<span class="cipler" style="margin:2px 0 0">' + tags.join('') + '</span>' : '') + '</span><span class="satir-sag">' + miniBar('G', Math.round(m.guven), true) + miniBar('S', Math.round(m.saygi)) + '</span></button>';
 }
 function dosyaCiz(s) {
@@ -312,11 +343,11 @@ function mahkumModal(id) {
   if (m.lider) cipler.push('<span class="cip sari">Lider</span>');
   if (m.hucre > s.gun) cipler.push('<span class="cip kotu">Hücrede · ' + (m.hucre - s.gun) + ' gün</span>');
   var kapsam = SV.kapsamda(m.blok);
-  var eyl = ['sohbet', 'ust', 'revir', 'psiko', 'yerlestir', 'nakil'].map(function (e) { return aksiyonButon(e, m); }).join('');
+  var eyl = ['sohbet', 'ust', 'revir', 'psiko', 'odul', 'yerlestir', 'nakil'].map(function (e) { return aksiyonButon(e, m); }).join('');
   var dosyalar = s.disiplin.filter(function (f) { return f.mId === m.id; }).map(function (f) { return '<li>Açık dosya: ' + SV.DISIPLIN_EYLEM[f.eylem].ad + '</li>'; }).concat(m.gecmis.map(function (x) { return '<li>' + x + '</li>'; }));
   var govde = '<div class="dosya-bas">' + avatar(m, true) + '<div><h3>' + m.ad + (m.lakap ? '<br><span style="color:var(--sari);font-size:20px">“' + m.lakap + '”</span>' : '') + '</h3><div class="no">Dosya No ' + m.no + ' · ' + m.yas + ' yaşında</div><div class="cipler">' + cipler.join('') + '</div></div></div>' +
     '<div class="iliski-not">' + iliskiNot(m) + '</div>' +
-    '<dl class="bilgi-tablo"><dt>Suç</dt><dd>' + m.suc + '</dd><dt>Madde</dt><dd>' + m.tck + '</dd><dt>Ceza</dt><dd>' + m.ceza + '</dd><dt>Kalan</dt><dd>' + m.kalan + '</dd>' + (m.cete ? '<dt>Yapı</dt><dd>' + SV.CETELER[m.cete].ad + ' <span class="satir-alt">(' + SV.CETELER[m.cete].tip + ')</span></dd>' : '') + '<dt>RİD riski</dt><dd>' + Math.round(m.risk) + ' · ' + riskAd(m.risk) + '</dd></dl>' +
+    '<dl class="bilgi-tablo"><dt>Suç</dt><dd>' + m.suc + '</dd><dt>Madde</dt><dd>' + m.tck + '</dd><dt>Ceza</dt><dd>' + m.ceza + '</dd><dt>' + (m.statu === 'Tutuklu' ? 'Duruşma' : 'Kalan') + '</dt><dd>' + SV.kalanYazi(m) + '</dd>' + (SV.isBul(m.id) ? '<dt>Görevi</dt><dd>' + SV.IS_MAP[SV.isBul(m.id)].ad + '</dd>' : '') + (m.dil ? '<dt>Dil</dt><dd>' + m.dil + '</dd>' : '') + (m.ziyaretYasak > s.gun ? '<dt>Ziyaret</dt><dd style="color:var(--kirmizi)">Ziyaretçi yasağı · ' + (m.ziyaretYasak - s.gun) + ' gün</dd>' : '') + (m.cete ? '<dt>Yapı</dt><dd>' + SV.CETELER[m.cete].ad + ' <span class="satir-alt">(' + SV.CETELER[m.cete].tip + ')</span></dd>' : '') + '<dt>RİD riski</dt><dd>' + Math.round(m.risk) + ' · ' + riskAd(m.risk) + '</dd></dl>' +
     '<div class="cubuklar"><span>Güven</span>' + ciftCubuk(m.guven) + '<span class="deger">' + Math.round(m.guven) + '</span>' +
     '<span>Saygı</span>' + tekCubuk(m.saygi, 'var(--sari)') + '<span class="deger">' + Math.round(m.saygi) + '</span>' +
     '<span>Ruh hali</span>' + tekCubuk(m.ruh) + '<span class="deger">' + Math.round(m.ruh) + '</span>' +
@@ -381,9 +412,10 @@ function eylemButon(eid, hedef) {
 }
 function gorevCiz(s) {
   var r = SV.rutbe();
-  var ozet = [['dilekce', s.dilekceler.length, 'Bekleyen dilekçe', r >= 3], ['disiplin', s.disiplin.length, 'Açık disiplin dosyası', r >= 3], ['adli', s.telefonlar.length, 'İncelenecek cihaz', true], ['talep', s.talepler.length, 'CTE talepleri', false]];
+  var gorusVar = SV.gorusBugun().some(SV.kapsamda) && !s.bugun.bayrak.gorusKabul ? 1 : 0;
+  var ozet = [['dilekce', s.dilekceler.length, 'Dilekçe', r >= 3], ['disiplin', s.disiplin.length, 'Disiplin dosyası', r >= 3], ['adli', s.telefonlar.length, 'İncelenecek cihaz', true], ['kabul', s.kabul.length, 'Kabul bekleyen', r >= 3], ['revir_masa', s.revir.length, 'Revir başvurusu', r >= 2], ['gorus_kabul', gorusVar, 'Görüş kapısı', true]];
   var oz = '<div class="is-ozet">' + ozet.map(function (x) { return '<button data-a="' + (x[0] === 'talep' ? 'sekme' : 'eylem') + '" data-x="' + (x[0] === 'talep' ? 'kurum' : x[0]) + '" class="' + (x[1] && x[3] ? 'acil' : '') + '"><b>' + x[1] + '</b><small>' + x[2] + '</small></button>'; }).join('') + '</div>';
-  var katlar = ['Güvenlik', 'İlişki', 'İstihbarat', 'Personel', 'İdari', 'Yönetim', 'Müdürlük'];
+  var katlar = ['Güvenlik', 'İlişki', 'Sağlık', 'İstihbarat', 'Personel', 'İdari', 'Yönetim', 'Müdürlük'];
   var html = katlar.map(function (k) {
     var es = SV.EYLEMLER.filter(function (e) { return e.kat === k; });
     var acik = es.filter(function (e) { return e.min <= r; }).length;
@@ -508,6 +540,7 @@ function raporGoster(r) {
     '<p>Akşam sayımı 19:30 itibarıyla kurum mevcudu <b>' + r.sayim + '</b>. Nöbet devri gece başmemuruna yapıldı.</p>' +
     '<h4>Göstergeler</h4><table>' + satirlar + '<tr><td>Bütçe</td><td>' + SV.para(r.butce.sonra) + '</td></tr></table>' +
     (r.olaylar.length ? '<h4>Gece ve blok olayları</h4><ul>' + r.olaylar.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '<h4>Gece</h4><p>Gece olaysız geçti.</p>') +
+    (r.hareket && r.hareket.length ? '<h4>Kabul, duruşma ve tahliye</h4><ul>' + r.hareket.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
     (r.notlar.length ? '<h4>Notlar</h4><ul>' + r.notlar.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + den +
     '<h4>Ertesi gün</h4><p>' + r.yarin + '</p><div class="kagit-bosluk"></div><span class="muhur damga">GÖRÜLDÜ</span></div>';
   var buton = s.bitti ? '<button class="btn ana" data-a="sonaGit" data-odak>Sonucu gör</button>' : '<button class="btn ana" data-a="ertesiGun" data-odak>' + (r.donemSonu ? 'Dönem değerlendirmesi' : 'Ertesi güne geç') + '</button>';
@@ -543,7 +576,7 @@ function eylemBaslat(id, hedef) {
   var s = S(), e = SV.EYLEM_MAP[id];
   var k = SV.eylemKullanilabilir(e);
   if (!k.ok) { tost(k.neden); return; }
-  if (e.ui === 'sohbet' || e.ui === 'yerlestir') { if (hedef) return uiAc(e.ui, hedef); return mahkumSecici(id); }
+  if (e.ui === 'sohbet' || e.ui === 'yerlestir' || e.ui === 'odul') { if (hedef) return uiAc(e.ui, hedef); return mahkumSecici(id); }
   if (e.ui) return uiAc(e.ui);
   if (e.hedef === 'blok') { if (hedef) return eylemCalistir(id, hedef); var kb = SV.kapsamBloklari(); if (kb.length === 1) return eylemCalistir(id, kb[0]); return blokSecici(id); }
   if (e.hedef === 'mahkum') { if (hedef) return eylemCalistir(id, hedef); return mahkumSecici(id); }
@@ -595,6 +628,16 @@ function uiAc(tur, arg) {
     var g = '<p style="margin:0">Komisyon bu hafta 214 gelen ve giden mektubu inceleyecek. Denetimin kapsamını belirleyin (1 EP).</p><div class="secenekler">' +
       [['olculu', 'Mevzuata uygun denetim', 'Sadece somut örgütsel haberleşme ve güvenlik riski içerenler gerekçeli kararla verilmez.'], ['genis', 'Geniş kapsamlı bekletme', 'Şüpheli her mektup bekletilir. Etkili ama hak ihlali riski yüksek.'], ['hizli', 'Yüzeysel denetim', 'Yoğunluk nedeniyle göz gezdirilir. Hızlı ama kör.']].map(function (x, i) { return '<button class="secenek" data-a="mektup" data-x="' + x[0] + '"><span class="harf-no">' + HARF[i] + '</span><span><b>' + x[1] + '</b><br><span style="color:var(--soluk);font-size:13.5px">' + x[2] + '</span></span></button>'; }).join('') + '</div>' + mevHtml('5275 s. K. md. 68: Mektuplar mektup okuma komisyonunca denetlenir; sakıncalı bulunanlar için gerekçeli karar tebliğ edilir.');
     modalTemizle(); modalAc(sheet('Mektup Okuma Komisyonu', g)); return;
+  }
+  if (tur === 'gorusKabul') { SV.epHarca(1); s.bugun.bayrak.gorusKabul = true; U.gorusMasa = { liste: SV.ziyaretciUret() }; return gorusKabulCiz(); }
+  if (tur === 'revir') { SV.epHarca(1); U.revirMasa = { ids: s.revir.slice(0, 4).map(function (v) { return v.id; }), veri: {}, sonuc: {} }; s.revir.slice(0, 4).forEach(function (v) { U.revirMasa.veri[v.id] = JSON.parse(JSON.stringify(v)); }); return revirCiz(); }
+  if (tur === 'kabul') { SV.epHarca(1); U.kabulMasa = { kalan: 3, acik: null, karar: null, sonuclar: [] }; return kabulCiz(); }
+  if (tur === 'calistirma') { SV.epHarca(1); return calistirmaCiz(); }
+  if (tur === 'odul') {
+    var om = SV.mahkum(arg);
+    var og = '<div class="dosya-bas">' + avatar(om, true) + '<div><h3>' + om.ad + '</h3><div class="no">İyi hal ' + Math.round(om.iyiHal) + ' · ' + s.bloklar[om.blok].ad + '</div>' + (s.disiplin.some(function (f) { return f.mId === om.id; }) ? '<div class="cip kotu" style="margin-top:6px">Açık disiplin dosyası var</div>' : '') + '</div></div><div class="etiket-k">Ödül türü · 1 EP</div><div class="secenekler">' +
+      SV.ODULLER.map(function (o, i) { return '<button class="secenek" data-a="odulVer" data-x="' + om.id + '" data-y="' + o.id + '"><span class="harf-no">' + HARF[i] + '</span><span>' + o.ad + '</span><span class="meta"><span class="cip">' + o.not + '</span></span></button>'; }).join('') + '</div>';
+    modalTemizle(); modalAc(sheet('Ödüllendirme', og)); return;
   }
   if (tur === 'program') return programCiz();
   if (tur === 'politika') return politikaCiz();
@@ -657,6 +700,80 @@ function adliCiz(rapor) {
   var html = sheet('Adli Bilişim: Delil Zinciri', govde, alt, { kapatma: false });
   if (U.modal.length && U.modal[U.modal.length - 1].opt.adli) modalDegistir(html, { adli: true }); else { modalTemizle(); modalAc(html, { adli: true }); }
 }
+function masaAc(baslik, govde, alt, anahtar) {
+  var o = {}; o[anahtar] = true;
+  var html = sheet(baslik, govde, alt, { kapatma: false });
+  if (U.modal.length && U.modal[U.modal.length - 1].opt[anahtar]) modalDegistir(html, o); else { modalTemizle(); modalAc(html, o); }
+}
+function notSatirlari(notlar) { return notlar.map(function (n) { return '<div class="not-koyu"><span class="i-' + n[0] + '">' + (n[0] === 'ok' ? '✓' : n[0] === 'hata' ? '✗' : '!') + '</span><span>' + n[1] + '</span></div>'; }).join(''); }
+function gorusKabulCiz() {
+  var s = S(), G = U.gorusMasa;
+  var kart = G.liste.map(function (z) {
+    var m = SV.mahkum(z.mId);
+    var bas = '<div class="kimden"><span><b>' + z.ad + '</b> · ' + z.yakinlik + '</span><span>' + (m ? m.ad + ' · ' + s.bloklar[m.blok].ad : '') + '</span></div>';
+    var bilgi = '<table><tr><td>Kimlik</td><td>' + z.kimlik + '</td></tr><tr><td>Ziyaretçi listesi</td><td>' + (z.listede ? 'Kayıtlı' : '<b style="color:var(--muhur)">Kayıtlı değil</b>') + '</td></tr></table>' +
+      '<div class="gozlem">' + (z.ipucu.length ? z.ipucu.map(function (x) { return '• ' + x; }).join('<br>') : '• Olağan; dikkat çeken bir şey yok.') + '</div>';
+    var karar = z.karar ? '<div class="sonuc"><b class="' + (z.ok ? 'd">Doğru karar' : 'y">Yanlış karar') + '</b> · ' + z.txt + '</div>' :
+      '<div class="karar"><button data-a="ziyaretKarar" data-x="' + z.id + '" data-y="kabul">Kabul</button><button data-a="ziyaretKarar" data-x="' + z.id + '" data-y="arama">Detaylı arama</button><button data-a="ziyaretKarar" data-x="' + z.id + '" data-y="ret">Ret</button></div>';
+    return '<div class="dilekce ziyaretci">' + bas + bilgi + karar + '</div>';
+  }).join('');
+  var dogru = G.liste.filter(function (z) { return z.ok; }).length, verilen = G.liste.filter(function (z) { return z.karar; }).length;
+  var govde = '<p style="margin:0">Görüş kapısındasınız. Her ziyaretçinin kimliğini, ziyaretçi listesindeki kaydını ve X-ray ile gözlem notlarını değerlendirin. Haklı bir ziyareti engellemek de hak ihlalidir.</p>' + (kart || '<div class="bos">Bugün görev alanınızda görüş yok.</div>') +
+    mevHtml('TCK 297: Kuruma yasak eşya sokmak. Ziyaretçiler ziyaretçi listesine kayıtlı olmalı; üst araması aynı cinsiyetten personelce yapılır.');
+  masaAc('Görüş Kabul Masası', govde, '<button class="btn ana" data-a="masaKapat" data-odak>Görüşü kapat · ' + dogru + '/' + verilen + ' doğru</button>', 'gorus');
+}
+function revirCiz() {
+  var s = S(), V = U.revirMasa, kap = SV.sevkKapasite();
+  var kart = V.ids.map(function (id) {
+    var v = V.veri[id], m = SV.mahkum(v.mId), sn = V.sonuc[id];
+    if (!m) return '';
+    var oz = m.ozellik.filter(function (o) { return ['Kronik Hasta', 'Yaşlı', 'Firar Geçmişi', 'Psikiyatrik Takip', 'İntihar Riski', 'Bağımlı'].indexOf(o) >= 0; });
+    var bas = '<div class="vaka-bas">' + avatar(m) + '<div><b>' + m.ad + '</b> · ' + m.yas + ' yaşında<br><span class="satir-alt">' + s.bloklar[m.blok].ad + ' · ' + SV.GRUPLAR[m.grup].uzun + '</span>' + (oz.length ? '<div class="cipler" style="margin-top:4px">' + oz.map(function (o) { return '<span class="cip">' + o + '</span>'; }).join('') + '</div>' : '') + '</div></div>';
+    var gv = '<p class="sikayet">“' + v.sikayet + '”</p><p class="bulgu">Tabip bulgusu: ' + v.bulgu + '</p>';
+    var karar = sn ? '<div class="not-koyu"><span class="i-' + (sn.ok ? 'ok' : 'hata') + '">' + (sn.ok ? '✓' : '✗') + '</span><span>' + sn.txt + '</span></div>' + dgHtml(sn.d) :
+      '<div class="revir-karar">' + SV.REVIR_KARAR.map(function (k) { var dis = k.kap && kap <= 0; return '<button class="btn kucuk" data-a="revirKarar" data-x="' + id + '" data-y="' + k.id + '"' + (dis ? ' disabled' : '') + '>' + k.ad + (k.kap ? ' <small>kapasite</small>' : '') + '</button>'; }).join('') + '</div>';
+    return '<div class="panel vaka">' + bas + gv + karar + '</div>';
+  }).join('');
+  var govde = '<div class="cipler" style="margin:0"><span class="cip ' + (kap > 0 ? 'iyi' : 'kotu') + '">Bugünkü sevk kapasitesi: ' + kap + '</span><span class="cip">Bekleyen başvuru: ' + s.revir.length + '</span></div>' +
+    '<p style="margin:0">Kurum tabibinin bulgularına göre karar verin. Hastane ve psikiyatri sevkleri jandarma refakat ekibine bağlıdır; acil vakada 112 beklenmez. Masada karar verilmeyen başvurular gün sonunda tabibe kalır.</p>' + (kart || '<div class="bos">Revirde bekleyen yok.</div>') +
+    mevHtml('Hükümlünün sağlık hakkı ertelenemez; kurum tabibi muayenesi, gerektiğinde hastane sevki yapılır. Ağır hastalıkta infazın ertelenmesi 5275 s. K. md. 16’da düzenlenir.');
+  masaAc('Revir ve Sevk Masası', govde, '<button class="btn ana" data-a="masaKapat" data-odak>Masayı kapat</button>', 'revir');
+}
+function kabulCiz() {
+  var s = S(), K = U.kabulMasa, govde, alt;
+  if (!K.acik) {
+    var liste = s.kabul.map(function (k) { return '<button class="satir" data-a="kabulAc" data-x="' + k.id + '"' + (K.kalan <= 0 ? ' disabled' : '') + '>' + avatar(k.m) + '<span style="min-width:0"><span class="satir-ad">' + k.m.ad + '</span><br><span class="satir-alt">' + k.m.statu + ' · ' + k.m.suc + '</span></span><span class="cip">' + (s.gun - k.gun) + ' gün</span></button>'; }).join('');
+    var gecmis = K.sonuclar.map(function (x) { return '<div class="panel"><b>' + x.ad + '</b> · usul puanı ' + x.puan + '/100' + notSatirlari(x.notlar) + '</div>'; }).join('');
+    govde = '<p style="margin:0">Bu oturumda en fazla 3 kişiyi işleyebilirsiniz. Kalan: <b>' + K.kalan + '</b>. Kabul işlemleri: üst araması ve emanet kaydı, kurum tabibi muayenesi, hak ve yükümlülükler hakkında bilgilendirme, gözlem ve yerleştirme.</p>' + gecmis + '<div class="liste">' + (liste || '<div class="bos">Kabul bekleyen kimse kalmadı.</div>') + '</div>' +
+      mevHtml('Hükümlü ve tutuklular suç türü, tutuklu ya da hükümlü olmaları, yaşları ve risklerine göre ayrı yerleştirilir; tutuklular hükümlülerden ayrı tutulur.');
+    alt = '<button class="btn ana" data-a="masaKapat" data-odak>Masayı kapat</button>';
+  } else {
+    var k = s.kabul.filter(function (x) { return x.id === K.acik; })[0], m = k.m, kr = K.karar;
+    var onay = function (id, et) { return '<label class="onay"><input type="checkbox" data-kabul="' + id + '"' + (kr[id] ? ' checked' : '') + '><span>' + et + '</span></label>'; };
+    govde = '<div class="kagit" style="padding:14px"><div class="ust-yazi">KABUL BİRİMİ · GİRİŞ DOSYASI</div><p><b>Ad soyad:</b> ' + m.ad + ' (' + m.yas + ')<br><b>Statü:</b> ' + m.statu + '<br><b>Suç:</b> ' + m.suc + ' · ' + m.tck + '<br><b>Ceza:</b> ' + m.ceza + (m.statu === 'Tutuklu' ? '' : ' · kalan ' + m.kalan) + '</p>' +
+      (k.notlar.length ? '<h4>Notlar</h4><ul>' + k.notlar.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>' : '') + '</div>' +
+      '<div class="etiket-k">Kabul işlemleri</div>' + onay('arama', 'Üst araması ve emanet eşya kaydı') + onay('muayene', 'Kurum tabibi muayenesi (darp ve sağlık durumu raporu)') + onay('bilgi', 'Hak ve yükümlülükler hakkında yazılı bilgilendirme') + onay('gozlem', 'Önce birkaç gün gözlem odasında tut') +
+      '<div class="etiket-k">Yerleştirme</div><div class="segment">' + SV.BLOKLAR.map(function (b) { return '<button data-a="kabulBlok" data-x="' + b.id + '" aria-pressed="' + (kr.blok === b.id) + '">' + b.id + ' · ' + b.alt + '</button>'; }).join('') + '</div>';
+    alt = '<button class="btn" data-a="kabulGeri">Listeye dön</button><button class="btn ana" data-a="kabulKarar"' + (kr.blok ? '' : ' disabled') + '>Kaydet ve yerleştir</button>';
+  }
+  masaAc('Kabul ve Sınıflandırma', govde, alt, 'kabul');
+}
+function calistirmaCiz() {
+  var s = S();
+  var uygun = s.mahkumlar.filter(SV.isUygun).sort(function (a, b) { return a.blok.localeCompare(b.blok) || b.iyiHal - a.iyiHal; });
+  var gelir = 0;
+  var satir = SV.ISLER.filter(function (j) { return !j.don || s.don[j.don]; }).map(function (j) {
+    var m = s.isler[j.id] && SV.mahkum(s.isler[j.id]);
+    if (m && j.uretim) gelir += s.don.atolye ? 2500 : 1200;
+    var risk = m ? SV.kuryeRiski(m) : 0;
+    var ops = '<option value="">Boş</option>' + uygun.map(function (x) { var r = SV.kuryeRiski(x); return '<option value="' + x.id + '"' + (m && m.id === x.id ? ' selected' : '') + '>' + x.ad + ' · ' + x.blok + ' · iyi hal ' + Math.round(x.iyiHal) + (r >= 2 ? ' · riskli' : '') + (x.grup === 'teror' ? ' · terör' : '') + '</option>'; }).join('');
+    return '<div class="nobet-satir"><div><div class="personel-ad">' + j.ad + (m && j.hareket && risk >= 2 ? '<span class="cip kotu">Kurye riski</span>' : '') + (m && m.grup === 'teror' && (j.hareket || j.uretim) ? '<span class="cip kotu">Temas riski</span>' : '') + '</div><div class="personel-alt">' + j.not + '</div></div><select data-is="' + j.id + '" aria-label="' + j.ad + ' görevlisi">' + ops + '</select></div>';
+  }).join('');
+  var govde = '<div class="cipler" style="margin:0"><span class="cip iyi">Çalışan: ' + SV.calisanSayisi() + '</span><span class="cip sari">Günlük üretim geliri: ' + SV.para(gelir) + '</span></div>' +
+    '<p style="margin:0">Çalışan hükümlünün iyi hali ve ruh hali her gün artar; ıslah yükselir. Bloklar arasında dolaşan görevlere örgütlü, manipülatif ya da bağımlı birini verirseniz kaçak eşya taşınır. E Blok ve hücredekiler çalıştırılamaz.</p>' + satir +
+    mevHtml('Hükümlülerin çalıştırılması iyileştirmenin parçasıdır; atölye üretimi 4301 sayılı Kanunla kurulan İş Yurtları Kurumu aracılığıyla yürür.');
+  masaAc('Görevli Hükümlüler', govde, '<button class="btn ana" data-a="masaKapat" data-odak>Kaydet ve kapat</button>', 'calistirma');
+}
 function programCiz() {
   var s = S();
   var govde = '<p style="margin:0">Program bir bloğa uygulanır ve süresi boyunca her gün etki eder. Tamamlanınca ek Islah puanı verir. Başlatmak 1 EP.</p>' + SV.PROGRAMLAR.map(function (p) {
@@ -695,7 +812,8 @@ var OLCER_ACIK = {
   ger: 'Gerilim: blokların ortalaması. Kalabalık, kaçak eşya, gizli planlar ve boş nöbet yerleri artırır; tur, program ve etkinlikler düşürür. 88’in üzerinde iki gün kalan blokta isyan çıkar.',
   pm: 'Personel morali: yorgunluk, boş nöbet yerleri ve amirlerin tutumuna bağlıdır.',
   hukuk: 'Hukuka uygunluk: dilekçe ve disiplin usulü, denetimlere açıklık ve hak ihlallerinden kaçınma. Denetimlerde en ağır ölçüttür.',
-  islah: 'Islah: iyileştirme programları, eğitim, iş yurdu, sohbet hakkı ve iyi hal ortalaması.'
+  islah: 'Islah: iyileştirme programları, eğitim, iş yurdu, görevli hükümlüler, sohbet hakkı ve iyi hal ortalaması.',
+  altyapi: 'Bina ve tesis: her gün yıpranır, kalabalık yıpranmayı hızlandırır. 50’nin altında gerilim artar; 35’in altında elektrik, haşere ve kalorifer arızaları başlar. Müdür “Bakım ve Onarım” ile yeniler.'
 };
 
 /* ---------- eylem işleyicileri ---------- */
@@ -788,7 +906,18 @@ var A = {
     sonucGoster(r.baslik, r, 'Tamam', 'devam');
   },
   dilekceKarar: function (x, y) { var r = SV.dilekceKarar(x, y); if (!r) return; r.karar = y; U.dilekce.sonuc[x] = r; dilekceCiz(); },
-  masaKapat: function () { U.dilekce = null; U.disiplin = null; U.adli = null; kuyrukIsle(); },
+  masaKapat: function () { U.dilekce = null; U.disiplin = null; U.adli = null; U.gorusMasa = null; U.revirMasa = null; U.kabulMasa = null; kuyrukIsle(); },
+  ziyaretKarar: function (x, y) { var z = U.gorusMasa.liste.filter(function (q) { return q.id === x; })[0]; if (!z || z.karar) return; SV.ziyaretKarar(z, y); SV.kaydet(); gorusKabulCiz(); },
+  revirKarar: function (x, y) { var r = SV.revirKarar(x, y); if (!r) return; if (r.hata) { tost(r.hata); return; } U.revirMasa.sonuc[x] = r; SV.kaydet(); revirCiz(); },
+  kabulAc: function (x) { U.kabulMasa.acik = x; U.kabulMasa.karar = { blok: null, arama: false, muayene: false, bilgi: false, gozlem: false }; kabulCiz(); },
+  kabulGeri: function () { U.kabulMasa.acik = null; kabulCiz(); },
+  kabulBlok: function (x) { U.kabulMasa.karar.blok = x; kabulCiz(); },
+  kabulKarar: function () {
+    var K = U.kabulMasa, k = S().kabul.filter(function (q) { return q.id === K.acik; })[0]; if (!k || !K.karar.blok) return;
+    var ad = k.m.ad, r = SV.kabulKarar(K.acik, K.karar); if (!r) return;
+    K.kalan--; K.sonuclar.unshift({ ad: ad + ' → ' + S().bloklar[K.karar.blok].ad, puan: r.puan, notlar: r.notlar }); K.acik = null; SV.kaydet(); oyunCizArka(); kabulCiz();
+  },
+  odulVer: function (x, y) { var r = SV.odulVer(x, y); if (!r) { tost('EP yetersiz.'); return; } if (r.hata) { tost(r.hata); return; } sonucGoster(r.baslik, r, 'Tamam', 'devam'); },
   disiplinAc: function (x) { U.disiplin.acik = x; U.disiplin.karar = { ceza: 'kinama', sure: 1, teblig: false }; disiplinCiz(); },
   disiplinGeri: function () { U.disiplin.acik = null; disiplinCiz(); },
   savunma: function (x) { SV.savunmaAl(x); disiplinCiz(); },
@@ -823,7 +952,7 @@ function oyunaGir() {
 document.addEventListener('click', function (e) {
   var t = e.target.closest('[data-a]');
   if (!t) {
-    if (e.target === $katman && U.modal.length) { var m = U.modal[U.modal.length - 1]; if (!m.opt.olay && !m.opt.tam && !m.opt.dilekce && !m.opt.disiplin && !m.opt.adli && $katman.querySelector('[data-a="kapat"]')) modalKapat(); }
+    if (e.target === $katman && U.modal.length) { var m = U.modal[U.modal.length - 1]; if (!m.opt.olay && !m.opt.tam && !m.opt.dilekce && !m.opt.disiplin && !m.opt.adli && !m.opt.gorus && !m.opt.revir && !m.opt.kabul && !m.opt.calistirma && $katman.querySelector('[data-a="kapat"]')) modalKapat(); }
     return;
   }
   if (t.disabled || t.getAttribute('aria-disabled') === 'true') {
@@ -836,6 +965,8 @@ document.addEventListener('click', function (e) {
 document.addEventListener('change', function (e) {
   var t = e.target;
   if (t.matches('[data-nobet]')) { SV.nobetAta(t.getAttribute('data-nobet'), t.value); SV.kaydet(); oyunCiz(); return; }
+  if (t.matches('[data-is]')) { var ri = SV.isAta(t.getAttribute('data-is'), t.value); if (ri && ri.hata) tost(ri.hata); SV.kaydet(); oyunCizArka(); calistirmaCiz(); return; }
+  if (t.matches('[data-kabul]') && U.kabulMasa && U.kabulMasa.karar) { U.kabulMasa.karar[t.getAttribute('data-kabul')] = t.checked; return; }
   if (t.matches('[data-ceza]') && U.disiplin) { U.disiplin.karar.ceza = t.value; var cz = SV.DISIPLIN_CEZA.filter(function (c) { return c.id === t.value; })[0]; if (cz.sure) U.disiplin.karar.sure = Math.min(cz.sure[1], Math.max(cz.sure[0], U.disiplin.karar.sure)); disiplinCiz(); return; }
   if (t.id === 'tebligGir' && U.disiplin) { U.disiplin.karar.teblig = t.checked; }
 });

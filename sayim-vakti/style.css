@@ -192,7 +192,7 @@ button { cursor: pointer; }
 .plan {
   display: grid; gap: 8px;
   grid-template-columns: minmax(0, 1fr) minmax(0, .78fr) minmax(0, 1fr);
-  grid-template-areas: "giris idare gorus" "A kontrol B" "C koridor D" "E revir K" "atolye egitim spor";
+  grid-template-areas: "giris idare gorus" "A kontrol B" "C koridor D" "E revir K" "atolye egitim spor" "kabul mutfak camasir";
   padding: 10px; border-radius: 12px; border: 1px solid var(--cizgi);
   background: repeating-linear-gradient(0deg, transparent 0 23px, rgba(255,255,255,.03) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(255,255,255,.03) 23px 24px), var(--zemin-2);
 }
@@ -478,6 +478,33 @@ button { cursor: pointer; }
 .rehber-madde { padding: 10px 0; border-bottom: 1px dashed var(--cizgi); }
 .rehber-madde h4 { margin: 0 0 4px; font-family: var(--f-baslik); font-size: 18px; color: var(--sari); }
 .rehber-madde p { margin: 0; font-size: 14px; color: #cfd8d2; max-width: 65ch; }
+
+/* kurum işleyişi ve günlük akış */
+.isleyis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.isk { text-align: left; padding: 10px; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--panel); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.isk b { font-family: var(--f-stensil); font-weight: 400; font-size: 26px; line-height: 1; color: var(--sari); }
+.isk span { font-size: 12.5px; line-height: 1.2; }
+.isk small { font-family: var(--f-mono); font-size: 10.5px; color: var(--soluk); }
+.akis { list-style: none; margin: 0; padding: 0 0 0 4px; display: flex; flex-direction: column; border-left: 2px solid var(--cizgi); }
+.akis li { display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 5px 0 5px 12px; position: relative; font-size: 13.5px; color: var(--metin); }
+.akis li::before { content: ""; position: absolute; left: -6px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--panel-3); border: 2px solid var(--zemin); }
+.akis li time { font-family: var(--f-mono); font-size: 12px; color: var(--soluk); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.akis li.gecti { color: var(--sonuk); }
+.akis li.simdi { color: var(--sari); font-weight: 600; }
+.akis li.simdi::before { background: var(--sari); box-shadow: 0 0 0 4px var(--sari-zemin); }
+/* masalar */
+.ziyaretci table { font-family: var(--f-mono); font-size: 12px; width: 100%; border-collapse: collapse; }
+.ziyaretci td { padding: 3px 0; border-bottom: 1px dotted var(--kagit-cizgi); }
+.ziyaretci td:last-child { text-align: right; }
+.ziyaretci .gozlem { font-family: var(--f-mono); font-size: 12px; color: #4a4436; line-height: 1.5; }
+.vaka { display: flex; flex-direction: column; gap: 8px; }
+.vaka-bas { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14px; }
+.sikayet { margin: 0; font-family: var(--f-baslik); font-size: 18px; line-height: 1.3; }
+.bulgu { margin: 0; font-family: var(--f-mono); font-size: 12px; color: var(--soluk); }
+.revir-karar { display: flex; flex-wrap: wrap; gap: 6px; }
+.revir-karar .btn { text-transform: none; letter-spacing: 0; font-family: var(--f-metin); font-weight: 500; font-size: 13px; }
+.revir-karar small { font-family: var(--f-mono); font-size: 10px; opacity: .7; }
+button.cip { cursor: pointer; background: none; }
 
 @media (min-width: 600px) {
   .app { box-shadow: 0 0 60px rgba(0,0,0,.5); }

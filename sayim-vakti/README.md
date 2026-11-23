@@ -36,11 +36,23 @@ Kurum, kişi ve örgüt adları kurgusaldır. Kurgu; 5275 sayılı Ceza ve Güve
 - **İlişkiler**: her mahkumun size güveni ve saygısı vardır. Güven bilgi getirir, saygı itaat; yalnız güven manipülasyona açıktır.
 - **Mini oyunlar**: Disiplin Kurulu (savunma, delil, orantılılık, tebliğ), Dilekçe Masası (kabul, ret, üst makam), Adli Bilişim delil zinciri (CMK 134, hash, imaj, AY 38/6), kriz masaları (isyan, rehine, firar, çete hesaplaşması), açlık grevinde Malta Bildirgesi’ne uygun tıbbi takip.
 
+## Kurumun gündelik işleyişi
+
+- **Kabul ve sınıflandırma**: her gün yeni kişiler gelir. Üst araması, kurum tabibi muayenesi, hak ve yükümlülükler hakkında bilgilendirme ve gözlem odası adımları tek tek işaretlenir; kişi suç türüne, tutuklu/hükümlü durumuna ve riskine göre bloğuna yerleştirilir. Atlanan muayene sonradan darp iddiası, atlanan arama koğuşa giren kaçak eşya olarak geri döner.
+- **Yargılama ve tahliye**: tutukluların duruşma günleri vardır; sonuç tahliye, tutukluluğun devamı ya da mahkumiyet olabilir. Hükümlülerin kalan cezası gün gün azalır, süresi dolan tahliye edilir. Denetimli serbestlik değerlendirmesi kalabalığı azaltır.
+- **Revir ve sevk**: revire her gün başvuru düşer. Hafif, ciddi, acil, psikiyatrik vakaları ve temaruzu (hastalık taklidini) ayırt edip revir, planlı hastane sevki, 112, psikiyatri ya da gözlem kararı verilir. Sevk kapasitesi jandarma refakatine bağlıdır.
+- **Görüş kapısı**: görüş günlerinde ziyaretçiler kimlik, ziyaretçi listesi, X-ray ve gözlem notlarıyla değerlendirilir; disiplin cezasıyla gelen ziyaret yasakları da burada uygulanır.
+- **Görevli hükümlüler**: mutfak, çamaşırhane, kantin, çay ocağı, kütüphane, revir yardımcılığı ve atölyeler. Çalışma iyi hali ve ıslahı artırır, atölyeler gelir getirir; bloklar arası dolaşan görevlere verilen yanlış kişi kurye olur.
+- **Ödüllendirme, bina ve vardiya**: takdir belgesi, ek telefon ve görüş; her gün yıpranan bina ve bakım-onarım; 24/48, 12/36 ve 8 saatlik vardiya düzeni.
+- **Kurumda bir gün**: 06:30 kalkıştan 23:00 yatışa günlük akış; takvim günleri (24 Kasım Öğretmenler Günü, 10 Aralık İnsan Hakları Günü, Yılbaşı).
+- **Yeni olaylar**: drone ve duvar üstünden paket, kayıp anahtar, kamera kör noktası, elektrik kesintisi, sayım uyuşmazlığı, çamaşır torbasıyla taşıma, kar fırtınası; kalp krizi, doğal ölüm, infazın ertelenmesi, grip ve tahtakurusu, engelli mahkum; boşanma tebligatı, doğum, ailenin geçim derdi, camın arkasındaki çocuk; derbi gecesi, memleket kavgası, oda temsilcisi seçimi, çaylak usulü, turnuva, el emeği sergisi; farklı inanç ve ortak ibadet, yabancı uyruklu mahkum, ünlü mahkum; CPT, TİHEK, milletvekili, baro ve Anayasa Mahkemesi kararı; kurumda ifade, ÖSYM sınavı, toplu nakil, kantin zammı; tayin talebi, aday memurlar, hayat kurtaran memur, 24 saatlik nöbet tartışması; koğuştan canlı yayın ve idare bilgisayarına takılan USB.
+
 ## Dosya yapısı
 
 - `index.html`, `style.css`: kabuk ve görsel kimlik
 - `js/veri.js`: roller, gruplar, kişiler, dilekçe ve disiplin verisi, mevzuat rehberi, hedefler
 - `js/motor.js`: simülasyon, eylemler, Türkçe ek motoru, kayıt
-- `js/olaylar.js`: olaylar ve kriz masaları
+- `js/yasam.js`: kabul, yargılama ve tahliye, revir, görüş kapısı, görevli hükümlüler, ödül, bina, takvim
+- `js/olaylar.js`, `js/olaylar2.js`: olaylar ve kriz masaları
 - `js/arayuz.js`: ekranlar, sekmeler, mini oyunlar
 - `araclar/paketle.mjs`: tek dosya paketleyici

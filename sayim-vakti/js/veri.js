@@ -120,7 +120,7 @@ SV.KILIT_MAHKUMLAR = [
     hikaye: 'İlk kez cezaevinde. Ailesi ziyarete gelmiyor. Sentetik uyuşturucu bağımlılığı var; koğuşta borçlandığı söyleniyor.' },
   { ad: 'Kadir Şahin', yas: 33, grup: 'adli', blok: 'A', suc: 'Nitelikli dolandırıcılık; banka kartlarının kötüye kullanılması', tck: 'TCK 158, 245', ceza: '7 yıl 6 ay', kalan: '4 yıl', ozellik: ['Teknoloji Meraklısı', 'Manipülatif'], risk: 44, iyiHal: 60,
     hikaye: 'Sahte e-ticaret siteleriyle yüzlerce kişiyi dolandırdı. Koğuşta “telefon tamircisi” olarak bilinir.' },
-  { ad: 'Murat Aksoy', yas: 41, grup: 'tutuklu', statu: 'Tutuklu', blok: 'B', suc: 'Kasten yaralama iddiası', tck: 'TCK 86', ceza: 'Yargılaması sürüyor', kalan: 'Duruşma: 3 hafta sonra', ozellik: ['Aile Bağı Güçlü', 'Kaygılı'], risk: 22, iyiHal: 70, ruh: 35,
+  { ad: 'Murat Aksoy', yas: 41, grup: 'tutuklu', statu: 'Tutuklu', blok: 'B', suc: 'Kasten yaralama iddiası', tck: 'TCK 86', ceza: 'Yargılaması sürüyor', kalan: 'Duruşma: 10 gün sonra', ozellik: ['Aile Bağı Güçlü', 'Kaygılı'], risk: 22, iyiHal: 70, ruh: 35,
     hikaye: 'Market sahibi. Kavgada kendini savunduğunu söylüyor. Üç çocuğu var; her gün dilekçe yazıyor.' },
   { ad: 'Serkan Doğru', yas: 27, grup: 'tutuklu', statu: 'Tutuklu', blok: 'B', suc: 'Uyuşturucu ticareti', tck: 'TCK 188', ceza: 'Yargılaması sürüyor', kalan: 'Duruşma: 2 ay sonra', ozellik: ['Saldırgan', 'Bağımlı'], risk: 58, iyiHal: 40,
     hikaye: 'Mahalle torbacısı. Dışarıdaki bağlantıları C Blok’taki Kuzgunoğulları’na uzanıyor.' },
@@ -140,6 +140,10 @@ SV.KILIT_MAHKUMLAR = [
     hikaye: 'İki kez firar etti, ikisinde de aylarca yakalanamadı. Son altı aydır örnek bir hükümlü gibi davranıyor. Fazla örnek.' },
   { ad: 'Ozan Keskin', yas: 29, grup: 'tehlikeli', blok: 'E', suc: 'Nitelikli kasten öldürme; personele saldırı', tck: 'TCK 82, 86', ceza: 'Müebbet', kalan: 'Ömür boyu', ozellik: ['Saldırgan', 'Psikiyatrik Takip'], risk: 88, iyiHal: 22, ruh: 30,
     hikaye: 'Ani öfke patlamaları var. Geçen yıl yemek dağıtımında bir memurun burnunu kırdı. İlaçlarını düzensiz alıyor.' },
+  { ad: 'Hüsnü Kaplan', lakap: 'Hüsnü Emmi', yas: 76, grup: 'adli', blok: 'A', suc: 'Kasten öldürme (arazi anlaşmazlığı)', tck: 'TCK 81', ceza: '15 yıl', kalan: '6 yıl', ozellik: ['Yaşlı', 'Kronik Hasta'], risk: 18, iyiHal: 88, saglik: 46, saygi: 55, guven: 10,
+    hikaye: 'Köyde bir tarla sınırı yüzünden komşusunu vurdu. Koğuşta herkesin “emmisi”; gençler ona çay taşır. Kalp ve şeker hastası, merdivenleri zor çıkıyor.' },
+  { ad: 'Daniel Weber', yas: 38, grup: 'tutuklu', statu: 'Tutuklu', blok: 'B', suc: 'Bilişim yoluyla nitelikli dolandırıcılık (kripto para)', tck: 'TCK 158/1-f', ceza: 'Yargılaması sürüyor', kalan: 'Duruşma: 18 gün sonra', ozellik: ['Yabancı Uyruklu', 'Eğitimli'], dil: 'İngilizce', risk: 30, iyiHal: 64,
+    hikaye: 'Yabancı uyruklu bir kripto para şirketinin bölge yöneticisi. Türkçe bilmiyor; kurallar ona okunmadan imzalatılmış kağıtlardan ibaret.' },
   { ad: 'Ferit Ilgaz', yas: 47, grup: 'koruma', blok: 'K', suc: 'Rüşvet; görevi kötüye kullanma (eski polis memuru)', tck: 'TCK 252, 257', ceza: '6 yıl 8 ay', kalan: '3 yıl', ozellik: ['Hedefte', 'Eğitimli'], risk: 28, iyiHal: 80,
     hikaye: 'Eski narkotik polisi. C Blok’ta tanıdığı çok yüz var; onların da onu tanıdığı gibi. Kendi isteğiyle koruma koğuşunda.' }
 ];
