@@ -148,7 +148,7 @@ button.link { border: 0; padding: 4px 6px; background: none; color: var(--muted)
     <input type="file" id="file" multiple>
     <label class="picker" for="file">
       <strong>Dosya seç</strong>
-      <span class="muted small">WhatsApp dışa aktarımı (.zip ya da _chat.txt) veya ChatStorage.sqlite. ChatStorage ile birlikte -wal dosyasını da seçerseniz son değişiklikler de okunur.</span>
+      <span class="muted small">WhatsApp dışa aktarımı (.zip ya da _chat.txt), ChatStorage.sqlite ya da şifresiz iPhone yedeğinin .zip arşivi. Dosyanın adı önemli değil; WhatsApp veritabanı içeriğinden tanınır. -wal dosyasını da seçerseniz son değişiklikler de okunur.</span>
     </label>
     <div id="notice" class="notice sample" role="status"></div>
     <details class="how">
@@ -420,15 +420,71 @@ async function parseChatStorage(dbBytes, walBytes) {
 }
 
 /* ------------------------------------------------------------------ dosya girişi */
+// iOS yedeğinde WhatsApp veritabanlarının dosya kimlikleri: SHA1("<alan>-<göreli yol>") → WAL eşi
+const WA_DB_WAL = {
+  "7c7fba66680ef796b916b067077cc246adacf01d": "5c4d7de09390070f38417f9be6946bcc823e1b2f",
+  "724bd3b98b18518b455a87c1f3ac3a0d189c4466": "b00fe230b84cbaded6146bee64389405522e01a2",
+  "1b6b187a1b60b9ae8b720c79e2c67f472bab09c0": "427c88c5b3d978fc92a8511781c10d884015cfbe",
+  "903d22586e8cba7fa702392a618db9c645fac755": "ec7b0c96cff1023bb89c1973a4da6f3b8c9d082d",
+};
+const WA_WAL_IDS = new Set(Object.values(WA_DB_WAL));
+const ENCRYPTED_MSG = "Bu dosya şifreli bir iPhone yedeğinden geliyor. Şifreli yedek telefonda açılamaz; bilgisayardaki WA-iOS Adli Analiz Aracı ile (yedek parolasıyla) açın.";
+const baseName = (n) => String(n).split(/[\\/]/).pop();
+const isSqlite = (b) => b.length >= 16 && new TextDecoder("latin1").decode(b.subarray(0, 16)) === "SQLite format 3\u0000";
+const isWal = (b) => { if (b.length < 4) return false; const m = new DataView(b.buffer, b.byteOffset).getUint32(0); return m === 0x377f0682 || m === 0x377f0683; };
+
 function kindOf(bytes, name) {
   if (bytes[0] === 0x50 && bytes[1] === 0x4b) return "zip";
-  const head = new TextDecoder().decode(bytes.subarray(0, 16));
-  if (head === "SQLite format 3\u0000") return "sqlite";
-  if (bytes.length >= 4) { const m = new DataView(bytes.buffer, bytes.byteOffset).getUint32(0); if (m === 0x377f0682 || m === 0x377f0683) return "wal"; }
+  if (isSqlite(bytes)) return "sqlite";
+  if (isWal(bytes)) return "wal";
   if (/-shm$/i.test(name)) return "shm";
+  const b = baseName(name).toLowerCase();
+  if (WA_DB_WAL[b] || WA_WAL_IDS.has(b)) return "encrypted";
+  if (bytes.subarray(0, 4096).includes(0)) return "binary";
   return "text";
 }
-const KIND_LABEL = { zip: "WhatsApp dışa aktarım arşivi (ZIP)", text: "WhatsApp dışa aktarım metni", sqlite: "ChatStorage.sqlite (SQLite veritabanı)", wal: "SQLite WAL (önceden yazma günlüğü)", shm: "SQLite paylaşımlı bellek dizini" };
+const KIND_LABEL = { zip: "ZIP arşivi", text: "WhatsApp dışa aktarım metni", sqlite: "SQLite veritabanı", wal: "SQLite WAL (önceden yazma günlüğü)", shm: "SQLite paylaşımlı bellek dizini", encrypted: "Şifreli iPhone yedeği dosyası", binary: "Tanınmayan dosya" };
+
+// SQLite dosyasının ne olduğunu şemasından anlar: "chatstorage" | "manifest" | "other"
+async function sqliteRole(bytes) {
+  const head = new TextDecoder("latin1").decode(bytes.subarray(0, Math.min(bytes.length, 1 << 20)));
+  if (/CREATE TABLE\s+"?ZWAMESSAGE/.test(head)) return "chatstorage";
+  if (/CREATE TABLE\s+"?Files"?\s*\(/.test(head)) return "manifest";
+  try { // şema sayfaları dosyanın ilerisinde olabilir: motorla kesin kontrol
+    const SQL = await loadSqlJs();
+    const copy = bytes.slice(); copy[18] = 1; copy[19] = 1;
+    const db = new SQL.Database(copy);
+    try {
+      const r = db.exec("SELECT name FROM sqlite_master WHERE type='table'");
+      const names = new Set(r.length ? r[0].values.map((v) => v[0]) : []);
+      return names.has("ZWAMESSAGE") ? "chatstorage" : names.has("Files") ? "manifest" : "other";
+    } finally { db.close(); }
+  } catch { return "other"; }
+}
+
+// ZIP içinde: dışa aktarım (_chat.txt) ya da WhatsApp veritabanı (yedek, rapor klasörü, ChatStorage.sqlite)
+async function readZip(x) {
+  const zip = await JSZip.loadAsync(x.bytes);
+  const entries = Object.values(zip.files).filter((e) => !e.dir);
+  const txt = entries.find((e) => /(^|\/)_chat\.txt$/i.test(e.name)) || entries.find((e) => /\.txt$/i.test(e.name) && !/(^|\/)(HASH_LISTESI|islem)/i.test(e.name));
+  if (txt) return { type: "export", txt, entries };
+  const named = entries.find((e) => /(^|\/)ChatStorage\.sqlite$/i.test(e.name)) || entries.find((e) => WA_DB_WAL[baseName(e.name)]);
+  const candidates = named ? [named] : entries.filter((e) => /\.(sqlite|db|sqlitedb)$/i.test(e.name) || /^[0-9a-f]{40}$/.test(baseName(e.name)));
+  let encryptedHit = false;
+  for (const e of candidates) {
+    const bytes = await e.async("uint8array");
+    if (!isSqlite(bytes)) { if (WA_DB_WAL[baseName(e.name)]) encryptedHit = true; continue; }
+    if ((await sqliteRole(bytes)) !== "chatstorage") continue;
+    const walName = WA_DB_WAL[baseName(e.name)];
+    const walE = entries.find((w) => w.name === e.name + "-wal") || (walName && entries.find((w) => baseName(w.name) === walName));
+    const wal = walE ? await walE.async("uint8array") : null;
+    return { type: "sqlite", db: bytes, wal: wal && isWal(wal) ? wal : null, from: e.name };
+  }
+  const isBackup = entries.some((e) => /(^|\/)Manifest\.(db|plist)$/.test(e.name));
+  if (encryptedHit) throw new Error(ENCRYPTED_MSG);
+  if (isBackup) throw new Error(`${x.f.name} bir iPhone yedeği ama içinde WhatsApp veritabanı yok. WhatsApp verisi bu yedekte bulunmuyor ya da yedek eksik; bilgisayardaki programla telefonu doğrudan bağlayarak yeni edinim yapın.`);
+  throw new Error(`${x.f.name} içinde WhatsApp sohbet metni (_chat.txt) ya da WhatsApp veritabanı (ChatStorage.sqlite) bulunamadı.`);
+}
 
 async function handleFiles(files) {
   if (!files.length) return;
@@ -445,36 +501,54 @@ async function handleFiles(files) {
       loaded.push({ f, bytes, kind });
     }
     let chats = [], attachments = [], info = "", origin = "export";
-    const dbf = loaded.find((x) => x.kind === "sqlite");
-    if (dbf) {
+    // 1) Seçilenler arasında WhatsApp veritabanı var mı? (adı ne olursa olsun, şemasından tanınır)
+    let dbBytes = null, walBytes = null, dbFrom = "", manifestSeen = false, otherSqlite = null;
+    for (const x of loaded.filter((l) => l.kind === "sqlite")) {
+      const role = await sqliteRole(x.bytes);
+      if (role === "chatstorage") { dbBytes = x.bytes; dbFrom = x.f.name; break; }
+      if (role === "manifest") manifestSeen = true; else otherSqlite = x.f.name;
+    }
+    if (dbBytes) {
+      const wal = loaded.find((l) => l.kind === "wal" && (l.f.name === dbFrom + "-wal" || WA_DB_WAL[baseName(dbFrom)] === baseName(l.f.name))) || loaded.find((l) => l.kind === "wal");
+      walBytes = wal ? wal.bytes : null;
+    }
+    // 2) ZIP'ler: dışa aktarım ya da içinde veritabanı olan yedek/rapor
+    const exports = [];
+    if (!dbBytes) {
+      for (const x of loaded.filter((l) => l.kind === "zip")) {
+        const z = await readZip(x);
+        if (z.type === "sqlite") { dbBytes = z.db; walBytes = z.wal; dbFrom = `${x.f.name} › ${z.from}`; break; }
+        exports.push({ x, z });
+      }
+    }
+    if (dbBytes) {
       origin = "sqlite";
-      notice("SQLite motoru yükleniyor ve veritabanı okunuyor… Büyük dosyalarda bu bir dakika sürebilir.", "");
-      const wal = loaded.find((x) => x.kind === "wal");
-      const r = await parseChatStorage(dbf.bytes, wal ? wal.bytes : null);
-      chats = r.chats; info = r.info;
+      notice("WhatsApp veritabanı bulundu, okunuyor… Büyük dosyalarda bu bir dakika sürebilir.", "");
+      const r = await parseChatStorage(dbBytes, walBytes);
+      chats = r.chats; info = `${dbFrom}: ${r.info}`;
     } else {
-      for (const x of loaded) {
-        if (x.kind === "zip") {
-          const zip = await JSZip.loadAsync(x.bytes);
-          const entries = Object.values(zip.files).filter((e) => !e.dir);
-          const txt = entries.find((e) => /(^|\/)_chat\.txt$/i.test(e.name)) || entries.find((e) => /\.txt$/i.test(e.name));
-          if (!txt) throw new Error(`${x.f.name} içinde sohbet metni (_chat.txt) bulunamadı.`);
-          const name = chatNameFrom(x.f.name);
-          const p = parseExport(await txt.async("string"), name);
-          chats.push({ id: "z" + chats.length, name, jid: "", type: p.senders.length > 2 ? "Grup" : "Birebir", messages: p.messages, senders: p.senders });
-          for (const e of entries) {
-            if (e === txt) continue;
-            const data = await e.async("uint8array");
-            const d = await crypto.subtle.digest("SHA-256", data);
-            attachments.push({ archive: x.f.name, name: e.name, size: data.length, sha256: hex(d) });
-          }
-        } else if (x.kind === "text") {
-          const name = chatNameFrom(x.f.name);
-          const p = parseExport(new TextDecoder().decode(x.bytes), name);
-          chats.push({ id: "t" + chats.length, name, jid: "", type: p.senders.length > 2 ? "Grup" : "Birebir", messages: p.messages, senders: p.senders });
+      for (const { x, z } of exports) {
+        const name = chatNameFrom(x.f.name);
+        const p = parseExport(await z.txt.async("string"), name);
+        chats.push({ id: "z" + chats.length, name, jid: "", type: p.senders.length > 2 ? "Grup" : "Birebir", messages: p.messages, senders: p.senders });
+        for (const e of z.entries) {
+          if (e === z.txt) continue;
+          const data = await e.async("uint8array");
+          attachments.push({ archive: x.f.name, name: e.name, size: data.length, sha256: hex(await crypto.subtle.digest("SHA-256", data)) });
         }
       }
-      if (!chats.length) throw new Error("Desteklenen bir dosya seçilmedi. WhatsApp dışa aktarımı (.zip/.txt) veya ChatStorage.sqlite seçin.");
+      for (const x of loaded.filter((l) => l.kind === "text")) {
+        const name = chatNameFrom(x.f.name);
+        const p = parseExport(new TextDecoder().decode(x.bytes), name);
+        chats.push({ id: "t" + chats.length, name, jid: "", type: p.senders.length > 2 ? "Grup" : "Birebir", messages: p.messages, senders: p.senders });
+      }
+      if (!chats.length) {
+        if (loaded.some((l) => l.kind === "encrypted")) throw new Error(ENCRYPTED_MSG);
+        if (manifestSeen) throw new Error("Seçtiğiniz Manifest.db, iPhone yedeğinin dizin dosyasıdır; mesajları içermez. Yedek klasörünün .zip'ini, içindeki ChatStorage.sqlite'ı (yedekte 7c7fba66… adlı dosya) ya da WhatsApp dışa aktarımını seçin.");
+        if (otherSqlite) throw new Error(`${otherSqlite} bir SQLite veritabanı ama WhatsApp mesaj veritabanı değil.`);
+        const names = loaded.map((l) => l.f.name).join(", ");
+        throw new Error(`Seçilen dosya tanınmadı (${names}). WhatsApp dışa aktarımı (.zip/.txt), ChatStorage.sqlite ya da iPhone yedeğinin .zip arşivini seçin.`);
+      }
       const total = chats.reduce((a, c) => a + c.messages.length, 0);
       info = `${chats.length} sohbet, ${total} mesaj okundu.` + (attachments.length ? ` Arşivde ${attachments.length} ek dosya bulundu ve hash'lendi.` : "");
     }

@@ -78,6 +78,7 @@ class TransferAudit:
         self.keep_all = keep_all
         self.total = 0
         self.kept = []
+        self.kept_files = []
         self.whatsapp_seen = []
         self.chatstorage_seen = []
 
@@ -93,6 +94,7 @@ class TransferAudit:
             self.whatsapp_seen.append(entry)
         if keep and (not self.keep_all or "chatstorage" in device_name.lower()):
             self.kept.append(entry)
+            self.kept_files.append(file_name)
         return keep
 
     def summary(self) -> dict:
@@ -237,34 +239,57 @@ async def _acquire(dest_root: str, say, udid: str | None, full_backup: bool, wai
         if log:
             log.log("Cihaz bağlandı ve eşleştirildi", **{k: v for k, v in info.items() if k != "Edinim yöntemi"})
         service_cls = _service_class(backup_cls, say)
-        async with service_cls(lockdown) as svc:
-            encrypted = bool(await svc.get_will_encrypt())
-            say("Yedek şifreleme açık: yedek, telefonda tanımlı yedek parolasıyla şifrelenecek." if encrypted else
-                "Yedek şifreleme kapalı: yedek şifresiz alınacak.")
-            say("Yedekleme başlıyor. Telefonun tüm yedeği aktarılır (iTunes/Finder ile aynı süre); yalnızca WhatsApp "
-                "dosyaları diske yazılır." if not full_backup else "Tam yedek alınıyor (tüm dosyalar diske yazılır).")
+        udid_dir = getattr(lockdown, "udid", None) or dev.serial
+        audit, encrypted = await _run_backup(service_cls, lockdown, dest_root, full_backup, say, log)
+        backup_dir = _locate_backup_dir(dest_root, udid_dir)
+        if not full_backup and not _has_whatsapp_payload(backup_dir, audit):
+            say("WhatsApp veritabanı süzgeçli yedekte yok. Kesin sonuç için bir kez tam yedek alınıyor "
+                "(daha uzun sürer ve yedeğin tamamı kadar disk kullanır)…")
             if log:
-                log.log("Yedekleme başladı", sifreli=encrypted, kapsam="tam" if full_backup else "yalnızca WhatsApp",
-                        hedef=dest_root)
-            t0 = time.monotonic()
-            audit = TransferAudit(keep_all=full_backup)
-            await svc.backup(full=True, backup_directory=dest_root, progress_callback=_progress_printer(),
-                             filter_callback=audit)
-            udid_dir = getattr(lockdown, "udid", None) or dev.serial
-        if log:
-            log.log("Yedekleme bitti", sure_sn=round(time.monotonic() - t0, 1))
-            log.log("Yedek akışı özeti", **audit.summary())
-        if audit.total and not audit.chatstorage_seen:
-            say("UYARI: Telefon yedek akışında WhatsApp veritabanını (ChatStorage.sqlite) göndermedi. WhatsApp'ın "
-                "bu telefonda kurulu olduğundan ve en az bir kez açılıp numarayla etkinleştirildiğinden emin olun.")
-    backup_dir = os.path.join(dest_root, udid_dir)
-    if not os.path.isdir(backup_dir):
-        cands = [os.path.join(dest_root, d) for d in os.listdir(dest_root)]
-        cands = [c for c in cands if os.path.exists(os.path.join(c, "Manifest.plist"))]
-        if not cands:
-            raise DeviceError("Yedekleme tamamlandı ama yedek klasörü bulunamadı.")
-        backup_dir = cands[0]
+                log.log("Süzgeçli yedekte WhatsApp veritabanı yok; tam yedeğe geçiliyor")
+            audit, encrypted = await _run_backup(service_cls, lockdown, dest_root, True, say, log)
+            backup_dir = _locate_backup_dir(dest_root, udid_dir)
     return backup_dir, info, encrypted
+
+
+async def _run_backup(service_cls, lockdown, dest_root, keep_all, say, log):
+    async with service_cls(lockdown) as svc:
+        encrypted = bool(await svc.get_will_encrypt())
+        say("Yedek şifreleme açık: yedek, telefonda tanımlı yedek parolasıyla şifrelenecek." if encrypted else
+            "Yedek şifreleme kapalı: yedek şifresiz alınacak.")
+        say("Tam yedek alınıyor (tüm dosyalar diske yazılır)." if keep_all else
+            "Yedekleme başlıyor. Telefonun tüm yedeği aktarılır (iTunes/Finder ile aynı süre); yalnızca WhatsApp "
+            "dosyaları diske yazılır.")
+        if log:
+            log.log("Yedekleme başladı", sifreli=encrypted, kapsam="tam" if keep_all else "yalnızca WhatsApp",
+                    hedef=dest_root)
+        t0 = time.monotonic()
+        audit = TransferAudit(keep_all=keep_all)
+        await svc.backup(full=True, backup_directory=dest_root, progress_callback=_progress_printer(),
+                         filter_callback=audit)
+    if log:
+        log.log("Yedekleme bitti", sure_sn=round(time.monotonic() - t0, 1))
+        log.log("Yedek akışı özeti", **audit.summary())
+    if audit.total and not audit.chatstorage_seen and keep_all:
+        say("UYARI: Telefon tam yedekte de WhatsApp veritabanını (ChatStorage.sqlite) gönderdiği görülmedi. WhatsApp'ın "
+            "bu telefonda kurulu olduğundan ve en az bir kez açılıp numarayla etkinleştirildiğinden emin olun.")
+    return audit, encrypted
+
+
+def _locate_backup_dir(dest_root: str, udid_dir: str) -> str:
+    backup_dir = os.path.join(dest_root, udid_dir)
+    if os.path.isdir(backup_dir):
+        return backup_dir
+    cands = [os.path.join(dest_root, d) for d in os.listdir(dest_root)]
+    cands = [c for c in cands if os.path.exists(os.path.join(c, "Manifest.plist"))]
+    if not cands:
+        raise DeviceError("Yedekleme tamamlandı ama yedek klasörü bulunamadı.")
+    return cands[0]
+
+
+def _has_whatsapp_payload(backup_dir: str, audit) -> bool:
+    names = set(KEEP_FILE_IDS) | {os.path.basename(f.replace("\\", "/")) for f in audit.kept_files}
+    return any(len(n) == 40 and os.path.isfile(os.path.join(backup_dir, n[:2], n)) for n in names)
 
 
 def acquire_from_device(dest_root: str, say=print, udid: str | None = None, full_backup: bool = False,

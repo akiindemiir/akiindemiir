@@ -403,8 +403,11 @@ class IOSBackup:
             d["manifest_hata"] = str(exc)
         d["diskteki_icerik_dosyasi"] = len(self.blob_files())
         try:
-            apps = _plist(os.path.join(self.path, "Info.plist")).get("Installed Applications") or []
-            d["whatsapp_kurulu"] = [a for a in apps if "whatsapp" in str(a).lower()] or "listede yok"
+            apps = _plist(os.path.join(self.path, "Info.plist")).get("Installed Applications")
+            if apps is None:
+                d["whatsapp_kurulu"] = "bilinmiyor (yedekte uygulama listesi yok)"
+            else:
+                d["whatsapp_kurulu"] = [a for a in apps if "whatsapp" in str(a).lower()] or "listede yok"
         except Exception:
             d["whatsapp_kurulu"] = "bilinmiyor"
         return d

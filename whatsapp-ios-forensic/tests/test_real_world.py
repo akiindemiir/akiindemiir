@@ -70,7 +70,7 @@ class RealWorldLayouts(unittest.TestCase):
         out_root = tempfile.mkdtemp(dir=self.tmp)
         with self.assertRaises(SystemExit) as ctx:
             main(["analyze", "--backup", self._backup(drop_blobs=True), "--out", out_root, "--onceki-yedek-yok"])
-        self.assertIn("içeriği diske yazılmamış", str(ctx.exception.code))
+        self.assertIn("içeriği bu klasöre yazılmamış", str(ctx.exception.code))
         actions = [e["islem"] for e in read_log(out_root)]
         self.assertIn("ChatStorage.sqlite bulunamadı – tanı bilgisi", actions)
         self.assertEqual(actions[-1], "İnceleme hata ile sonlandı")
@@ -108,6 +108,103 @@ class RealWorldLayouts(unittest.TestCase):
         audit = next(e for e in log if e["islem"] == "Yedek akışı özeti")
         self.assertFalse(audit["chatstorage_akista_goruldu"])
         self.assertEqual(log[-1]["islem"], "İnceleme hata ile sonlandı")
+
+
+class AnyInputResolves(unittest.TestCase):
+    """Kullanıcı hangi klasörü ya da dosyayı verirse versin yedek bulunmalı."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp(prefix="wa_src_")
+        f = fx.main(os.path.join(cls.tmp, "fx"))
+        cls.plain, cls.enc, cls.db = f["plain"], f["enc"], f["db"]
+
+    def _ok(self, source, *extra):
+        out_root = tempfile.mkdtemp(dir=self.tmp)
+        out = main(["analyze", "--kaynak", source, "--out", out_root, "--onceki-yedek-yok", "--formats", "json",
+                    *extra])
+        with open(os.path.join(out, "3_rapor", "WhatsApp_Rapor.json"), encoding="utf-8") as fh:
+            rep = json.load(fh)
+        msgs = [m for c in rep["chats"] for m in c["messages"]]
+        self.assertEqual(sum(1 for m in msgs if not m["recovered"]), 103, source)
+        self.assertTrue(any(m["recovered"] for m in msgs), source)
+        return rep
+
+    def test_backup_folder_itself(self):
+        self._ok(self.plain)
+
+    def test_parent_folder(self):
+        self._ok(os.path.dirname(self.plain))
+
+    def test_grandparent_folder(self):
+        # Bu klasörde aynı cihazın şifreli ve şifresiz iki yedeği var; en yenisi (şifreli) seçilir.
+        self._ok(os.path.dirname(os.path.dirname(self.plain)), "--password", fx.PASSWORD)
+
+    def test_manifest_db_file(self):
+        self._ok(os.path.join(self.plain, "Manifest.db"))
+
+    def test_info_plist_file(self):
+        self._ok(os.path.join(self.plain, "Info.plist"))
+
+    def test_raw_40_char_file(self):
+        self._ok(os.path.join(self.plain, "7c", "7c7fba66680ef796b916b067077cc246adacf01d"))
+
+    def test_raw_file_of_encrypted_backup(self):
+        self._ok(os.path.join(self.enc, "7c", "7c7fba66680ef796b916b067077cc246adacf01d"), "--password", fx.PASSWORD)
+
+    def test_zip_of_backup(self):
+        import shutil
+        z = shutil.make_archive(os.path.join(tempfile.mkdtemp(dir=self.tmp), "iPhone yedeği"), "zip",
+                                os.path.dirname(self.plain))
+        self._ok(z)
+
+    def test_chatstorage_file(self):
+        self._ok(self.db)
+
+    def test_previous_report_folder(self):
+        src = self._backup_report()
+        self._ok(src)
+
+    def _backup_report(self):
+        out_root = tempfile.mkdtemp(dir=self.tmp)
+        return main(["analyze", "--kaynak", self.plain, "--out", out_root, "--onceki-yedek-yok", "--formats", "json"])
+
+    def test_unknown_inputs_explain_themselves(self):
+        bad = os.path.join(self.tmp, "not.txt")
+        with open(bad, "w") as fh:
+            fh.write("merhaba")
+        for source, expect in ((bad, "tanınmadı"), (os.path.join(self.tmp, "yok"), "yol bulunamadı"),
+                               (tempfile.mkdtemp(dir=self.tmp), "bulunamadı")):
+            with self.assertRaises(SystemExit) as ctx:
+                main(["analyze", "--kaynak", source, "--out", tempfile.mkdtemp(dir=self.tmp)])
+            self.assertIn(expect, str(ctx.exception.code))
+
+    def test_menu_with_powershell_drag(self):
+        import io
+        from wa_forensic import cli
+        out_root = tempfile.mkdtemp(dir=self.tmp)
+        answers = io.StringIO(f"2\n& '{os.path.dirname(self.plain)}'\nMENU-1\nTest\n")
+        with mock.patch.object(sys, "stdin", answers), mock.patch.object(cli, "default_out_root", return_value=out_root), \
+                mock.patch.object(cli, "list_backups", return_value=[]):
+            cli.interactive()
+        self.assertTrue(glob.glob(os.path.join(out_root, "WhatsApp_Adli_Rapor_*", "3_rapor", "WhatsApp_Rapor.pdf")))
+
+
+class DeviceFallback(unittest.TestCase):
+    def test_full_backup_when_filter_misses(self):
+        tmp = tempfile.mkdtemp(prefix="wa_fb_")
+        f = fx.main(os.path.join(tmp, "fx"))
+        fake, _ev, _st = td.make_fake_device(f["plain"])
+        out_root = tempfile.mkdtemp(dir=tmp)
+        with mock.patch.object(dev, "_pmd3", return_value=fake), \
+                mock.patch.object(dev, "keep_whatsapp_only", return_value=False), \
+                mock.patch.dict(os.environ, {"HOME": tempfile.mkdtemp(dir=tmp)}):
+            out = main(["cihaz", "--out", out_root, "--onceki-yedek-yok", "--formats", "json"])
+        actions = [e["islem"] for e in read_log(out_root)]
+        self.assertIn("Süzgeçli yedekte WhatsApp veritabanı yok; tam yedeğe geçiliyor", actions)
+        with open(os.path.join(out, "3_rapor", "WhatsApp_Rapor.json"), encoding="utf-8") as fh:
+            rep = json.load(fh)
+        self.assertEqual(sum(1 for c in rep["chats"] for m in c["messages"] if not m["recovered"]), 103)
 
 
 if __name__ == "__main__":

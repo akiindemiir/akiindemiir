@@ -101,9 +101,16 @@ Medya dosyalarının kendisi değil, mesaj kayıtları kurtarılır.
 
 ```
 [1] iPhone'u USB ile bağla – otomatik algıla ve WhatsApp verisini çek (önerilen)
-[2] Bilgisayardaki mevcut bir iPhone yedeğini kullan
-[3] ChatStorage.sqlite dosyası seç
+[2] Bilgisayardaki bir yedek ya da dosya (yedek klasörü, üst klasörü, .zip, Manifest.db, ChatStorage.sqlite)
 ```
+
+[2]'de listeden numara seçebilir ya da klasörü/dosyayı pencereye sürükleyip bırakabilirsiniz. Program verilen
+şeyin ne olduğunu kendisi anlar: yedek klasörünün kendisi ya da herhangi bir üst klasörü (ör. `MobileSync\Backup`,
+`0_cihaz_yedegi`, önceki bir rapor klasörü), yedeğin .zip arşivi, yedeğin içinden bir dosya (Manifest.db, Info.plist,
+40 karakterlik dosya) ya da adı değiştirilmiş olsa bile WhatsApp veritabanı.
+
+USB modunda, süzgeçli edinimde WhatsApp veritabanı bulunamazsa program kendiliğinden bir kez tam yedek alır;
+böylece sonuç kesinleşir.
 
 Komut satırı:
 
@@ -112,6 +119,7 @@ python -m wa_forensic cihaz --case-no 2026/1234 --examiner "Ad Soyad"   # iPhone
 python -m wa_forensic cihaz --surekli                                    # her takılan iPhone için tekrarla
 python -m wa_forensic cihaz --udid 00008150-…  --tam-yedek               # belirli cihaz, tam edinim
 python -m wa_forensic list                                               # bilgisayardaki yedekler
+python -m wa_forensic analyze --kaynak "<klasör, .zip ya da dosya>"     # ne verirseniz verin tanınır
 python -m wa_forensic analyze --backup "<yedek klasörü>"                 # mevcut yedekten
 python -m wa_forensic analyze --db ChatStorage.sqlite                    # dosyadan (-wal yanındaysa alınır)
 ```
@@ -163,7 +171,9 @@ Her işlem, hata dahil, `islem_kaydi.jsonl` dosyasına yazılır.
 
 `iphone/index.html` telefonda Safari'de (ya da Claude uygulamasında) açılan bir sayfadır; dosyalar cihazdan çıkmaz.
 WhatsApp → sohbet → kişi/grup adı → **Sohbeti Dışa Aktar** → **Dosyalar'a Kaydet**; sayfada **Dosya seç** ile
-açın, **PDF / Word / CSV** indirin. Dışa aktarım yalnızca o an görünen mesajları içerir (silinmişleri içermez).
+açın, **PDF / Word / CSV** indirin. Sayfa ayrıca ChatStorage.sqlite'ı (adı değişmiş olsa bile), şifresiz iPhone
+yedeğinin ya da rapor klasörünün .zip arşivini ve yedekteki 40 karakterlik dosyayı da açar; şifreli yedekler
+yalnızca bilgisayar programıyla açılır. Dışa aktarım yalnızca o an görünen mesajları içerir (silinmişleri içermez).
 
 ## 7. Yedek parolasını unuttum
 

@@ -23,6 +23,7 @@ from .chatstorage import (DELETED, OLDER_DELETED, PREVIOUS, REVOKED, ChatStorage
 from .device import DeviceError
 from .evidence import CustodyLog, copy_evidence, evidence_record, hash_file, host_info, utc_iso, utc_now
 from .report import fmt_dt, tz_label, write_csv, write_docx, write_html, write_json, write_pdf
+from .source import resolve_source
 from .sqlite_carver import Carver
 
 ROLES = {
@@ -42,7 +43,7 @@ DISCLAIMER = (
     "olmalıdır."
 )
 
-DEFAULTS = dict(backup=None, db=None, device=False, udid=None, full_backup=False, wait=None, continuous=False,
+DEFAULTS = dict(source=None, backup=None, db=None, device=False, udid=None, full_backup=False, wait=None, continuous=False,
                 password=None, out=None, case_no="", examiner="", notes="", formats="pdf,docx,html,csv,json",
                 utc_offset="+03:00", font=None, no_carve=False, chat=None, date_from=None, date_to=None,
                 older=None, no_older=False, app=None)
@@ -154,8 +155,9 @@ def _not_found_message(diag: dict) -> str:
     if not diag.get("whatsapp_alanlari"):
         reasons.append("yedekte WhatsApp'a ait hiçbir dosya kaydı yok")
     elif any("içerik YOK" in c for c in diag.get("chatstorage_kayitlari", [])):
-        reasons.append("veritabanı yedeğin dizininde kayıtlı ama içeriği diske yazılmamış; "
-                       "'cihaz --tam-yedek' ile yeniden deneyin")
+        reasons.append("veritabanı yedeğin dizininde kayıtlı ama içeriği bu klasöre yazılmamış (programın eski "
+                       "sürümüyle alınan edinimlerde olabilir). iPhone'u takıp menüde [1]'i seçin; program gerekirse "
+                       "kendiliğinden tam yedek alır")
     elif not diag.get("chatstorage_kayitlari"):
         reasons.append("WhatsApp dosyaları var ama ChatStorage.sqlite yok (WhatsApp hiç açılmamış ya da "
                        "numarayla etkinleştirilmemiş olabilir)")
@@ -291,7 +293,17 @@ def analyze(args) -> str:
             args.backup = backup_dir
             args._last_udid = live_device.get("UDID")
 
-        # ---- 1) Delil edinimi ----
+        # ---- 1) Kaynağın çözümlenmesi (klasör, üst klasör, .zip, Manifest.db, ChatStorage.sqlite …) ----
+        if not args.device:
+            given = args.source or args.backup or args.db
+            kind, resolved, why = resolve_source(given, work_dir,
+                                                 choose=_choose_backup if _interactive_ok() else None, log=log)
+            log.log("Kaynak çözümlendi", verilen=given, tur="iPhone yedeği" if kind == "backup" else "veritabanı",
+                    kullanilan=resolved, aciklama=why)
+            print(f"Kaynak: {why}")
+            args.backup, args.db = (resolved, None) if kind == "backup" else (None, resolved)
+
+        # ---- 2) Delil edinimi ----
         current_udid = None
         if args.backup:
             bk, password = open_backup(args.backup, password, work_dir, log, what="Yedek")
@@ -553,6 +565,15 @@ def analyze(args) -> str:
 # Arayüz
 # --------------------------------------------------------------------------- #
 
+def _choose_backup(paths):
+    print("\nBu konumda birden çok iPhone yedeği var:")
+    infos = [read_backup_info(p) for p in paths]
+    for i, b in enumerate(infos, 1):
+        print(f"  [{i}] {b.device_name or '?'} ({b.product_type}, iOS {b.ios_version}) – {b.last_backup}\n      {b.path}")
+    sel = input("Hangisi incelensin? Numara [1]: ").strip() or "1"
+    return paths[int(sel) - 1] if sel.isdigit() and 1 <= int(sel) <= len(paths) else paths[0]
+
+
 def _choose_device(devices):
     print("\nBirden fazla iPhone bağlı:")
     for i, d in enumerate(devices, 1):
@@ -611,26 +632,25 @@ def interactive():
     print("=" * 70)
     print("\nKaynak seçin:")
     print("  [1] iPhone'u USB ile bağla – otomatik algıla ve WhatsApp verisini çek (önerilen)")
-    print("  [2] Bilgisayardaki mevcut bir iPhone yedeğini kullan")
-    print("  [3] ChatStorage.sqlite dosyası seç")
+    print("  [2] Bilgisayardaki bir yedek ya da dosya (yedek klasörü, üst klasörü, .zip, Manifest.db, "
+          "ChatStorage.sqlite)")
     choice = (input("Seçiminiz [1]: ").strip() or "1")
     ns = make_args()
     if choice == "1":
         ns.device = True
-    elif choice == "2":
+    else:
         backups = list_backups(default_backup_roots() + previous_acquisition_roots(default_out_root()))
         if backups:
-            print("\nBulunan iPhone yedekleri:")
+            print("\nBu bilgisayarda bulunan iPhone yedekleri:")
             for i, b in enumerate(backups, 1):
                 print(f"  [{i}] {b.device_name or '?'} ({b.product_type}, iOS {b.ios_version}) – {b.last_backup} – "
-                      f"{'ŞİFRELİ' if b.encrypted else 'şifresiz'}")
-            sel = input("\nYedek numarası (ya da yedek klasörünün yolu): ").strip().strip('"')
-            ns.backup = backups[int(sel) - 1].path if sel.isdigit() and 1 <= int(sel) <= len(backups) else sel
+                      f"{'ŞİFRELİ' if b.encrypted else 'şifresiz'}\n      {b.path}")
+            sel = input("\nNumara yazın ya da klasörü/dosyayı bu pencereye sürükleyip bırakın: ").strip()
         else:
-            print("Otomatik konumlarda yedek bulunamadı.")
-            ns.backup = input("Yedek klasörünü sürükleyip bırakın: ").strip().strip('"')
-    else:
-        ns.db = input("ChatStorage.sqlite dosyasını sürükleyip bırakın: ").strip().strip('"')
+            sel = input("Yedek klasörünü, .zip dosyasını ya da ChatStorage.sqlite'ı bu pencereye sürükleyip "
+                        "bırakın: ").strip()
+        sel = sel.strip().strip('"').strip("'").strip("&").strip().strip("'")
+        ns.source = backups[int(sel) - 1].path if backups and sel.isdigit() and 1 <= int(sel) <= len(backups) else sel
     ns.case_no = input("Dosya / soruşturma no (boş bırakılabilir): ").strip()
     ns.examiner = input("İnceleyen kişi (boş bırakılabilir): ").strip()
     try:
@@ -684,6 +704,8 @@ def main(argv=None):
     _common(dv)
     an = sub.add_parser("analyze", help="Mevcut yedek ya da ChatStorage.sqlite üzerinde inceleme yap")
     src = an.add_mutually_exclusive_group(required=True)
+    src.add_argument("--kaynak", dest="source",
+                     help="Yedek klasörü, üst klasörü, .zip, Manifest.db ya da ChatStorage.sqlite (otomatik tanınır)")
     src.add_argument("--backup", help="iOS yedek klasörü (UDID klasörü)")
     src.add_argument("--db", help="Doğrudan ChatStorage.sqlite yolu (-wal yanındaysa otomatik alınır)")
     _common(an)
