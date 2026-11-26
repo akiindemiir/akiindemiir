@@ -14,3 +14,8 @@ echo Gerekli kutuphaneler kontrol ediliyor...
 %PY% -m pip install --quiet --disable-pip-version-check "cryptography>=41" "reportlab>=4.0" "python-docx>=1.1"
 %PY% -m pip install --quiet --disable-pip-version-check "pymobiledevice3>=11.64,<12" || echo UYARI: USB kutuphanesi kurulamadi; yalnizca yedek ve dosya modlari calisir.
 %PY% -m wa_forensic %*
+if errorlevel 1 (
+  echo.
+  echo Program hata ile kapandi. Sorun tespiti raporu icin SORUN_TESPITI_Windows.bat dosyasini calistirin.
+  pause
+)

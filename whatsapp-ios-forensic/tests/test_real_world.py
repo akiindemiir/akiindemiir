@@ -169,6 +169,20 @@ class AnyInputResolves(unittest.TestCase):
         out_root = tempfile.mkdtemp(dir=self.tmp)
         return main(["analyze", "--kaynak", self.plain, "--out", out_root, "--onceki-yedek-yok", "--formats", "json"])
 
+    def test_snapshot_layout_with_empty_root_manifest(self):
+        """Gerçek edinimlerde görülebilen düzen: kökte boş Manifest.plist, asıl dosyalar Snapshot/ altında."""
+        import shutil
+        dst = os.path.join(tempfile.mkdtemp(dir=self.tmp), os.path.basename(self.enc))
+        snap = os.path.join(dst, "Snapshot")
+        shutil.copytree(self.enc, snap)
+        for f in ("Info.plist", "Status.plist"):
+            shutil.copy2(os.path.join(snap, f), os.path.join(dst, f))
+        open(os.path.join(dst, "Manifest.plist"), "wb").close()  # boş
+        for src in ("menu", "parent", "blob"):
+            target = {"menu": dst, "parent": os.path.dirname(dst),
+                      "blob": os.path.join(snap, "7c", "7c7fba66680ef796b916b067077cc246adacf01d")}[src]
+            self._ok(target, "--password", fx.PASSWORD)
+
     def test_unknown_inputs_explain_themselves(self):
         bad = os.path.join(self.tmp, "not.txt")
         with open(bad, "w") as fh:
@@ -185,7 +199,8 @@ class AnyInputResolves(unittest.TestCase):
         out_root = tempfile.mkdtemp(dir=self.tmp)
         answers = io.StringIO(f"2\n& '{os.path.dirname(self.plain)}'\nMENU-1\nTest\n")
         with mock.patch.object(sys, "stdin", answers), mock.patch.object(cli, "default_out_root", return_value=out_root), \
-                mock.patch.object(cli, "list_backups", return_value=[]):
+                mock.patch.dict(os.environ, {"HOME": tempfile.mkdtemp(dir=self.tmp)}), \
+                mock.patch("os.getcwd", return_value=tempfile.mkdtemp(dir=self.tmp)):
             cli.interactive()
         self.assertTrue(glob.glob(os.path.join(out_root, "WhatsApp_Adli_Rapor_*", "3_rapor", "WhatsApp_Rapor.pdf")))
 

@@ -77,6 +77,17 @@ def default_backup_roots() -> list[str]:
     return roots
 
 
+def meta_file(backup_dir: str, name: str) -> str:
+    """Yedeğin dizin dosyasını bulur: kökte boş değilse kökteki, yoksa Snapshot/ altındaki.
+
+    Yedekleme yazılımları başlangıçta kökte boş bir Manifest.plist oluşturabilir; aygıtın gönderdiği asıl
+    dosyalar Snapshot/ klasöründe kalabilir."""
+    for cand in (os.path.join(backup_dir, name), os.path.join(backup_dir, "Snapshot", name)):
+        if os.path.isfile(cand) and os.path.getsize(cand) > 0:
+            return cand
+    return os.path.join(backup_dir, name)
+
+
 def _plist(path: str):
     with open(path, "rb") as fh:
         return plistlib.load(fh)
@@ -115,8 +126,8 @@ class BackupInfo:
 
 def read_backup_info(path: str) -> BackupInfo:
     info = BackupInfo(path=path, udid=os.path.basename(os.path.normpath(path)))
-    info_plist = os.path.join(path, "Info.plist")
-    manifest_plist = os.path.join(path, "Manifest.plist")
+    info_plist = meta_file(path, "Info.plist")
+    manifest_plist = meta_file(path, "Manifest.plist")
     if os.path.exists(info_plist):
         try:
             p = _plist(info_plist)
@@ -137,7 +148,7 @@ def read_backup_info(path: str) -> BackupInfo:
             info.extra["info_plist_hata"] = str(exc)
     if not info.last_backup:
         for name in ("Status.plist", "Manifest.plist"):
-            sp = os.path.join(path, name)
+            sp = meta_file(path, name)
             if os.path.exists(sp):
                 try:
                     d = _plist(sp).get("Date")
@@ -167,9 +178,9 @@ def list_backups(roots: list[str] | None = None) -> list[BackupInfo]:
             continue
         candidates = [root] + sorted(glob.glob(os.path.join(root, "*")))
         for cand in candidates:
-            if os.path.isdir(cand) and (
-                os.path.exists(os.path.join(cand, "Manifest.db"))
-                or os.path.exists(os.path.join(cand, "Manifest.plist"))
+            if os.path.isdir(cand) and any(
+                os.path.exists(os.path.join(cand, *parts))
+                for parts in (("Manifest.db",), ("Manifest.plist",), ("Snapshot", "Manifest.db"))
             ):
                 found.append(read_backup_info(cand))
     return found
@@ -291,13 +302,14 @@ class IOSBackup:
         self.info = read_backup_info(path)
         self.log = log
         self.keybag: Keybag | None = None
-        manifest_db = os.path.join(path, "Manifest.db")
+        self._index = None
+        manifest_db = meta_file(path, "Manifest.db")
         if not os.path.exists(manifest_db):
-            raise BackupError("Manifest.db bulunamadı (iOS 10 öncesi ya da eksik yedek).")
+            raise BackupError(f"Bu klasörde Manifest.db yok, tamamlanmış bir iPhone yedeği değil: {path}")
         if self.info.encrypted:
             if not password:
                 raise PasswordRequired("Bu yedek şifreli; yedek parolası gerekli.")
-            manifest = _plist(os.path.join(path, "Manifest.plist"))
+            manifest = _plist(meta_file(path, "Manifest.plist"))
             self.keybag = Keybag(manifest["BackupKeyBag"])
             if self.log:
                 self.log.log("Şifreli yedek: anahtar türetiliyor",
@@ -324,11 +336,23 @@ class IOSBackup:
         except Exception:
             pass
 
+    def _file_index(self) -> dict:
+        """Yedek klasöründeki (Snapshot/ dahil, her derinlikte) 40 karakterlik içerik dosyalarının dizini."""
+        if self._index is None:
+            idx = {}
+            for root, _dirs, files in os.walk(self.path):
+                for f in files:
+                    if len(f) == 40 and f not in idx and os.path.getsize(os.path.join(root, f)) > 0:
+                        idx[f] = os.path.join(root, f)
+            self._index = idx
+        return self._index
+
     def blob_path(self, file_id: str) -> str | None:
-        for cand in (os.path.join(self.path, file_id[:2], file_id), os.path.join(self.path, file_id)):
-            if os.path.exists(cand):
+        for cand in (os.path.join(self.path, file_id[:2], file_id), os.path.join(self.path, file_id),
+                     os.path.join(self.path, "Snapshot", file_id[:2], file_id)):
+            if os.path.isfile(cand) and os.path.getsize(cand) > 0:
                 return cand
-        return None
+        return self._file_index().get(file_id)
 
     def find(self, domain: str, relative_path: str):
         cur = self.conn.execute(
@@ -355,12 +379,7 @@ class IOSBackup:
         return out
 
     def blob_files(self) -> list[str]:
-        found = []
-        for sub in sorted(os.listdir(self.path)):
-            d = os.path.join(self.path, sub)
-            if len(sub) == 2 and os.path.isdir(d):
-                found += [os.path.join(d, f) for f in sorted(os.listdir(d)) if len(f) == 40]
-        return found
+        return sorted(self._file_index().values())
 
     def scan_blobs_for_chatstorage(self) -> tuple[str | None, str | None]:
         """Şifresiz yedekte içerik taramasıyla ChatStorage (ZWAMESSAGE tablolu SQLite) ve WAL dosyasını bulur.
@@ -403,7 +422,7 @@ class IOSBackup:
             d["manifest_hata"] = str(exc)
         d["diskteki_icerik_dosyasi"] = len(self.blob_files())
         try:
-            apps = _plist(os.path.join(self.path, "Info.plist")).get("Installed Applications")
+            apps = _plist(meta_file(self.path, "Info.plist")).get("Installed Applications")
             if apps is None:
                 d["whatsapp_kurulu"] = "bilinmiyor (yedekte uygulama listesi yok)"
             else:

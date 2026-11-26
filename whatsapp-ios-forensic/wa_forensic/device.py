@@ -281,7 +281,8 @@ def _locate_backup_dir(dest_root: str, udid_dir: str) -> str:
     if os.path.isdir(backup_dir):
         return backup_dir
     cands = [os.path.join(dest_root, d) for d in os.listdir(dest_root)]
-    cands = [c for c in cands if os.path.exists(os.path.join(c, "Manifest.plist"))]
+    cands = [c for c in cands if os.path.exists(os.path.join(c, "Manifest.plist"))
+             or os.path.exists(os.path.join(c, "Snapshot", "Manifest.plist"))]
     if not cands:
         raise DeviceError("Yedekleme tamamlandı ama yedek klasörü bulunamadı.")
     return cands[0]
@@ -289,7 +290,10 @@ def _locate_backup_dir(dest_root: str, udid_dir: str) -> str:
 
 def _has_whatsapp_payload(backup_dir: str, audit) -> bool:
     names = set(KEEP_FILE_IDS) | {os.path.basename(f.replace("\\", "/")) for f in audit.kept_files}
-    return any(len(n) == 40 and os.path.isfile(os.path.join(backup_dir, n[:2], n)) for n in names)
+    for _root, _dirs, files in os.walk(backup_dir):  # Snapshot/ dahil her derinlik
+        if any(f in names for f in files):
+            return True
+    return False
 
 
 def acquire_from_device(dest_root: str, say=print, udid: str | None = None, full_backup: bool = False,

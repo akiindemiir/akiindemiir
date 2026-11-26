@@ -37,7 +37,8 @@ def _sqlite_tables(path: str) -> set[str]:
 
 
 def is_backup_dir(path: str) -> bool:
-    return os.path.isdir(path) and any(os.path.isfile(os.path.join(path, m)) for m in _BACKUP_MARKERS)
+    return os.path.isdir(path) and any(os.path.isfile(os.path.join(path, m)) or
+                                       os.path.isfile(os.path.join(path, "Snapshot", m)) for m in _BACKUP_MARKERS)
 
 
 def _backup_date(path: str) -> float:
@@ -55,7 +56,10 @@ def _search_dir(root: str) -> tuple[list[str], list[str]]:
         visited += 1
         if visited > _MAX_DIRS:
             break
-        if any(m in files for m in _BACKUP_MARKERS):
+        if os.path.basename(cur) == "Snapshot" and is_backup_dir(os.path.dirname(cur)):
+            dirs[:] = []
+            continue
+        if any(m in files for m in _BACKUP_MARKERS) or is_backup_dir(cur):
             backups.append(cur)
             dirs[:] = []
             continue
@@ -87,17 +91,23 @@ def resolve_source(path: str, scratch_dir: str, choose=None, log=None) -> tuple[
             return kind, p, f"{name} arşivinden açıldı; {why}"
         tables = _sqlite_tables(path)
         if "ZWAMESSAGE" in tables:
-            parent = os.path.dirname(path)
-            grand = os.path.dirname(parent)
-            if _HEX40.match(name) and is_backup_dir(grand):
-                return "backup", grand, f"{name} bir yedek içerik dosyası; yedeğin tamamı kullanıldı"
+            up = os.path.dirname(path)
+            for _ in range(4):
+                if _HEX40.match(name) and is_backup_dir(up):
+                    return "backup", up, f"{name} bir yedek içerik dosyası; yedeğin tamamı kullanıldı"
+                up = os.path.dirname(up)
             return "db", path, "WhatsApp veritabanı (ZWAMESSAGE tablosu) doğrudan verildi"
         if "Files" in tables or name in ("Manifest.plist", "Info.plist", "Status.plist"):
-            return "backup", os.path.dirname(path), f"{name} yedeğin dizin dosyası; bulunduğu yedek klasörü kullanıldı"
+            folder = os.path.dirname(path)
+            if os.path.basename(folder) == "Snapshot" and is_backup_dir(os.path.dirname(folder)):
+                folder = os.path.dirname(folder)
+            return "backup", folder, f"{name} yedeğin dizin dosyası; bulunduğu yedek klasörü kullanıldı"
         if _HEX40.match(name):
-            grand = os.path.dirname(os.path.dirname(path))
-            if is_backup_dir(grand):
-                return "backup", grand, f"{name} yedeğin içinden bir dosya; yedeğin tamamı kullanıldı"
+            up = os.path.dirname(path)
+            for _ in range(4):  # <yedek>/xx/<dosya> ya da <yedek>/Snapshot/xx/<dosya>
+                if is_backup_dir(up):
+                    return "backup", up, f"{name} yedeğin içinden bir dosya; yedeğin tamamı kullanıldı"
+                up = os.path.dirname(up)
         if tables:
             raise BackupError(f"'{name}' bir SQLite veritabanı ama WhatsApp mesaj veritabanı değil "
                               f"(tablolar: {', '.join(sorted(tables)[:8])}).")

@@ -101,10 +101,14 @@ Medya dosyalarının kendisi değil, mesaj kayıtları kurtarılır.
 
 ```
 [1] iPhone'u USB ile bağla – otomatik algıla ve WhatsApp verisini çek (önerilen)
-[2] Bilgisayardaki bir yedek ya da dosya (yedek klasörü, üst klasörü, .zip, Manifest.db, ChatStorage.sqlite)
+[2] Bilgisayardaki iPhone yedeklerini otomatik bul ve incele (klasör/dosya da sürükleyebilirsiniz)
+[3] Sorun tespiti raporu oluştur
 ```
 
-[2]'de listeden numara seçebilir ya da klasörü/dosyayı pencereye sürükleyip bırakabilirsiniz. Program verilen
+[2] bilgisayarı tarar (iTunes / Apple Aygıtları yedek konumları, Masaüstü, Belgeler, İndirilenler, OneDrive
+karşılıkları, önceki raporlar), bulduğu her yedeğin yanında **“WhatsApp veritabanı VAR / YOK”** yazar ve WhatsApp
+içeren en yeni yedeği önerir; Enter'a basmanız yeterlidir. Listeden numara seçebilir ya da klasörü/dosyayı
+pencereye sürükleyip bırakabilirsiniz. Program verilen
 şeyin ne olduğunu kendisi anlar: yedek klasörünün kendisi ya da herhangi bir üst klasörü (ör. `MobileSync\Backup`,
 `0_cihaz_yedegi`, önceki bir rapor klasörü), yedeğin .zip arşivi, yedeğin içinden bir dosya (Manifest.db, Info.plist,
 40 karakterlik dosya) ya da adı değiştirilmiş olsa bile WhatsApp veritabanı.
@@ -155,7 +159,11 @@ sayıları); sohbet listesi; her sohbetin tam dökümü ve işlem kaydı bulunur
 
 ### Sorun giderme
 
-Her işlem, hata dahil, `islem_kaydi.jsonl` dosyasına yazılır.
+Her işlem, hata dahil, `islem_kaydi.jsonl` dosyasına yazılır. Bir hata olduğunda program pencereyi kapatmaz,
+otomatik olarak **`TANI_RAPORU.txt`** hazırlayıp Not Defteri'nde açar (elle: `SORUN_TESPITI_Windows.bat` ya da
+menüde [3]). Bu rapor bilgisayardaki tüm iPhone yedeklerini, her birinde WhatsApp veritabanı olup olmadığını,
+USB bağlantı durumunu ve son işlem kayıtlarını içerir; mesaj içeriği yoktur, IMEI / seri no / telefon no / MAC
+adresleri maskelenir.
 
 * **“ChatStorage.sqlite bu yedekte bulunamadı”**: Kayıttaki *Yedek akışı özeti* satırı, telefonun yedek
   sırasında WhatsApp veritabanını gönderip göndermediğini (`chatstorage_akista_goruldu`) gösterir; *tanı bilgisi*

@@ -17,6 +17,7 @@ import sys
 from . import TOOL_NAME, __version__
 from .backup import (APP_LABELS, CHATSTORAGE, WHATSAPP_BUSINESS_DOMAIN, WHATSAPP_DOMAIN, WHATSAPP_DOMAINS, BackupError,
                      BackupInfo, IOSBackup, PasswordRequired, WrongPassword, backup_file_id, default_backup_roots,
+                     meta_file,
                      list_backups, read_backup_info)
 from .chatstorage import (DELETED, OLDER_DELETED, PREVIOUS, REVOKED, ChatStorage, build_chats, classify_recovered,
                           compare_with_older, merge_recovered, unify_sessions)
@@ -229,7 +230,7 @@ def extract_chatstorage(bk: IOSBackup, dest_dir: str, log, app: str | None, role
 def index_evidence(backup_dir: str, role: str, log) -> list:
     recs = []
     for f in INDEX_FILES:
-        p = os.path.join(backup_dir, f)
+        p = meta_file(backup_dir, f)
         if os.path.isfile(p):
             h = hash_file(p)
             recs.append(evidence_record(p, f"{role}: {f}", h))
@@ -625,51 +626,102 @@ def run_device(args):
             wait_for_detach(udid)
 
 
+def _open_file(path):
+    try:
+        if os.name == "nt":
+            os.startfile(path)  # type: ignore[attr-defined]
+        elif sys.platform == "darwin":
+            subprocess.run(["open", path], check=False)
+    except Exception:
+        pass
+
+
+def _problem_report(error: str | None):
+    from .tani import write_report
+    try:
+        path, _f = write_report(default_out_root(), error=error)
+    except Exception as exc:  # tanı raporu da yazılamazsa en azından nedeni göster
+        print(f"Sorun tespiti raporu yazılamadı: {exc}")
+        return
+    print(f"\nSorun tespiti raporu hazırlandı ve açılıyor:\n   {path}\nBu dosyayı gönderirseniz sorunu kesin "
+          "olarak görebilirim (mesaj içeriği yoktur; IMEI/seri no maskelidir).")
+    _open_file(path)
+
+
+def _scan_and_choose(ns) -> bool:
+    from .tani import best_backup, find_everything, print_findings
+    print("\nBilgisayar taranıyor (iTunes/Apple Aygıtları yedekleri, Masaüstü, Belgeler, İndirilenler, OneDrive, "
+          "önceki raporlar)…")
+    _roots, findings, dbs, _zips = find_everything()
+    print(f"\nBulunan iPhone yedekleri ({len(findings)}):")
+    print_findings(findings)
+    if dbs:
+        print(f"\nAyrı duran WhatsApp veritabanı dosyaları ({len(dbs)}):")
+        for i, p in enumerate(dbs, len(findings) + 1):
+            print(f"  [{i}] {p}")
+    best = best_backup(findings)
+    options = [f["klasor"] for f in findings] + dbs
+    default = str(options.index(best["klasor"]) + 1) if best else ("" if not dbs else str(len(findings) + 1))
+    if not options:
+        print("\nOtomatik konumlarda hiçbir yedek ya da WhatsApp veritabanı yok.")
+    prompt = (f"\nNumara seçin{f' [önerilen: {default}]' if default else ''} ya da klasörü/dosyayı bu pencereye "
+              "sürükleyip bırakın: ")
+    sel = input(prompt).strip() or default
+    sel = sel.strip().strip('"').strip("'").strip("&").strip().strip("'")
+    if not sel:
+        return False
+    ns.source = options[int(sel) - 1] if sel.isdigit() and 1 <= int(sel) <= len(options) else sel
+    return True
+
+
 def interactive():
     print("=" * 70)
     print(f" {TOOL_NAME} v{__version__}")
     print(" iPhone'dan WhatsApp sohbetlerini edinir, silinenleri kurtarır, PDF/Word rapor üretir.")
     print("=" * 70)
-    print("\nKaynak seçin:")
+    print("\nNe yapmak istiyorsunuz?")
     print("  [1] iPhone'u USB ile bağla – otomatik algıla ve WhatsApp verisini çek (önerilen)")
-    print("  [2] Bilgisayardaki bir yedek ya da dosya (yedek klasörü, üst klasörü, .zip, Manifest.db, "
-          "ChatStorage.sqlite)")
-    choice = (input("Seçiminiz [1]: ").strip() or "1")
-    ns = make_args()
-    if choice == "1":
-        ns.device = True
-    else:
-        backups = list_backups(default_backup_roots() + previous_acquisition_roots(default_out_root()))
-        if backups:
-            print("\nBu bilgisayarda bulunan iPhone yedekleri:")
-            for i, b in enumerate(backups, 1):
-                print(f"  [{i}] {b.device_name or '?'} ({b.product_type}, iOS {b.ios_version}) – {b.last_backup} – "
-                      f"{'ŞİFRELİ' if b.encrypted else 'şifresiz'}\n      {b.path}")
-            sel = input("\nNumara yazın ya da klasörü/dosyayı bu pencereye sürükleyip bırakın: ").strip()
-        else:
-            sel = input("Yedek klasörünü, .zip dosyasını ya da ChatStorage.sqlite'ı bu pencereye sürükleyip "
-                        "bırakın: ").strip()
-        sel = sel.strip().strip('"').strip("'").strip("&").strip().strip("'")
-        ns.source = backups[int(sel) - 1].path if backups and sel.isdigit() and 1 <= int(sel) <= len(backups) else sel
-    ns.case_no = input("Dosya / soruşturma no (boş bırakılabilir): ").strip()
-    ns.examiner = input("İnceleyen kişi (boş bırakılabilir): ").strip()
+    print("  [2] Bilgisayardaki iPhone yedeklerini otomatik bul ve incele (klasör/dosya da sürükleyebilirsiniz)")
+    print("  [3] Sorun tespiti raporu oluştur")
     try:
+        choice = (input("Seçiminiz [1]: ").strip() or "1")
+        ns = make_args()
+        if choice == "3":
+            _problem_report(None)
+            return
+        if choice == "1":
+            ns.device = True
+        elif not _scan_and_choose(ns):
+            print("Kaynak seçilmedi.")
+            return
+        ns.case_no = input("Dosya / soruşturma no (boş bırakılabilir): ").strip()
+        ns.examiner = input("İnceleyen kişi (boş bırakılabilir): ").strip()
         out = run_device(ns) if ns.device else analyze(ns)
         if out and not ns.device:
             _open_folder(os.path.join(out, "3_rapor"))
-    except WrongPassword as exc:
-        print(f"\nHATA: {exc} Parolayı unuttuysanız README'deki 'Yedek parolasını unuttum' bölümüne bakın.")
-    except (BackupError, DeviceError, ValueError) as exc:
-        print(f"\nHATA: {exc}")
     except KeyboardInterrupt:
         print("\nİşlem kullanıcı tarafından durduruldu.")
-    if os.name == "nt":
-        input("\nKapatmak için Enter'a basın...")
+    except WrongPassword as exc:
+        print(f"\nHATA: {exc} Parolayı unuttuysanız README'deki 'Yedek parolasını unuttum' bölümüne bakın.")
+    except BaseException as exc:  # pencere kapanıp hata kaybolmasın
+        msg = str(exc) if isinstance(exc, (BackupError, DeviceError, ValueError, SystemExit)) else \
+            f"{type(exc).__name__}: {exc}"
+        print(f"\nHATA: {msg}")
+        if not isinstance(exc, (BackupError, DeviceError, ValueError, SystemExit)):
+            import traceback
+            traceback.print_exc()
+        _problem_report(msg)
+    finally:
+        if os.name == "nt":
+            try:
+                input("\nKapatmak için Enter'a basın...")
+            except Exception:
+                pass
 
 
 def _common(p):
     p.add_argument("--password", help="Şifreli yedek parolası (verilmezse güvenli şekilde sorulur)")
-    p.add_argument("--out", help="Çıktı kök klasörü (varsayılan: Masaüstü)")
+    p.add_argument("--out", help="Çıktı kök klasörü (varsayılan: <kullanıcı klasörü>/WhatsApp_Adli_Raporlar)")
     p.add_argument("--case-no", default="", help="Dosya / soruşturma numarası")
     p.add_argument("--examiner", default="", help="İnceleyen uzman")
     p.add_argument("--notes", default="", help="Açıklama")
@@ -694,6 +746,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="wa_forensic", description=f"{TOOL_NAME} v{__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list", help="Bilgisayardaki iOS yedeklerini listele")
+    sub.add_parser("tani", help="Bilgisayardaki tüm iPhone yedeklerini tara, sorun tespiti raporu yaz")
     dv = sub.add_parser("cihaz", help="iPhone takılınca algıla, WhatsApp verisini USB ile edin ve raporla")
     dv.add_argument("--udid", help="Birden fazla iPhone bağlıysa incelenecek cihazın UDID'i")
     dv.add_argument("--tam-yedek", dest="full_backup", action="store_true",
@@ -712,12 +765,28 @@ def main(argv=None):
     parsed = ap.parse_args(argv)
     if parsed.cmd == "list":
         return cmd_list(parsed)
+    if parsed.cmd == "tani":
+        from .tani import print_findings, write_report
+        path, findings = write_report(default_out_root())
+        print_findings(findings)
+        print(f"\nSorun tespiti raporu: {path}")
+        _open_file(path)
+        return path
     args = make_args(**vars(parsed))
     args.device = parsed.cmd == "cihaz"
     try:
         return run_device(args) if args.device else analyze(args)
-    except (PasswordRequired, WrongPassword, BackupError, DeviceError) as exc:
-        extra = " Parolayı unuttuysanız README'deki ilgili bölüme bakın." if isinstance(exc, WrongPassword) else ""
-        raise SystemExit(f"HATA: {exc}{extra}")
     except KeyboardInterrupt:
         raise SystemExit("\nİşlem kullanıcı tarafından durduruldu.")
+    except SystemExit:
+        raise
+    except BaseException as exc:
+        known = isinstance(exc, (PasswordRequired, WrongPassword, BackupError, DeviceError))
+        msg = str(exc) if known else f"{type(exc).__name__}: {exc}"
+        if not known:
+            import traceback
+            traceback.print_exc()
+        if args.device:
+            _problem_report(msg)
+        extra = " Parolayı unuttuysanız README'deki ilgili bölüme bakın." if isinstance(exc, WrongPassword) else ""
+        raise SystemExit(f"HATA: {msg}{extra}")
