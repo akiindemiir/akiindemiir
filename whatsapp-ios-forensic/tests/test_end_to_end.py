@@ -56,7 +56,9 @@ class EndToEnd(unittest.TestCase):
     def test_plain_backup(self):
         out, rep = self._run("--backup", self.fx["plain"])
         self._check(out, rep)
-        self.assertEqual(rep["evidence"][0]["yedek_dosya_kimligi"], "7c7fba66680ef796b916b067077cc246adacf01d")
+        cs = next(e for e in rep["evidence"] if e["ad"] == "ChatStorage.sqlite")
+        self.assertEqual(cs["yedek_dosya_kimligi"], "7c7fba66680ef796b916b067077cc246adacf01d")
+        self.assertIn("Kaynak yedek: Manifest.db", [e["rol"] for e in rep["evidence"]])
 
     def test_encrypted_backup(self):
         out, rep = self._run("--backup", self.fx["enc"], "--password", fx.PASSWORD)

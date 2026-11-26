@@ -35,6 +35,9 @@ from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.keywrap import InvalidUnwrap, aes_key_unwrap
 
 WHATSAPP_DOMAIN = "AppDomainGroup-group.net.whatsapp.WhatsApp.shared"
+WHATSAPP_BUSINESS_DOMAIN = "AppDomainGroup-group.net.whatsapp.WhatsAppSMB.shared"
+WHATSAPP_DOMAINS = {"whatsapp": WHATSAPP_DOMAIN, "business": WHATSAPP_BUSINESS_DOMAIN}
+APP_LABELS = {"whatsapp": "WhatsApp", "business": "WhatsApp Business"}
 CHATSTORAGE = "ChatStorage.sqlite"
 CHATSTORAGE_SET = (CHATSTORAGE, CHATSTORAGE + "-wal", CHATSTORAGE + "-shm")
 
@@ -99,7 +102,8 @@ class BackupInfo:
             "Yedek klasörü": self.path,
             "Cihaz adı": self.device_name,
             "Model kodu (Product Type)": self.product_type,
-            "iOS sürümü": f"{self.ios_version} ({self.build_version})".strip(" ()"),
+            "iOS sürümü": (f"{self.ios_version} ({self.build_version})" if self.ios_version and self.build_version
+                           else self.ios_version or self.build_version),
             "Seri no": self.serial,
             "IMEI": self.imei,
             "Telefon no": self.phone,
@@ -131,6 +135,17 @@ def read_backup_info(path: str) -> BackupInfo:
                 info.last_backup = str(lb)
         except Exception as exc:  # bozuk Info.plist analiz engellememeli
             info.extra["info_plist_hata"] = str(exc)
+    if not info.last_backup:
+        for name in ("Status.plist", "Manifest.plist"):
+            sp = os.path.join(path, name)
+            if os.path.exists(sp):
+                try:
+                    d = _plist(sp).get("Date")
+                    if isinstance(d, _dt.datetime):
+                        info.last_backup = d.strftime("%Y-%m-%d %H:%M:%S") + " UTC"
+                        break
+                except Exception:
+                    pass
     if os.path.exists(manifest_plist):
         try:
             m = _plist(manifest_plist)

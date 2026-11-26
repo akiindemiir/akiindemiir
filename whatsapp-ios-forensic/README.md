@@ -1,171 +1,171 @@
 # WA-iOS Adli Analiz Aracı
 
-iPhone (iOS 26 / iPhone 17 dahil) yedeğinden WhatsApp **ChatStorage.sqlite** veritabanını adli usullere uygun
-biçimde edinir, MD5 / SHA-1 / SHA-256 değerleriyle bütünlüğünü güvence altına alır, **canlı ve silinmiş**
-mesajları çözümler ve **PDF, Word (DOCX), HTML, CSV ve JSON** raporları üretir.
-
-İki parçadan oluşur:
+iPhone'u (iPhone 17 dahil her model) USB kablosuyla bilgisayara **taktığınızda algılar**, WhatsApp'ın
+**ChatStorage.sqlite** veritabanını telefondan doğrudan çeker, MD5 / SHA-1 / SHA-256 değerleriyle bütünlüğünü
+güvence altına alır, **canlı ve silinmiş** mesajları (silinmiş sohbetler dahil) çözümler ve **PDF, Word (DOCX),
+HTML, CSV, JSON** raporları üretir. WhatsApp Business de desteklenir.
 
 | Parça | Nerede çalışır | Ne yapar |
 |---|---|---|
-| `wa_forensic` (bu klasör) | Windows / macOS / Linux bilgisayar | Yedekten edinim, şifreli yedeği çözme, hash, **silinmiş kayıt kurtarma**, PDF/DOCX/HTML/CSV/JSON rapor |
+| `wa_forensic` (bu klasör) | Windows / macOS / Linux bilgisayar | iPhone'u USB ile algılama ve edinim, mevcut yedekleri okuma, şifreli yedeği çözme, hash, **silinmiş kayıt kurtarma**, rapor |
 | `iphone/index.html` – *Sohbet Delil Dökümü* | iPhone'da Safari / Claude uygulaması | WhatsApp “Sohbeti Dışa Aktar” dosyasını veya ChatStorage.sqlite'ı telefonda açar, hash'ler, PDF / Word / CSV üretir |
 
 ---
 
-## 1. Önce gerçekler: neden “iPhone'da çalışan bir uygulama” tek başına yetmez?
+## 1. Hızlı başlangıç: iPhone'u takın, rapor alın
 
-* iOS her uygulamayı kendi **sandbox**'ına kapatır. App Store'dan ya da yan yükleme ile kurulan hiçbir
-  uygulama, WhatsApp'ın `group.net.whatsapp.WhatsApp.shared` kapsayıcısındaki ChatStorage.sqlite dosyasını
-  okuyamaz. Jailbreak'siz bir iPhone 17'de (A19, iOS 26) bunu aşmanın tek yolu bir güvenlik açığı istismarıdır;
-  bu araç bunu yapmaz ve yapmamalıdır.
-* Ticari adli yazılımlar da (Cellebrite, Magnet, Oxygen vb.) ya **yedek tabanlı mantıksal edinim** yapar
-  — bu aracın yaptığı — ya da yalnızca kolluk kuvvetlerine satılan istismar tabanlı tam dosya sistemi edinimi.
-* Bu nedenle doğru akış: **iPhone → bilgisayara yedek → bu araç → rapor → (isterseniz) iPhone'a PDF**.
-  Bilgisayar yoksa telefondan yapılabilecek en iyi şey WhatsApp'ın kendi dışa aktarımını *Sohbet Delil
-  Dökümü* sayfasıyla rapora çevirmektir (silinmiş mesajları içermez).
-
-## 2. “Hash kodunu kırmak” ne demek? (üç ayrı kavram)
-
-1. **Yedekteki 40 karakterlik dosya adı bir şifre değildir.** iOS yedeğinde her dosya
-   `SHA1("<alan>-<göreli yol>")` adıyla saklanır. WhatsApp veritabanı için bu değer:
-
+1. **Windows:** Microsoft Store'dan *Apple Aygıtları* (Apple Devices) ya da iTunes kurun (iPhone sürücüsü bununla
+   gelir). Python 3.10+ kurun: <https://www.python.org/downloads/> (**Add python.exe to PATH** işaretli).
+   **macOS:** Python 3.10+ kurun; başka bir şey gerekmez. **Linux:** `sudo apt install usbmuxd`.
+2. `IPHONE_BEKLE_Windows.bat` (macOS: `IPHONE_BEKLE_Mac.command`) dosyasına çift tıklayın.
+   Ya da `BASLAT_…` dosyasını açıp menüde **[1] iPhone'u USB ile bağla**'yı seçin.
+3. iPhone'u kabloyla takın ve kilidini açın. Program telefonu algılar:
    ```
-   SHA1("AppDomainGroup-group.net.whatsapp.WhatsApp.shared-ChatStorage.sqlite")
-   = 7c7fba66680ef796b916b067077cc246adacf01d
+   iPhone algılandı (UDID 00008150-…). Bağlantı kuruluyor…
+   Telefonda 'Bu bilgisayara güvenilsin mi?' sorusu çıkarsa 'Güven'e dokunup ekran parolanızı girin.
+   Bağlandı: Ahmet'in iPhone'u – iPhone 17 (iPhone18,3) – iOS 26.1 (23B85)
+   Yedekleme: [##############................]  47.2%
    ```
-   Kırılacak bir şey yoktur; araç `Manifest.db` üzerinden bu eşlemeyi otomatik yapar.
-2. **Şifreli yedek parolası.** Yedek şifreliyse araç, **sizin bildiğiniz** parola ile Apple'ın anahtar zincirini
-   çözer (PBKDF2-SHA256 10.000.000 tur → PBKDF2-SHA1 → AES Key Unwrap → AES-256-CBC). Parolayı
-   kaba kuvvetle bulmaya çalışmak pratikte imkânsızdır (tahmin başına on milyon tur) ve araç bunu yapmaz.
-   Parolayı unuttuysanız aşağıdaki *Yedek parolasını unuttum* bölümüne bakın.
-3. **Adli bilişimde “hash”, bütünlük kanıtıdır.** Araç delil dosyalarının MD5, SHA-1 ve SHA-256 değerlerini
-   edinim anında hesaplar, inceleme sonunda yeniden hesaplayıp değişmediğini doğrular ve rapora yazar.
-   Mahkemede “bu dosya incelemeden sonra değiştirilmedi” iddiasının dayanağı budur.
+4. Telefonda **Güven**'e dokunup ekran parolanızı girin. Yedekleme sırasında iPhone parolayı yeniden isteyebilir.
+5. Yedek şifreleme açıksa program yedek parolasını sorar. Bitince rapor klasörü otomatik açılır.
 
-## 3. Kurulum
+`IPHONE_BEKLE` başlatıcısı her cihazdan sonra sıradaki takılan iPhone'u bekler (`--surekli`).
 
-1. Python 3.10+ kurun: <https://www.python.org/downloads/> (Windows'ta **Add python.exe to PATH** işaretli).
-2. Bu klasörü bilgisayarınıza indirin.
-3. **Windows:** `BASLAT_Windows.bat` dosyasına çift tıklayın.
-   **macOS:** `BASLAT_Mac.command` dosyasına çift tıklayın (ilk seferde sağ tık → Aç).
-   Başlatıcı gerekli kütüphaneleri (`cryptography`, `reportlab`, `python-docx`) kurar ve aracı açar.
+### Nasıl çalışır, ne kadar sürer?
 
-## 4. Adım adım kullanım
+* iOS her uygulamayı kendi korumalı alanına (sandbox) kapatır; WhatsApp'ın dosyalarına USB'den doğrudan dosya
+  erişimi yoktur. Jailbreak'siz bir iPhone'da tek meşru yol, iTunes / Finder'ın da kullandığı Apple
+  **yedekleme servisidir (mobilebackup2)**. Program bu servisi kendisi başlatır; ayrıca iTunes'ta yedek almanız gerekmez.
+* Telefon yedeğin tamamını gönderir, ancak program yalnızca WhatsApp veritabanı dosyalarını ve yedeğin dizin
+  dosyalarını diske yazar; geri kalanı yazılmadan atılır. Bu yüzden **süre normal bir iTunes/Finder yedeğiyle
+  aynıdır** (telefondaki veri miktarına göre birkaç dakikadan bir saate kadar), **disk kullanımı ise yalnızca
+  WhatsApp veritabanı kadardır**. Tam edinim isterseniz `--tam-yedek` kullanın.
+* Ticari adli yazılımların (Cellebrite, Magnet, Oxygen vb.) jailbreak'siz cihazda yaptığı “mantıksal edinim” de
+  aynı yöntemdir. Telefonun güvenliğini aşan istismar tabanlı edinim bu aracın kapsamı dışındadır.
+* Telefonun kilidini açmak, “Güven” onayı ve ekran parolası gerekir; yani edinim yalnızca telefonun sahibi ya da
+  parolayı bilen yetkili kişi tarafından yapılabilir.
 
-### 4.1 iPhone'un yedeğini bilgisayara alın
+## 2. Silinen mesajlar ve sohbetler nasıl geri gelir?
 
-* **Windows:** Microsoft Store'dan *Apple Aygıtları* (Apple Devices) ya da iTunes → iPhone'u kabloyla bağlayın →
-  “Bu bilgisayara yedekle”. Yedek konumu: `%USERPROFILE%\Apple\MobileSync\Backup\` veya
-  `%APPDATA%\Apple Computer\MobileSync\Backup\`.
-* **macOS:** Finder → kenar çubuğunda iPhone → “iPhone'unuzdaki tüm verileri bu Mac'e yedekleyin” →
-  Şimdi Yedekle. Yedek konumu: `~/Library/Application Support/MobileSync/Backup/`.
-  Terminal'e **Tam Disk Erişimi** verin (Sistem Ayarları → Gizlilik ve Güvenlik → Tam Disk Erişimi).
-* **Linux:** `libimobiledevice` ile `idevicebackup2 backup --full ~/iPhoneYedek` (iOS 26 için güncel sürüm gerekir).
+Program iki bağımsız yöntem kullanır ve sonuçları birleştirir:
 
-“Yerel yedeği şifrele” seçeneğini işaretlemeniz adli açıdan önerilir (daha kapsamlı veri), araç her iki türü de okur.
-
-### 4.2 Aracı çalıştırın
-
-Çift tıklamayla açılan etkileşimli modda araç bilgisayardaki yedekleri listeler:
-
-```
-[1] Ahmet'in iPhone'u (iPhone18,3, iOS 26.1) – 2026-11-20 10:00:00 UTC – ŞİFRELİ
-Yedek numarası (ya da bir klasör / ChatStorage.sqlite yolu): 1
-Yedek şifreli. Yedek parolasını girin (ekranda görünmez):
-Dosya / soruşturma no (boş bırakılabilir): 2026/1234
-İnceleyen kişi (boş bırakılabilir): Av. ...
-```
-
-Komut satırı kullanımı:
-
-```bash
-python -m wa_forensic list
-python -m wa_forensic analyze --backup "<yedek klasörü>" --case-no 2026/1234 --examiner "Ad Soyad"
-python -m wa_forensic analyze --db ChatStorage.sqlite          # -wal yanındaysa otomatik alınır
-python -m wa_forensic analyze --backup ... --chat "Ayşe" --date-from 2026-01-01 --date-to 2026-06-30
-```
-
-Seçenekler: `--formats pdf,docx,html,csv,json`, `--utc-offset +03:00`, `--font <TTF>`, `--no-carve`, `--out <klasör>`.
-Parola komut satırında görünmesin diye `--password` yerine `WA_YEDEK_PAROLA` ortam değişkeni ya da istem kullanın.
-
-### 4.3 Çıktılar
-
-```
-WhatsApp_Adli_Rapor_YYYYAAGG_SSDDss/
-├── 1_delil/            ChatStorage.sqlite, -wal, -shm  (dokunulmamış delil kopyaları)
-├── 2_calisma/          analiz için çalışma kopyası (delil üzerinde işlem yapılmaz)
-├── 3_rapor/
-│   ├── WhatsApp_Rapor.pdf      ← iPhone'a AirDrop ile gönderip açabilirsiniz
-│   ├── WhatsApp_Rapor.docx
-│   ├── WhatsApp_Rapor.html     ← iPhone'da sohbet balonları görünümü
-│   ├── WhatsApp_Mesajlar.csv   (Excel uyumlu, ; ayraçlı)
-│   └── WhatsApp_Rapor.json
-├── islem_kaydi.jsonl   her işlem UTC zaman damgasıyla (delil zinciri)
-└── HASH_LISTESI.txt    tüm çıktı dosyalarının SHA-256 değerleri
-```
-
-Raporda: dosya/inceleme bilgileri, cihaz bilgileri (model, iOS, seri no, IMEI, UDID), delil hash tablosu
-ve yedekteki dosya kimliği, yöntem açıklaması, sohbet listesi, her sohbetin tam dökümü ve işlem kaydı bulunur.
-Kurtarılan mesajlar kırmızı zeminle, **kaynağı** (ör. `WAL (önceki nesil), çerçeve #12, sayfa 431, ofset 0x2E4`)
-ve **ham kaydın SHA-256 değeri** ile gösterilir; böylece her bulgu bağımsız olarak doğrulanabilir.
-
-## 5. Silinmiş mesaj kurtarma nasıl çalışır?
-
-Araç SQLite motorunu kullanmadan dosya baytlarını doğrudan okur (delil salt-okunurdur) ve şu alanları tarar:
+**a) Veritabanı içi kurtarma (oyma).** SQLite silinen kaydı hemen yok etmez. Araç dosya baytlarını doğrudan
+okur (delil salt-okunurdur) ve şu alanları tarar:
 
 | Alan | Ne bulunur |
 |---|---|
 | WAL dosyası – işlenmiş, işlenmemiş ve **önceki nesil** çerçeveler | Silinen/değiştirilen kayıtların eski hâlleri |
-| Ana veritabanında WAL ile güncellenmiş sayfaların eski sürümü | Checkpoint öncesi silinen mesajlar (satır kimliğiyle) |
+| Ana veritabanında WAL ile güncellenmiş sayfaların eski sürümü | Henüz birleştirilmemiş silmeler (satır kimliğiyle) |
 | Serbest (freelist) sayfalar | Tamamen boşalan sayfalardaki kayıtlar |
-| Sayfa içi ayrılmamış alan ve freeblock'lar | Başlığı ezilmiş kayıt kalıntıları (şema eşleştirmeyle “oyma”) |
+| Sayfa içi ayrılmamış alan ve freeblock'lar | Başlığı ezilmiş kayıt kalıntıları (şema eşleştirmeyle) |
 
-Her aday kayıt; tablo şeması, sütun türleri, Core Data varlık numarası (`Z_ENT`) ve tarih makullüğüyle doğrulanır,
-canlı kayıtlarla `Z_PK` / `ZSTANZAID` üzerinden karşılaştırılır ve üç sınıfa ayrılır:
+**b) Aynı telefonun önceki yedekleriyle karşılaştırma.** Program bilgisayardaki iTunes/Finder yedeklerini
+(arşivlenmiş olanlar dahil) ve kendi önceki edinimlerini tarar, **aynı UDID'li** olanları bulur. Önceki yedekte
+olup güncel veritabanında olmayan mesajlar **eksiksiz** geri gelir. Üzerine yazıldığı için oymayla
+kurtarılamayan sohbetler de bu yolla gelir. Bu mesajların silinme anı, önceki yedeğin tarihi ile güncel edinim
+arasındadır. Başka bir yedeği elle eklemek için `--onceki-yedek <klasör ya da ChatStorage.sqlite>` kullanın.
 
-* **SİLİNMİŞ – KURTARILDI**: canlı veritabanında karşılığı yok.
-* **ÖNCEKİ SÜRÜM (düzenlenmiş)**: mesaj sonradan düzenlenmiş; eski metin kurtarıldı.
-* **HERKESTEN SİLİNEN MESAJIN ASIL İÇERİĞİ**: cihazda “Bu mesaj silindi” yer tutucusu olan mesajın orijinal metni.
+> **Pratik öneri:** Kendi telefonunuz için edinimi belirli aralıklarla tekrarlayın. Her yeni edinim, öncekilerle
+> otomatik karşılaştırılır; aradaki dönemde silinen sohbetler eksiksiz raporlanır.
 
-Silinmiş sohbet oturumları da (ör. tamamen silinen bir kişi sohbeti) kurtarılıp “SİLİNMİŞ SOHBET” başlığıyla raporlanır.
+Bulunan her kayıt sınıflandırılır:
 
-**Sınırlar:** Üzerine yazılmış, `VACUUM` ile sıkıştırılmış ya da güvenli silme ile sıfırlanmış alan geri
-getirilemez; hiçbir araç bunu garanti edemez. Kurtarılan kayıt kısmi olabilir (raporda “kısmi kayıt” olarak işaretlenir).
+* **SİLİNMİŞ – KURTARILDI** (oyma) · **ÖNCEKİ YEDEKTE VAR – CİHAZDAN SİLİNMİŞ** (karşılaştırma)
+* **ÖNCEKİ SÜRÜM (düzenlenmiş)**: düzenlenen mesajın eski metni
+* **HERKESTEN SİLİNEN MESAJIN ASIL İÇERİĞİ**: cihazda “Bu mesaj silindi” görünen mesajın orijinali
+
+Tamamen silinmiş sohbetler “SİLİNMİŞ SOHBET: Ad (+90…)” başlığıyla ayrı bölümde raporlanır. Her kurtarılan
+kayıtta kaynağı (ör. `WAL (önceki nesil), çerçeve #12, sayfa 431, ofset 0x2E4` ya da
+`Önceki yedek 1 (2026-10-01 10:10:10 UTC), o yedekteki Z_PK 106`) ve SHA-256 değeri yazar.
+
+**Sınırlar:** Hem üzerine yazılmış hem de hiçbir önceki yedekte bulunmayan veri geri getirilemez; hiçbir araç
+bunu garanti edemez. iCloud yedeklerine ve WhatsApp'ın kendi (uçtan uca şifreli) iCloud yedeğine erişilmez.
 Medya dosyalarının kendisi değil, mesaj kayıtları kurtarılır.
+
+## 3. “Hash kodunu kırmak” ne demek? (üç ayrı kavram)
+
+1. **Yedekteki 40 karakterlik dosya adı bir şifre değildir.** iOS yedeğinde her dosya
+   `SHA1("<alan>-<göreli yol>")` adıyla saklanır. WhatsApp veritabanı için:
+   `SHA1("AppDomainGroup-group.net.whatsapp.WhatsApp.shared-ChatStorage.sqlite") = 7c7fba66680ef796b916b067077cc246adacf01d`.
+   Kırılacak bir şey yoktur; araç bu eşlemeyi kendisi yapar.
+2. **Şifreli yedek parolası.** Telefonda “yedeği şifrele” açıksa yedek, telefonda kayıtlı yedek parolasıyla
+   şifrelenir. Araç bunu **sizin bildiğiniz** parolayla çözer (PBKDF2-SHA256 10.000.000 tur → PBKDF2-SHA1 → AES Key
+   Unwrap → AES-256-CBC). Parolayı kaba kuvvetle bulmak pratikte imkânsızdır ve araç bunu denemez; unuttuysanız
+   bkz. bölüm 7.
+3. **Adli bilişimde “hash”, bütünlük kanıtıdır.** Araç delil dosyalarının MD5, SHA-1 ve SHA-256 değerlerini edinim
+   anında hesaplar, inceleme sonunda yeniden hesaplayıp değişmediğini doğrular ve rapora yazar.
+
+## 4. Diğer kullanım biçimleri
+
+Çift tıklamayla açılan menü:
+
+```
+[1] iPhone'u USB ile bağla – otomatik algıla ve WhatsApp verisini çek (önerilen)
+[2] Bilgisayardaki mevcut bir iPhone yedeğini kullan
+[3] ChatStorage.sqlite dosyası seç
+```
+
+Komut satırı:
+
+```bash
+python -m wa_forensic cihaz --case-no 2026/1234 --examiner "Ad Soyad"   # iPhone'u bekle, çek, raporla
+python -m wa_forensic cihaz --surekli                                    # her takılan iPhone için tekrarla
+python -m wa_forensic cihaz --udid 00008150-…  --tam-yedek               # belirli cihaz, tam edinim
+python -m wa_forensic list                                               # bilgisayardaki yedekler
+python -m wa_forensic analyze --backup "<yedek klasörü>"                 # mevcut yedekten
+python -m wa_forensic analyze --db ChatStorage.sqlite                    # dosyadan (-wal yanındaysa alınır)
+```
+
+Ortak seçenekler: `--uygulama business`, `--onceki-yedek <yol>` (birden çok), `--onceki-yedek-yok`,
+`--chat "Ayşe"`, `--date-from 2026-01-01 --date-to 2026-06-30`, `--formats pdf,docx,html,csv,json`,
+`--utc-offset +03:00`, `--no-carve`, `--out <klasör>`. Parola komut satırında görünmesin diye `--password` yerine
+`WA_YEDEK_PAROLA` ortam değişkeni ya da istem kullanın.
+
+## 5. Çıktılar
+
+```
+WhatsApp_Adli_Rapor_YYYYAAGG_SSDDss/          (varsayılan: Masaüstü)
+├── 0_cihaz_yedegi/<UDID>/  telefondan alınan yedek (Manifest.db, Info.plist, WhatsApp dosyaları)
+├── 1_delil/                ChatStorage.sqlite, -wal, -shm  (+ onceki_yedek_N/)  – dokunulmamış delil kopyaları
+├── 2_calisma/              analiz için çalışma kopyası (delil üzerinde işlem yapılmaz)
+├── 3_rapor/
+│   ├── WhatsApp_Rapor.pdf      ← iPhone'a AirDrop ile gönderip açabilirsiniz
+│   ├── WhatsApp_Rapor.docx
+│   ├── WhatsApp_Rapor.html     ← sohbet balonları görünümü
+│   ├── WhatsApp_Mesajlar.csv   (Excel uyumlu, ; ayraçlı)
+│   └── WhatsApp_Rapor.json
+├── islem_kaydi.jsonl   her işlem UTC zaman damgasıyla (delil zinciri)
+└── HASH_LISTESI.txt    tüm dosyaların SHA-256 değerleri
+```
+
+Raporda: inceleme bilgileri; cihaz kimliği (model, iOS, seri no, IMEI, telefon no, UDID, Wi-Fi MAC, edinim
+yöntemi); delil hash tablosu; yöntem; özet (silinmiş / önceki yedekten / düzenlenmiş / herkesten silinmiş kayıt
+sayıları); sohbet listesi; her sohbetin tam dökümü ve işlem kaydı bulunur.
 
 ## 6. iPhone'da: *Sohbet Delil Dökümü*
 
 `iphone/index.html` telefonda Safari'de (ya da Claude uygulamasında) açılan bir sayfadır; dosyalar cihazdan çıkmaz.
-
-1. WhatsApp → sohbet → kişi/grup adına dokun → **Sohbeti Dışa Aktar** → Medya Olmadan → **Dosyalar'a Kaydet**.
-2. Sayfada **Dosya seç** → kaydedilen .zip. (Bilgisayardaki aracın çıkardığı `1_delil/ChatStorage.sqlite` ve
-   `-wal` dosyasını da seçebilirsiniz.)
-3. Dosyanın SHA-256 / SHA-1 değeri anında hesaplanır; sohbetleri seçip **PDF**, **Word** veya **CSV** indirin.
-
-Dışa aktarım yalnızca o an görünen mesajları içerir ve kullanıcı tarafından düzenlenebilir bir metin
-dosyasıdır; delil değeri ChatStorage.sqlite tabanlı incelemeden düşüktür.
+WhatsApp → sohbet → kişi/grup adı → **Sohbeti Dışa Aktar** → **Dosyalar'a Kaydet**; sayfada **Dosya seç** ile
+açın, **PDF / Word / CSV** indirin. Dışa aktarım yalnızca o an görünen mesajları içerir (silinmişleri içermez).
 
 ## 7. Yedek parolasını unuttum
 
-Kaba kuvvet yerine Apple'ın resmî yolu: iPhone'da **Ayarlar → Genel → Aktar veya Sıfırla → Sıfırla →
-Tüm Ayarları Sıfırla**. Bu işlem verileri silmez; Wi-Fi parolaları, duvar kâğıdı, ekran düzeni gibi ayarları ve
-**yedek şifreleme parolasını** kaldırır. Ardından yeni bir parola ile yeniden şifreli yedek alın.
-(Bu yol yalnızca cihazın sahibi ve ekran kodunu bilen kişi için mümkündür.)
+iPhone'da **Ayarlar → Genel → Aktar veya Sıfırla → Sıfırla → Tüm Ayarları Sıfırla**. Veriler silinmez; Wi-Fi
+parolaları, duvar kâğıdı gibi ayarlarla birlikte **yedek şifreleme parolası** kalkar. Ardından programı yeniden
+çalıştırın. (Bu yol yalnızca telefonun ekran parolasını bilen kişi için mümkündür.)
 
 ## 8. Hukuki çerçeve (özet)
 
 * **Kendi cihazınız ve kendi verileriniz** üzerinde inceleme hukuka uygundur.
 * Başkasının cihazına ya da mesajlarına rızası veya yetkili makam kararı olmadan erişmek; TCK m.243 (bilişim
-  sistemine girme), m.244 (verileri bozma/değiştirme), m.132 (haberleşmenin gizliliğini ihlal), m.134 (özel
-  hayatın gizliliğini ihlal) ve m.136 (verileri hukuka aykırı ele geçirme) kapsamında suç oluşturabilir.
+  sistemine girme), m.244, m.132 (haberleşmenin gizliliğini ihlal), m.134 (özel hayatın gizliliğini ihlal) ve
+  m.136 (verileri hukuka aykırı ele geçirme) kapsamında suç oluşturabilir. Bir telefonun parolasını bilmek, sahibinin
+  verilerine erişme yetkisi vermez.
 * Hukuka aykırı elde edilen deliller yargılamada kullanılamaz: Anayasa m.38/6, CMK m.206/2-a ve m.217/2,
-  HMK m.189/2. Ceza soruşturmasında bilgisayar/kütük incelemesi CMK m.134'teki usule tabidir (yedek alma, hash,
-  kopyanın verilmesi).
-* Bu aracın ürettiği rapor bir **uzman mütalaası** (CMK m.67/6, HMK m.293) ekine dayanak olabilir; mahkemenin
-  atadığı bilirkişi incelemesinin yerine geçmez. Delil dosyalarını (`1_delil/`) ve `HASH_LISTESI.txt`'yi
-  değiştirmeden saklayın.
-* Kişisel verilerin işlenmesinde 6698 sayılı KVKK'ya uyun; raporları güvenli ortamda tutun.
+  HMK m.189/2. Ceza soruşturmasında cihaz incelemesi CMK m.134'teki usule tabidir.
+* Rapor bir **uzman mütalaası** (CMK m.67/6, HMK m.293) ekine dayanak olabilir; bilirkişi incelemesinin yerine
+  geçmez. `0_cihaz_yedegi/`, `1_delil/` ve `HASH_LISTESI.txt`'yi değiştirmeden saklayın.
+* Kişisel verilerin işlenmesinde 6698 sayılı KVKK'ya uyun.
 
 ## 9. Test
 
@@ -173,10 +173,16 @@ Tüm Ayarları Sıfırla**. Bu işlem verileri silmez; Wi-Fi parolaları, duvar 
 python -m unittest discover -s tests
 ```
 
-Testler gerçek kişisel veri kullanmaz: `tests/make_fixtures.py` sentetik bir ChatStorage.sqlite (silinmiş, düzenlenmiş
-ve herkesten silinmiş mesajlarla), şifresiz ve şifreli sentetik iOS yedekleri üretir; aracın tümünü kurtardığını,
-canlı mesajları yanlışlıkla “kurtarılmış” saymadığını ve delil dosyalarını değiştirmediğini doğrular.
-150.000 mesajlık sentetik bir veritabanında 3.500 silinmiş mesajın 3.499'u, sıfır yanlış pozitifle kurtarılmıştır.
+Gerçek kişisel veri kullanılmaz. `tests/make_fixtures.py` sentetik ChatStorage.sqlite ve iOS yedekleri üretir.
+`tests/test_device.py` gerçek iPhone yerine, kullanılan pymobiledevice3 arayüzlerini taklit eden bir cihazla
+USB akışını sınar: telefonun geç takılması, “Güven” onayının beklenmesi, yedeklemede parola istenmesi ve
+WhatsApp dışı dosyaların diske yazılmaması. Senaryoda silmeler iz bırakmadan (secure_delete + VACUUM)
+yapıldığından oyma hiçbir şey bulamaz; silinen sohbetin 12 mesajının tamamı önceki yedekle karşılaştırmayla
+geri gelir. Ayrıca 150.000 mesajlık sentetik veritabanında 3.500 silinmiş mesajın 3.499'u, sıfır yanlış
+pozitifle oymayla kurtarılmıştır.
+
+> USB akışı gerçek bir iPhone ile bu geliştirme ortamında denenememiştir; ilk kullanımda sorun yaşarsanız
+> `islem_kaydi.jsonl` dosyasını paylaşın.
 
 ## Lisans notu
 

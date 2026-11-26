@@ -1,3 +1,5 @@
 cryptography>=41
 reportlab>=4.0
 python-docx>=1.1
+# USB ile doğrudan iPhone edinimi (cihaz modu) için:
+pymobiledevice3>=11.64,<12

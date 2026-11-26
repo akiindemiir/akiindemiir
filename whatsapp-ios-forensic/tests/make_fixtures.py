@@ -71,7 +71,7 @@ EXPECT_PREVIOUS = "Toplantı saat 14:00'te"
 EXPECT_REVOKED = "Bunu herkesten sileceğim: IBAN TR00 0000"
 
 
-def build_chatstorage(path: str) -> None:
+def build_chatstorage(path: str, deletions: bool = True) -> None:
     for suffix in ("", "-wal", "-shm"):
         if os.path.exists(path + suffix):
             os.remove(path + suffix)
@@ -140,6 +140,10 @@ def build_chatstorage(path: str) -> None:
     add(3, EXPECT_DELETED_WAL[1], True, t + 60)
     con.commit()
     con.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    if not deletions:
+        con.execute("PRAGMA journal_mode=DELETE")
+        con.close()
+        return
 
     # 1) Silme + checkpoint -> ana DB'de freeblock
     con.execute("DELETE FROM ZWAMESSAGE WHERE ZTEXT IN (?,?)", tuple(EXPECT_DELETED_DB))
@@ -196,14 +200,36 @@ def _encrypt(data: bytes, key: bytes) -> bytes:
     return enc.update(data) + enc.finalize()
 
 
-def build_backup(root: str, db_dir: str, encrypted: bool) -> str:
-    bdir = os.path.join(root, UDID)
+def build_secure_current(older_db: str, path: str) -> None:
+    """Önceki veritabanından, silmeleri iz bırakmadan (secure_delete + VACUUM) yapılmış güncel hali üretir.
+
+    Bu durumda oyma hiçbir şey bulamaz; silinen sohbet yalnızca önceki yedekle karşılaştırmayla geri gelir."""
+    for suffix in ("", "-wal", "-shm"):
+        if os.path.exists(path + suffix):
+            os.remove(path + suffix)
+    shutil.copyfile(older_db, path)
+    con = sqlite3.connect(path)
+    con.execute("PRAGMA secure_delete=ON")
+    con.execute("DELETE FROM ZWAMESSAGE WHERE ZTEXT IN (?,?)", tuple(EXPECT_DELETED_DB))
+    con.execute("UPDATE ZWAMESSAGE SET ZTEXT='Toplantı saat 15:30''a ertelendi', Z_OPT=Z_OPT+1 WHERE ZTEXT=?",
+                (EXPECT_PREVIOUS,))
+    con.execute("UPDATE ZWAMESSAGE SET ZTEXT=NULL, ZMESSAGETYPE=14, Z_OPT=Z_OPT+1 WHERE ZTEXT=?", (EXPECT_REVOKED,))
+    con.execute("DELETE FROM ZWAMESSAGE WHERE ZCHATSESSION=3")
+    con.execute("DELETE FROM ZWACHATSESSION WHERE Z_PK=3")
+    con.commit()
+    con.execute("VACUUM")
+    con.close()
+
+
+def build_backup(root: str, db_dir: str, encrypted: bool, folder: str | None = None,
+                 last_backup: dt.datetime | None = None) -> str:
+    bdir = os.path.join(root, folder or UDID)
     if os.path.exists(bdir):
         shutil.rmtree(bdir)
     os.makedirs(bdir)
     info = {"Device Name": "Test iPhone 17", "Product Type": "iPhone18,3", "Product Version": "26.1",
             "Build Version": "23B85", "Serial Number": "TESTSERIAL01", "Unique Identifier": UDID,
-            "Last Backup Date": dt.datetime(2026, 11, 20, 10, 0, 0), "IMEI": "350000000000000",
+            "Last Backup Date": last_backup or dt.datetime(2026, 11, 20, 10, 0, 0), "IMEI": "350000000000000",
             "Phone Number": "+90 555 000 00 00"}
     with open(os.path.join(bdir, "Info.plist"), "wb") as fh:
         plistlib.dump(info, fh)
@@ -242,6 +268,8 @@ def build_backup(root: str, db_dir: str, encrypted: bool) -> str:
     con.execute("CREATE TABLE Properties (key TEXT PRIMARY KEY, value BLOB)")
     for name in ("ChatStorage.sqlite", "ChatStorage.sqlite-wal"):
         src = os.path.join(db_dir, name)
+        if not os.path.exists(src):
+            continue
         with open(src, "rb") as fh:
             data = fh.read()
         fid = hashlib.sha1(f"{DOMAIN}-{name}".encode()).hexdigest()
@@ -270,6 +298,22 @@ def build_backup(root: str, db_dir: str, encrypted: bool) -> str:
     with open(os.path.join(bdir, "Status.plist"), "wb") as fh:
         plistlib.dump({"IsFullBackup": False, "Version": "3.3", "SnapshotState": "finished"}, fh)
     return bdir
+
+
+def build_history(out_dir: str) -> dict:
+    """Önceki (silmeden önce) ve güncel (iz bırakmadan silinmiş) yedek çifti üretir."""
+    old_db_dir = os.path.join(out_dir, "db_onceki")
+    cur_db_dir = os.path.join(out_dir, "db_guncel")
+    os.makedirs(old_db_dir, exist_ok=True)
+    os.makedirs(cur_db_dir, exist_ok=True)
+    build_chatstorage(os.path.join(old_db_dir, "ChatStorage.sqlite"), deletions=False)
+    build_secure_current(os.path.join(old_db_dir, "ChatStorage.sqlite"), os.path.join(cur_db_dir, "ChatStorage.sqlite"))
+    home = os.path.join(out_dir, "home")
+    itunes_root = os.path.join(home, ".local", "share", "MobileSync", "Backup")
+    older = build_backup(itunes_root, old_db_dir, True, folder=f"{UDID}-20261001-101010",
+                         last_backup=dt.datetime(2026, 10, 1, 10, 10, 10))
+    current = build_backup(os.path.join(out_dir, "guncel_yedek"), cur_db_dir, False)
+    return {"home": home, "older": older, "current": current, "cur_db": os.path.join(cur_db_dir, "ChatStorage.sqlite")}
 
 
 def main(out_dir: str) -> dict:

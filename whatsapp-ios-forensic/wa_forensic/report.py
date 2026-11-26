@@ -212,7 +212,7 @@ def write_pdf(case: dict, path: str, tz: _dt.timezone, font: str | None = None) 
                 note = f"<b>{T(m['recovery_label'])}</b><br/>{T(m['recovery_source'])}"
                 if m["truncated"]:
                     note += "<br/>(kısmi/kesik kayıt)"
-                note += f"<br/>Ham kayıt SHA-256: {T(m['recovery_hash'][:16])}…"
+                note += f"<br/>Kayıt SHA-256: {T(m['recovery_hash'][:16])}…"
             else:
                 flags = ["Yıldızlı"] if m["starred"] else []
                 if m["pk"] is not None:

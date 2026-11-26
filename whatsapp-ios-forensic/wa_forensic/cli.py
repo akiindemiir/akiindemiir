@@ -3,18 +3,24 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import datetime as _dt
 import getpass
+import glob
 import os
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 
 from . import TOOL_NAME, __version__
-from .backup import (CHATSTORAGE, CHATSTORAGE_SET, WHATSAPP_DOMAIN, BackupError, IOSBackup, PasswordRequired,
-                     WrongPassword, backup_file_id, list_backups, read_backup_info)
-from .chatstorage import DELETED, PREVIOUS, REVOKED, ChatStorage, build_chats, classify_recovered
+from .backup import (APP_LABELS, CHATSTORAGE, CHATSTORAGE_SET, WHATSAPP_DOMAIN, WHATSAPP_DOMAINS, BackupError,
+                     BackupInfo, IOSBackup, PasswordRequired, WrongPassword, backup_file_id, default_backup_roots,
+                     list_backups, read_backup_info)
+from .chatstorage import (DELETED, OLDER_DELETED, PREVIOUS, REVOKED, ChatStorage, build_chats, classify_recovered,
+                          compare_with_older, merge_recovered, unify_sessions)
+from .device import DeviceError
 from .evidence import CustodyLog, copy_evidence, evidence_record, hash_file, host_info, utc_iso, utc_now
 from .report import fmt_dt, tz_label, write_csv, write_docx, write_html, write_json, write_pdf
 from .sqlite_carver import Carver
@@ -24,15 +30,28 @@ ROLES = {
     CHATSTORAGE + "-wal": "Önceden yazma günlüğü (WAL)",
     CHATSTORAGE + "-shm": "Paylaşımlı bellek dizini (SHM)",
 }
+INDEX_FILES = ("Manifest.db", "Manifest.plist", "Info.plist", "Status.plist")
 
 DISCLAIMER = (
     "Bu rapor otomatik bir adli analiz aracıyla üretilmiştir. 'Kurtarılan' olarak işaretli kayıtlar, SQLite "
-    "veritabanının WAL dosyası, serbest sayfaları ve ayrılmamış alanlarında kalan kalıntılardan yeniden "
-    "kurulmuştur; kısmi, eski sürüm veya bağlamından kopuk olabilir. Delil değeri bakımından her kurtarılan kayıt, "
-    "raporda belirtilen konum ve ham kayıt SHA-256 değeri üzerinden bir uzman tarafından doğrulanmalıdır. "
-    "Kişisel verilerin işlenmesi ve delil olarak kullanılması 6698 sayılı KVKK, 5237 sayılı TCK (m.132-136, "
-    "243-245), 5271 sayılı CMK (m.134, 206, 217) ve 6100 sayılı HMK (m.189) çerçevesinde hukuka uygun olmalıdır."
+    "veritabanının WAL dosyası, serbest sayfaları ve ayrılmamış alanlarında kalan kalıntılardan ya da aynı cihazın "
+    "önceki yedeklerinden yeniden kurulmuştur; kısmi, eski sürüm veya bağlamından kopuk olabilir. Delil değeri "
+    "bakımından her kurtarılan kayıt, raporda belirtilen konum ve SHA-256 değeri üzerinden bir uzman tarafından "
+    "doğrulanmalıdır. Kişisel verilerin işlenmesi ve delil olarak kullanılması 6698 sayılı KVKK, 5237 sayılı TCK "
+    "(m.132-136, 243-245), 5271 sayılı CMK (m.134, 206, 217) ve 6100 sayılı HMK (m.189) çerçevesinde hukuka uygun "
+    "olmalıdır."
 )
+
+DEFAULTS = dict(backup=None, db=None, device=False, udid=None, full_backup=False, wait=None, continuous=False,
+                password=None, out=None, case_no="", examiner="", notes="", formats="pdf,docx,html,csv,json",
+                utc_offset="+03:00", font=None, no_carve=False, chat=None, date_from=None, date_to=None,
+                older=None, no_older=False, app=None)
+
+
+def make_args(**kw) -> argparse.Namespace:
+    d = dict(DEFAULTS)
+    d.update(kw)
+    return argparse.Namespace(**d)
 
 
 def parse_offset(s: str) -> _dt.timezone:
@@ -57,47 +76,160 @@ def _parse_date(s, tz, end=False):
     return d.replace(tzinfo=tz)
 
 
+def _interactive_ok() -> bool:
+    try:
+        return sys.stdin is not None and sys.stdin.isatty()
+    except Exception:
+        return False
+
+
+def _rel(path: str, base: str) -> str:
+    try:
+        return os.path.relpath(path, base)
+    except ValueError:  # Windows'ta farklı sürücü
+        return path
+
+
+def _udid_norm(u) -> str:
+    return str(u or "").replace("-", "").upper()
+
+
+# --------------------------------------------------------------------------- #
+# Yedek yardımcıları
+# --------------------------------------------------------------------------- #
+
+def open_backup(path: str, password: str | None, workdir: str, log, what: str = "Yedek"):
+    """Yedeği açar; şifreliyse parola sorar, hatalı parolada en fazla 3 deneme hakkı verir."""
+    info = read_backup_info(path)
+    tries = 0
+    while True:
+        if info.encrypted and not password:
+            if not _interactive_ok():
+                raise PasswordRequired(f"{what} şifreli; yedek parolası gerekli (--password ya da WA_YEDEK_PAROLA).")
+            password = getpass.getpass(f"{what} şifreli. iTunes/Finder yedek parolası (ekranda görünmez): ")
+        try:
+            return IOSBackup(path, password, workdir=workdir, log=log), password
+        except WrongPassword:
+            tries += 1
+            if not _interactive_ok() or tries >= 3:
+                raise
+            print("   Parola hatalı, tekrar deneyin.")
+            password = None
+
+
+def extract_chatstorage(bk: IOSBackup, dest_dir: str, log, app: str | None, role_prefix: str = ""):
+    """Yedekten WhatsApp (ya da WhatsApp Business) ChatStorage dosyalarını çıkarır ve hash'ler."""
+    order = [app] if app else ["whatsapp", "business"]
+    chosen = next((a for a in order if bk.find(WHATSAPP_DOMAINS[a], CHATSTORAGE)), None)
+    if chosen is None:
+        hits = bk.search("%ChatStorage.sqlite")
+        raise BackupError("WhatsApp ChatStorage.sqlite bu yedekte bulunamadı (WhatsApp telefonda kurulu ve en az bir "
+                          f"kez açılmış olmalı). Beklenen yedek dosya kimliği: "
+                          f"{backup_file_id(WHATSAPP_DOMAIN, CHATSTORAGE)}. Benzer kayıtlar: {hits[:5]}")
+    if not app and chosen == "whatsapp" and bk.find(WHATSAPP_DOMAINS["business"], CHATSTORAGE):
+        log.log("Yedekte WhatsApp Business verisi de var; incelemek için --uygulama business kullanın")
+    os.makedirs(dest_dir, exist_ok=True)
+    domain = WHATSAPP_DOMAINS[chosen]
+    evidence = []
+    for name in CHATSTORAGE_SET:
+        entry = bk.find(domain, name)
+        if not entry:
+            log.log("Yedekte bulunmadı", dosya=name)
+            continue
+        dest = os.path.join(dest_dir, name)
+        try:
+            meta = bk.extract(entry, dest)
+        except BackupError as exc:
+            if name == CHATSTORAGE:
+                raise
+            log.log("Yedekte içerik yok (atlandı)", dosya=name, neden=str(exc))
+            continue
+        h = hash_file(dest)
+        src_hash = hash_file(meta.pop("yedek_kaynak_dosya"))["sha256"]
+        log.log("Delil yedekten çıkarıldı", uygulama=APP_LABELS[chosen], dosya=name,
+                yedek_dosya_kimligi=entry["fileID"], sha256=h["sha256"], yedekteki_ham_sha256=src_hash)
+        evidence.append(evidence_record(
+            dest, role_prefix + ROLES[name], h, yedek_dosya_kimligi=entry["fileID"], alan=entry["domain"],
+            goreli_yol=entry["relativePath"], yedekteki_ham_dosya_sha256=src_hash,
+            **{k: v for k, v in meta.items() if k in ("LastModified", "Birth", "Size", "ProtectionClass")}))
+    return evidence, chosen
+
+
+def index_evidence(backup_dir: str, role: str, log) -> list:
+    recs = []
+    for f in INDEX_FILES:
+        p = os.path.join(backup_dir, f)
+        if os.path.isfile(p):
+            h = hash_file(p)
+            recs.append(evidence_record(p, f"{role}: {f}", h))
+            log.log("Yedek dizin dosyası hash'lendi", dosya=f, sha256=h["sha256"])
+    return recs
+
+
+def find_older_backups(udid: str, exclude: str, out_root: str, extra: list | None) -> list:
+    """Aynı cihaza (UDID) ait önceki yedekleri bulur: iTunes/Finder yedekleri, arşivlenmiş yedekler ve bu aracın
+    önceki edinimleri. Açıkça verilen yollar UDID denetimi olmadan eklenir."""
+    roots = default_backup_roots() + sorted(glob.glob(os.path.join(out_root, "WhatsApp_Adli_Rapor_*",
+                                                                   "0_cihaz_yedegi")))
+    seen = {os.path.realpath(exclude)} if exclude else set()
+    found = []
+    for b in list_backups(roots):
+        rp = os.path.realpath(b.path)
+        if rp in seen or not udid or _udid_norm(b.udid) != _udid_norm(udid):
+            continue
+        seen.add(rp)
+        found.append(b)
+    for p in extra or []:
+        rp = os.path.realpath(p)
+        if rp in seen:
+            continue
+        seen.add(rp)
+        found.append(read_backup_info(p) if os.path.isdir(p) else BackupInfo(path=p, last_backup="dosya"))
+    found.sort(key=lambda b: b.last_backup or "")
+    return found
+
+
+# --------------------------------------------------------------------------- #
+# İnceleme
+# --------------------------------------------------------------------------- #
+
 def analyze(args) -> str:
     tz = parse_offset(args.utc_offset)
     started = utc_now()
-    out = os.path.join(args.out or default_out_root(),
-                       "WhatsApp_Adli_Rapor_" + _dt.datetime.now().strftime("%Y%m%d_%H%M%S"))
+    out_root = args.out or default_out_root()
+    out = os.path.join(out_root, "WhatsApp_Adli_Rapor_" + _dt.datetime.now().strftime("%Y%m%d_%H%M%S"))
     ev_dir, work_dir, rep_dir = (os.path.join(out, x) for x in ("1_delil", "2_calisma", "3_rapor"))
     for d in (ev_dir, work_dir, rep_dir):
         os.makedirs(d, exist_ok=True)
     log = CustodyLog(os.path.join(out, "islem_kaydi.jsonl"))
     log.log("İnceleme başlatıldı", arac=TOOL_NAME, surum=__version__, **host_info())
 
-    evidence, device = [], None
+    evidence, device, live_device = [], None, {}
+    password = args.password or os.environ.get("WA_YEDEK_PAROLA")
+    app_used = args.app
+
+    # ---- 0) Cihazdan edinim (USB) ----
+    if args.device:
+        from .device import acquire_from_device
+        acq_root = os.path.join(out, "0_cihaz_yedegi")
+        backup_dir, live_device, _enc = acquire_from_device(
+            acq_root, say=print, udid=args.udid, full_backup=args.full_backup, wait_timeout=args.wait,
+            choose=_choose_device if _interactive_ok() else None, log=log)
+        args.backup = backup_dir
+        args._last_udid = live_device.get("UDID")
+
+    # ---- 1) Delil edinimi ----
+    current_udid = None
     if args.backup:
-        password = args.password or os.environ.get("WA_YEDEK_PAROLA")
-        info = read_backup_info(args.backup)
-        if info.encrypted and not password:
-            password = getpass.getpass("Yedek şifreli. iTunes/Finder yedek parolası: ")
-        bk = IOSBackup(args.backup, password, workdir=work_dir, log=log)
+        bk, password = open_backup(args.backup, password, work_dir, log, what="Yedek")
+        current_udid = bk.info.udid
         device = bk.info.as_dict()
+        device.update(live_device)
         log.log("iOS yedeği açıldı", klasor=args.backup, cihaz=bk.info.device_name, model=bk.info.product_type,
                 ios=bk.info.ios_version, sifreli=bk.info.encrypted)
-        for name in CHATSTORAGE_SET:
-            entry = bk.find(WHATSAPP_DOMAIN, name)
-            if not entry:
-                if name == CHATSTORAGE:
-                    hits = bk.search("%ChatStorage.sqlite")
-                    raise BackupError("WhatsApp ChatStorage.sqlite bu yedekte bulunamadı. Beklenen yedek dosya "
-                                      f"kimliği: {backup_file_id(WHATSAPP_DOMAIN, CHATSTORAGE)}. "
-                                      f"Benzer kayıtlar: {hits[:5]}")
-                log.log("Yedekte bulunmadı", dosya=name)
-                continue
-            dest = os.path.join(ev_dir, name)
-            meta = bk.extract(entry, dest)
-            h = hash_file(dest)
-            src_hash = hash_file(meta.pop("yedek_kaynak_dosya"))["sha256"]
-            log.log("Delil yedekten çıkarıldı", dosya=name, yedek_dosya_kimligi=entry["fileID"], sha256=h["sha256"],
-                    yedekteki_ham_sha256=src_hash)
-            evidence.append(evidence_record(
-                dest, ROLES[name], h, yedek_dosya_kimligi=entry["fileID"], alan=entry["domain"],
-                goreli_yol=entry["relativePath"], yedekteki_ham_dosya_sha256=src_hash,
-                **{k: v for k, v in meta.items() if k in ("LastModified", "Birth", "Size", "ProtectionClass")}))
+        evidence += index_evidence(args.backup, "Cihaz yedeği" if args.device else "Kaynak yedek", log)
+        evs, app_used = extract_chatstorage(bk, ev_dir, log, args.app)
+        evidence += evs
         bk.close()
     else:
         src = args.db
@@ -123,12 +255,59 @@ def analyze(args) -> str:
         shutil.copy2(wal_ev, work_db + "-wal")
     log.log("Çalışma kopyası oluşturuldu (analiz delil üzerinde yapılmaz)", hedef=work_db)
 
+    # ---- 2) Canlı veri ----
     cs = ChatStorage(work_db)
     integrity = cs.integrity()
     data = cs.load()
     schemas = cs.schemas()
     log.log("Canlı veri okundu", sohbet=len(data["sessions"]), mesaj=len(data["messages"]), butunluk=integrity)
 
+    # ---- 3) Önceki yedeklerle karşılaştırma ----
+    older_items, older_sessions, older_used, older_skipped = [], {}, [], []
+    if not args.no_older and (current_udid or args.older):
+        olders = find_older_backups(current_udid, args.backup, out_root, args.older)
+        if olders:
+            log.log("Aynı cihaza ait önceki yedek(ler) bulundu", adet=len(olders))
+        for i, ob in enumerate(olders, 1):
+            label = f"Önceki yedek {i} ({ob.last_backup or 'tarihsiz'})"
+            sub = os.path.join(ev_dir, f"onceki_yedek_{i}")
+            role = f"Önceki yedek {i} ({ob.last_backup or 'tarihsiz'}) – "
+            try:
+                if os.path.isfile(ob.path):
+                    os.makedirs(sub, exist_ok=True)
+                    evs = []
+                    for suffix in ("", "-wal"):
+                        if os.path.exists(ob.path + suffix):
+                            d = os.path.join(sub, CHATSTORAGE + suffix)
+                            h = copy_evidence(ob.path + suffix, d, log, role + ROLES[CHATSTORAGE + suffix])
+                            evs.append(evidence_record(d, role + ROLES[CHATSTORAGE + suffix], h,
+                                                       kaynak_yol=os.path.abspath(ob.path + suffix)))
+                else:
+                    obk, _pw = open_backup(ob.path, password, os.path.join(work_dir, f"onceki_{i}"), log,
+                                           what=f"Önceki yedek ({ob.last_backup})")
+                    evs, _a = extract_chatstorage(obk, sub, log, app_used, role_prefix=role)
+                    obk.close()
+                owork = os.path.join(work_dir, f"onceki_{i}", CHATSTORAGE)
+                os.makedirs(os.path.dirname(owork), exist_ok=True)
+                shutil.copy2(os.path.join(sub, CHATSTORAGE), owork)
+                if os.path.exists(os.path.join(sub, CHATSTORAGE + "-wal")):
+                    shutil.copy2(os.path.join(sub, CHATSTORAGE + "-wal"), owork + "-wal")
+                ocs = ChatStorage(owork)
+                odata = ocs.load()
+                ocs.close()
+                items, sess = compare_with_older(data, odata, label)
+            except (BackupError, ValueError, OSError, sqlite3.DatabaseError) as exc:
+                log.log("Önceki yedek atlandı", yedek=ob.path, neden=str(exc))
+                older_skipped.append((ob, str(exc)))
+                continue
+            evidence += evs
+            older_items += items
+            for k, v in sess.items():
+                older_sessions.setdefault(k, v)
+            older_used.append((i, ob))
+            log.log("Önceki yedekle karşılaştırıldı", yedek=ob.path, tarih=ob.last_backup, yeni_bulgu=len(items))
+
+    # ---- 4) Silinmiş kayıt oyma ----
     records, stats = [], {}
     if not args.no_carve:
         log.log("Silinmiş kayıt taraması başladı (WAL, serbest sayfa, ayrılmamış alan)")
@@ -138,27 +317,34 @@ def analyze(args) -> str:
         carver.close()
         log.log("Silinmiş kayıt taraması bitti", ham_aday=len(records), **stats)
     classified, deleted_sessions = classify_recovered(records, data)
-    chats = build_chats(data, classified, deleted_sessions, args.chat,
+    unify_sessions(older_items, older_sessions, deleted_sessions)
+    recovered = merge_recovered(older_items, classified)
+    chats = build_chats(data, recovered, deleted_sessions, args.chat,
                         _parse_date(args.date_from, tz), _parse_date(args.date_to, tz, end=True))
     cs.close()
 
+    # ---- 5) Bütünlük doğrulaması ----
     for ev in evidence:
         again = hash_file(ev["yol"])
         ok = again["sha256"] == ev["sha256"] and again["md5"] == ev["md5"]
         ev["dogrulama"] = f"{'BAŞARILI' if ok else 'BAŞARISIZ'} – {utc_iso()}"
         log.log("Delil bütünlüğü yeniden doğrulandı", dosya=ev["ad"], sonuc="BAŞARILI" if ok else "BAŞARISIZ")
-        ev["yol"] = os.path.relpath(ev["yol"], out)
+        ev["yol"] = _rel(ev["yol"], out)
 
+    # ---- 6) Rapor ----
     all_msgs = [m for c in chats for m in c["messages"]]
     dates = [m["date"] for m in all_msgs if m["date"]]
     count = lambda lbl: sum(1 for m in all_msgs if m["recovery_label"] == lbl)  # noqa: E731
     summary = {
+        "İncelenen uygulama": APP_LABELS.get(app_used or "whatsapp", "WhatsApp"),
         "Raporlanan sohbet sayısı": len(chats),
         "Canlı (mevcut) mesaj": sum(1 for m in all_msgs if not m["recovered"]),
-        "Kurtarılan kayıt – silinmiş mesaj": count(DELETED),
-        "Kurtarılan kayıt – düzenlenmiş mesajın önceki sürümü": count(PREVIOUS),
-        "Kurtarılan kayıt – herkesten silinen mesajın asıl içeriği": count(REVOKED),
-        "Silinmiş sohbet (oturum) kaydı": len(deleted_sessions),
+        "Kurtarılan – silinmiş mesaj (oyma)": count(DELETED),
+        "Kurtarılan – önceki yedekte olup cihazdan silinmiş mesaj": count(OLDER_DELETED),
+        "Kurtarılan – düzenlenmiş mesajın önceki sürümü": count(PREVIOUS),
+        "Kurtarılan – herkesten silinen mesajın asıl içeriği": count(REVOKED),
+        "Silinmiş sohbet (oturum)": len(deleted_sessions),
+        "Karşılaştırılan önceki yedek": len(older_used),
         "İlk mesaj": fmt_dt(min(dates), tz) if dates else "—",
         "Son mesaj": fmt_dt(max(dates), tz) if dates else "—",
         "Taranan veritabanı sayfası": stats.get("sayfa", "taranmadı"),
@@ -166,8 +352,50 @@ def analyze(args) -> str:
         "Serbest (freelist) sayfa": stats.get("serbest_sayfa", "—"),
         "SQLite bütünlük denetimi": integrity,
     }
+    for i, ob in older_used:
+        summary[f"Önceki yedek {i}"] = f"{ob.last_backup or 'tarihsiz'} – {ob.path}"
+    for ob, why in older_skipped:
+        summary[f"Atlanan önceki yedek ({ob.last_backup or 'tarihsiz'})"] = f"{ob.path} – {why}"
     if args.chat or args.date_from or args.date_to:
         summary["Uygulanan filtre"] = f"sohbet='{args.chat or ''}' {args.date_from or ''}…{args.date_to or ''}"
+
+    method = []
+    if args.device:
+        method.append("Cihaz USB ile bilgisayara bağlanmış, kullanıcının 'Güven' onayıyla eşleştirilmiş ve Apple'ın "
+                      "mobilebackup2 yedekleme servisiyle (iTunes/Finder ile aynı yöntem) mantıksal edinim yapılmıştır. "
+                      "Yedek akışından yalnızca WhatsApp veritabanı dosyaları ve yedek dizin dosyaları diske "
+                      "yazılmıştır. Yedekleme cihazdaki kullanıcı verisini değiştirmez; cihazın yedekleme durumuna "
+                      "ilişkin kayıtlar güncellenebilir.")
+    method.append(
+        "Delil dosyaları iOS yedeğinden Manifest.db eşlemesiyle (SHA-1 dosya kimliği "
+        f"{backup_file_id(WHATSAPP_DOMAINS.get(app_used or 'whatsapp', WHATSAPP_DOMAIN), CHATSTORAGE)}) çıkarılmış "
+        "ve çıkarıldıkları anda MD5, SHA-1, SHA-256 değerleri hesaplanmıştır; yedeğin dizin dosyaları da "
+        "hash'lenmiştir." if args.backup else
+        "Delil dosyaları kaynaktan kopyalanmış; kaynak ve kopya hash değerleri karşılaştırılarak eşleştiği "
+        "doğrulanmıştır.")
+    method += [
+        "Şifreli yedeklerde, yedek sahibinin parolasıyla Apple anahtar zinciri (PBKDF2-SHA256/SHA1, AES Key "
+        "Unwrap, AES-256-CBC) çözülmüştür; parola kırma işlemi yapılmamıştır.",
+        "Analiz delilin kendisi üzerinde değil çalışma kopyası üzerinde yapılmış; delil dosyası yalnızca "
+        "salt-okunur bayt düzeyinde taranmıştır.",
+        "Canlı kayıtlar SQLite motoruyla (WAL uygulanmış görünüm) okunmuştur.",
+        "Silinmiş kayıt kurtarma (oyma): WAL çerçeveleri (işlenmiş, işlenmemiş ve önceki nesil), ana veritabanının "
+        "WAL'da güncellenmiş sayfalarının eski sürümleri, serbest (freelist) sayfalar ve sayfa içi ayrılmamış "
+        "alanlar (freeblock/boşluk) taranmıştır. Adaylar tablo şeması, Core Data varlık numarası (Z_ENT) ve "
+        "tarih makullük denetimiyle doğrulanmış, canlı kayıtlarla Z_PK / ZSTANZAID üzerinden karşılaştırılarak "
+        "sınıflandırılmıştır.",
+    ]
+    if older_used:
+        method.append(
+            f"Aynı cihaza (UDID) ait {len(older_used)} önceki yedekteki ChatStorage.sqlite ayrıca çıkarılıp hash'lenmiş; "
+            "önceki yedekte bulunup güncel veritabanında bulunmayan mesajlar 'önceki yedekte var – cihazdan silinmiş' "
+            "olarak raporlanmıştır. Bu mesajların silinme anı, ilgili önceki yedeğin tarihi ile güncel edinim tarihi "
+            "arasındadır. Sohbetler iki veritabanı arasında Z_PK ile değil sohbet kimliği (JID) ile eşleştirilmiştir.")
+    method += [
+        f"Zaman damgaları Apple Cocoa epoch (2001-01-01 00:00:00 UTC) esasına göre çevrilmiş, {tz_label(tz)} "
+        "olarak gösterilmiştir.",
+        "İnceleme sonunda delil dosyalarının hash değerleri yeniden hesaplanarak değişmediği doğrulanmıştır.",
+    ]
 
     finished = utc_now()
     case = {
@@ -185,26 +413,7 @@ def analyze(args) -> str:
         "device": device,
         "evidence": evidence,
         "summary": summary,
-        "method": [
-            "Delil dosyaları iOS yedeğinden Manifest.db eşlemesiyle (SHA-1 dosya kimliği "
-            f"{backup_file_id(WHATSAPP_DOMAIN, CHATSTORAGE)}) çıkarılmış ve çıkarıldıkları anda MD5, SHA-1, "
-            "SHA-256 değerleri hesaplanmıştır." if args.backup else
-            "Delil dosyaları kaynaktan kopyalanmış; kaynak ve kopya hash değerleri karşılaştırılarak eşleştiği "
-            "doğrulanmıştır.",
-            "Şifreli yedeklerde, yedek sahibinin parolasıyla Apple anahtar zinciri (PBKDF2-SHA256/SHA1, AES Key "
-            "Unwrap, AES-256-CBC) çözülmüştür; parola kırma işlemi yapılmamıştır.",
-            "Analiz delilin kendisi üzerinde değil çalışma kopyası üzerinde yapılmış; delil dosyası yalnızca "
-            "salt-okunur bayt düzeyinde taranmıştır.",
-            "Canlı kayıtlar SQLite motoruyla (WAL uygulanmış görünüm) okunmuştur.",
-            "Silinmiş kayıt kurtarma: WAL çerçeveleri (işlenmiş, işlenmemiş ve önceki nesil), ana veritabanının "
-            "WAL'da güncellenmiş sayfalarının eski sürümleri, serbest (freelist) sayfalar ve sayfa içi ayrılmamış "
-            "alanlar (freeblock/boşluk) taranmıştır. Adaylar tablo şeması, Core Data varlık numarası (Z_ENT) ve "
-            "tarih makullük denetimiyle doğrulanmış, canlı kayıtlarla Z_PK / ZSTANZAID üzerinden karşılaştırılarak "
-            "sınıflandırılmıştır.",
-            f"Zaman damgaları Apple Cocoa epoch (2001-01-01 00:00:00 UTC) esasına göre çevrilmiş, {tz_label(tz)} "
-            "olarak gösterilmiştir.",
-            "İnceleme sonunda delil dosyalarının hash değerleri yeniden hesaplanarak değişmediği doğrulanmıştır.",
-        ],
+        "method": method,
         "chat_index": True,
         "chats": chats,
         "log": log.entries,
@@ -246,22 +455,42 @@ def analyze(args) -> str:
                     continue
                 fh.write(f"{hash_file(full, ('sha256',))['sha256']}  {os.path.relpath(full, out)}\n")
 
+    total_rec = count(DELETED) + count(OLDER_DELETED) + count(PREVIOUS) + count(REVOKED)
     print()
     print("=" * 70)
     print(f" Tamamlandı. Rapor klasörü:\n   {out}")
     for p in produced:
         print(f"   - {os.path.relpath(p, out)}")
     print(f" Sohbet: {summary['Raporlanan sohbet sayısı']} | Canlı mesaj: {summary['Canlı (mevcut) mesaj']} | "
-          f"Kurtarılan: {count(DELETED) + count(PREVIOUS) + count(REVOKED)}")
+          f"Kurtarılan: {total_rec} | Silinmiş sohbet: {len(deleted_sessions)}")
+    if older_used:
+        print(f" Karşılaştırılan önceki yedek: {len(older_used)}")
+    for ob, why in older_skipped:
+        print(f" UYARI: Önceki yedek atlandı ({ob.last_backup or 'tarihsiz'}): {why}")
+        print("        Silinmiş sohbetleri o yedekten de geri getirmek için parolasıyla yeniden çalıştırın.")
     print("=" * 70)
     return out
+
+
+# --------------------------------------------------------------------------- #
+# Arayüz
+# --------------------------------------------------------------------------- #
+
+def _choose_device(devices):
+    print("\nBirden fazla iPhone bağlı:")
+    for i, d in enumerate(devices, 1):
+        print(f"  [{i}] UDID {d.serial}")
+    while True:
+        sel = input("Hangisi incelensin? Numara: ").strip()
+        if sel.isdigit() and 1 <= int(sel) <= len(devices):
+            return devices[int(sel) - 1]
 
 
 def cmd_list(_args):
     backups = list_backups()
     if not backups:
-        print("Bu bilgisayarda iOS yedeği bulunamadı. Önce iPhone'u bilgisayara bağlayıp Finder / iTunes / "
-              "Apple Cihazlar ile 'Bu bilgisayara yedekle' yapın.")
+        print("Bu bilgisayarda iOS yedeği bulunamadı. iPhone'u takıp 'python -m wa_forensic cihaz' komutuyla "
+              "doğrudan edinim yapabilirsiniz.")
         return
     for i, b in enumerate(backups, 1):
         print(f"[{i}] {b.device_name or '?'} | {b.product_type} | iOS {b.ios_version} | {b.last_backup} | "
@@ -278,44 +507,87 @@ def _open_folder(path):
         pass
 
 
+def run_device(args):
+    """Cihaz modunu çalıştırır; --surekli ile her takılan iPhone için tekrarlar."""
+    from .device import wait_for_detach
+    while True:
+        run_args = copy.copy(args)
+        try:
+            out = analyze(run_args)
+        except DeviceError as exc:
+            if not args.continuous:
+                raise
+            print(f"\nHATA: {exc}\nSıradaki iPhone bekleniyor…")
+            continue
+        if not args.continuous:
+            return out
+        udid = getattr(run_args, "_last_udid", None)
+        if udid:
+            wait_for_detach(udid)
+
+
 def interactive():
     print("=" * 70)
     print(f" {TOOL_NAME} v{__version__}")
-    print(" iPhone yedeğinden WhatsApp sohbetlerini kurtarır ve PDF/Word rapor üretir.")
+    print(" iPhone'dan WhatsApp sohbetlerini edinir, silinenleri kurtarır, PDF/Word rapor üretir.")
     print("=" * 70)
-    backups = list_backups()
-    ns = argparse.Namespace(backup=None, db=None, password=None, out=None, case_no="", examiner="", notes="",
-                            formats="pdf,docx,html,csv,json", utc_offset="+03:00", font=None, no_carve=False,
-                            chat=None, date_from=None, date_to=None)
-    if backups:
-        print("\nBulunan iPhone yedekleri:")
-        for i, b in enumerate(backups, 1):
-            print(f"  [{i}] {b.device_name or '?'} ({b.product_type}, iOS {b.ios_version}) – {b.last_backup} – "
-                  f"{'ŞİFRELİ' if b.encrypted else 'şifresiz'}")
-        sel = input("\nYedek numarası (ya da bir klasör / ChatStorage.sqlite yolu): ").strip().strip('"')
-        if sel.isdigit() and 1 <= int(sel) <= len(backups):
-            ns.backup = backups[int(sel) - 1].path
-    else:
-        print("\nOtomatik konumlarda yedek bulunamadı.")
-        sel = input("Yedek klasörü ya da ChatStorage.sqlite dosyasının yolunu sürükleyip bırakın: ").strip().strip('"')
-    if not ns.backup:
-        if os.path.isdir(sel):
-            ns.backup = sel
+    print("\nKaynak seçin:")
+    print("  [1] iPhone'u USB ile bağla – otomatik algıla ve WhatsApp verisini çek (önerilen)")
+    print("  [2] Bilgisayardaki mevcut bir iPhone yedeğini kullan")
+    print("  [3] ChatStorage.sqlite dosyası seç")
+    choice = (input("Seçiminiz [1]: ").strip() or "1")
+    ns = make_args()
+    if choice == "1":
+        ns.device = True
+    elif choice == "2":
+        backups = list_backups()
+        if backups:
+            print("\nBulunan iPhone yedekleri:")
+            for i, b in enumerate(backups, 1):
+                print(f"  [{i}] {b.device_name or '?'} ({b.product_type}, iOS {b.ios_version}) – {b.last_backup} – "
+                      f"{'ŞİFRELİ' if b.encrypted else 'şifresiz'}")
+            sel = input("\nYedek numarası (ya da yedek klasörünün yolu): ").strip().strip('"')
+            ns.backup = backups[int(sel) - 1].path if sel.isdigit() and 1 <= int(sel) <= len(backups) else sel
         else:
-            ns.db = sel
-    if ns.backup and read_backup_info(ns.backup).encrypted:
-        ns.password = getpass.getpass("Yedek şifreli. Yedek parolasını girin (ekranda görünmez): ")
+            print("Otomatik konumlarda yedek bulunamadı.")
+            ns.backup = input("Yedek klasörünü sürükleyip bırakın: ").strip().strip('"')
+    else:
+        ns.db = input("ChatStorage.sqlite dosyasını sürükleyip bırakın: ").strip().strip('"')
     ns.case_no = input("Dosya / soruşturma no (boş bırakılabilir): ").strip()
     ns.examiner = input("İnceleyen kişi (boş bırakılabilir): ").strip()
     try:
-        out = analyze(ns)
-        _open_folder(os.path.join(out, "3_rapor"))
+        out = run_device(ns) if ns.device else analyze(ns)
+        if out:
+            _open_folder(os.path.join(out, "3_rapor"))
     except WrongPassword as exc:
         print(f"\nHATA: {exc} Parolayı unuttuysanız README'deki 'Yedek parolasını unuttum' bölümüne bakın.")
-    except (BackupError, ValueError) as exc:
+    except (BackupError, DeviceError, ValueError) as exc:
         print(f"\nHATA: {exc}")
+    except KeyboardInterrupt:
+        print("\nİşlem kullanıcı tarafından durduruldu.")
     if os.name == "nt":
         input("\nKapatmak için Enter'a basın...")
+
+
+def _common(p):
+    p.add_argument("--password", help="Şifreli yedek parolası (verilmezse güvenli şekilde sorulur)")
+    p.add_argument("--out", help="Çıktı kök klasörü (varsayılan: Masaüstü)")
+    p.add_argument("--case-no", default="", help="Dosya / soruşturma numarası")
+    p.add_argument("--examiner", default="", help="İnceleyen uzman")
+    p.add_argument("--notes", default="", help="Açıklama")
+    p.add_argument("--formats", default="pdf,docx,html,csv,json", help="Çıktı biçimleri")
+    p.add_argument("--utc-offset", default="+03:00", help="Raporda kullanılacak saat farkı (Türkiye: +03:00)")
+    p.add_argument("--font", help="PDF için TTF yazı tipi yolu")
+    p.add_argument("--no-carve", action="store_true", help="Silinmiş kayıt oymayı atla")
+    p.add_argument("--chat", help="Yalnızca adı/JID'i bu ifadeyi içeren sohbetler")
+    p.add_argument("--date-from", help="Başlangıç tarihi (YYYY-AA-GG)")
+    p.add_argument("--date-to", help="Bitiş tarihi (YYYY-AA-GG)")
+    p.add_argument("--uygulama", dest="app", choices=["whatsapp", "business"],
+                   help="İncelenecek uygulama (varsayılan: WhatsApp, yoksa WhatsApp Business)")
+    p.add_argument("--onceki-yedek", dest="older", action="append",
+                   help="Karşılaştırılacak önceki yedek klasörü ya da ChatStorage.sqlite (birden çok verilebilir)")
+    p.add_argument("--onceki-yedek-yok", dest="no_older", action="store_true",
+                   help="Aynı cihazın önceki yedekleriyle karşılaştırma yapma")
 
 
 def main(argv=None):
@@ -324,30 +596,28 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="wa_forensic", description=f"{TOOL_NAME} v{__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list", help="Bilgisayardaki iOS yedeklerini listele")
-    an = sub.add_parser("analyze", help="Yedek ya da ChatStorage.sqlite üzerinde inceleme yap")
+    dv = sub.add_parser("cihaz", help="iPhone takılınca algıla, WhatsApp verisini USB ile edin ve raporla")
+    dv.add_argument("--udid", help="Birden fazla iPhone bağlıysa incelenecek cihazın UDID'i")
+    dv.add_argument("--tam-yedek", dest="full_backup", action="store_true",
+                    help="Yalnızca WhatsApp değil, yedeğin tamamını diske yaz (daha geniş edinim)")
+    dv.add_argument("--bekleme", dest="wait", type=float, help="iPhone takılması için en fazla bekleme (sn)")
+    dv.add_argument("--surekli", dest="continuous", action="store_true",
+                    help="Her işlem bitince sıradaki takılan iPhone'u bekle")
+    _common(dv)
+    an = sub.add_parser("analyze", help="Mevcut yedek ya da ChatStorage.sqlite üzerinde inceleme yap")
     src = an.add_mutually_exclusive_group(required=True)
     src.add_argument("--backup", help="iOS yedek klasörü (UDID klasörü)")
     src.add_argument("--db", help="Doğrudan ChatStorage.sqlite yolu (-wal yanındaysa otomatik alınır)")
-    an.add_argument("--password", help="Şifreli yedek parolası (verilmezse güvenli şekilde sorulur)")
-    an.add_argument("--out", help="Çıktı kök klasörü (varsayılan: Masaüstü)")
-    an.add_argument("--case-no", default="", help="Dosya / soruşturma numarası")
-    an.add_argument("--examiner", default="", help="İnceleyen uzman")
-    an.add_argument("--notes", default="", help="Açıklama")
-    an.add_argument("--formats", default="pdf,docx,html,csv,json", help="Çıktı biçimleri")
-    an.add_argument("--utc-offset", default="+03:00", help="Raporda kullanılacak saat farkı (Türkiye: +03:00)")
-    an.add_argument("--font", help="PDF için TTF yazı tipi yolu")
-    an.add_argument("--no-carve", action="store_true", help="Silinmiş kayıt kurtarmayı atla")
-    an.add_argument("--chat", help="Yalnızca adı/JID'i bu ifadeyi içeren sohbetler")
-    an.add_argument("--date-from", help="Başlangıç tarihi (YYYY-AA-GG)")
-    an.add_argument("--date-to", help="Bitiş tarihi (YYYY-AA-GG)")
-    args = ap.parse_args(argv)
-    if args.cmd == "list":
-        return cmd_list(args)
+    _common(an)
+    parsed = ap.parse_args(argv)
+    if parsed.cmd == "list":
+        return cmd_list(parsed)
+    args = make_args(**vars(parsed))
+    args.device = parsed.cmd == "cihaz"
     try:
-        return analyze(args)
-    except PasswordRequired as exc:
-        raise SystemExit(f"HATA: {exc}")
-    except WrongPassword as exc:
-        raise SystemExit(f"HATA: {exc} Parolayı unuttuysanız README'deki ilgili bölüme bakın.")
-    except BackupError as exc:
-        raise SystemExit(f"HATA: {exc}")
+        return run_device(args) if args.device else analyze(args)
+    except (PasswordRequired, WrongPassword, BackupError, DeviceError) as exc:
+        extra = " Parolayı unuttuysanız README'deki ilgili bölüme bakın." if isinstance(exc, WrongPassword) else ""
+        raise SystemExit(f"HATA: {exc}{extra}")
+    except KeyboardInterrupt:
+        raise SystemExit("\nİşlem kullanıcı tarafından durduruldu.")

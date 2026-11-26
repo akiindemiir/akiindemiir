@@ -11,8 +11,11 @@
 from __future__ import annotations
 
 import datetime as _dt
+import hashlib
+import json
 import pathlib
 import sqlite3
+from dataclasses import dataclass
 
 from .sqlite_carver import Recovered, TableSchema, schema_from_sqlite
 
@@ -40,6 +43,7 @@ SESSION_TYPES = {0: "Birebir", 1: "Grup", 2: "Yayın listesi", 3: "Durum"}
 DELETED = "SİLİNMİŞ – KURTARILDI"
 PREVIOUS = "ÖNCEKİ SÜRÜM (düzenlenmiş)"
 REVOKED = "HERKESTEN SİLİNEN MESAJIN ASIL İÇERİĞİ"
+OLDER_DELETED = "ÖNCEKİ YEDEKTE VAR – CİHAZDAN SİLİNMİŞ"
 
 
 def cocoa_to_dt(v) -> _dt.datetime | None:
@@ -216,7 +220,7 @@ def normalize_message(m: dict, data: dict, chat: dict | None) -> dict:
         "sender": sender,
         "type": mtype,
         "type_label": MESSAGE_TYPES.get(mtype, f"Tür {mtype}"),
-        "content": describe_content(m, media),
+        "content": m.get("_content") or describe_content(m, media),
         "text": _txt(m.get("ZTEXT")),
         "starred": m.get("ZSTARRED") == 1,
         "status": m.get("ZMESSAGESTATUS"),
@@ -350,3 +354,127 @@ def build_chats(data: dict, recovered: list[tuple[dict, str, Recovered]], delete
     epoch = _dt.datetime(1970, 1, 1, tzinfo=UTC)
     result.sort(key=lambda c: (c["recovered_count"] == 0, -(c["last_date"] or epoch).timestamp()))
     return result
+
+
+# --------------------------------------------------------------------------- #
+# Önceki yedeklerle karşılaştırma
+# --------------------------------------------------------------------------- #
+
+@dataclass
+class OlderSource:
+    """Önceki bir yedekten gelen kaydın kaynağı (Recovered ile aynı arayüz)."""
+    backup_label: str
+    pk: int | None
+    raw_sha256: str
+    truncated: bool = False
+
+    def location(self) -> str:
+        return f"{self.backup_label}, o yedekteki Z_PK {self.pk}"
+
+
+def _row_hash(row: dict) -> str:
+    def conv(v):
+        return v.hex() if isinstance(v, bytes) else v
+    canon = json.dumps({k: conv(v) for k, v in sorted(row.items())}, ensure_ascii=False, default=str)
+    return hashlib.sha256(canon.encode("utf-8")).hexdigest()
+
+
+def compare_with_older(current: dict, older: dict, backup_label: str):
+    """Önceki yedekteki mesajları güncel canlı veriyle karşılaştırır.
+
+    Güncel veritabanında karşılığı olmayan mesajlar "önceki yedekte var – cihazdan silinmiş", metni değişmiş
+    olanlar "önceki sürüm", güncelde 'bu mesaj silindi' yer tutucusu olanlar "herkesten silinen mesajın asıl
+    içeriği" olarak döner. Önceki yedek farklı bir WhatsApp kurulumuna ait olabileceğinden sohbetler Z_PK ile
+    değil, sohbet kimliği (JID) ile eşleştirilir.
+
+    Dönüş: ([(değerler, etiket, OlderSource)], {sohbet_anahtarı: sohbet satırı})
+    """
+    by_stanza, by_key = {}, {}
+    for m in current["messages"]:
+        sid = _txt(m.get("ZSTANZAID"))
+        if sid:
+            by_stanza.setdefault(sid, []).append(m)
+        by_key[(m.get("ZMESSAGEDATE"), _txt(m.get("ZTEXT")))] = m
+    cur_by_jid = {}
+    for pk, s in current["sessions"].items():
+        jid = _txt(s.get("ZCONTACTJID"))
+        if jid:
+            cur_by_jid.setdefault(jid, pk)
+
+    out, sessions = [], {}
+    for m in older["messages"]:
+        sid = _txt(m.get("ZSTANZAID"))
+        text = _txt(m.get("ZTEXT"))
+        live = None
+        if sid and sid in by_stanza:
+            cands = by_stanza[sid]
+            live = next((c for c in cands if c.get("ZMESSAGEDATE") == m.get("ZMESSAGEDATE")), cands[0])
+        elif not sid:
+            live = by_key.get((m.get("ZMESSAGEDATE"), text))
+        if live is not None:
+            if text is None or text == _txt(live.get("ZTEXT")):
+                continue
+            label = REVOKED if live.get("ZMESSAGETYPE") == 14 else PREVIOUS
+        else:
+            label = OLDER_DELETED
+
+        v = dict(m)
+        old_session = older["sessions"].get(m.get("ZCHATSESSION"))
+        jid = _txt(old_session.get("ZCONTACTJID")) if old_session else None
+        if live is not None:
+            v["ZCHATSESSION"] = live.get("ZCHATSESSION")
+        elif jid and jid in cur_by_jid:
+            v["ZCHATSESSION"] = cur_by_jid[jid]
+        elif jid:
+            key = ("onceki", jid)
+            sessions.setdefault(key, old_session)
+            v["ZCHATSESSION"] = key
+        else:
+            v["ZCHATSESSION"] = None
+        member = older["members"].get(m.get("ZGROUPMEMBER")) if m.get("ZGROUPMEMBER") else None
+        if member:
+            mjid = _txt(member.get("ZMEMBERJID"))
+            v["ZFROMJID"] = mjid
+            v["ZPUSHNAME"] = (_txt(member.get("ZCONTACTNAME")) or _txt(member.get("ZFIRSTNAME"))
+                              or _txt(older["pushnames"].get(mjid)))
+        elif v.get("ZFROMJID") and not _txt(v.get("ZPUSHNAME")):
+            v["ZPUSHNAME"] = _txt(older["pushnames"].get(v["ZFROMJID"]))
+        v["ZGROUPMEMBER"] = None
+        v["_content"] = describe_content(m, older["media"].get(m.get("Z_PK")))
+        v["Z_PK"] = live.get("Z_PK") if live is not None else None
+        out.append((v, label, OlderSource(backup_label, m.get("Z_PK"), _row_hash(m))))
+    return out, sessions
+
+
+def merge_recovered(older_items: list, carved_items: list) -> list:
+    """Önceki yedek sonuçlarıyla oyma sonuçlarını birleştirir; aynı mesaj iki kez raporlanmaz.
+
+    Önceki yedekten gelen kayıt eksiksiz olduğundan önceliklidir.
+    """
+    seen, out = set(), []
+    for v, label, src in older_items + carved_items:
+        key = (_txt(v.get("ZSTANZAID")), _txt(v.get("ZTEXT")), v.get("ZMESSAGEDATE"))
+        loose = (_txt(v.get("ZSTANZAID")), _txt(v.get("ZTEXT")))
+        if key in seen or (loose[0] and loose in seen):
+            continue
+        seen.add(key)
+        if loose[0]:
+            seen.add(loose)
+        out.append((v, label, src))
+    return out
+
+
+def unify_sessions(older_items: list, older_sessions: dict, deleted_sessions: dict) -> None:
+    """Oyma ile bulunan silinmiş sohbetlerle önceki yedekteki sohbetleri aynı başlık altında toplar."""
+    carved_by_jid = {}
+    for key, row in deleted_sessions.items():
+        jid = _txt(row.get("ZCONTACTJID"))
+        if jid:
+            carved_by_jid.setdefault(jid, key)
+    for v, _label, _src in older_items:
+        key = v.get("ZCHATSESSION")
+        if isinstance(key, tuple) and key[1] in carved_by_jid:
+            v["ZCHATSESSION"] = carved_by_jid[key[1]]
+    for key, row in older_sessions.items():
+        if key[1] not in carved_by_jid:
+            deleted_sessions.setdefault(key, row)
