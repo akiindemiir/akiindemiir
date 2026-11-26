@@ -24,12 +24,62 @@ def fmt_dt(dt: _dt.datetime | None, tz: _dt.timezone) -> str:
     return dt.astimezone(tz).strftime("%d.%m.%Y %H:%M:%S")
 
 
-def tz_label(tz: _dt.timezone) -> str:
+def tz_label(tz) -> str:
+    key = getattr(tz, "key", None)
+    if key:
+        return key
     off = tz.utcoffset(None)
     total = int(off.total_seconds() // 60)
     sign = "+" if total >= 0 else "-"
     total = abs(total)
     return f"UTC{sign}{total // 60:02d}:{total % 60:02d}"
+
+
+def fmt_utc(dt: _dt.datetime | None) -> str:
+    return dt.astimezone(_dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S") if dt else "—"
+
+
+def raw_time(v) -> str:
+    if v is None:
+        return "—"
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return str(v)
+    return f"{f:.3f}".rstrip("0").rstrip(".")
+
+
+_LOG_HIDE = ("zaman_utc", "islem", "sira", "onceki_hash", "kayit_hash")
+
+
+def log_line(e: dict) -> str:
+    extra = ", ".join(f"{k}: {v}" for k, v in e.items() if k not in _LOG_HIDE)
+    h = f" · h:{str(e.get('kayit_hash', ''))[:12]}" if e.get("kayit_hash") else ""
+    return f"{e.get('sira', '')}. {e['zaman_utc']} — {e['islem']}" + (f" ({extra})" if extra else "") + h
+
+
+EV_LABELS = {"delil_no": "Delil no", "yedek_dosya_kimligi": "Yedek dosya kimliği (SHA-1 ad)", "alan": "Alan (domain)",
+             "goreli_yol": "Göreli yol", "LastModified": "Cihazda son değişiklik", "Birth": "Cihazda oluşturulma",
+             "kaynak_yol": "Kaynak yol", "yedekteki_ham_dosya_sha256": "Yedekteki ham dosya SHA-256",
+             "dogrulama": "Son bütünlük doğrulaması"}
+
+
+def evidence_rows(ev: dict) -> dict:
+    d = {"Delil no": ev.get("delil_no", ""), "Dosya": ev["ad"], "Rol": ev["rol"],
+         "Boyut": f"{ev['boyut']:,} bayt".replace(",", "."), "MD5": ev["md5"], "SHA-1": ev["sha1"],
+         "SHA-256": ev["sha256"]}
+    for k in ("yedek_dosya_kimligi", "alan", "goreli_yol", "yedekteki_ham_dosya_sha256", "kaynak_yol",
+              "LastModified", "Birth", "dogrulama"):
+        if ev.get(k):
+            d[EV_LABELS[k]] = ev[k]
+    return d
+
+
+def tool_rows(tool: dict) -> dict:
+    d = {"Araç": f"{tool['arac']} v{tool['surum']}", "Kaynak kodu SHA-256 (toplu)": tool["kaynak_kodu_sha256"]}
+    d.update({f"Kütüphane: {k}": v for k, v in tool["kutuphaneler"].items()})
+    d.update({f"Dosya: {k}": v for k, v in tool["kaynak_dosyalari"].items()})
+    return d
 
 
 # --------------------------------------------------------------------------- #
@@ -94,7 +144,7 @@ def _pdf_text(s, glyphs: set) -> str:
     return "".join(out)
 
 
-def write_pdf(case: dict, path: str, tz: _dt.timezone, font: str | None = None) -> str:
+def write_pdf(case: dict, path: str, tz, font: str | None = None) -> str:
     from reportlab.lib import colors
     from reportlab.lib.enums import TA_CENTER
     from reportlab.lib.pagesizes import A4
@@ -115,20 +165,33 @@ def write_pdf(case: dict, path: str, tz: _dt.timezone, font: str | None = None) 
                         textColor=colors.HexColor("#0B3D2E"))
     sub = ParagraphStyle("sub", parent=base, fontSize=9, alignment=TA_CENTER, textColor=colors.HexColor("#444444"))
     hdr = ParagraphStyle("hdr", parent=small, fontName=bold, textColor=colors.white)
+    green, line = colors.HexColor("#0B3D2E"), colors.HexColor("#B8C4BF")
 
     grid = TableStyle([
-        ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#B8C4BF")),
+        ("GRID", (0, 0), (-1, -1), 0.4, line),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#EEF3F1")),
         ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
     ])
 
-    def kv_table(d: dict, w1=48 * mm, w2=132 * mm):
-        rows = [[Paragraph(T(k), small), Paragraph(T(v), small)] for k, v in d.items() if v not in (None, "")]
+    def kv_table(d: dict, w1=48 * mm, w2=132 * mm, style=small):
+        rows = [[Paragraph(T(k), small), Paragraph(T(v), style)] for k, v in d.items() if v not in (None, "")]
         if not rows:
             return Spacer(1, 1)
         t = Table(rows, colWidths=[w1, w2])
         t.setStyle(grid)
+        return t
+
+    def heading(text, level=0, style=h2):
+        p = Paragraph(T(text), style)
+        p._outline_level = level
+        return p
+
+    def table(head, rows, widths):
+        data = [[Paragraph(T(x), hdr) for x in head]] + [[Paragraph(T(c), small) for c in r] for r in rows]
+        t = LongTable(data, colWidths=widths, repeatRows=1)
+        t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.3, line), ("BACKGROUND", (0, 0), (-1, 0), green),
+                               ("VALIGN", (0, 0), (-1, -1), "TOP")]))
         return t
 
     story = []
@@ -138,86 +201,90 @@ def write_pdf(case: dict, path: str, tz: _dt.timezone, font: str | None = None) 
     story.append(Paragraph(T(f"{meta['arac']} v{meta['surum']} · Rapor tarihi: {meta['rapor_tarihi']}"), sub))
     story.append(Spacer(1, 8 * mm))
 
-    sec = iter(range(1, 20))
-    story.append(Paragraph(T(f"{next(sec)}. Dosya ve inceleme bilgileri"), h2))
+    sec = iter(range(1, 40))
+    story.append(heading(f"{next(sec)}. Dosya ve inceleme bilgileri"))
     story.append(kv_table(case["case_info"]))
     if case.get("device"):
-        story.append(Paragraph(T(f"{next(sec)}. Cihaz / yedek bilgileri"), h2))
+        story.append(heading(f"{next(sec)}. Cihaz / yedek bilgileri"))
         story.append(kv_table(case["device"]))
 
-    story.append(Paragraph(T(f"{next(sec)}. Delil dosyaları ve bütünlük (hash) değerleri"), h2))
+    story.append(heading(f"{next(sec)}. Delil dosyaları ve bütünlük (hash) değerleri"))
     for ev in case["evidence"]:
-        d = {
-            "Dosya": ev["ad"],
-            "Rol": ev["rol"],
-            "Boyut": f"{ev['boyut']:,} bayt".replace(",", "."),
-            "MD5": ev["md5"],
-            "SHA-1": ev["sha1"],
-            "SHA-256": ev["sha256"],
-        }
-        for k in ("yedek_dosya_kimligi", "alan", "goreli_yol", "LastModified", "Birth", "dogrulama"):
-            if ev.get(k):
-                d[{"yedek_dosya_kimligi": "Yedek dosya kimliği (SHA-1 ad)", "alan": "Alan (domain)",
-                   "goreli_yol": "Göreli yol", "LastModified": "Cihazda son değişiklik",
-                   "Birth": "Cihazda oluşturulma", "dogrulama": "Son bütünlük doğrulaması"}[k]] = ev[k]
-        story.append(KeepTogether([kv_table(d), Spacer(1, 3 * mm)]))
+        story.append(KeepTogether([kv_table(evidence_rows(ev)), Spacer(1, 3 * mm)]))
 
-    story.append(Paragraph(T(f"{next(sec)}. Özet bulgular"), h2))
+    story.append(heading(f"{next(sec)}. Özet bulgular"))
     story.append(kv_table(case["summary"]))
-    story.append(Paragraph(T(f"{next(sec)}. Yöntem"), h2))
-    for line in case["method"]:
-        story.append(Paragraph(T("• " + line), small))
+
+    if case.get("keyword_terms"):
+        story.append(heading(f"{next(sec)}. Anahtar kelime isabetleri"))
+        story.append(Paragraph(T("Arama büyük/küçük harf ve Türkçe i/ı/İ/I farkına duyarsızdır. '#' sütunu, ilgili "
+                                 "sohbet dökümündeki mesaj sıra numarasıdır."), small))
+        rows = [[h["terim"], f"{h['sohbet_no']}. {h['sohbet']}", str(h["mesaj_no"]), fmt_dt(h["date"], tz),
+                 h["gonderen"], h["baglam"], h["durum"]] for h in case["keyword_hits"]]
+        if rows:
+            story.append(table(("Terim", "Sohbet", "#", "Tarih", "Gönderen", "Bağlam", "Durum"), rows,
+                               [17 * mm, 30 * mm, 9 * mm, 22 * mm, 25 * mm, 54 * mm, 23 * mm]))
+        else:
+            story.append(Paragraph(T("İsabet bulunamadı."), small))
+
+    story.append(heading(f"{next(sec)}. Yöntem"))
+    for item in case["method"]:
+        story.append(Paragraph(T("• " + item), small))
+    if case.get("limitations"):
+        story.append(heading(f"{next(sec)}. Sınırlamalar"))
+        for item in case["limitations"]:
+            story.append(Paragraph(T("• " + item), small))
+    if case.get("parameters"):
+        story.append(heading(f"{next(sec)}. İnceleme parametreleri"))
+        story.append(kv_table(case["parameters"]))
+    if case.get("tool"):
+        story.append(heading(f"{next(sec)}. Araç ve ortam (tekrarlanabilirlik)"))
+        story.append(kv_table(tool_rows(case["tool"]), style=mono))
 
     if case.get("chat_index"):
-        story.append(Paragraph(T(f"{next(sec)}. Sohbet listesi"), h2))
-        rows = [[Paragraph(T(x), hdr) for x in ("#", "Sohbet", "Tür", "Mesaj", "Kurtarılan", "Son mesaj")]]
-        for i, c in enumerate(case["chats"], 1):
-            rows.append([Paragraph(str(i), small), Paragraph(T(c["name"]), small), Paragraph(T(c["type"]), small),
-                         Paragraph(str(len(c["messages"])), small), Paragraph(str(c["recovered_count"]), small),
-                         Paragraph(T(fmt_dt(c["last_date"], tz)), small)])
-        t = LongTable(rows, colWidths=[8 * mm, 74 * mm, 20 * mm, 18 * mm, 22 * mm, 38 * mm], repeatRows=1)
-        st = TableStyle([("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#B8C4BF")),
-                         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0B3D2E")),
-                         ("VALIGN", (0, 0), (-1, -1), "TOP")])
-        for i, c in enumerate(case["chats"], 1):
-            if c["recovered_count"]:
-                st.add("BACKGROUND", (4, i), (4, i), colors.HexColor("#FDE2E2"))
-        t.setStyle(st)
-        story.append(t)
+        story.append(heading(f"{next(sec)}. Sohbet listesi"))
+        rows = [[str(i), c["name"], c["type"], str(len(c["messages"])), str(c["recovered_count"]),
+                 fmt_dt(c["last_date"], tz)] for i, c in enumerate(case["chats"], 1)]
+        story.append(table(("#", "Sohbet", "Tür", "Mesaj", "Kurtarılan", "Son mesaj"), rows,
+                           [8 * mm, 74 * mm, 20 * mm, 18 * mm, 22 * mm, 38 * mm]))
 
+    widths = [9 * mm, 25 * mm, 33 * mm, 78 * mm, 35 * mm]
+    pad = [("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 3),
+           ("RIGHTPADDING", (0, 0), (-1, -1), 3), ("TOPPADDING", (0, 0), (-1, -1), 2),
+           ("BOTTOMPADDING", (0, 0), (-1, -1), 2)]
+    st_plain = TableStyle(pad + [("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#C9D3CF"))])
+    st_me = TableStyle(pad + [("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#C9D3CF")),
+                              ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#EAF6EE"))])
+    st_rec = TableStyle(pad + [("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#C9D3CF")),
+                               ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FDE2E2"))])
+    chats_sec = next(sec)
     for idx, c in enumerate(case["chats"], 1):
         story.append(PageBreak())
-        story.append(Paragraph(T(f"Sohbet {idx}: {c['name']}"), h2))
+        if idx == 1:
+            story.append(heading(f"{chats_sec}. Sohbet dökümleri"))
+        story.append(heading(f"Sohbet {idx}: {c['name']}", level=1))
         story.append(Paragraph(T(f"Tür: {c['type']} · Kimlik (JID): {c['jid'] or '—'} · Mesaj: "
                                  f"{len(c['messages'])} · Kurtarılan: {c['recovered_count']} · "
-                                 f"Saatler {tz_label(tz)}"), small))
+                                 f"Saatler: {tz_label(tz)} (UTC ve ham değer son sütunda)"), small))
         story.append(Spacer(1, 2 * mm))
         # Her mesaj tek satırlık bir tablo: reportlab'ın uzun tabloları sayfalara bölerken yaşadığı
         # karesel yavaşlamayı önler (yüz binlerce mesajda doğrusal süre).
-        widths = [9 * mm, 25 * mm, 33 * mm, 78 * mm, 35 * mm]
-        pad = [("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 3),
-               ("RIGHTPADDING", (0, 0), (-1, -1), 3), ("TOPPADDING", (0, 0), (-1, -1), 2),
-               ("BOTTOMPADDING", (0, 0), (-1, -1), 2)]
         ht = Table([[Paragraph(T(x), hdr) for x in ("#", "Tarih / saat", "Gönderen", "İçerik", "Durum / kaynak")]],
                    colWidths=widths)
-        ht.setStyle(TableStyle(pad + [("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#0B3D2E"))]))
+        ht.setStyle(TableStyle(pad + [("BACKGROUND", (0, 0), (-1, -1), green)]))
         story.append(ht)
-        st_plain = TableStyle(pad + [("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#C9D3CF"))])
-        st_me = TableStyle(pad + [("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#C9D3CF")),
-                                  ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#EAF6EE"))])
-        st_rec = TableStyle(pad + [("GRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#C9D3CF")),
-                                   ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FDE2E2"))])
         for j, m in enumerate(c["messages"], 1):
+            when = f"UTC {fmt_utc(m['date'])}<br/>Ham: {T(raw_time(m.get('raw_date')))}"
             if m["recovered"]:
                 note = f"<b>{T(m['recovery_label'])}</b><br/>{T(m['recovery_source'])}"
                 if m["truncated"]:
                     note += "<br/>(kısmi/kesik kayıt)"
-                note += f"<br/>Kayıt SHA-256: {T(m['recovery_hash'][:16])}…"
+                note += f"<br/>Kayıt SHA-256: {T(m['recovery_hash'][:16])}…<br/>{when}"
             else:
                 flags = ["Yıldızlı"] if m["starred"] else []
                 if m["pk"] is not None:
-                    flags.append(f"Z_PK {m['pk']}")
-                note = T(" · ".join(flags))
+                    flags.append(f"ZWAMESSAGE Z_PK {m['pk']}")
+                note = T(" · ".join(flags)) + ("<br/>" if flags else "") + when
             content = clean(m["content"])
             # Bir sayfadan uzun mesajlar devam satırlarına bölünür (içerik kısaltılmaz).
             pieces = [content[i:i + 1800] for i in range(0, len(content), 1800)] or [""]
@@ -234,26 +301,71 @@ def write_pdf(case: dict, path: str, tz: _dt.timezone, font: str | None = None) 
                 story.append(t)
 
     story.append(PageBreak())
-    story.append(Paragraph(T("Ek: İşlem (delil zinciri) kaydı"), h2))
+    story.append(heading(f"{next(sec)}. Ek: İşlem (delil zinciri) kaydı"))
+    chain = case.get("log_chain") or {}
+    if chain:
+        story.append(Paragraph(T(f"Kayıtlar hash zinciriyle bağlıdır (her kayıt bir öncekinin SHA-256 değerini "
+                                 f"içerir). Rapor anındaki kayıt sayısı: {chain.get('kayit')}, son kayıt hash'i: "
+                                 f"{chain.get('son_hash')}. Tam kayıt: islem_kaydi.jsonl"), small))
+        story.append(Spacer(1, 2 * mm))
     for e in case["log"]:
-        extra = ", ".join(f"{k}: {v}" for k, v in e.items() if k not in ("zaman_utc", "islem"))
-        story.append(Paragraph(T(f"{e['zaman_utc']} — {e['islem']}" + (f" ({extra})" if extra else "")), mono))
+        story.append(Paragraph(T(log_line(e)), mono))
+
+    story.append(PageBreak())
+    story.append(heading(f"{next(sec)}. Beyan ve imza"))
+    story.append(Paragraph(T(case.get("attestation") or ""), base))
+    story.append(Spacer(1, 10 * mm))
+    sign = Table([[Paragraph(T("İnceleyen"), small), Paragraph(T(case["case_info"].get("İnceleyen uzman") or ""),
+                                                                small)],
+                  [Paragraph(T("Unvan / sicil"), small), ""], [Paragraph(T("Tarih"), small), ""],
+                  [Paragraph(T("İmza"), small), ""]], colWidths=[40 * mm, 100 * mm], rowHeights=[9 * mm] * 4)
+    sign.setStyle(grid)
+    story.append(sign)
     story.append(Spacer(1, 6 * mm))
     story.append(Paragraph(T(case["disclaimer"]), small))
 
-    footer_txt = f"Dosya no: {case['case_info'].get('Dosya / soruşturma no') or '—'}"
+    footer_txt = f"Dosya no: {case['case_info'].get('Dosya / soruşturma no') or '—'} · {meta['arac']} v{meta['surum']}"
 
     def on_page(canvas, doc):
         canvas.saveState()
+        if doc.page == 1:
+            canvas.showOutline()
         canvas.setFont(reg, 7)
         canvas.setFillColor(colors.HexColor("#555555"))
         canvas.drawString(15 * mm, 9 * mm, footer_txt)
-        canvas.drawRightString(A4[0] - 15 * mm, 9 * mm, f"Sayfa {doc.page}")
+        label = f"Sayfa {doc.page} / "
+        x = A4[0] - 15 * mm - 12 * mm
+        canvas.drawRightString(x, 9 * mm, label)
+        canvas.translate(x + 0.6 * mm, 9 * mm)
+        canvas.doForm("toplamSayfa")
         canvas.restoreState()
 
-    doc = SimpleDocTemplate(path, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=14 * mm,
-                            bottomMargin=16 * mm, title="WhatsApp iOS Adli İnceleme Raporu",
-                            author=case["case_info"].get("İnceleyen uzman") or "", creator=meta["arac"])
+    class _Doc(SimpleDocTemplate):
+        _outline_n = 0
+
+        def afterFlowable(self, flowable):
+            level = getattr(flowable, "_outline_level", None)
+            if level is not None:
+                key = f"bm{self._outline_n}"
+                self._outline_n += 1
+                self.canv.bookmarkPage(key)
+                self.canv.addOutlineEntry(flowable.getPlainText()[:120], key, level=level, closed=level > 0)
+
+        def _endBuild(self):
+            self._doSave = 0
+            super()._endBuild()
+            c = self.canv
+            c.beginForm("toplamSayfa")
+            c.setFont(reg, 7)
+            c.setFillColor(colors.HexColor("#555555"))
+            c.drawString(0, 0, str(self.page))
+            c.endForm()
+            c.save()
+
+    doc = _Doc(path, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=14 * mm,
+               bottomMargin=16 * mm, title="WhatsApp iOS Adli İnceleme Raporu",
+               author=case["case_info"].get("İnceleyen uzman") or "", creator=f"{meta['arac']} v{meta['surum']}",
+               subject=f"Dosya no: {case['case_info'].get('Dosya / soruşturma no') or '—'}")
     doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
     return font_path
 
@@ -279,15 +391,23 @@ def write_docx(case: dict, path: str, tz: _dt.timezone) -> None:
     normal.font.size = Pt(9.5)
 
     fp = sec.footer.paragraphs[0]
-    fp.text = f"Dosya no: {case['case_info'].get('Dosya / soruşturma no') or '—'}    Sayfa "
-    fld = OxmlElement("w:fldSimple")
-    fld.set(qn("w:instr"), "PAGE")
-    r = OxmlElement("w:r")
-    t = OxmlElement("w:t")
-    t.text = "1"
-    r.append(t)
-    fld.append(r)
-    fp._p.append(fld)
+    meta0 = case["meta"]
+    fp.text = (f"Dosya no: {case['case_info'].get('Dosya / soruşturma no') or '—'} · {meta0['arac']} "
+               f"v{meta0['surum']}    Sayfa ")
+
+    def _field(instr):
+        fld = OxmlElement("w:fldSimple")
+        fld.set(qn("w:instr"), instr)
+        r = OxmlElement("w:r")
+        t = OxmlElement("w:t")
+        t.text = "1"
+        r.append(t)
+        fld.append(r)
+        fp._p.append(fld)
+
+    _field("PAGE")
+    fp.add_run(" / ")
+    _field("NUMPAGES")
 
     def kv(d: dict):
         rows = [(k, v) for k, v in d.items() if v not in (None, "")]
@@ -334,28 +454,54 @@ def write_docx(case: dict, path: str, tz: _dt.timezone) -> None:
         kv(case["device"])
     doc.add_heading(f"{next(sec)}. Delil dosyaları ve bütünlük (hash) değerleri", 1)
     for ev in case["evidence"]:
-        d = {"Dosya": ev["ad"], "Rol": ev["rol"], "Boyut (bayt)": str(ev["boyut"]), "MD5": ev["md5"],
-             "SHA-1": ev["sha1"], "SHA-256": ev["sha256"]}
-        for k, lbl in (("yedek_dosya_kimligi", "Yedek dosya kimliği"), ("alan", "Alan"),
-                       ("goreli_yol", "Göreli yol"), ("LastModified", "Cihazda son değişiklik"),
-                       ("dogrulama", "Son bütünlük doğrulaması")):
-            if ev.get(k):
-                d[lbl] = ev[k]
-        kv(d)
+        kv(evidence_rows(ev))
     doc.add_heading(f"{next(sec)}. Özet bulgular", 1)
     kv(case["summary"])
+    if case.get("keyword_terms"):
+        doc.add_heading(f"{next(sec)}. Anahtar kelime isabetleri", 1)
+        hits = case.get("keyword_hits") or []
+        if not hits:
+            doc.add_paragraph("İsabet bulunamadı.")
+        else:
+            tb = doc.add_table(rows=1, cols=6)
+            tb.style = "Table Grid"
+            for i, h in enumerate(("Terim", "Sohbet", "#", "Tarih", "Gönderen", "Bağlam / durum")):
+                tb.rows[0].cells[i].text = h
+            for h in hits:
+                cells = tb.add_row().cells
+                vals = (h["terim"], f"{h['sohbet_no']}. {h['sohbet']}", str(h["mesaj_no"]), fmt_dt(h["date"], tz),
+                        h["gonderen"], f"{h['baglam']} ({h['durum']})")
+                for i, v in enumerate(vals):
+                    cells[i].text = clean(v)
+            for row in tb.rows:
+                for c in row.cells:
+                    for p in c.paragraphs:
+                        for run in p.runs:
+                            run.font.size = Pt(7.5)
     doc.add_heading(f"{next(sec)}. Yöntem", 1)
     for line in case["method"]:
         doc.add_paragraph(clean(line), style="List Bullet")
+    if case.get("limitations"):
+        doc.add_heading(f"{next(sec)}. Sınırlamalar", 1)
+        for line in case["limitations"]:
+            doc.add_paragraph(clean(line), style="List Bullet")
+    if case.get("parameters"):
+        doc.add_heading(f"{next(sec)}. İnceleme parametreleri", 1)
+        kv(case["parameters"])
+    if case.get("tool"):
+        doc.add_heading(f"{next(sec)}. Araç ve ortam (tekrarlanabilirlik)", 1)
+        kv(tool_rows(case["tool"]))
 
     for idx, c in enumerate(case["chats"], 1):
         doc.add_page_break()
         doc.add_heading(clean(f"Sohbet {idx}: {c['name']}"), 1)
         doc.add_paragraph(clean(f"Tür: {c['type']} · JID: {c['jid'] or '—'} · Mesaj: {len(c['messages'])} · "
-                                f"Kurtarılan: {c['recovered_count']} · Saatler {tz_label(tz)}"))
-        for m in c["messages"]:
+                                f"Kurtarılan: {c['recovered_count']} · Saatler: {tz_label(tz)}"))
+        for j, m in enumerate(c["messages"], 1):
             p = fast_paragraph()
             p.paragraph_format.space_after = Pt(3)
+            num = p.add_run(f"#{j} ")
+            num.font.size = Pt(7)
             head = p.add_run(clean(f"[{fmt_dt(m['date'], tz)}] {m['sender']}: "))
             head.bold = True
             head.font.size = Pt(8.5)
@@ -370,14 +516,32 @@ def write_docx(case: dict, path: str, tz: _dt.timezone) -> None:
                 tag.font.size = Pt(7)
                 tag.font.color.rgb = RGBColor(0xB0, 0x00, 0x20)
                 body.font.highlight_color = WD_COLOR_INDEX.YELLOW
+            src = p.add_run(clean(f"  [UTC {fmt_utc(m['date'])} · ham {raw_time(m.get('raw_date'))}"
+                                  + (f" · Z_PK {m['pk']}" if m["pk"] is not None and not m["recovered"] else "")
+                                  + "]"))
+            src.font.size = Pt(6.5)
+            src.font.color.rgb = RGBColor(0x60, 0x60, 0x60)
 
     doc.add_page_break()
     doc.add_heading("Ek: İşlem (delil zinciri) kaydı", 1)
+    chain = case.get("log_chain") or {}
+    if chain:
+        doc.add_paragraph(clean(f"Kayıtlar hash zinciriyle bağlıdır. Rapor anındaki kayıt sayısı: {chain.get('kayit')}, "
+                                f"son kayıt hash'i: {chain.get('son_hash')}. Tam kayıt: islem_kaydi.jsonl"))
     for e in case["log"]:
-        extra = ", ".join(f"{k}: {v}" for k, v in e.items() if k not in ("zaman_utc", "islem"))
-        p = fast_paragraph(clean(f"{e['zaman_utc']} — {e['islem']}" + (f" ({extra})" if extra else "")))
+        p = fast_paragraph(clean(log_line(e)))
         for run in p.runs:
             run.font.size = Pt(7.5)
+    doc.add_page_break()
+    doc.add_heading("Beyan ve imza", 1)
+    doc.add_paragraph(clean(case.get("attestation") or ""))
+    sign = doc.add_table(rows=4, cols=2)
+    sign.style = "Table Grid"
+    for i, (k, v) in enumerate((("İnceleyen", case["case_info"].get("İnceleyen uzman") or ""), ("Unvan / sicil", ""),
+                                ("Tarih", ""), ("İmza", ""))):
+        sign.rows[i].cells[0].text = k
+        sign.rows[i].cells[1].text = clean(v)
+    doc.add_paragraph()
     doc.add_paragraph(clean(case["disclaimer"]))
     doc.core_properties.title = "WhatsApp iOS Adli İnceleme Raporu"
     doc.core_properties.author = case["case_info"].get("İnceleyen uzman") or ""
@@ -420,30 +584,43 @@ details summary{{cursor:pointer;font-weight:600}} .hash{{font-family:ui-monospac
         parts.append(f"<h2>Cihaz / yedek bilgileri</h2>{kv(case['device'])}")
     parts.append("<h2>Delil dosyaları ve hash değerleri</h2>")
     for ev in case["evidence"]:
-        d = {"Dosya": ev["ad"], "Rol": ev["rol"], "Boyut (bayt)": ev["boyut"], "MD5": ev["md5"], "SHA-1": ev["sha1"],
-             "SHA-256": ev["sha256"], "Yedek dosya kimliği": ev.get("yedek_dosya_kimligi"),
-             "Doğrulama": ev.get("dogrulama")}
-        parts.append(kv(d))
+        parts.append(kv(evidence_rows(ev)))
     parts.append(f"<h2>Özet</h2>{kv(case['summary'])}")
+    if case.get("keyword_terms"):
+        parts.append("<h2>Anahtar kelime isabetleri</h2>")
+        rows = "".join(f"<tr><td>{e(h['terim'])}</td><td>{h['sohbet_no']}. {e(h['sohbet'])}</td><td>{h['mesaj_no']}</td>"
+                       f"<td>{e(fmt_dt(h['date'], tz))}</td><td>{e(h['gonderen'])}</td><td>{e(h['baglam'])}</td>"
+                       f"<td>{e(h['durum'])}</td></tr>" for h in case.get("keyword_hits") or [])
+        parts.append("<div style='overflow-x:auto'><table class=kv><tr><th>Terim</th><th>Sohbet</th><th>#</th>"
+                     f"<th>Tarih</th><th>Gönderen</th><th>Bağlam</th><th>Durum</th></tr>{rows}</table></div>"
+                     if rows else "<p>İsabet bulunamadı.</p>")
+    parts.append("<h2>Yöntem</h2><ul>" + "".join(f"<li>{e(x)}</li>" for x in case["method"]) + "</ul>")
+    if case.get("limitations"):
+        parts.append("<h2>Sınırlamalar</h2><ul>" + "".join(f"<li>{e(x)}</li>" for x in case["limitations"]) + "</ul>")
+    if case.get("parameters"):
+        parts.append(f"<h2>İnceleme parametreleri</h2>{kv(case['parameters'])}")
+    if case.get("tool"):
+        parts.append(f"<h2>Araç ve ortam</h2>{kv(tool_rows(case['tool']))}")
     parts.append("<h2>Sohbetler</h2>")
     for c in case["chats"]:
         parts.append(f"<div class=chat><details {'open' if c['recovered_count'] else ''}><summary>{e(c['name'])} "
                      f"<span class=meta>({e(c['type'])}, {len(c['messages'])} mesaj, "
                      f"{c['recovered_count']} kurtarılan)</span></summary>")
-        for m in c["messages"]:
+        for j, m in enumerate(c["messages"], 1):
             cls = "msg" + (" me" if m["from_me"] else "") + (" rec" if m["recovered"] else "")
             tag = ""
             if m["recovered"]:
                 tag = (f"<div class=tag>{e(m['recovery_label'])}</div><div class=meta>{e(m['recovery_source'])}"
                        f"<br><span class=hash>SHA-256 {e(m['recovery_hash'])}</span></div>")
-            parts.append(f"<div class='{cls}'><div class=meta>{e(fmt_dt(m['date'], tz))} · {e(m['sender'])}</div>"
-                         f"<div>{e(m['content'])}</div>{tag}</div>")
+            parts.append(f"<div class='{cls}'><div class=meta>#{j} · {e(fmt_dt(m['date'], tz))} · {e(m['sender'])}"
+                         f"</div><div>{e(m['content'])}</div>{tag}<div class='meta hash'>UTC {e(fmt_utc(m['date']))}"
+                         f" · ham {e(raw_time(m.get('raw_date')))}</div></div>")
         parts.append("</details></div>")
-    parts.append("<h2>İşlem kaydı</h2><div class=hash>")
+    parts.append("<h2>İşlem (delil zinciri) kaydı</h2><div class=hash>")
     for ent in case["log"]:
-        extra = ", ".join(f"{k}: {v}" for k, v in ent.items() if k not in ("zaman_utc", "islem"))
-        parts.append(f"{e(ent['zaman_utc'])} — {e(ent['islem'])} {e('(' + extra + ')' if extra else '')}<br>")
-    parts.append(f"</div><p class=meta>{e(case['disclaimer'])}</p></main></body></html>")
+        parts.append(f"{e(log_line(ent))}<br>")
+    parts.append(f"</div><h2>Beyan</h2><p>{e(case.get('attestation') or '')}</p>"
+                 f"<p class=meta>{e(case['disclaimer'])}</p></main></body></html>")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("".join(parts))
 
@@ -452,20 +629,20 @@ details summary{{cursor:pointer;font-weight:600}} .hash{{font-family:ui-monospac
 # CSV / JSON
 # --------------------------------------------------------------------------- #
 
-CSV_FIELDS = ["sohbet", "sohbet_jid", "tarih_yerel", "tarih_utc", "gonderen", "benden", "tur", "icerik",
-              "kurtarildi", "kurtarma_turu", "kurtarma_kaynagi", "ham_kayit_sha256", "z_pk", "stanza_id"]
+CSV_FIELDS = ["sohbet_no", "sohbet", "sohbet_jid", "mesaj_no", "tarih_yerel", "saat_dilimi", "tarih_utc",
+              "ham_zaman_cocoa", "gonderen", "benden", "tur", "icerik", "kurtarildi", "kurtarma_turu",
+              "kurtarma_kaynagi", "kayit_sha256", "z_pk", "stanza_id"]
 
 
 def write_csv(case: dict, path: str, tz: _dt.timezone) -> None:
     with open(path, "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.writer(fh, delimiter=";")
         w.writerow(CSV_FIELDS)
-        for c in case["chats"]:
-            for m in c["messages"]:
+        for ci, c in enumerate(case["chats"], 1):
+            for mi, m in enumerate(c["messages"], 1):
                 w.writerow([
-                    c["name"], c["jid"], fmt_dt(m["date"], tz),
-                    m["date"].strftime("%Y-%m-%d %H:%M:%S") if m["date"] else "",
-                    m["sender"], "evet" if m["from_me"] else "hayır", m["type_label"], clean(m["content"]),
+                    ci, c["name"], c["jid"], mi, fmt_dt(m["date"], tz), tz_label(tz), fmt_utc(m["date"]),
+                    raw_time(m.get("raw_date")), m["sender"], "evet" if m["from_me"] else "hayır", m["type_label"], clean(m["content"]),
                     "evet" if m["recovered"] else "hayır", m["recovery_label"] or "", m["recovery_source"] or "",
                     m["recovery_hash"] or "", m["pk"] if m["pk"] is not None else "", m["stanza_id"] or "",
                 ])

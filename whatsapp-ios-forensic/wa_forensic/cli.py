@@ -15,6 +15,7 @@ import subprocess
 import sys
 
 from . import TOOL_NAME, __version__
+from .case_uco import CASE_VERSION, write_case
 from .backup import (APP_LABELS, CHATSTORAGE, WHATSAPP_BUSINESS_DOMAIN, WHATSAPP_DOMAIN, WHATSAPP_DOMAINS, BackupError,
                      BackupInfo, IOSBackup, PasswordRequired, WrongPassword, backup_file_id, default_backup_roots,
                      meta_file,
@@ -22,7 +23,9 @@ from .backup import (APP_LABELS, CHATSTORAGE, WHATSAPP_BUSINESS_DOMAIN, WHATSAPP
 from .chatstorage import (DELETED, OLDER_DELETED, PREVIOUS, REVOKED, ChatStorage, build_chats, classify_recovered,
                           compare_with_older, merge_recovered, unify_sessions)
 from .device import DeviceError
-from .evidence import CustodyLog, copy_evidence, evidence_record, hash_file, host_info, utc_iso, utc_now
+from .arama import hit_counts, keyword_hits, parse_terms
+from .evidence import (CustodyLog, copy_evidence, evidence_record, hash_file, host_info, tool_fingerprint, utc_iso,
+                       utc_now)
 from .report import fmt_dt, tz_label, write_csv, write_docx, write_html, write_json, write_pdf
 from .source import resolve_source
 from .sqlite_carver import Carver
@@ -45,8 +48,8 @@ DISCLAIMER = (
 )
 
 DEFAULTS = dict(source=None, backup=None, db=None, device=False, udid=None, full_backup=False, wait=None, continuous=False,
-                password=None, out=None, case_no="", examiner="", notes="", formats="pdf,docx,html,csv,json",
-                utc_offset="+03:00", font=None, no_carve=False, chat=None, date_from=None, date_to=None,
+                password=None, out=None, case_no="", examiner="", notes="", formats="pdf,docx,html,csv,json,case",
+                utc_offset=None, tz_name="Europe/Istanbul", keywords=None, font=None, no_carve=False, chat=None, date_from=None, date_to=None,
                 older=None, no_older=False, app=None)
 
 
@@ -56,12 +59,88 @@ def make_args(**kw) -> argparse.Namespace:
     return argparse.Namespace(**d)
 
 
-def parse_offset(s: str) -> _dt.timezone:
-    m = re.fullmatch(r"([+-])(\d{1,2}):?(\d{2})?", (s or "+03:00").strip())
-    if not m:
-        raise SystemExit(f"Geçersiz UTC farkı: {s} (örnek: +03:00)")
-    sign = 1 if m.group(1) == "+" else -1
-    return _dt.timezone(sign * _dt.timedelta(hours=int(m.group(2)), minutes=int(m.group(3) or 0)))
+def parse_tz(spec: str | None):
+    """'+03:00' gibi sabit fark ya da 'Europe/Istanbul' gibi IANA saat dilimi.
+
+    IANA dilimi tarihsel kuralları (ör. Türkiye'nin 2016 öncesi yaz/kış saati) uygular; sabit fark uygulamaz."""
+    spec = (spec or "Europe/Istanbul").strip()
+    m = re.fullmatch(r"(?:UTC)?([+-])(\d{1,2}):?(\d{2})?", spec)
+    if m:
+        sign = 1 if m.group(1) == "+" else -1
+        return _dt.timezone(sign * _dt.timedelta(hours=int(m.group(2)), minutes=int(m.group(3) or 0)))
+    try:
+        from zoneinfo import ZoneInfo
+        return ZoneInfo(spec)
+    except Exception:
+        if spec == "Europe/Istanbul":
+            print("UYARI: Saat dilimi veritabanı (tzdata) bulunamadı; sabit UTC+03:00 kullanılıyor. 2016 öncesi "
+                  "kış aylarındaki mesajlarda saat 1 saat ileri görünebilir. Düzeltmek için: pip install tzdata")
+            return _dt.timezone(_dt.timedelta(hours=3))
+        raise SystemExit(f"Saat dilimi tanınmadı: {spec}. Örnek: Europe/Istanbul ya da +03:00 "
+                         "(Windows'ta IANA dilimleri için 'pip install tzdata' gerekir).")
+
+
+def parse_offset(s: str) -> _dt.timezone:  # geriye dönük uyumluluk
+    return parse_tz(s)
+
+
+ATTESTATION = (
+    "Bu rapordaki bulgular, raporda numaralandırılarak hash değerleri verilen delil dosyaları üzerinde, 'Yöntem' "
+    "bölümünde açıklanan yöntem ve 'Araç ve ortam' bölümünde kimliği (kaynak kodu SHA-256) belirtilen yazılım "
+    "sürümüyle elde edilmiştir. İnceleme delilin kendisi üzerinde değil çalışma kopyası üzerinde yapılmış; delil "
+    "dosyalarının bütünlüğü inceleme başında ve sonunda hash değerleriyle doğrulanmıştır. Aynı delil ve aynı araç "
+    "sürümüyle inceleme tekrarlandığında aynı bulgular elde edilir. Bulguların yorumu, raporun 'Sınırlamalar' "
+    "bölümü dikkate alınarak yapılmalıdır."
+)
+
+
+def examination_parameters(args, tz) -> dict:
+    mode = "USB ile cihazdan edinim" if args.device else "Mevcut yedek / dosya"
+    p = {
+        "Edinim modu": mode,
+        "Verilen kaynak": args.source or args.backup or args.db or ("bağlı iPhone" if args.device else ""),
+        "Uygulama": APP_LABELS.get(args.app, "otomatik (WhatsApp, yoksa WhatsApp Business)") if args.app else
+        "otomatik (WhatsApp, yoksa WhatsApp Business)",
+        "Silinmiş kayıt oyma": "kapalı" if args.no_carve else "açık",
+        "Önceki yedeklerle karşılaştırma": "kapalı" if args.no_older else
+        ("açık + elle eklenen: " + ", ".join(args.older) if args.older else "açık (otomatik)"),
+        "Sohbet filtresi": args.chat or "yok",
+        "Tarih aralığı": f"{args.date_from or 'başlangıç'} – {args.date_to or 'son'}",
+        "Anahtar kelimeler": args.keywords or "yok",
+        "Saat dilimi": tz_label(tz),
+        "Çıktı biçimleri": args.formats,
+        "Yedek parolası": "verildi (kayda geçirilmedi)" if args.password or os.environ.get("WA_YEDEK_PAROLA")
+        else "verilmedi",
+    }
+    if args.device:
+        p["Edinim kapsamı"] = "tam yedek" if args.full_backup else "yalnızca WhatsApp (gerekirse otomatik tam yedek)"
+        p["Seçilen cihaz (UDID)"] = args.udid or "takılan ilk iPhone"
+    return p
+
+
+def limitations(args, older_used, carved) -> list:
+    out = [
+        "Edinim mantıksal düzeydedir (Apple yedekleme servisi): yalnızca iOS'un yedeğe dahil ettiği veriler incelenir; "
+        "dosya sisteminin ayrılmamış alanlarına ve yedek dışı tutulan verilere erişilmez.",
+        "Mesaj zamanları cihazın kaydettiği değerlerdir (ZMESSAGEDATE); cihaz saatinin doğruluğu ayrıca "
+        "değerlendirilmelidir. Ham değer (Apple Cocoa saniyesi) rapor ve CSV'de verilmiştir.",
+        "Kişi adları cihazdaki WhatsApp profil adlarına ve sohbet adlarına dayanır; tek başına kimlik tespiti "
+        "değildir. Telefon numarası (JID) esas alınmalıdır.",
+        "Medya dosyalarının (fotoğraf, video, ses) kendisi incelenmemiş; yalnızca mesaj kayıtlarındaki medya "
+        "bilgileri raporlanmıştır.",
+    ]
+    if carved:
+        out.append("Oyma ile kurtarılan kayıtlar veritabanının serbest alanlarındaki kalıntılardır: kısmi olabilir, "
+                   "bir kaydın eski sürümü olabilir ve silinme zamanı belirlenemez. Her biri konumu ve SHA-256 "
+                   "değeriyle verilmiştir; delil değeri uzmanca değerlendirilmelidir.")
+    if older_used:
+        out.append("Önceki yedekle karşılaştırmada bulunan mesajların silinme anı, ilgili yedek tarihi ile güncel "
+                   "edinim tarihi arasındadır; kesin silinme zamanı belirlenemez. Mesaj, WhatsApp'ın 'sohbeti "
+                   "temizle', 'sohbeti sil' ya da süreli mesaj özelliğiyle kalkmış olabilir.")
+    if not args.no_carve and not carved:
+        out.append("Oyma taramasında kurtarılabilir kalıntı bulunamadı; bu, silinmiş veri olmadığı anlamına gelmez "
+                   "(üzerine yazılmış ya da güvenli silinmiş olabilir).")
+    return out
 
 
 def default_out_root() -> str:
@@ -265,7 +344,7 @@ def find_older_backups(udid: str, exclude: str, out_root: str, extra: list | Non
 # --------------------------------------------------------------------------- #
 
 def analyze(args) -> str:
-    tz = parse_offset(args.utc_offset)
+    tz = parse_tz(args.utc_offset or args.tz_name)
     started = utc_now()
     out_root = args.out or default_out_root()
     out = os.path.join(out_root, "WhatsApp_Adli_Rapor_" + _dt.datetime.now().strftime("%Y%m%d_%H%M%S"))
@@ -274,6 +353,10 @@ def analyze(args) -> str:
         os.makedirs(d, exist_ok=True)
     log = CustodyLog(os.path.join(out, "islem_kaydi.jsonl"))
     log.log("İnceleme başlatıldı", arac=TOOL_NAME, surum=__version__, **host_info())
+    tool = tool_fingerprint()
+    log.log("Araç bütünlüğü", kaynak_kodu_sha256=tool["kaynak_kodu_sha256"], **tool["kutuphaneler"])
+    parameters = examination_parameters(args, tz)
+    log.log("İnceleme parametreleri", **parameters)
     if _cloud_synced(out):
         log.log("UYARI: çıktı klasörü bulut eşitlemeli bir klasörde", klasor=out)
         print("UYARI: Rapor klasörü OneDrive/iCloud ile eşitlenen bir yerde. Delil ve kişisel veriler buluta "
@@ -410,14 +493,22 @@ def analyze(args) -> str:
         cs.close()
 
         # ---- 5) Bütünlük doğrulaması ----
-        for ev in evidence:
+        integrity_ok = True
+        for n, ev in enumerate(evidence, 1):
+            ev["delil_no"] = f"D-{n:03d}"
             again = hash_file(ev["yol"])
             ok = again["sha256"] == ev["sha256"] and again["md5"] == ev["md5"]
+            integrity_ok &= ok
             ev["dogrulama"] = f"{'BAŞARILI' if ok else 'BAŞARISIZ'} – {utc_iso()}"
-            log.log("Delil bütünlüğü yeniden doğrulandı", dosya=ev["ad"], sonuc="BAŞARILI" if ok else "BAŞARISIZ")
+            log.log("Delil bütünlüğü yeniden doğrulandı", delil_no=ev["delil_no"], dosya=ev["ad"], rol=ev["rol"],
+                    sha256=ev["sha256"], sonuc="BAŞARILI" if ok else "BAŞARISIZ")
             ev["yol"] = _rel(ev["yol"], out)
 
         # ---- 6) Rapor ----
+        terms = parse_terms(args.keywords)
+        hits = keyword_hits(chats, terms) if terms else []
+        if terms:
+            log.log("Anahtar kelime araması", terimler=terms, isabet=hit_counts(hits, terms))
         all_msgs = [m for c in chats for m in c["messages"]]
         dates = [m["date"] for m in all_msgs if m["date"]]
         count = lambda lbl: sum(1 for m in all_msgs if m["recovery_label"] == lbl)  # noqa: E731
@@ -442,6 +533,10 @@ def analyze(args) -> str:
             summary[f"Önceki yedek {i}"] = f"{ob.last_backup or 'tarihsiz'} – {ob.path}"
         for ob, why, _pw in older_skipped:
             summary[f"Atlanan önceki yedek ({ob.last_backup or 'tarihsiz'})"] = f"{ob.path} – {why}"
+        if terms:
+            summary["Anahtar kelime isabeti"] = ", ".join(f"{t}: {c}" for t, c in hit_counts(hits, terms).items())
+        summary["Delil bütünlüğü (inceleme sonu)"] = "BAŞARILI – tüm delil hash'leri değişmedi" if integrity_ok else \
+            "BAŞARISIZ – en az bir delilin hash'i değişti"
         if args.chat or args.date_from or args.date_to:
             summary["Uygulanan filtre"] = f"sohbet='{args.chat or ''}' {args.date_from or ''}…{args.date_to or ''}"
 
@@ -503,6 +598,14 @@ def analyze(args) -> str:
             "chat_index": True,
             "chats": chats,
             "log": log.entries,
+            "log_chain": {"kayit": len(log.entries), "son_hash": log.last_hash},
+            "parameters": parameters,
+            "tool": tool,
+            "keyword_terms": terms,
+            "keyword_hits": hits,
+            "limitations": limitations(args, older_used, bool(records)),
+            "attestation": ATTESTATION,
+            "timezone": tz_label(tz),
             "disclaimer": DISCLAIMER,
         }
 
@@ -530,10 +633,19 @@ def analyze(args) -> str:
             p = os.path.join(rep_dir, "WhatsApp_Rapor.json")
             write_json(case, p)
             produced.append(p)
+        if "case" in formats:
+            p = os.path.join(rep_dir, "WhatsApp_CASE.jsonld")
+            write_case(case, p)
+            log.log("CASE/UCO JSON-LD dışa aktarımı yazıldı", dosya=p, ontoloji=f"CASE {CASE_VERSION}")
+            produced.append(p)
 
+        log.log("Hash listesi oluşturuldu; işlem kaydı kapatıldı", rapor_dosyasi=len(produced))
         with open(os.path.join(out, "HASH_LISTESI.txt"), "w", encoding="utf-8") as fh:
             fh.write(f"{TOOL_NAME} v{__version__} – SHA-256 hash listesi ({utc_iso()})\n")
-            fh.write("Doğrulama: Windows 'certutil -hashfile <dosya> SHA256' · macOS/Linux 'shasum -a 256 <dosya>'\n\n")
+            fh.write(f"İşlem kaydı zinciri: {len(log.entries)} kayıt, son kayıt hash'i {log.last_hash}\n")
+            fh.write(f"Araç kaynak kodu SHA-256: {tool['kaynak_kodu_sha256']}\n")
+            fh.write("Doğrulama: 'python -m wa_forensic dogrula <bu klasör>' · Windows 'certutil -hashfile <dosya> "
+                     "SHA256' · macOS/Linux 'shasum -a 256 <dosya>'\n\n")
             for root, _dirs, files in os.walk(out):
                 for f in sorted(files):
                     full = os.path.join(root, f)
@@ -725,8 +837,12 @@ def _common(p):
     p.add_argument("--case-no", default="", help="Dosya / soruşturma numarası")
     p.add_argument("--examiner", default="", help="İnceleyen uzman")
     p.add_argument("--notes", default="", help="Açıklama")
-    p.add_argument("--formats", default="pdf,docx,html,csv,json", help="Çıktı biçimleri")
-    p.add_argument("--utc-offset", default="+03:00", help="Raporda kullanılacak saat farkı (Türkiye: +03:00)")
+    p.add_argument("--formats", default="pdf,docx,html,csv,json,case",
+                   help="Çıktı biçimleri (pdf, docx, html, csv, json, case = CASE/UCO JSON-LD)")
+    p.add_argument("--saat-dilimi", dest="tz_name", default="Europe/Istanbul",
+                   help="IANA saat dilimi (varsayılan Europe/Istanbul; tarihsel yaz saati kuralları uygulanır)")
+    p.add_argument("--utc-offset", default=None, help="Sabit saat farkı (ör. +03:00); verilirse --saat-dilimi yerine")
+    p.add_argument("--anahtar", dest="keywords", help="Virgülle ayrılmış anahtar kelimeler (isabet listesi üretir)")
     p.add_argument("--font", help="PDF için TTF yazı tipi yolu")
     p.add_argument("--no-carve", action="store_true", help="Silinmiş kayıt oymayı atla")
     p.add_argument("--chat", help="Yalnızca adı/JID'i bu ifadeyi içeren sohbetler")
@@ -747,6 +863,10 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list", help="Bilgisayardaki iOS yedeklerini listele")
     sub.add_parser("tani", help="Bilgisayardaki tüm iPhone yedeklerini tara, sorun tespiti raporu yaz")
+    vf = sub.add_parser("dogrula", help="Bir rapor klasörünün bütünlüğünü (hash listesi, işlem kaydı zinciri) doğrula")
+    vf.add_argument("klasor", help="WhatsApp_Adli_Rapor_… klasörü")
+    vl = sub.add_parser("dogrulama", help="Yöntem doğrulaması: başvuru veri setiyle aracı sına, doğrulama raporu üret")
+    vl.add_argument("--out", help="Raporun yazılacağı klasör (varsayılan: WhatsApp_Adli_Raporlar)")
     dv = sub.add_parser("cihaz", help="iPhone takılınca algıla, WhatsApp verisini USB ile edin ve raporla")
     dv.add_argument("--udid", help="Birden fazla iPhone bağlıysa incelenecek cihazın UDID'i")
     dv.add_argument("--tam-yedek", dest="full_backup", action="store_true",
@@ -765,6 +885,24 @@ def main(argv=None):
     parsed = ap.parse_args(argv)
     if parsed.cmd == "list":
         return cmd_list(parsed)
+    if parsed.cmd == "dogrula":
+        from .dogrulama import print_verification, verify_case_folder
+        r = verify_case_folder(parsed.klasor)
+        print_verification(parsed.klasor, r)
+        if not r["sonuc"]:
+            raise SystemExit(1)
+        return r
+    if parsed.cmd == "dogrulama":
+        from .dogrulama import run_validation
+        print("Yöntem doğrulaması çalışıyor (başvuru veri seti üretiliyor ve araç sınanıyor)…")
+        dest, rep = run_validation(parsed.out or default_out_root())
+        for t in rep["testler"]:
+            print(f"  {t['kimlik']} {t['sonuc']:5}  {t['ad']}: {t['gerceklesen'][:110]}")
+        print(f"\nSONUÇ: {rep['sonuc']} ({rep['gecen']}/{rep['toplam']}) · Rapor: {dest}")
+        _open_folder(dest)
+        if rep["sonuc"] != "BAŞARILI":
+            raise SystemExit(1)
+        return dest
     if parsed.cmd == "tani":
         from .tani import print_findings, write_report
         path, findings = write_report(default_out_root())

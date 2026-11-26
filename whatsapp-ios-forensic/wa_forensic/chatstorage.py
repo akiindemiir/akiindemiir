@@ -215,6 +215,7 @@ def normalize_message(m: dict, data: dict, chat: dict | None) -> dict:
         "pk": pk,
         "chat_pk": m.get("ZCHATSESSION"),
         "date": dt,
+        "raw_date": m.get("ZMESSAGEDATE"),
         "sent_date": cocoa_to_dt(m.get("ZSENTDATE")),
         "from_me": from_me,
         "sender": sender,

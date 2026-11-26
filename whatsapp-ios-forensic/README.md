@@ -82,7 +82,30 @@ kayıtta kaynağı (ör. `WAL (önceki nesil), çerçeve #12, sayfa 431, ofset 0
 bunu garanti edemez. iCloud yedeklerine ve WhatsApp'ın kendi (uçtan uca şifreli) iCloud yedeğine erişilmez.
 Medya dosyalarının kendisi değil, mesaj kayıtları kurtarılır.
 
-## 3. “Hash kodunu kırmak” ne demek? (üç ayrı kavram)
+## 3. Adli standartlar
+
+Araç ISO/IEC 27037 (delilin edinimi ve korunması), ISO/IEC 27041 (yöntem doğrulaması), ISO/IEC 27042 (analiz ve
+yorum), ACPO ilkeleri ve NIST mobil adli inceleme yönergeleri esas alınarak tasarlanmıştır. Her gerekliliğin
+araçtaki karşılığı ve kanıtı **[YONTEM_VE_DOGRULAMA.md](YONTEM_VE_DOGRULAMA.md)** belgesindedir. Özetle:
+
+* **Delil zinciri:** `islem_kaydi.jsonl` hash zinciriyle bağlıdır; bir satırın değiştirilmesi, silinmesi ya da
+  sırasının bozulması tespit edilir. Her delil D-001, D-002… numarası ve MD5/SHA-1/SHA-256 değeriyle raporlanır.
+* **Sonradan bütünlük denetimi:** `python -m wa_forensic dogrula <rapor klasörü>` (Windows: `DOGRULA_Windows.bat`'a
+  klasörü sürükleyin).
+* **Yöntem doğrulaması:** `python -m wa_forensic dogrulama`. Başvuru veri setiyle 15 testi çalıştırır; beklenen ve
+  gerçekleşen sonuçları, aracın kimliğini ve imza alanını içeren `DOGRULAMA_RAPORU.pdf` üretir.
+* **Tekrarlanabilirlik:** Raporda aracın kaynak kodu SHA-256'sı, kütüphane sürümleri ve tüm inceleme parametreleri
+  bulunur.
+* **Doğru zaman:** Varsayılan `--saat-dilimi Europe/Istanbul`; Türkiye'nin 2016 öncesi yaz/kış saati uygulanır.
+  Her mesajda UTC ve ham Apple zamanı da verilir.
+* **Anahtar kelime araması:** `--anahtar "iban, kira, toplantı"` ile isabet listesi üretilir; büyük/küçük harf ve
+  i/ı/İ/I farkı gözetilmez.
+* **Standart dışa aktarım:** `3_rapor/WhatsApp_CASE.jsonld`, CASE/UCO biçiminde. Resmî `case_validate` ile
+  CASE 1.4.0 ve 1.5.0'a göre doğrulanmıştır.
+* **Rapor:** delil numaraları, sınırlamalar, inceleme parametreleri, araç ve ortam bilgisi, isabet listesi,
+  beyan ve imza bölümü, “Sayfa N / Toplam” ve PDF yer imleri.
+
+## 4. “Hash kodunu kırmak” ne demek? (üç ayrı kavram)
 
 1. **Yedekteki 40 karakterlik dosya adı bir şifre değildir.** iOS yedeğinde her dosya
    `SHA1("<alan>-<göreli yol>")` adıyla saklanır. WhatsApp veritabanı için:
@@ -91,11 +114,11 @@ Medya dosyalarının kendisi değil, mesaj kayıtları kurtarılır.
 2. **Şifreli yedek parolası.** Telefonda “yedeği şifrele” açıksa yedek, telefonda kayıtlı yedek parolasıyla
    şifrelenir. Araç bunu **sizin bildiğiniz** parolayla çözer (PBKDF2-SHA256 10.000.000 tur → PBKDF2-SHA1 → AES Key
    Unwrap → AES-256-CBC). Parolayı kaba kuvvetle bulmak pratikte imkânsızdır ve araç bunu denemez; unuttuysanız
-   bkz. bölüm 7.
+   bkz. bölüm 8.
 3. **Adli bilişimde “hash”, bütünlük kanıtıdır.** Araç delil dosyalarının MD5, SHA-1 ve SHA-256 değerlerini edinim
    anında hesaplar, inceleme sonunda yeniden hesaplayıp değişmediğini doğrular ve rapora yazar.
 
-## 4. Diğer kullanım biçimleri
+## 5. Diğer kullanım biçimleri
 
 Çift tıklamayla açılan menü:
 
@@ -129,11 +152,14 @@ python -m wa_forensic analyze --db ChatStorage.sqlite                    # dosya
 ```
 
 Ortak seçenekler: `--uygulama business`, `--onceki-yedek <yol>` (birden çok), `--onceki-yedek-yok`,
-`--chat "Ayşe"`, `--date-from 2026-01-01 --date-to 2026-06-30`, `--formats pdf,docx,html,csv,json`,
-`--utc-offset +03:00`, `--no-carve`, `--out <klasör>`. Parola komut satırında görünmesin diye `--password` yerine
+`--chat "Ayşe"`, `--date-from 2026-01-01 --date-to 2026-06-30`, `--anahtar "iban, kira"`,
+`--saat-dilimi Europe/Istanbul` (ya da `--utc-offset +03:00`), `--formats pdf,docx,html,csv,json,case`,
+`--no-carve`, `--out <klasör>`.
+
+Doğrulama komutları: `python -m wa_forensic dogrula <rapor klasörü>` · `python -m wa_forensic dogrulama`. Parola komut satırında görünmesin diye `--password` yerine
 `WA_YEDEK_PAROLA` ortam değişkeni ya da istem kullanın.
 
-## 5. Çıktılar
+## 6. Çıktılar
 
 ```
 WhatsApp_Adli_Rapor_YYYYAAGG_SSDDss/   (varsayılan: <kullanıcı klasörü>\WhatsApp_Adli_Raporlar)
@@ -144,10 +170,11 @@ WhatsApp_Adli_Rapor_YYYYAAGG_SSDDss/   (varsayılan: <kullanıcı klasörü>\Wha
 │   ├── WhatsApp_Rapor.pdf      ← iPhone'a AirDrop ile gönderip açabilirsiniz
 │   ├── WhatsApp_Rapor.docx
 │   ├── WhatsApp_Rapor.html     ← sohbet balonları görünümü
-│   ├── WhatsApp_Mesajlar.csv   (Excel uyumlu, ; ayraçlı)
-│   └── WhatsApp_Rapor.json
-├── islem_kaydi.jsonl   her işlem UTC zaman damgasıyla (delil zinciri)
-└── HASH_LISTESI.txt    tüm dosyaların SHA-256 değerleri
+│   ├── WhatsApp_Mesajlar.csv   (Excel uyumlu, ; ayraçlı; UTC ve ham zaman sütunlarıyla)
+│   ├── WhatsApp_Rapor.json
+│   └── WhatsApp_CASE.jsonld    (CASE/UCO – adli araçlar arası standart)
+├── islem_kaydi.jsonl   her işlem UTC zaman damgasıyla; hash zinciriyle bağlı (delil zinciri)
+└── HASH_LISTESI.txt    tüm dosyaların SHA-256'sı + işlem kaydının son hash'i + araç kaynak kodu hash'i
 ```
 
 Raporlar bilerek OneDrive / iCloud ile eşitlenen Masaüstü ve Belgeler dışında, kullanıcı klasöründe tutulur;
@@ -175,7 +202,7 @@ adresleri maskelenir.
 * **Windows'ta iPhone algılanmıyor:** *Apple Aygıtları* ya da iTunes kurulu olmalı; kabloyu değiştirip telefonun
   kilidini açın.
 
-## 6. iPhone'da: *Sohbet Delil Dökümü*
+## 7. iPhone'da: *Sohbet Delil Dökümü*
 
 `iphone/index.html` telefonda Safari'de (ya da Claude uygulamasında) açılan bir sayfadır; dosyalar cihazdan çıkmaz.
 WhatsApp → sohbet → kişi/grup adı → **Sohbeti Dışa Aktar** → **Dosyalar'a Kaydet**; sayfada **Dosya seç** ile
@@ -183,13 +210,13 @@ açın, **PDF / Word / CSV** indirin. Sayfa ayrıca ChatStorage.sqlite'ı (adı 
 yedeğinin ya da rapor klasörünün .zip arşivini ve yedekteki 40 karakterlik dosyayı da açar; şifreli yedekler
 yalnızca bilgisayar programıyla açılır. Dışa aktarım yalnızca o an görünen mesajları içerir (silinmişleri içermez).
 
-## 7. Yedek parolasını unuttum
+## 8. Yedek parolasını unuttum
 
 iPhone'da **Ayarlar → Genel → Aktar veya Sıfırla → Sıfırla → Tüm Ayarları Sıfırla**. Veriler silinmez; Wi-Fi
 parolaları, duvar kâğıdı gibi ayarlarla birlikte **yedek şifreleme parolası** kalkar. Ardından programı yeniden
 çalıştırın. (Bu yol yalnızca telefonun ekran parolasını bilen kişi için mümkündür.)
 
-## 8. Hukuki çerçeve (özet)
+## 9. Hukuki çerçeve (özet)
 
 * **Kendi cihazınız ve kendi verileriniz** üzerinde inceleme hukuka uygundur.
 * Başkasının cihazına ya da mesajlarına rızası veya yetkili makam kararı olmadan erişmek; TCK m.243 (bilişim
@@ -202,10 +229,11 @@ parolaları, duvar kâğıdı gibi ayarlarla birlikte **yedek şifreleme parolas
   geçmez. `0_cihaz_yedegi/`, `1_delil/` ve `HASH_LISTESI.txt`'yi değiştirmeden saklayın.
 * Kişisel verilerin işlenmesinde 6698 sayılı KVKK'ya uyun.
 
-## 9. Test
+## 10. Test
 
 ```bash
-python -m unittest discover -s tests
+python -m unittest discover -s tests      # 42 otomatik test
+python -m wa_forensic dogrulama           # imzalanabilir yöntem doğrulama raporu
 ```
 
 Gerçek kişisel veri kullanılmaz. `tests/make_fixtures.py` sentetik ChatStorage.sqlite ve iOS yedekleri üretir.
