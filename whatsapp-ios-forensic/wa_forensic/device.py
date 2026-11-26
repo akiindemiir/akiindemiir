@@ -23,8 +23,13 @@ import time
 
 from .backup import CHATSTORAGE_SET, WHATSAPP_DOMAINS, backup_file_id
 
-KEEP_FILE_IDS = frozenset(backup_file_id(d, n) for d in WHATSAPP_DOMAINS.values() for n in CHATSTORAGE_SET)
-_RX_DEVICE_PATH = re.compile(r"(^|[/\\])ChatStorage\.sqlite(-wal|-shm)?$")
+# WhatsApp'ın paylaşılan grup kapsayıcısı (güncel konum) ve uygulamanın kendi Documents klasörü (eski konum)
+_LEGACY_DOMAINS = ("AppDomain-net.whatsapp.WhatsApp", "AppDomain-net.whatsapp.WhatsAppSMB")
+KEEP_FILE_IDS = frozenset(
+    [backup_file_id(d, n) for d in WHATSAPP_DOMAINS.values() for n in CHATSTORAGE_SET]
+    + [backup_file_id(d, "Documents/" + n) for d in _LEGACY_DOMAINS for n in CHATSTORAGE_SET])
+# Cihaz tarafı ad '/…/ChatStorage.sqlite' ya da '<alan>-ChatStorage.sqlite' biçiminde gelebilir.
+_RX_DEVICE_PATH = re.compile(r"(^|[/\\-])ChatStorage\.sqlite(-wal|-shm)?$", re.IGNORECASE)
 
 ACQUISITION_METHOD = ("USB üzerinden Apple mobilebackup2 servisiyle mantıksal edinim (iTunes/Finder yedeğiyle aynı "
                       "yöntem); yalnızca WhatsApp veritabanı dosyaları ve yedek dizini diske yazıldı")
@@ -62,6 +67,42 @@ def keep_whatsapp_only(backup_file) -> bool:
     if name in KEEP_FILE_IDS:
         return True
     return bool(_RX_DEVICE_PATH.search(str(getattr(backup_file, "device_name", "") or "")))
+
+
+class TransferAudit:
+    """Telefonun gönderdiği her dosyayı sayar; hangi dosyaların diske yazıldığını kayda geçirir.
+
+    Edinim sonrası 'telefon WhatsApp veritabanını gönderdi mi?' sorusunu kesin olarak yanıtlamak içindir."""
+
+    def __init__(self, keep_all: bool):
+        self.keep_all = keep_all
+        self.total = 0
+        self.kept = []
+        self.whatsapp_seen = []
+        self.chatstorage_seen = []
+
+    def __call__(self, backup_file) -> bool:
+        self.total += 1
+        file_name = str(getattr(backup_file, "file_name", "") or "")
+        device_name = str(getattr(backup_file, "device_name", "") or "")
+        keep = True if self.keep_all else keep_whatsapp_only(backup_file)
+        entry = f"{device_name} -> {file_name}"
+        if "chatstorage" in device_name.lower() or os.path.basename(file_name.replace("\\", "/")) in KEEP_FILE_IDS:
+            self.chatstorage_seen.append(entry)
+        if "whatsapp" in device_name.lower() and len(self.whatsapp_seen) < 40:
+            self.whatsapp_seen.append(entry)
+        if keep and (not self.keep_all or "chatstorage" in device_name.lower()):
+            self.kept.append(entry)
+        return keep
+
+    def summary(self) -> dict:
+        return {
+            "telefonun_gonderdigi_dosya": self.total,
+            "diske_yazilan_whatsapp_dosyasi": len(self.kept) if not self.keep_all else "tam yedek",
+            "chatstorage_akista_goruldu": bool(self.chatstorage_seen),
+            "chatstorage_kayitlari": self.chatstorage_seen[:10],
+            "whatsapp_ile_ilgili_ornek_dosyalar": self.whatsapp_seen[:15],
+        }
 
 
 def _version(ver, build) -> str:
@@ -206,11 +247,16 @@ async def _acquire(dest_root: str, say, udid: str | None, full_backup: bool, wai
                 log.log("Yedekleme başladı", sifreli=encrypted, kapsam="tam" if full_backup else "yalnızca WhatsApp",
                         hedef=dest_root)
             t0 = time.monotonic()
+            audit = TransferAudit(keep_all=full_backup)
             await svc.backup(full=True, backup_directory=dest_root, progress_callback=_progress_printer(),
-                             filter_callback=None if full_backup else keep_whatsapp_only)
+                             filter_callback=audit)
             udid_dir = getattr(lockdown, "udid", None) or dev.serial
         if log:
             log.log("Yedekleme bitti", sure_sn=round(time.monotonic() - t0, 1))
+            log.log("Yedek akışı özeti", **audit.summary())
+        if audit.total and not audit.chatstorage_seen:
+            say("UYARI: Telefon yedek akışında WhatsApp veritabanını (ChatStorage.sqlite) göndermedi. WhatsApp'ın "
+                "bu telefonda kurulu olduğundan ve en az bir kez açılıp numarayla etkinleştirildiğinden emin olun.")
     backup_dir = os.path.join(dest_root, udid_dir)
     if not os.path.isdir(backup_dir):
         cands = [os.path.join(dest_root, d) for d in os.listdir(dest_root)]

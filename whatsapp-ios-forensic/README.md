@@ -124,7 +124,7 @@ Ortak seçenekler: `--uygulama business`, `--onceki-yedek <yol>` (birden çok), 
 ## 5. Çıktılar
 
 ```
-WhatsApp_Adli_Rapor_YYYYAAGG_SSDDss/          (varsayılan: Masaüstü)
+WhatsApp_Adli_Rapor_YYYYAAGG_SSDDss/   (varsayılan: <kullanıcı klasörü>\WhatsApp_Adli_Raporlar)
 ├── 0_cihaz_yedegi/<UDID>/  telefondan alınan yedek (Manifest.db, Info.plist, WhatsApp dosyaları)
 ├── 1_delil/                ChatStorage.sqlite, -wal, -shm  (+ onceki_yedek_N/)  – dokunulmamış delil kopyaları
 ├── 2_calisma/              analiz için çalışma kopyası (delil üzerinde işlem yapılmaz)
@@ -138,9 +138,26 @@ WhatsApp_Adli_Rapor_YYYYAAGG_SSDDss/          (varsayılan: Masaüstü)
 └── HASH_LISTESI.txt    tüm dosyaların SHA-256 değerleri
 ```
 
+Raporlar bilerek OneDrive / iCloud ile eşitlenen Masaüstü ve Belgeler dışında, kullanıcı klasöründe tutulur;
+delil ve kişisel veriler buluta yüklenmez. Çıktı bulut eşitlemeli bir klasöre yönlendirilirse program uyarır.
+
 Raporda: inceleme bilgileri; cihaz kimliği (model, iOS, seri no, IMEI, telefon no, UDID, Wi-Fi MAC, edinim
 yöntemi); delil hash tablosu; yöntem; özet (silinmiş / önceki yedekten / düzenlenmiş / herkesten silinmiş kayıt
 sayıları); sohbet listesi; her sohbetin tam dökümü ve işlem kaydı bulunur.
+
+### Sorun giderme
+
+Her işlem, hata dahil, `islem_kaydi.jsonl` dosyasına yazılır.
+
+* **“ChatStorage.sqlite bu yedekte bulunamadı”**: Kayıttaki *Yedek akışı özeti* satırı, telefonun yedek
+  sırasında WhatsApp veritabanını gönderip göndermediğini (`chatstorage_akista_goruldu`) gösterir; *tanı bilgisi*
+  satırı yedekteki WhatsApp kayıtlarını ve WhatsApp'ın telefonda kurulu olup olmadığını listeler. Program
+  veritabanını hem güncel (paylaşılan grup kapsayıcısı) hem eski (uygulamanın Documents klasörü) konumda arar;
+  dizin kaydı eksikse dosya içeriklerini tarar.
+* **Yeniden yedek almadan tekrar inceleme:** Menüde **[2]**'yi seçin; programın önceki edinimleri
+  (`0_cihaz_yedegi`) de listelenir.
+* **Windows'ta iPhone algılanmıyor:** *Apple Aygıtları* ya da iTunes kurulu olmalı; kabloyu değiştirip telefonun
+  kilidini açın.
 
 ## 6. iPhone'da: *Sohbet Delil Dökümü*
 
@@ -174,6 +191,9 @@ python -m unittest discover -s tests
 ```
 
 Gerçek kişisel veri kullanılmaz. `tests/make_fixtures.py` sentetik ChatStorage.sqlite ve iOS yedekleri üretir.
+`tests/test_real_world.py` gerçek cihazlarda görülebilecek düzenleri sınar: eski konumdaki veritabanı
+(şifreli/şifresiz), dizin kaydı olmayan veritabanının içerik taramasıyla bulunması, içeriği eksik yedeğin tanısı,
+farklı cihaz-tarafı dosya adı biçimleri ve telefonun WhatsApp verisini hiç göndermemesi.
 `tests/test_device.py` gerçek iPhone yerine, kullanılan pymobiledevice3 arayüzlerini taklit eden bir cihazla
 USB akışını sınar: telefonun geç takılması, “Güven” onayının beklenmesi, yedeklemede parola istenmesi ve
 WhatsApp dışı dosyaların diske yazılmaması. Senaryoda silmeler iz bırakmadan (secure_delete + VACUUM)
@@ -181,8 +201,8 @@ yapıldığından oyma hiçbir şey bulamaz; silinen sohbetin 12 mesajının tam
 geri gelir. Ayrıca 150.000 mesajlık sentetik veritabanında 3.500 silinmiş mesajın 3.499'u, sıfır yanlış
 pozitifle oymayla kurtarılmıştır.
 
-> USB akışı gerçek bir iPhone ile bu geliştirme ortamında denenememiştir; ilk kullanımda sorun yaşarsanız
-> `islem_kaydi.jsonl` dosyasını paylaşın.
+> USB bağlantısı, eşleştirme ve yedekleme Windows 11 üzerinde gerçek bir iPhone 15 (iOS 27.2.1) ile çalıştı.
+> Sorun yaşarsanız `islem_kaydi.jsonl` dosyasını ve ekrandaki hata mesajını paylaşın.
 
 ## Lisans notu
 

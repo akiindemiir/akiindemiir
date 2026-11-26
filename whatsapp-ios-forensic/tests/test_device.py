@@ -56,7 +56,8 @@ class FakeExc:
         pass
 
 
-def make_fake_device(source_backup: str, udid: str = fx.UDID):
+def make_fake_device(source_backup: str, udid: str = fx.UDID, device_name_style: str = "path",
+                     send_chatstorage: bool = True):
     events, state = [], {"lists": 0, "creates": 0}
 
     class FakeMuxDevice:
@@ -119,13 +120,15 @@ def make_fake_device(source_backup: str, udid: str = fx.UDID):
             for f in ("Info.plist", "Manifest.plist", "Manifest.db", "Status.plist"):
                 shutil.copy2(os.path.join(source_backup, f), os.path.join(dest, f))
             payloads = []
-            for name in CHATSTORAGE_SET:
-                fid = backup_file_id(WHATSAPP_DOMAINS["whatsapp"], name)
+            for name in CHATSTORAGE_SET if send_chatstorage else ():
+                domain = WHATSAPP_DOMAINS["whatsapp"]
+                fid = backup_file_id(domain, name)
                 src = os.path.join(source_backup, fid[:2], fid)
                 if os.path.exists(src):
+                    dname = (f"{domain}-{name}" if device_name_style == "domain"
+                             else f"/private/var/mobile/Containers/Shared/AppGroup/ABCD/{name}")
                     with open(src, "rb") as fh:
-                        payloads.append((f"{udid}/{fid[:2]}/{fid}",
-                                         f"/private/var/mobile/Containers/Shared/AppGroup/ABCD/{name}", fh.read()))
+                        payloads.append((f"{udid}/{fid[:2]}/{fid}", dname, fh.read()))
             payloads.append((f"{udid}/{SMS_ID[:2]}/{SMS_ID}", "/private/var/mobile/Library/SMS/sms.db", b"SMS"))
             for i, (file_name, device_name, data) in enumerate(payloads):
                 keep = filter_callback is None or filter_callback(

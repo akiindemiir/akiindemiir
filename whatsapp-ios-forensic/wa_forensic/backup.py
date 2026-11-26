@@ -343,6 +343,72 @@ class IOSBackup:
             return {"fileID": fid, "domain": domain, "relativePath": relative_path, "flags": 1, "file": None}
         return None
 
+    def chatstorage_candidates(self) -> list[dict]:
+        """Manifest.db'de WhatsApp alanlarındaki tüm ChatStorage.sqlite kayıtları (konumdan bağımsız)."""
+        cur = self.conn.execute(
+            "SELECT fileID, domain, relativePath, flags, file FROM Files "
+            "WHERE relativePath LIKE '%ChatStorage.sqlite' AND lower(domain) LIKE '%whatsapp%'")
+        out = []
+        for r in cur:
+            out.append({"fileID": r[0], "domain": r[1], "relativePath": r[2], "flags": r[3], "file": r[4],
+                        "icerik_var": bool(self.blob_path(r[0]))})
+        return out
+
+    def blob_files(self) -> list[str]:
+        found = []
+        for sub in sorted(os.listdir(self.path)):
+            d = os.path.join(self.path, sub)
+            if len(sub) == 2 and os.path.isdir(d):
+                found += [os.path.join(d, f) for f in sorted(os.listdir(d)) if len(f) == 40]
+        return found
+
+    def scan_blobs_for_chatstorage(self) -> tuple[str | None, str | None]:
+        """Şifresiz yedekte içerik taramasıyla ChatStorage (ZWAMESSAGE tablolu SQLite) ve WAL dosyasını bulur.
+
+        Manifest.db kaydı eksik ya da beklenmedik bir konumdaysa son çaredir."""
+        if self.info.encrypted:
+            return None, None
+        db, wals = None, []
+        for p in self.blob_files():
+            try:
+                with open(p, "rb") as fh:
+                    head = fh.read(16)
+            except OSError:
+                continue
+            if head == b"SQLite format 3\x00" and db is None:
+                try:
+                    con = sqlite3.connect(_file_uri(p, "mode=ro&immutable=1"), uri=True)
+                    names = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+                    con.close()
+                except sqlite3.DatabaseError:
+                    continue
+                if "ZWAMESSAGE" in names:
+                    db = p
+            elif head[:4] in (b"\x37\x7f\x06\x82", b"\x37\x7f\x06\x83"):
+                wals.append(p)
+        return db, (wals[0] if db and len(wals) == 1 else None)
+
+    def diagnostics(self) -> dict:
+        """ChatStorage bulunamadığında ne olduğunu gösteren özet (işlem kaydına yazılır)."""
+        d = {}
+        try:
+            d["manifest_dosya_kaydi"] = self.conn.execute("SELECT COUNT(*) FROM Files").fetchone()[0]
+            d["whatsapp_alanlari"] = {r[0]: r[1] for r in self.conn.execute(
+                "SELECT domain, COUNT(*) FROM Files WHERE lower(domain) LIKE '%whatsapp%' GROUP BY domain")}
+            d["chatstorage_kayitlari"] = [
+                f"{r[1]}/{r[2]} ({r[0]}, içerik {'var' if self.blob_path(r[0]) else 'YOK'})"
+                for r in self.conn.execute(
+                    "SELECT fileID, domain, relativePath FROM Files WHERE relativePath LIKE '%ChatStorage%'")][:10]
+        except sqlite3.DatabaseError as exc:
+            d["manifest_hata"] = str(exc)
+        d["diskteki_icerik_dosyasi"] = len(self.blob_files())
+        try:
+            apps = _plist(os.path.join(self.path, "Info.plist")).get("Installed Applications") or []
+            d["whatsapp_kurulu"] = [a for a in apps if "whatsapp" in str(a).lower()] or "listede yok"
+        except Exception:
+            d["whatsapp_kurulu"] = "bilinmiyor"
+        return d
+
     def search(self, pattern: str) -> list[dict]:
         cur = self.conn.execute(
             "SELECT fileID, domain, relativePath FROM Files WHERE relativePath LIKE ? ORDER BY domain, relativePath",

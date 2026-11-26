@@ -222,7 +222,10 @@ def build_secure_current(older_db: str, path: str) -> None:
 
 
 def build_backup(root: str, db_dir: str, encrypted: bool, folder: str | None = None,
-                 last_backup: dt.datetime | None = None) -> str:
+                 last_backup: dt.datetime | None = None, domain: str = DOMAIN, rel_prefix: str = "",
+                 drop_blobs: bool = False, omit_manifest: bool = False) -> str:
+    """drop_blobs: Manifest.db'de kayıt var ama içerik dosyası yok (süzgeç düşürmüş gibi).
+    omit_manifest: içerik dosyası var ama Manifest.db'de WhatsApp kaydı yok."""
     bdir = os.path.join(root, folder or UDID)
     if os.path.exists(bdir):
         shutil.rmtree(bdir)
@@ -272,7 +275,8 @@ def build_backup(root: str, db_dir: str, encrypted: bool, folder: str | None = N
             continue
         with open(src, "rb") as fh:
             data = fh.read()
-        fid = hashlib.sha1(f"{DOMAIN}-{name}".encode()).hexdigest()
+        rel = rel_prefix + name
+        fid = hashlib.sha1(f"{domain}-{rel}".encode()).hexdigest()
         os.makedirs(os.path.join(bdir, fid[:2]), exist_ok=True)
         if encrypted:
             fkey = rand(32)
@@ -281,11 +285,16 @@ def build_backup(root: str, db_dir: str, encrypted: bool, folder: str | None = N
             data = _encrypt(data, fkey)
         else:
             blob = _mbfile_blob(len(data))
-        with open(os.path.join(bdir, fid[:2], fid), "wb") as fh:
-            fh.write(data)
-        con.execute("INSERT INTO Files VALUES (?,?,?,1,?)", (fid, DOMAIN, name, blob))
-    con.execute("INSERT INTO Files VALUES (?,?,?,2,NULL)",
-                (hashlib.sha1(f"{DOMAIN}-Message".encode()).hexdigest(), DOMAIN, "Message"))
+        if not drop_blobs:
+            with open(os.path.join(bdir, fid[:2], fid), "wb") as fh:
+                fh.write(data)
+        if not omit_manifest:
+            con.execute("INSERT INTO Files VALUES (?,?,?,1,?)", (fid, domain, rel, blob))
+    if not omit_manifest:
+        con.execute("INSERT INTO Files VALUES (?,?,?,2,NULL)",
+                    (hashlib.sha1(f"{domain}-Message".encode()).hexdigest(), domain, rel_prefix + "Message"))
+    con.execute("INSERT INTO Files VALUES (?,?,?,1,NULL)",
+                (hashlib.sha1(b"HomeDomain-Library/SMS/sms.db").hexdigest(), "HomeDomain", "Library/SMS/sms.db"))
     con.commit()
     con.close()
     with open(mdb_plain, "rb") as fh:
