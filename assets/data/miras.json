@@ -1,0 +1,367 @@
+[
+ {
+  "id": "buyukler",
+  "ad": "Türk-İslâm Büyükleri",
+  "aciklama": "İlmi, irfanı ve ahlâkıyla Türk-İslâm medeniyetine yön veren âlimler, mutasavvıflar ve sanatkârlar.",
+  "kayitlar": [
+   {
+    "ad": "İmam Mâtürîdî",
+    "alt": "Semerkant, ö. 944 · Ehl-i sünnet kelâm imamı",
+    "metin": "Ebû Mansûr el-Mâtürîdî, Semerkant'ın Mâtürîd köyünde yetişmiş, Ehl-i sünnet akaidinin iki büyük imamından biridir. Akıl ile vahyi dengeli biçimde birleştiren Mâtürîdî ekolü, başta Türkler olmak üzere Hanefî dünyasının itikadî mezhebi olmuştur. Türkiye'de Diyanet'in esas aldığı inanç çizgisi bu ekole dayanır.",
+    "eserler": [
+     "Kitâbü't-Tevhîd",
+     "Te'vîlâtü'l-Kur'ân (Te'vîlâtü Ehli's-Sünne)"
+    ]
+   },
+   {
+    "ad": "Hoca Ahmed Yesevî",
+    "alt": "Türkistan, ö. 1166 · Pîr-i Türkistan",
+    "metin": "Türkistan'ın Yesi şehrinde yaşamış büyük mutasavvıftır. Arapça ve Farsça bilmeyen Türk boylarına İslâm'ın inceliklerini Türkçe şiirle (hikmet) anlatarak İslâm'ın bozkırda yayılmasında çok büyük rol oynamıştır. Yetiştirdiği \"Horasan erenleri\" Anadolu'nun manevi fethinde öncü olmuştur. Türbesi Timur tarafından yaptırılmış olup UNESCO Dünya Mirası listesindedir.",
+    "eserler": [
+     "Divân-ı Hikmet"
+    ],
+    "soz": "\"Sünnettir, kâfir de olsa gönül kırma; katı kalpli gönül kırıcıdan Allah bîzardır.\" (Divân-ı Hikmet)"
+   },
+   {
+    "ad": "Yusuf Has Hâcib",
+    "alt": "Balasagun, 11. yüzyıl · Karahanlı devlet adamı",
+    "metin": "Karahanlı sarayında has hâciblik (başmabeyincilik) yapmış âlim ve şairdir. 1069-1070 yıllarında yazdığı Kutadgu Bilig (Mutluluk Veren Bilgi), İslâmî dönem Türk edebiyatının bilinen ilk büyük eseridir. Adalet, akıl, devlet ve kanaat kavramlarını sembolik şahıslar üzerinden işleyen bir siyasetnâmedir.",
+    "eserler": [
+     "Kutadgu Bilig"
+    ]
+   },
+   {
+    "ad": "Kaşgarlı Mahmud",
+    "alt": "Kaşgar, 11. yüzyıl · Dil âlimi",
+    "metin": "Karahanlı hanedanına mensup büyük dil bilginidir. Türk boylarını dolaşarak derlediği malzemeyle Arapların Türkçe öğrenmesi için Divânu Lügâti't-Türk'ü yazmış ve 1074'te Abbâsî halifesi Muktedî'ye sunmuştur. Eserde Türk dünyasını gösteren bilinen en eski haritalardan biri de bulunur.",
+    "eserler": [
+     "Divânu Lügâti't-Türk"
+    ]
+   },
+   {
+    "ad": "Fârâbî",
+    "alt": "Fârâb, ö. 950 · Muallim-i Sânî (İkinci Öğretmen)",
+    "metin": "Türkistan'ın Fârâb şehrinde doğmuş filozof, mantıkçı ve müzik nazariyatçısıdır. Aristo'dan sonra \"ikinci öğretmen\" unvanıyla anılmıştır. Erdemli şehir tasavvuru ve müzik teorisi üzerine eserleri İslâm ve Batı düşüncesini derinden etkilemiştir.",
+    "eserler": [
+     "el-Medînetü'l-Fâzıla",
+     "Kitâbü'l-Mûsîka'l-Kebîr",
+     "İhsâü'l-Ulûm"
+    ]
+   },
+   {
+    "ad": "İbn Sînâ",
+    "alt": "Buhara, ö. 1037 · eş-Şeyhü'r-Reîs",
+    "metin": "Buhara yakınlarında doğmuş, tıp ve felsefede asırlarca otorite kabul edilmiş âlimdir. el-Kânûn fi't-Tıb adlı eseri Avrupa üniversitelerinde 17. yüzyıla kadar temel tıp kitabı olarak okutulmuştur.",
+    "eserler": [
+     "el-Kânûn fi't-Tıb",
+     "eş-Şifâ",
+     "en-Necât"
+    ]
+   },
+   {
+    "ad": "Bîrûnî",
+    "alt": "Harezm, ö. 1048 · Astronomi ve coğrafya âlimi",
+    "metin": "Harezmli büyük bilgin; astronomi, matematik, coğrafya ve tarih alanlarında çığır açmıştır. Dünyanın çapını yüksek doğrulukla hesaplamış, Hindistan'ı inceleyen ilk bilimsel eseri yazmıştır.",
+    "eserler": [
+     "el-Âsârü'l-Bâkıye",
+     "Tahkîku mâ li'l-Hind",
+     "el-Kânûnü'l-Mes'ûdî"
+    ]
+   },
+   {
+    "ad": "Mevlânâ Celâleddîn-i Rûmî",
+    "alt": "Belh 1207 – Konya 1273 · Hüdâvendigâr",
+    "metin": "Belh'te doğup Anadolu Selçuklu döneminde Konya'ya yerleşen büyük mutasavvıf ve şairdir. Şems-i Tebrîzî ile karşılaşması hayatını değiştirmiş, aşk, sabır, tevazu ve hoşgörüyü Kur'an ve Sünnet merkezli bir irfanla işlemiştir. Mesnevî'si \"Farsça Kur'an\" diye anılacak kadar Kur'an'a dayanır.",
+    "eserler": [
+     "Mesnevî",
+     "Dîvân-ı Kebîr",
+     "Fîhi Mâ Fîh",
+     "Mektûbât"
+    ],
+    "soz": "\"Ben yaşadıkça Kur'an'ın kölesiyim; ben Muhammed Muhtar'ın yolunun toprağıyım.\" (Rubâiyyât)"
+   },
+   {
+    "ad": "Yunus Emre",
+    "alt": "13-14. yüzyıl · Türkçenin büyük gönül şairi",
+    "metin": "Anadolu'da yaşamış, Tapduk Emre'nin dervişi olan büyük Türk sufi şairidir. İlâhî aşkı, insan sevgisini ve ölümü sade, içten bir Türkçeyle anlatmıştır. Şiirleri yüzyıllardır ilahi olarak okunur. UNESCO 1991 yılını \"Yunus Emre Sevgi Yılı\" ilan etmiştir.",
+    "eserler": [
+     "Dîvân",
+     "Risâletü'n-Nushiyye"
+    ],
+    "soz": "\"Gelin tanış olalım, işi kolay kılalım; sevelim sevilelim, dünya kimseye kalmaz.\""
+   },
+   {
+    "ad": "Hacı Bektâş-ı Velî",
+    "alt": "Horasan – Anadolu, 13. yüzyıl",
+    "metin": "Horasan'dan Anadolu'ya gelen ve Ahmed Yesevî geleneğinin temsilcilerinden kabul edilen mutasavvıftır. Kırşehir yakınlarındaki Sulucakarahöyük'e (bugünkü Hacıbektaş) yerleşerek Türkmenler arasında İslâm'ın ahlâkî ilkelerini yaymıştır.",
+    "eserler": [
+     "Makâlât"
+    ],
+    "soz": "\"Eline, beline, diline sahip ol.\" (kendisine nispet edilir)"
+   },
+   {
+    "ad": "Hacı Bayrâm-ı Velî",
+    "alt": "Ankara, ö. 1430 · Bayramiyye tarikatının kurucusu",
+    "metin": "Ankara'da yaşamış âlim ve mutasavvıftır. Müderrislikten tasavvufa yönelmiş, \"Bayramiyye\" yolunu kurmuştur. Fatih Sultan Mehmed'in hocası Akşemseddin onun talebesidir. Ankara'daki türbesi ve camii Augustus Tapınağı'nın yanında yer alır."
+   },
+   {
+    "ad": "Akşemseddin",
+    "alt": "Şam 1389 – Göynük 1459 · Fatih'in hocası",
+    "metin": "Hacı Bayrâm-ı Velî'nin halifesi, âlim, mutasavvıf ve hekimdir. İstanbul kuşatması sırasında Fatih'i manevi olarak desteklemiş ve fethi müjdelemiştir; fetihten sonraki ilk Cuma hutbesini Ayasofya'da okuduğu rivayet edilir. Ebû Eyyûb el-Ensârî'nin kabrini tespit ettiği nakledilir. Gözle görülmeyen hastalık tohumlarından bahsetmesiyle de tanınır.",
+    "eserler": [
+     "Maddetü'l-Hayât",
+     "Risâletü'n-Nûriyye"
+    ]
+   },
+   {
+    "ad": "Molla Fenârî",
+    "alt": "Bursa, ö. 1431 · İlk Osmanlı şeyhülislamı",
+    "metin": "Osmanlı'nın ilk şeyhülislamı kabul edilen büyük âlimdir. Tefsir, usul, kelam ve tasavvufta eserler vermiş, Osmanlı ilim geleneğinin kurucularından olmuştur.",
+    "eserler": [
+     "Aynü'l-A'yân (Fâtiha tefsiri)",
+     "Fusûlü'l-Bedâyi'"
+    ]
+   },
+   {
+    "ad": "Aziz Mahmud Hüdâyî",
+    "alt": "Koçhisar – Üsküdar, ö. 1628",
+    "metin": "Kadılıktan tasavvufa geçmiş, Celvetiyye yolunun kurucusu büyük mutasavvıftır. Padişahlara nasihat eden, Üsküdar'daki dergâhında binlerce talebe yetiştiren Hüdâyî'nin ilahileri bugün de okunur.",
+    "eserler": [
+     "Câmiu'l-Fezâil",
+     "Divan"
+    ]
+   },
+   {
+    "ad": "Ebussuûd Efendi",
+    "alt": "İstanbul, ö. 1574 · Şeyhülislam",
+    "metin": "Kanûnî Sultan Süleyman döneminde yaklaşık otuz yıl şeyhülislamlık yapmış, şer'î hukuk ile örfî hukuku uyumlu hâle getirmiştir. İrşâdü'l-Akli's-Selîm adlı tefsiri Osmanlı'nın en önemli tefsiri kabul edilir.",
+    "eserler": [
+     "İrşâdü'l-Akli's-Selîm (Ebussuûd Tefsiri)",
+     "Fetvalar"
+    ]
+   },
+   {
+    "ad": "Mimar Sinan",
+    "alt": "1490 – 1588 · Mimarbaşı",
+    "metin": "Osmanlı'nın en büyük mimarıdır; yaklaşık elli yıl mimarbaşılık yapmış, yüzlerce cami, medrese, köprü, hamam ve külliye inşa etmiştir. Şehzade Camii'ni çıraklık, Süleymaniye'yi kalfalık, Edirne'deki Selimiye'yi ustalık eseri olarak nitelemiştir.",
+    "eserler": [
+     "Selimiye Camii",
+     "Süleymaniye Külliyesi",
+     "Şehzade Camii",
+     "Mihrimah Sultan Camileri"
+    ]
+   },
+   {
+    "ad": "Süleyman Çelebi",
+    "alt": "Bursa, ö. 1422",
+    "metin": "Bursa Ulu Camii imamı olan şairdir. 1409'da tamamladığı Vesîletü'n-Necât (Mevlid), Peygamber Efendimizin doğumunu ve hayatını anlatan, Türk dünyasında asırlardır okunan en sevilen eserlerdendir.",
+    "eserler": [
+     "Vesîletü'n-Necât (Mevlid-i Şerif)"
+    ]
+   },
+   {
+    "ad": "Elmalılı Muhammed Hamdi Yazır",
+    "alt": "Elmalı 1878 – İstanbul 1942",
+    "metin": "Son dönem Osmanlı ve erken Cumhuriyet döneminin büyük müfessiridir. TBMM'nin 1925 kararıyla, Diyanet İşleri Riyaseti aracılığıyla yazdığı Hak Dini Kur'an Dili, Türkçe yazılmış en kapsamlı tefsirlerdendir.",
+    "eserler": [
+     "Hak Dini Kur'an Dili",
+     "İrşâdü'l-Ahlâf"
+    ]
+   },
+   {
+    "ad": "Mehmed Âkif Ersoy",
+    "alt": "İstanbul 1873 – 1936 · İstiklâl şairi",
+    "metin": "İstiklâl Marşı'nın şairi, veteriner hekim ve hafızdır. Safahat'ında İslâm ahlâkını, çalışmayı ve millî birliği işlemiştir. İstiklâl Marşı'ndan aldığı ödülü Dârülmesâi'ye bağışlamıştır.",
+    "eserler": [
+     "Safahat",
+     "İstiklâl Marşı",
+     "Kur'an meali (taslak)"
+    ],
+    "soz": "\"Allah'a dayan, sa'ye sarıl, hikmete râm ol; yol varsa budur, bilmiyorum başka çıkar yol.\" (Safahat)"
+   }
+  ]
+ },
+ {
+  "id": "devletler",
+  "ad": "Türk-İslâm Devletleri",
+  "aciklama": "İslâm'ı kabul eden Türklerin kurduğu ve İslâm medeniyetine hizmet eden devletler.",
+  "kayitlar": [
+   {
+    "ad": "Karahanlılar",
+    "alt": "840 – 1212 · İlk Müslüman Türk devleti",
+    "metin": "Satuk Buğra Han döneminde İslâm'ı kabul eden ve 960'ta 200 bin çadırlık Türk'ün Müslüman olduğu kaydedilen ilk Müslüman Türk devletidir. Kutadgu Bilig, Divânu Lügâti't-Türk ve Atabetü'l-Hakâyık bu dönemde yazılmıştır."
+   },
+   {
+    "ad": "Gazneliler",
+    "alt": "963 – 1186",
+    "metin": "Afganistan merkezli kurulan devlettir. Sultan Mahmud'un Hindistan seferleriyle İslâm Hint alt kıtasında yayılmıştır. Bîrûnî ve şair Firdevsî Gazne sarayında bulunmuştur."
+   },
+   {
+    "ad": "Büyük Selçuklu Devleti",
+    "alt": "1040 – 1157",
+    "metin": "Tuğrul ve Çağrı Beyler tarafından Dandanakan zaferiyle kurulmuştur. 1055'te Bağdat'a girerek Abbâsî halifeliğini himaye etmiş; Alparslan'ın 1071 Malazgirt zaferiyle Anadolu'nun kapıları Türklere açılmıştır. Vezir Nizâmülmülk'ün kurduğu Nizâmiye medreseleri İslâm eğitim tarihinde dönüm noktasıdır."
+   },
+   {
+    "ad": "Anadolu Selçuklu Devleti",
+    "alt": "1077 – 1308",
+    "metin": "Kutalmışoğlu Süleyman Şah tarafından kurulmuştur. Konya'yı başkent yapmış, Miryokefalon zaferiyle (1176) Anadolu'yu Türk yurdu hâline getirmiştir. Kervansaraylar, medreseler ve darüşşifalarla Anadolu'yu imar etmiştir."
+   },
+   {
+    "ad": "Memlükler",
+    "alt": "1250 – 1517",
+    "metin": "Mısır ve Suriye'de Türk asıllı memlüklerin kurduğu devlettir. 1260'ta Ayn Câlût'ta Moğolları durdurmuş, Haçlıların bölgedeki varlığına son vermiş ve Abbâsî halifelerini Kahire'de himaye etmiştir."
+   },
+   {
+    "ad": "Osmanlı Devleti",
+    "alt": "1299 – 1922",
+    "metin": "Osman Gazi tarafından kurulan, 1453'te İstanbul'u fethederek bir çağı kapatıp bir çağı açan cihan devletidir. 1517'den itibaren hilâfeti üstlenmiş, Haremeyn'e (Mekke ve Medine) hizmeti en büyük şeref saymıştır. Altı asır boyunca ilim, sanat ve adalette büyük bir medeniyet inşa etmiştir."
+   },
+   {
+    "ad": "Babürlüler",
+    "alt": "1526 – 1858",
+    "metin": "Timur'un soyundan Babür Şah'ın Hindistan'da kurduğu Türk-İslâm devletidir. Tâc Mahal başta olmak üzere eşsiz mimari eserler bırakmıştır."
+   }
+  ]
+ },
+ {
+  "id": "eserler",
+  "ad": "Klasik Eserler",
+  "aciklama": "Türk-İslâm kültürünün temel taşı sayılan eserler.",
+  "kayitlar": [
+   {
+    "ad": "Kutadgu Bilig",
+    "alt": "Yusuf Has Hâcib · 1069-1070",
+    "metin": "\"Mutluluk veren bilgi\" anlamına gelen 6645 beyitlik siyasetnâmedir. Adaleti (Kün Togdı), devleti (Ay Toldı), aklı (Ögdülmiş) ve akıbeti (Odgurmış) temsil eden dört kahraman üzerinden ideal devlet ve insan anlatılır."
+   },
+   {
+    "ad": "Divânu Lügâti't-Türk",
+    "alt": "Kaşgarlı Mahmud · 1072-1074",
+    "metin": "Türkçenin Araplara öğretilmesi için yazılmış ansiklopedik sözlüktür. Türk boylarının dilini, şiirlerini, atasözlerini ve âdetlerini kayıt altına almıştır."
+   },
+   {
+    "ad": "Divân-ı Hikmet",
+    "alt": "Hoca Ahmed Yesevî · 12. yüzyıl",
+    "metin": "Yesevî'nin Türkçe hikmetlerinden oluşan eserdir. Allah sevgisi, Peygamber sevgisi, tevazu, nefis terbiyesi ve ahiret konularını halkın anlayacağı bir dille anlatır."
+   },
+   {
+    "ad": "Atabetü'l-Hakâyık",
+    "alt": "Edib Ahmed Yüknekî · 12. yüzyıl",
+    "metin": "\"Hakikatlerin eşiği\" anlamına gelen ahlâkî öğütler kitabıdır. İlim, cömertlik, dilini korumak ve tevazu gibi erdemleri işler."
+   },
+   {
+    "ad": "Mesnevî",
+    "alt": "Mevlânâ · 13. yüzyıl",
+    "metin": "Yaklaşık 26 bin beyitlik, hikâyeler üzerinden Kur'an ve hadis hakikatlerini anlatan tasavvufî şaheserdir. \"Dinle, bu ney nasıl şikâyet ediyor...\" diye başlar."
+   },
+   {
+    "ad": "Vesîletü'n-Necât (Mevlid)",
+    "alt": "Süleyman Çelebi · 1409",
+    "metin": "Peygamber Efendimizin doğumunu, mucizelerini, Mi'racını ve vefatını anlatan mesnevîdir. Türk dünyasında doğum, ölüm ve kandil gecelerinde okunur."
+   },
+   {
+    "ad": "Muhammediye",
+    "alt": "Yazıcıoğlu Mehmed · 1449",
+    "metin": "Gelibolu'da yazılan, Peygamberimizin hayatını ve ahiret hâllerini anlatan manzum eserdir; asırlarca halk arasında okunmuştur."
+   },
+   {
+    "ad": "Hak Dini Kur'an Dili",
+    "alt": "Elmalılı Hamdi Yazır · 1935-1938",
+    "metin": "TBMM kararıyla yazdırılan dokuz ciltlik tefsirdir. Klasik tefsir birikimini modern meselelerle buluşturur."
+   },
+   {
+    "ad": "Safahat",
+    "alt": "Mehmed Âkif Ersoy · 1911-1933",
+    "metin": "Yedi kitaptan oluşan şiir külliyatıdır. Toplumun meselelerini, İslâm ahlâkını, çalışmayı ve millî şuuru işler."
+   }
+  ]
+ },
+ {
+  "id": "sanatlar",
+  "ad": "Türk-İslâm Sanatları",
+  "aciklama": "Kur'an'a ve tevhide hizmet eden geleneksel sanatlarımız.",
+  "kayitlar": [
+   {
+    "ad": "Hat Sanatı",
+    "alt": "Güzel yazı",
+    "metin": "Kur'an'ı en güzel şekilde yazma arzusundan doğan hat sanatı Osmanlı'da zirveye ulaşmıştır. \"Kur'an Mekke'de indi, Mısır'da okundu, İstanbul'da yazıldı\" sözü bu üstünlüğü anlatır. Şeyh Hamdullah, Hâfız Osman ve Mustafa Râkım bu sanatın büyük ustalarıdır."
+   },
+   {
+    "ad": "Tezhip",
+    "alt": "Altınla süsleme",
+    "metin": "El yazması Kur'anları, hat levhalarını ve kitapları altın varak ve boyalarla süsleme sanatıdır. Rûmî, hatâyî ve bulut motifleri sıkça kullanılır."
+   },
+   {
+    "ad": "Ebru",
+    "alt": "Su üzerine resim",
+    "metin": "Kitre ile kıvamlandırılmış su üzerine boyaların serpilip kâğıda aktarılmasıyla yapılan sanattır. Cilt kapaklarında ve hat levhalarının kenarlarında kullanılmıştır. UNESCO Somut Olmayan Kültürel Miras listesindedir."
+   },
+   {
+    "ad": "Çini",
+    "alt": "İznik ve Kütahya",
+    "metin": "Selçuklu'da turkuaz ve firuze renkleriyle gelişen, Osmanlı'da İznik'te mercan kırmızısıyla zirveye ulaşan seramik süsleme sanatıdır. Sultanahmet ve Rüstem Paşa camileri en güzel örneklerini barındırır."
+   },
+   {
+    "ad": "Minyatür",
+    "alt": "Kitap resmi",
+    "metin": "El yazması kitapları süsleyen küçük boyutlu resim sanatıdır. Nakkaş Osman ve Levnî bu sanatın önemli isimleridir."
+   },
+   {
+    "ad": "Kündekâri",
+    "alt": "Çivisiz ahşap",
+    "metin": "Geçme tekniğiyle, çivi ve tutkal kullanılmadan yapılan ahşap süsleme sanatıdır. Minber ve kapılarda Selçuklu yıldızı motifleriyle uygulanır."
+   },
+   {
+    "ad": "Dinî Musiki",
+    "alt": "Tekbir, salâ, ilahi ve na'at",
+    "metin": "Hâfız Post, Buhûrîzâde Itrî ve Dede Efendi gibi bestekârlar dinî musikiye eşsiz eserler kazandırmıştır. Bayramlarda okunan Tekbir'in Itrî'ye ait olduğu kabul edilir."
+   }
+  ]
+ },
+ {
+  "id": "mimari",
+  "ad": "Mimari Şaheserler",
+  "aciklama": "Türk-İslâm mimarisinin Orta Asya'dan Anadolu'ya uzanan abidevi eserleri.",
+  "kayitlar": [
+   {
+    "ad": "Hoca Ahmed Yesevî Türbesi",
+    "alt": "Türkistan, 14. yüzyıl sonu",
+    "metin": "Timur tarafından yaptırılan ve dev turkuaz kubbesiyle Orta Asya mimarisinin şaheserlerinden olan türbe-külliyedir. UNESCO Dünya Mirası listesindedir."
+   },
+   {
+    "ad": "Divriği Ulu Camii ve Darüşşifası",
+    "alt": "Sivas, 1228-1229",
+    "metin": "Mengücekli Ahmed Şah ve eşi Turan Melek tarafından yaptırılmıştır. Taş işçiliğinin dünyada eşi bulunmayan örneklerindendir; \"Anadolu'nun Elhamrası\" olarak anılır. UNESCO Dünya Mirası listesindedir."
+   },
+   {
+    "ad": "Karatay Medresesi",
+    "alt": "Konya, 1251",
+    "metin": "Anadolu Selçuklu veziri Celâleddin Karatay'ın yaptırdığı medresedir. Kubbesindeki çini süslemeler gökyüzünü ve yıldızları anlatır."
+   },
+   {
+    "ad": "Sultanhanı Kervansarayı",
+    "alt": "Aksaray, 1229",
+    "metin": "I. Alâeddin Keykubad'ın yaptırdığı, Anadolu'nun en büyük Selçuklu kervansaraylarındandır. Yolculara üç gün ücretsiz konaklama ve hizmet verilirdi."
+   },
+   {
+    "ad": "Bursa Ulu Camii",
+    "alt": "Bursa, 1399",
+    "metin": "Yıldırım Bayezid'in yaptırdığı yirmi kubbeli camidir. Duvarlarındaki büyük hat levhalarıyla bir hat müzesi gibidir."
+   },
+   {
+    "ad": "Süleymaniye Külliyesi",
+    "alt": "İstanbul, 1550-1557",
+    "metin": "Mimar Sinan'ın Kanûnî Sultan Süleyman için inşa ettiği külliyedir. Medreseleri, darüşşifası, imareti ve kütüphanesiyle bir ilim ve şefkat merkezidir."
+   },
+   {
+    "ad": "Selimiye Camii",
+    "alt": "Edirne, 1569-1575",
+    "metin": "Mimar Sinan'ın \"ustalık eserim\" dediği, kubbesiyle Osmanlı mimarisinin zirvesi kabul edilen camidir. UNESCO Dünya Mirası listesindedir."
+   },
+   {
+    "ad": "Sultanahmet Camii",
+    "alt": "İstanbul, 1609-1617",
+    "metin": "Sedefkâr Mehmed Ağa'nın I. Ahmed için inşa ettiği, altı minaresi ve iç mekânını süsleyen binlerce İznik çinisiyle \"Mavi Camii\" olarak da bilinen eserdir."
+   }
+  ]
+ }
+]

@@ -1,0 +1,406 @@
+[
+  {
+    "id": "ozel",
+    "ad": "Özel Dualar",
+    "ikon": "ozel",
+    "aciklama": "İsm-i Âzam, Kenzü'l-Arş, Tefriciye ve Münciye salavatları gibi Türkiye'de yaygın olarak okunan özel dualar.",
+    "dualar": [
+      {
+        "id": "ismi_azam_bureyde",
+        "ad": "İsm-i Âzam Duası (Büreyde rivayeti)",
+        "arapca": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنِّي أَشْهَدُ أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ الْأَحَدُ الصَّمَدُ الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+        "okunus": "Allâhümme innî es'elüke bi-ennî eşhedü enneke entallâhü lâ ilâhe illâ ente'l-ehadü's-samed, ellezî lem yelid ve lem yûled ve lem yekün lehû küfüven ehad.",
+        "meal": "Allah'ım! Senin, kendisinden başka ilâh olmayan Allah olduğuna; doğurmamış, doğmamış ve hiçbir dengi bulunmayan, tek ve her şeyin kendisine muhtaç olduğu Samed olduğuna şahitlik ederek senden istiyorum.",
+        "kaynak": "Ebû Dâvûd, Vitr 23; Tirmizî, Daavât 64; İbn Mâce, Dua 9",
+        "fazilet": "Peygamber Efendimiz (s.a.v.) bu şekilde dua eden birini işitince: \"Nefsim kudret elinde olana yemin ederim ki bu kişi, Allah'tan, kendisiyle dua edildiğinde kabul ettiği, istendiğinde verdiği ism-i âzamı ile istedi\" buyurmuştur.",
+        "not": "İsm-i âzam, Allah'ın en büyük ismi demektir. Hadislerde ism-i âzamın geçtiği bildirilen dualar sahih kaynaklarda bu ve takip eden rivayetlerdir."
+      },
+      {
+        "id": "ismi_azam_enes",
+        "ad": "İsm-i Âzam Duası (Enes b. Mâlik rivayeti)",
+        "arapca": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّ لَكَ الْحَمْدَ لَا إِلَٰهَ إِلَّا أَنْتَ الْمَنَّانُ بَدِيعُ السَّمَاوَاتِ وَالْأَرْضِ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ يَا حَيُّ يَا قَيُّومُ",
+        "okunus": "Allâhümme innî es'elüke bi-enne leke'l-hamd, lâ ilâhe illâ ente'l-mennân, bedîu's-semâvâti ve'l-ard, yâ ze'l-celâli ve'l-ikrâm, yâ Hayyü yâ Kayyûm.",
+        "meal": "Allah'ım! Hamd sana mahsus olduğu için senden istiyorum. Senden başka ilâh yoktur. Sen nimetleri bol bol verensin, gökleri ve yeri yoktan var edensin. Ey celâl ve ikram sahibi! Ey Hayy, ey Kayyûm!",
+        "kaynak": "Ebû Dâvûd, Vitr 23; Nesâî, Sehv 58; İbn Mâce, Dua 9",
+        "fazilet": "Peygamberimiz (s.a.v.) namazda böyle dua eden kişi için \"Allah'a, kendisiyle dua edildiğinde kabul ettiği, istendiğinde verdiği ism-i âzamıyla dua etti\" buyurmuştur."
+      },
+      {
+        "id": "ismi_azam_ayetler",
+        "ad": "İsm-i Âzam'ın Geçtiği Ayetler",
+        "ref": "2:163",
+        "okunus": "Ve ilâhüküm ilâhün vâhid, lâ ilâhe illâ hüve'r-rahmânü'r-rahîm.",
+        "meal": "Sizin ilâhınız tek bir ilâhtır. O'ndan başka ilâh yoktur. O, Rahmân'dır, Rahîm'dir.",
+        "kaynak": "Tirmizî, Daavât 64; Ebû Dâvûd, Vitr 23; İbn Mâce, Dua 9",
+        "fazilet": "Esmâ binti Yezîd'den: Peygamberimiz (s.a.v.) \"Allah'ın ism-i âzamı şu iki ayettedir\" buyurarak Bakara 163. ayeti ve Âl-i İmrân sûresinin başını (\"Elif lâm mîm. Allâhü lâ ilâhe illâ hüve'l-Hayyü'l-Kayyûm\") okumuştur. Ebû Ümâme'nin rivayetine göre ism-i âzam Bakara, Âl-i İmrân ve Tâhâ sûrelerindedir (İbn Mâce, Dua 9); âlimler bunun \"el-Hayyü'l-Kayyûm\" olduğunu söylemiştir.",
+        "not": "Âl-i İmrân 3:1-2 ve Tâhâ 20:111 ayetleri de birlikte okunur."
+      },
+      {
+        "id": "zunnun_duasi",
+        "ad": "Hz. Yûnus'un Duası (Zünnûn Duası)",
+        "ref": "21:87",
+        "okunus": "Lâ ilâhe illâ ente sübhâneke innî küntü mine'z-zâlimîn.",
+        "meal": "Senden başka hiçbir ilâh yoktur. Seni bütün eksikliklerden tenzih ederim. Ben gerçekten kendine yazık edenlerden oldum.",
+        "kaynak": "Enbiyâ 21:87; Tirmizî, Daavât 81",
+        "fazilet": "Peygamberimiz (s.a.v.): \"Zünnûn'un (Hz. Yûnus) balığın karnındayken ettiği dua 'Lâ ilâhe illâ ente sübhâneke innî küntü mine'z-zâlimîn'dir. Hiçbir Müslüman herhangi bir şey için bununla dua etmez ki Allah ona icabet etmesin\" buyurmuştur.",
+        "adet": 100
+      },
+      {
+        "id": "kenzul_ars",
+        "ad": "Kenzü'l-Arş Duası (Tevhid bölümü)",
+        "arapca": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۞ لَا إِلَٰهَ إِلَّا اللَّهُ الْمَلِكُ الْحَقُّ الْمُبِينُ ۞ لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّنَا وَرَبُّ آبَائِنَا الْأَوَّلِينَ ۞ لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ ۞ لَا إِلَٰهَ إِلَّا اللَّهُ شُكْرًا لِنِعْمَتِهِ ۞ لَا إِلَٰهَ إِلَّا اللَّهُ إِقْرَارًا بِرُبُوبِيَّتِهِ",
+        "okunus": "Bismillâhirrahmânirrahîm. Lâ ilâhe illallâhü'l-meliku'l-hakku'l-mübîn. Lâ ilâhe illallâhü rabbünâ ve rabbü âbâine'l-evvelîn. Lâ ilâhe illâ ente sübhâneke innî küntü mine'z-zâlimîn. Lâ ilâhe illallâhü şükran li-ni'metih. Lâ ilâhe illallâhü ikrâran bi-rubûbiyyetih.",
+        "meal": "Rahmân ve Rahîm olan Allah'ın adıyla. Apaçık hak olan hükümdar Allah'tan başka ilâh yoktur. Rabbimiz ve önceki atalarımızın Rabbi olan Allah'tan başka ilâh yoktur. (Allah'ım!) Senden başka ilâh yoktur; seni tenzih ederim, ben gerçekten zulmedenlerden oldum. Nimetine şükrederek söylerim: Allah'tan başka ilâh yoktur. Rabliğini ikrar ederek söylerim: Allah'tan başka ilâh yoktur.",
+        "kaynak": "Mecmûatü'l-ahzâb gibi dua mecmualarında yer alan derleme bir duadır.",
+        "not": "Kenzü'l-Arş (Arş'ın hazinesi) duası; ayet, hadis ve tevhid cümlelerinden derlenmiş, dua mecmualarında farklı nüshaları bulunan uzun bir duadır. Burada yaygın nüshaların ortak tevhid bölümü verilmiştir. Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu, bu duaya nispet edilen özel faziletlerin sahih kaynaklarda bulunmadığını; bununla birlikte metnin anlamı güzel olduğundan dua olarak okunmasında sakınca olmadığını belirtmiştir."
+      },
+      {
+        "id": "tefriciye",
+        "ad": "Salât-ı Tefriciye (Salât-ı Nâriyye)",
+        "arapca": "اللَّهُمَّ صَلِّ صَلَاةً كَامِلَةً وَسَلِّمْ سَلَامًا تَامًّا عَلَى سَيِّدِنَا مُحَمَّدٍ الَّذِي تَنْحَلُّ بِهِ الْعُقَدُ وَتَنْفَرِجُ بِهِ الْكُرَبُ وَتُقْضَى بِهِ الْحَوَائِجُ وَتُنَالُ بِهِ الرَّغَائِبُ وَحُسْنُ الْخَوَاتِيمِ وَيُسْتَسْقَى الْغَمَامُ بِوَجْهِهِ الْكَرِيمِ وَعَلَى آلِهِ وَصَحْبِهِ فِي كُلِّ لَمْحَةٍ وَنَفَسٍ بِعَدَدِ كُلِّ مَعْلُومٍ لَكَ",
+        "okunus": "Allâhümme salli salâten kâmileten ve sellim selâmen tâmmen alâ seyyidinâ Muhammedini'llezî tenhallü bihi'l-ukadü ve tenfericü bihi'l-kürebü ve tukdâ bihi'l-havâicü ve tünâlü bihi'r-regâibü ve hüsnü'l-havâtimi ve yüsteska'l-ğamâmü bi-vechihi'l-kerîm, ve alâ âlihî ve sahbihî fî külli lemhatin ve nefesin bi-adedi külli ma'lûmin lek.",
+        "meal": "Allah'ım! Kendisi vesilesiyle düğümlerin çözüldüğü, sıkıntıların giderildiği, ihtiyaçların karşılandığı, arzulara ve güzel sonlara erişildiği, mübarek yüzü hürmetine bulutlardan yağmur istenen efendimiz Muhammed'e; âline ve ashabına her göz açıp kapayışta ve her nefeste, senin bildiğin her şeyin sayısınca tam bir salât ve selâm eyle.",
+        "kaynak": "Hadis değil; âlimler tarafından tertip edilmiş bir salavattır (İbrâhim et-Tâzî'ye nispet edilir).",
+        "adet": 4444,
+        "not": "Sıkıntı ve dertlerin giderilmesi niyetiyle okunması gelenekleşmiştir. 4444 sayısı halk arasında yaygın bir gelenektir; sünnette belirlenmiş bir sayı değildir. Az da olsa düzenli okumak esastır."
+      },
+      {
+        "id": "munciye",
+        "ad": "Salât-ı Münciye",
+        "arapca": "اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ صَلَاةً تُنْجِينَا بِهَا مِنْ جَمِيعِ الْأَهْوَالِ وَالْآفَاتِ وَتَقْضِي لَنَا بِهَا جَمِيعَ الْحَاجَاتِ وَتُطَهِّرُنَا بِهَا مِنْ جَمِيعِ السَّيِّئَاتِ وَتَرْفَعُنَا بِهَا عِنْدَكَ أَعْلَى الدَّرَجَاتِ وَتُبَلِّغُنَا بِهَا أَقْصَى الْغَايَاتِ مِنْ جَمِيعِ الْخَيْرَاتِ فِي الْحَيَاةِ وَبَعْدَ الْمَمَاتِ إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+        "okunus": "Allâhümme salli alâ seyyidinâ Muhammedin salâten tüncînâ bihâ min cemîi'l-ehvâli ve'l-âfât, ve takdî lenâ bihâ cemîa'l-hâcât, ve tutahhirunâ bihâ min cemîi's-seyyiât, ve terfeunâ bihâ indeke a'le'd-derecât, ve tübelliğunâ bihâ aksa'l-ğâyâti min cemîi'l-hayrâti fi'l-hayâti ve ba'de'l-memât, inneke alâ külli şey'in kadîr.",
+        "meal": "Allah'ım! Efendimiz Muhammed'e öyle bir salât eyle ki onunla bizi bütün korku ve belalardan kurtarasın, bütün ihtiyaçlarımızı karşılayasın, bizi bütün günahlardan temizleyesin, katında bizi en yüksek derecelere yükseltesin, hayatta ve ölümden sonra bütün hayırlarda bizi en uç gayelere eriştiresin. Şüphesiz sen her şeye kâdirsin.",
+        "kaynak": "Âlimler tarafından tertip edilmiş bir salavattır.",
+        "not": "Korku ve tehlike anlarında okunması tavsiye edilmiştir; belirli bir sayı sünnette bildirilmemiştir."
+      },
+      {
+        "id": "salli_barik",
+        "ad": "Salavât-ı İbrâhîmiyye (Salli – Bârik)",
+        "arapca": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ ۞ اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+        "okunus": "Allâhümme salli alâ Muhammedin ve alâ âli Muhammed, kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm, inneke hamîdün mecîd. Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed, kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm, inneke hamîdün mecîd.",
+        "meal": "Allah'ım! İbrâhim'e ve âline rahmet ettiğin gibi Muhammed'e ve âline de rahmet et. Şüphesiz sen övülmeye lâyıksın, şanı yücesin. Allah'ım! İbrâhim'e ve âline bereket verdiğin gibi Muhammed'e ve âline de bereket ver. Şüphesiz sen övülmeye lâyıksın, şanı yücesin.",
+        "kaynak": "Buhârî, Enbiyâ 10; Müslim, Salât 65-66",
+        "fazilet": "Peygamberimiz (s.a.v.): \"Kim bana bir salavat getirirse Allah ona on rahmet eder\" (Müslim, Salât 70)."
+      }
+    ]
+  },
+  {
+    "id": "namaz",
+    "ad": "Namaz Duaları",
+    "ikon": "namaz",
+    "aciklama": "Namazda okunan Sübhâneke, Ettehiyyâtü, Salli-Bârik, Rabbenâ ve Kunut duaları.",
+    "dualar": [
+      {
+        "id": "subhaneke",
+        "ad": "Sübhâneke",
+        "arapca": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَٰهَ غَيْرُكَ",
+        "okunus": "Sübhâneke'llâhümme ve bi-hamdik, ve tebâreke'smük, ve teâlâ ceddük, ve lâ ilâhe ğayrük.",
+        "meal": "Allah'ım! Sen eksik sıfatlardan pak ve uzaksın. Seni daima böyle tenzih eder ve överim. Senin adın mübarektir. Varlığın her şeyden üstündür. Senden başka ilâh yoktur.",
+        "kaynak": "Ebû Dâvûd, Salât 121; Tirmizî, Salât 65",
+        "not": "Namazın başında iftitah tekbirinden sonra okunur (sena)."
+      },
+      {
+        "id": "ettehiyyatu",
+        "ad": "Ettehiyyâtü",
+        "arapca": "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+        "okunus": "Ettehiyyâtü lillâhi ve's-salavâtü ve't-tayyibât. Esselâmü aleyke eyyühe'n-nebiyyü ve rahmetullâhi ve berakâtüh. Esselâmü aleynâ ve alâ ibâdillâhi's-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve rasûlüh.",
+        "meal": "Dil ile, beden ve mal ile yapılan bütün ibadetler Allah'a mahsustur. Ey Peygamber! Allah'ın selâmı, rahmet ve bereketleri senin üzerine olsun. Selâm bizim üzerimize ve Allah'ın bütün iyi kullarının üzerine olsun. Şahitlik ederim ki Allah'tan başka ilâh yoktur ve yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir.",
+        "kaynak": "Buhârî, Ezân 148; Müslim, Salât 55 (İbn Mes'ûd rivayeti)"
+      },
+      {
+        "id": "rabbena_atina",
+        "ad": "Rabbenâ Âtinâ",
+        "ref": "2:201",
+        "okunus": "Rabbenâ âtinâ fi'd-dünyâ haseneten ve fi'l-âhireti haseneten ve kınâ azâbe'n-nâr.",
+        "meal": "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.",
+        "kaynak": "Bakara 2:201; Buhârî, Daavât 55",
+        "fazilet": "Enes (r.a.) Peygamberimizin en çok \"Rabbenâ âtinâ...\" duasını yaptığını bildirmiştir."
+      },
+      {
+        "id": "rabbenagfirli",
+        "ad": "Rabbenağfirlî",
+        "ref": "14:41",
+        "okunus": "Rabbenâğfirlî ve li-vâlideyye ve li'l-mü'minîne yevme yekûmü'l-hisâb.",
+        "meal": "Ey Rabbimiz! Hesap gününde beni, anne babamı ve bütün müminleri bağışla.",
+        "kaynak": "İbrâhîm 14:41 (Hz. İbrâhim'in duası)"
+      },
+      {
+        "id": "kunut1",
+        "ad": "Kunut Duası (1)",
+        "arapca": "اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنَسْتَهْدِيكَ وَنُؤْمِنُ بِكَ وَنَتُوبُ إِلَيْكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ كُلَّهُ نَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ",
+        "okunus": "Allâhümme innâ neste'înüke ve nestağfirüke ve nestehdîk. Ve nü'minü bike ve netûbü ileyk. Ve netevekkelü aleyk. Ve nüsnî aleyke'l-hayra küllehû neşkürük. Ve lâ nekfürüke ve nahleu ve netrükü men yefcürük.",
+        "meal": "Allah'ım! Ancak senden yardım isteriz, günahlarımızı bağışlamanı isteriz, razı olduğun şeylere hidayet etmeni isteriz. Sana inanırız, sana tövbe ederiz, sana güveniriz. Bize verdiğin bütün nimetleri bilerek seni hayır ile överiz. Sana şükrederiz, hiçbir nimetini inkâr etmeyiz. Nimetlerini inkâr eden ve sana karşı geleni bırakırız.",
+        "kaynak": "Beyhakî, es-Sünenü'l-kübrâ, II, 210; Hanefî mezhebinde vitir namazında okunur."
+      },
+      {
+        "id": "kunut2",
+        "ad": "Kunut Duası (2)",
+        "arapca": "اللَّهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَإِلَيْكَ نَسْعَى وَنَحْفِدُ نَرْجُو رَحْمَتَكَ وَنَخْشَى عَذَابَكَ إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ",
+        "okunus": "Allâhümme iyyâke na'büdü ve leke nüsallî ve nescüdü ve ileyke nes'â ve nahfid. Nercû rahmeteke ve nahşâ azâbek. İnne azâbeke bi'l-küffâri mülhık.",
+        "meal": "Allah'ım! Biz yalnız sana kulluk ederiz. Namazı yalnız senin için kılarız, yalnız sana secde ederiz. Yalnız sana koşar, sana yaklaştıracak şeyleri yapmaya çalışırız. Rahmetini umarız, azabından korkarız. Şüphesiz senin azabın kâfirlere ulaşacaktır.",
+        "kaynak": "Beyhakî, es-Sünenü'l-kübrâ, II, 210"
+      },
+      {
+        "id": "namaz_sonrasi",
+        "ad": "Namazdan Sonra (Selâm Duası)",
+        "arapca": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+        "okunus": "Allâhümme ente's-selâmü ve minke's-selâm, tebârekte yâ ze'l-celâli ve'l-ikrâm.",
+        "meal": "Allah'ım! Sen Selâm'sın (her türlü eksiklikten uzaksın), esenlik sendendir. Ey celâl ve ikram sahibi! Sen ne yücesin!",
+        "kaynak": "Müslim, Mesâcid 135-136",
+        "not": "Selâm verdikten sonra üç kez \"Estağfirullâh\" deyip bu dua okunur."
+      }
+    ]
+  },
+  {
+    "id": "kuran_dualari",
+    "ad": "Kur'an'daki Dualar",
+    "ikon": "kuran",
+    "aciklama": "\"Rabbenâ\" ve \"Rabbi\" ile başlayan, Kur'an-ı Kerim'de geçen dualar. Arapça metinler doğrudan mushaftan gösterilir.",
+    "dualar": [
+      { "id": "k_fatiha", "ad": "Fâtiha Sûresi (Duaların özü)", "ref": "1:1-7", "okunus": "Bismillâhirrahmânirrahîm. Elhamdü lillâhi rabbi'l-âlemîn. Errahmânirrahîm. Mâliki yevmi'd-dîn. İyyâke na'büdü ve iyyâke neste'în. İhdine's-sırâta'l-müstakîm. Sırâta'llezîne en'amte aleyhim ğayri'l-mağdûbi aleyhim ve le'd-dâllîn.", "meal": "Rahmân ve Rahîm olan Allah'ın adıyla. Hamd, âlemlerin Rabbi Allah'a mahsustur. O, Rahmân ve Rahîm'dir. Din gününün sahibidir. Yalnız sana ibadet ederiz ve yalnız senden yardım dileriz. Bizi doğru yola ilet; nimet verdiklerinin yoluna; gazaba uğramışların ve sapmışların yoluna değil.", "kaynak": "Fâtiha 1:1-7", "fazilet": "Peygamberimiz Fâtiha'yı \"Kur'an'ın en büyük sûresi\" olarak nitelemiştir (Buhârî, Tefsîr 1)." },
+      { "id": "k_amenerrasulu", "ad": "Âmenerrasûlü", "ref": "2:285-286", "okunus": "Âmene'r-rasûlü bimâ ünzile ileyhi min rabbihî ve'l-mü'minûn... Rabbenâ lâ tüâhiznâ in nesînâ ev ahta'nâ, rabbenâ ve lâ tahmil aleynâ ısran kemâ hameltehû ale'llezîne min kablinâ, rabbenâ ve lâ tühammilnâ mâ lâ tâkate lenâ bih, va'fü annâ, vağfir lenâ, verhamnâ, ente mevlânâ fensurnâ ale'l-kavmi'l-kâfirîn.", "meal": "Rabbimiz! Unutur veya yanılırsak bizi sorumlu tutma. Rabbimiz! Bizden öncekilere yüklediğin gibi bize ağır yük yükleme. Rabbimiz! Gücümüzün yetmeyeceği şeyi bize taşıtma. Bizi affet, bizi bağışla, bize merhamet et. Sen bizim Mevlâmızsın; kâfirler topluluğuna karşı bize yardım et.", "kaynak": "Bakara 2:285-286", "fazilet": "\"Kim geceleyin Bakara sûresinin son iki ayetini okursa bu ona yeter\" (Buhârî, Fezâilü'l-Kur'ân 10; Müslim, Müsâfirîn 255)." },
+      { "id": "k_ayetelkursi", "ad": "Âyetü'l-Kürsî", "ref": "2:255", "okunus": "Allâhü lâ ilâhe illâ hüve'l-hayyü'l-kayyûm, lâ te'huzühû sinetün ve lâ nevm, lehû mâ fi's-semâvâti ve mâ fi'l-ard, men ze'llezî yeşfeu indehû illâ bi-iznih, ya'lemü mâ beyne eydîhim ve mâ halfehüm, ve lâ yühîtûne bi-şey'in min ilmihî illâ bimâ şâ', vesia kürsiyyühü's-semâvâti ve'l-ard, ve lâ yeûdühû hıfzuhümâ ve hüve'l-aliyyü'l-azîm.", "meal": "Allah, kendisinden başka hiçbir ilâh olmayandır. Diridir, kayyûmdur. O'nu ne uyuklama tutabilir ne de uyku. Göklerdeki her şey, yerdeki her şey O'nundur. İzni olmadan O'nun katında kim şefaat edebilir? O, kulların önlerindekini ve arkalarındakini bilir. Onlar O'nun ilminden, kendisinin dilediği kadarından başka hiçbir şeyi kavrayamazlar. O'nun kürsüsü gökleri ve yeri kaplamıştır. Onları koruyup gözetmek O'na ağır gelmez. O, yücedir, büyüktür.", "kaynak": "Bakara 2:255", "fazilet": "Peygamberimiz Âyetü'l-Kürsî'yi Kur'an'ın en büyük ayeti olarak bildirmiştir (Müslim, Müsâfirîn 258). Yatarken okuyan kişi sabaha kadar Allah'ın koruması altında olur (Buhârî, Vekâlet 10)." },
+      { "id": "k_hidayet", "ad": "Hidayette sebat duası", "ref": "3:8", "okunus": "Rabbenâ lâ tüziğ kulûbenâ ba'de iz hedeytenâ ve heb lenâ min ledünke rahmeh, inneke ente'l-vehhâb.", "meal": "Rabbimiz! Bizi doğru yola ilettikten sonra kalplerimizi kaydırma. Bize katından rahmet bağışla. Şüphesiz sen çok bağışlayansın.", "kaynak": "Âl-i İmrân 3:8" },
+      { "id": "k_sabir", "ad": "Sabır ve sebat duası", "ref": "2:250", "okunus": "Rabbenâ efriğ aleynâ sabran ve sebbit akdâmenâ vensurnâ ale'l-kavmi'l-kâfirîn.", "meal": "Rabbimiz! Üzerimize sabır yağdır, ayaklarımızı sabit kıl ve kâfirler topluluğuna karşı bize yardım et.", "kaynak": "Bakara 2:250" },
+      { "id": "k_adem", "ad": "Tövbe duası (Hz. Âdem ve Havvâ)", "ref": "7:23", "okunus": "Rabbenâ zalemnâ enfüsenâ ve in lem tağfir lenâ ve terhamnâ le-nekûnenne mine'l-hâsirîn.", "meal": "Rabbimiz! Biz kendimize zulmettik. Eğer bizi bağışlamaz ve bize merhamet etmezsen mutlaka ziyana uğrayanlardan oluruz.", "kaynak": "A'râf 7:23" },
+      { "id": "k_aile", "ad": "Aile ve nesil duası", "ref": "25:74", "okunus": "Rabbenâ heb lenâ min ezvâcinâ ve zürriyyâtinâ kurrate a'yünin vec'alnâ li'l-müttakîne imâmâ.", "meal": "Rabbimiz! Bize gözümüzü aydınlatacak eşler ve nesiller bağışla ve bizi takva sahiplerine önder kıl.", "kaynak": "Furkân 25:74" },
+      { "id": "k_anne_baba", "ad": "Anne baba için dua", "ref": "17:24", "okunus": "Rabbi'rhamhümâ kemâ rabbeyânî sağîrâ.", "meal": "Rabbim! Onlar beni küçükken nasıl yetiştirdilerse sen de onlara öyle merhamet et.", "kaynak": "İsrâ 17:24" },
+      { "id": "k_sukur", "ad": "Şükür ve salih amel duası", "ref": "46:15", "okunus": "Rabbi evzi'nî en eşküra ni'meteke'lletî en'amte aleyye ve alâ vâlideyye ve en a'mele sâlihan terdâhü ve aslih lî fî zürriyyetî, innî tübtü ileyke ve innî mine'l-müslimîn.", "meal": "Rabbim! Bana ve anne babama verdiğin nimete şükretmemi ve razı olacağın salih amel işlememi sağla. Benim için zürriyetimi salih kıl. Sana tövbe ettim ve ben Müslümanlardanım.", "kaynak": "Ahkâf 46:15" },
+      { "id": "k_tevekkul", "ad": "Tevekkül duası", "ref": "9:129", "okunus": "Hasbiyallâhü lâ ilâhe illâ hû, aleyhi tevekkeltü ve hüve rabbü'l-arşi'l-azîm.", "meal": "Allah bana yeter. O'ndan başka ilâh yoktur. Ben yalnız O'na tevekkül ettim. O, büyük Arş'ın Rabbidir.", "kaynak": "Tevbe 9:129; Ebû Dâvûd, Edeb 101 (sabah ve akşam yedişer kez okunması tavsiye edilmiştir)", "adet": 7 },
+      { "id": "k_hasbunallah", "ad": "Hasbünallâh", "ref": "3:173", "okunus": "Hasbünallâhü ve ni'me'l-vekîl.", "meal": "Allah bize yeter. O ne güzel vekildir.", "kaynak": "Âl-i İmrân 3:173; Buhârî, Tefsîr (3) 13", "fazilet": "İbn Abbâs'tan: Hz. İbrâhim ateşe atılırken ve Peygamberimiz (s.a.v.) kendisine \"insanlar size karşı toplandı\" denildiğinde bu sözü söylemiştir." },
+      { "id": "k_magfiret", "ad": "Mağfiret ve rahmet duası", "ref": "23:118", "okunus": "Rabbiğfir verham ve ente hayru'r-râhimîn.", "meal": "Rabbim! Bağışla, merhamet et. Sen merhamet edenlerin en hayırlısısın.", "kaynak": "Mü'minûn 23:118" },
+      { "id": "k_kehf", "ad": "Ashâb-ı Kehf'in duası", "ref": "18:10", "okunus": "Rabbenâ âtinâ min ledünke rahmeten ve heyyi' lenâ min emrinâ reşedâ.", "meal": "Rabbimiz! Bize katından bir rahmet ver ve işimizde bize doğruyu kolaylaştır.", "kaynak": "Kehf 18:10" },
+      { "id": "k_cehennem", "ad": "Cehennemden korunma duası", "ref": "25:65-66", "okunus": "Rabbenasrif annâ azâbe cehennem, inne azâbehâ kâne ğarâmâ, innehâ sâet müstekarran ve mukâmâ.", "meal": "Rabbimiz! Cehennem azabını bizden uzaklaştır. Çünkü onun azabı süreklidir. Gerçekten orası ne kötü bir durak ve ne kötü bir kalma yeridir.", "kaynak": "Furkân 25:65-66" },
+      { "id": "k_ulul_elbab", "ad": "Akıl sahiplerinin duası", "ref": "3:191-194", "okunus": "Rabbenâ mâ halakte hâzâ bâtılâ, sübhâneke fekınâ azâbe'n-nâr...", "meal": "Rabbimiz! Sen bunu boş yere yaratmadın. Seni tenzih ederiz. Bizi ateş azabından koru...", "kaynak": "Âl-i İmrân 3:191-194" },
+      { "id": "k_kabul", "ad": "Amellerin kabulü için dua", "ref": "2:127-128", "okunus": "Rabbenâ tekabbel minnâ inneke ente's-semîu'l-alîm. Rabbenâ vec'alnâ müslimeyni lek...", "meal": "Rabbimiz! Bizden kabul buyur. Şüphesiz sen hakkıyla işitensin, hakkıyla bilensin. Rabbimiz! İkimizi sana teslim olanlardan kıl...", "kaynak": "Bakara 2:127-128 (Hz. İbrâhim ve Hz. İsmâil Kâbe'yi inşa ederken)" }
+    ]
+  },
+  {
+    "id": "sabah_aksam",
+    "ad": "Sabah ve Akşam Zikirleri",
+    "ikon": "sabah",
+    "aciklama": "Peygamber Efendimizin (s.a.v.) sabah ve akşam okumayı tavsiye ettiği, sahih kaynaklarda geçen zikir ve dualar.",
+    "dualar": [
+      {
+        "id": "seyyidul_istigfar",
+        "ad": "Seyyidü'l-İstiğfâr",
+        "arapca": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+        "okunus": "Allâhümme ente rabbî, lâ ilâhe illâ ente, halaktenî ve ene abdük, ve ene alâ ahdike ve va'dike me'stata'tü, eûzü bike min şerri mâ sana'tü, ebûü leke bi-ni'metike aleyye, ve ebûü bi-zenbî, fağfir lî fe-innehû lâ yağfiru'z-zünûbe illâ ente.",
+        "meal": "Allah'ım! Sen benim Rabbimsin. Senden başka ilâh yoktur. Beni sen yarattın; ben senin kulunum. Gücüm yettiğince sana verdiğim söz ve ahid üzereyim. Yaptıklarımın şerrinden sana sığınırım. Bana verdiğin nimetleri ikrar ediyor, günahımı da itiraf ediyorum. Beni bağışla; çünkü günahları ancak sen bağışlarsın.",
+        "kaynak": "Buhârî, Daavât 2, 16",
+        "fazilet": "\"Kim buna inanarak gündüz söyler de akşam olmadan ölürse cennetliktir; kim inanarak gece söyler de sabah olmadan ölürse cennetliktir.\""
+      },
+      {
+        "id": "bismillahillezi",
+        "ad": "Hiçbir şeyin zarar veremeyeceği isim",
+        "arapca": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+        "okunus": "Bismillâhi'llezî lâ yedurru mea'smihî şey'ün fi'l-ardı ve lâ fi's-semâi ve hüve's-semîu'l-alîm.",
+        "meal": "İsmi anıldığında yerde ve gökte hiçbir şeyin zarar veremediği Allah'ın adıyla. O, hakkıyla işitendir, hakkıyla bilendir.",
+        "kaynak": "Ebû Dâvûd, Edeb 101; Tirmizî, Daavât 13",
+        "fazilet": "Sabah ve akşam üçer kez okuyana o gün/gece ansızın bir bela isabet etmez.",
+        "adet": 3
+      },
+      {
+        "id": "raditu",
+        "ad": "Radîtü billâhi Rabben",
+        "arapca": "رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+        "okunus": "Radîtü billâhi rabben ve bi'l-İslâmi dînen ve bi-Muhammedin (sallallâhü aleyhi ve sellem) nebiyyâ.",
+        "meal": "Rab olarak Allah'tan, din olarak İslâm'dan, peygamber olarak Muhammed'den (s.a.v.) razı oldum.",
+        "kaynak": "Ebû Dâvûd, Edeb 101; Tirmizî, Daavât 12",
+        "fazilet": "Sabah ve akşam üçer kez söyleyeni kıyamet günü razı etmek Allah üzerine bir hak olur.",
+        "adet": 3
+      },
+      {
+        "id": "euzu_kelimat",
+        "ad": "Kelimâtullâh ile sığınma",
+        "arapca": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+        "okunus": "Eûzü bi-kelimâtillâhi't-tâmmâti min şerri mâ halak.",
+        "meal": "Allah'ın eksiksiz kelimelerine, yarattıklarının şerrinden sığınırım.",
+        "kaynak": "Müslim, Zikir 54-55",
+        "fazilet": "Bir yerde konaklarken bunu söyleyene oradan ayrılıncaya kadar hiçbir şey zarar vermez.",
+        "adet": 3
+      },
+      {
+        "id": "afiyet",
+        "ad": "Âfiyet duası",
+        "arapca": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي",
+        "okunus": "Allâhümme innî es'elüke'l-âfiyete fi'd-dünyâ ve'l-âhira. Allâhümme innî es'elüke'l-afve ve'l-âfiyete fî dînî ve dünyâye ve ehlî ve mâlî.",
+        "meal": "Allah'ım! Senden dünyada ve ahirette âfiyet dilerim. Allah'ım! Senden dinim, dünyam, ailem ve malım hususunda af ve âfiyet dilerim.",
+        "kaynak": "Ebû Dâvûd, Edeb 101; İbn Mâce, Dua 14",
+        "fazilet": "Peygamberimiz sabah ve akşam bu duayı hiç terk etmezdi."
+      },
+      {
+        "id": "sabah_bike_asbahna",
+        "ad": "Sabaha erişince",
+        "arapca": "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+        "okunus": "Allâhümme bike asbahnâ ve bike emseynâ ve bike nahyâ ve bike nemûtü ve ileyke'n-nüşûr.",
+        "meal": "Allah'ım! Senin (izninle) sabaha erdik, senin (izninle) akşama erdik. Seninle yaşar, seninle ölürüz. Dönüş sanadır.",
+        "kaynak": "Tirmizî, Daavât 13; Ebû Dâvûd, Edeb 101",
+        "not": "Akşam okunurken \"Allâhümme bike emseynâ ve bike asbahnâ ve bike nahyâ ve bike nemûtü ve ileyke'l-masîr\" denir."
+      },
+      {
+        "id": "subhanallahi_ve_bihamdihi",
+        "ad": "Sübhânallâhi ve bihamdihî",
+        "arapca": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+        "okunus": "Sübhânallâhi ve bi-hamdihî.",
+        "meal": "Allah'ı hamd ile tesbih ederim.",
+        "kaynak": "Buhârî, Daavât 65; Müslim, Zikir 28",
+        "fazilet": "Kim günde yüz defa \"Sübhânallâhi ve bihamdihî\" derse, günahları deniz köpüğü kadar da olsa bağışlanır.",
+        "adet": 100
+      },
+      {
+        "id": "muavvizeteyn",
+        "ad": "İhlâs, Felak ve Nâs",
+        "ref": "112:1-4",
+        "okunus": "Kul hüvallâhü ehad. Allâhü's-samed. Lem yelid ve lem yûled. Ve lem yekün lehû küfüven ehad.",
+        "meal": "De ki: O Allah birdir. Allah Samed'dir (her şey O'na muhtaçtır, O hiçbir şeye muhtaç değildir). O doğurmamış ve doğmamıştır. Hiçbir şey O'na denk değildir.",
+        "kaynak": "Ebû Dâvûd, Edeb 101; Tirmizî, Daavât 117",
+        "fazilet": "Sabah ve akşam İhlâs, Felak ve Nâs sûrelerini üçer kez okumak, kişiyi her şeye karşı korur.",
+        "adet": 3
+      }
+    ]
+  },
+  {
+    "id": "sikinti",
+    "ad": "Sıkıntı, Hüzün ve Kaygı Duaları",
+    "ikon": "sikinti",
+    "aciklama": "Daralma, hüzün, endişe ve musibet anlarında Peygamber Efendimizin (s.a.v.) yaptığı ve öğrettiği dualar.",
+    "dualar": [
+      {
+        "id": "kerb",
+        "ad": "Kerb (Büyük Sıkıntı) Duası",
+        "arapca": "لَا إِلَٰهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+        "okunus": "Lâ ilâhe illallâhü'l-azîmü'l-halîm. Lâ ilâhe illallâhü rabbü'l-arşi'l-azîm. Lâ ilâhe illallâhü rabbü's-semâvâti ve rabbü'l-ardı ve rabbü'l-arşi'l-kerîm.",
+        "meal": "Azîm ve Halîm olan Allah'tan başka ilâh yoktur. Büyük Arş'ın Rabbi Allah'tan başka ilâh yoktur. Göklerin Rabbi, yerin Rabbi ve şerefli Arş'ın Rabbi Allah'tan başka ilâh yoktur.",
+        "kaynak": "Buhârî, Daavât 27; Müslim, Zikir 83",
+        "fazilet": "Peygamberimiz (s.a.v.) sıkıntı anında bu duayı okurdu."
+      },
+      {
+        "id": "huzun_duasi",
+        "ad": "Hüzün ve Kederi Gideren Dua",
+        "arapca": "اللَّهُمَّ إِنِّي عَبْدُكَ ابْنُ عَبْدِكَ ابْنُ أَمَتِكَ نَاصِيَتِي بِيَدِكَ مَاضٍ فِيَّ حُكْمُكَ عَدْلٌ فِيَّ قَضَاؤُكَ أَسْأَلُكَ بِكُلِّ اسْمٍ هُوَ لَكَ سَمَّيْتَ بِهِ نَفْسَكَ أَوْ أَنْزَلْتَهُ فِي كِتَابِكَ أَوْ عَلَّمْتَهُ أَحَدًا مِنْ خَلْقِكَ أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الْغَيْبِ عِنْدَكَ أَنْ تَجْعَلَ الْقُرْآنَ رَبِيعَ قَلْبِي وَنُورَ صَدْرِي وَجِلَاءَ حُزْنِي وَذَهَابَ هَمِّي",
+        "okunus": "Allâhümme innî abdüke'bnü abdike'bnü emetik, nâsıyetî bi-yedik, mâdın fiyye hukmük, adlün fiyye kadâük. Es'elüke bi-külli'smin hüve lek, semmeyte bihî nefsek, ev enzeltehû fî kitâbik, ev allemtehû ehaden min halkık, ev'ste'serte bihî fî ilmi'l-ğaybi indek, en tec'ale'l-Kur'âne rabîa kalbî ve nûra sadrî ve cilâe huznî ve zehâbe hemmî.",
+        "meal": "Allah'ım! Ben senin kulunum; kulunun ve câriyenin oğluyum. Alnım (kaderim) senin elindedir. Hakkımdaki hükmün geçerlidir, hakkımdaki kazan adalettir. Kendine verdiğin, kitabında indirdiğin, kullarından birine öğrettiğin veya gayb ilminde kendine sakladığın her bir ismin hürmetine senden; Kur'an'ı kalbimin baharı, göğsümün nuru, hüznümün cilâsı ve kederimin gidericisi kılmanı istiyorum.",
+        "kaynak": "Ahmed b. Hanbel, Müsned, I, 391, 452; İbn Hibbân, Sahîh",
+        "fazilet": "Peygamberimiz (s.a.v.): \"Kim bu duayı okursa Allah onun kederini ve hüznünü giderir, yerine ferahlık verir\" buyurmuştur."
+      },
+      {
+        "id": "hem_hazen",
+        "ad": "Kaygı ve Üzüntüden Sığınma",
+        "arapca": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ وَالْجُبْنِ وَالْبُخْلِ وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
+        "okunus": "Allâhümme innî eûzü bike mine'l-hemmi ve'l-hazen, ve'l-aczi ve'l-kesel, ve'l-cübni ve'l-buhl, ve dala'i'd-deyni ve ğalebeti'r-ricâl.",
+        "meal": "Allah'ım! Kaygıdan ve üzüntüden, acizlikten ve tembellikten, korkaklıktan ve cimrilikten, borcun ağırlığından ve insanların baskısından sana sığınırım.",
+        "kaynak": "Buhârî, Daavât 36, 40"
+      },
+      {
+        "id": "rahmeteke_ercu",
+        "ad": "Rahmetini Umarım",
+        "arapca": "اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ وَأَصْلِحْ لِي شَأْنِي كُلَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ",
+        "okunus": "Allâhümme rahmeteke ercû, fe-lâ tekilnî ilâ nefsî tarfete ayn, ve aslih lî şe'nî küllehû, lâ ilâhe illâ ente.",
+        "meal": "Allah'ım! Rahmetini umuyorum. Beni göz açıp kapayıncaya kadar bile nefsimle baş başa bırakma. Bütün işlerimi düzelt. Senden başka ilâh yoktur.",
+        "kaynak": "Ebû Dâvûd, Edeb 101",
+        "not": "Peygamberimiz bunu \"sıkıntıya düşenin duası\" olarak öğretmiştir."
+      },
+      {
+        "id": "musibet",
+        "ad": "Musibet Anında (İstirca)",
+        "arapca": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا",
+        "okunus": "İnnâ lillâhi ve innâ ileyhi râciûn. Allâhümme'cürnî fî musîbetî ve ahlif lî hayran minhâ.",
+        "meal": "Biz Allah'a aidiz ve O'na döneceğiz. Allah'ım! Bu musibetimde bana ecir ver ve bunun yerine bana daha hayırlısını ihsan et.",
+        "kaynak": "Bakara 2:156; Müslim, Cenâiz 3-4",
+        "fazilet": "Ümmü Seleme validemiz eşi Ebû Seleme vefat edince bu duayı okumuş, Allah ona daha hayırlısı olarak Peygamberimizi (s.a.v.) nasip etmiştir."
+      },
+      {
+        "id": "la_havle",
+        "ad": "Lâ havle velâ kuvvete illâ billâh",
+        "arapca": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+        "okunus": "Lâ havle ve lâ kuvvete illâ billâh.",
+        "meal": "Güç ve kuvvet ancak Allah'tandır.",
+        "kaynak": "Buhârî, Daavât 50; Müslim, Zikir 44",
+        "fazilet": "Peygamberimiz bu sözü \"cennet hazinelerinden bir hazine\" olarak nitelemiştir."
+      }
+    ]
+  },
+  {
+    "id": "ilim",
+    "ad": "İlim ve Hikmet Duaları",
+    "ikon": "ilim",
+    "aciklama": "İlim talebi, anlayış, hafıza ve sınavlar için okunan dualar ile ilim ehlinin tavsiye ettiği dualar.",
+    "dualar": [
+      { "id": "ilim_zidni", "ad": "Rabbi Zidnî İlmâ", "arapca": "رَبِّ زِدْنِي عِلْمًا", "ref": "20:114", "okunus": "Rabbi zidnî ilmâ.", "meal": "Rabbim! İlmimi artır.", "kaynak": "Tâhâ 20:114", "not": "Kur'an'da Peygamberimize (s.a.v.) artırılmasını istemesi emredilen tek şey ilimdir." },
+      { "id": "ilim_musa", "ad": "Hz. Mûsâ'nın Duası (Göğüs ferahlığı ve anlaşılır söz)", "ref": "20:25-28", "okunus": "Rabbi'şrah lî sadrî, ve yessir lî emrî, vahlül ukdeten min lisânî, yefkahû kavlî.", "meal": "Rabbim! Göğsümü genişlet, işimi kolaylaştır, dilimdeki tutukluğu çöz ki sözümü anlasınlar.", "kaynak": "Tâhâ 20:25-28", "not": "Ders, sınav, konuşma ve sunum öncesinde okunması âdet olmuştur." },
+      { "id": "ilim_nafi", "ad": "Faydalı İlim Duası", "arapca": "اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي وَعَلِّمْنِي مَا يَنْفَعُنِي وَزِدْنِي عِلْمًا", "okunus": "Allâhümme'nfa'nî bimâ allemtenî ve allimnî mâ yenfeunî ve zidnî ilmâ.", "meal": "Allah'ım! Bana öğrettiklerinle beni faydalandır, bana fayda verecek şeyleri öğret ve ilmimi artır.", "kaynak": "Tirmizî, Daavât 128; İbn Mâce, Mukaddime 23" },
+      { "id": "ilim_sabah", "ad": "Sabah Namazından Sonra İlim ve Rızık Duası", "arapca": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا", "okunus": "Allâhümme innî es'elüke ilmen nâfian ve rizkan tayyiben ve amelen mütekabbelâ.", "meal": "Allah'ım! Senden faydalı ilim, helal ve temiz rızık ve kabul edilmiş amel isterim.", "kaynak": "İbn Mâce, İkâmetü's-salât 32", "not": "Peygamberimiz (s.a.v.) sabah namazında selam verdikten sonra bu duayı okurdu." },
+      { "id": "ilim_faydasiz", "ad": "Faydasız İlimden Sığınma", "arapca": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ وَمِنْ قَلْبٍ لَا يَخْشَعُ وَمِنْ نَفْسٍ لَا تَشْبَعُ وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا", "okunus": "Allâhümme innî eûzü bike min ilmin lâ yenfa', ve min kalbin lâ yahşa', ve min nefsin lâ teşba', ve min da'vetin lâ yüstecâbü lehâ.", "meal": "Allah'ım! Fayda vermeyen ilimden, huşû duymayan kalpten, doymak bilmeyen nefisten ve kabul olunmayan duadan sana sığınırım.", "kaynak": "Müslim, Zikir 73" },
+      { "id": "ilim_kolaylik", "ad": "Kolaylık Duası (Sınav öncesi)", "arapca": "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا", "okunus": "Allâhümme lâ sehle illâ mâ cealtehû sehlâ, ve ente tec'alü'l-hazne izâ şi'te sehlâ.", "meal": "Allah'ım! Senin kolaylaştırdığından başka kolay yoktur. Sen dilediğinde zoru da kolaylaştırırsın.", "kaynak": "İbn Hibbân, Sahîh, 974; İbnü's-Sünnî, Amelü'l-yevm ve'l-leyle" },
+      { "id": "ilim_hikmet", "ad": "Hikmet Duası (Hz. İbrâhim)", "ref": "26:83-85", "okunus": "Rabbi heb lî hukmen ve elhıknî bi's-sâlihîn. Vec'al lî lisâne sıdkın fi'l-âhirîn. Vec'alnî min veraseti cenneti'n-naîm.", "meal": "Rabbim! Bana hikmet ver ve beni salihler arasına kat. Sonra gelecekler arasında beni doğrulukla anılanlardan kıl. Beni Naîm cennetinin varislerinden eyle.", "kaynak": "Şuarâ 26:83-85" },
+      { "id": "ilim_ders_oncesi", "ad": "Ders ve Okuma Öncesi (Geleneksel)", "arapca": "اللَّهُمَّ افْتَحْ عَلَيْنَا حِكْمَتَكَ وَانْشُرْ عَلَيْنَا رَحْمَتَكَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ", "okunus": "Allâhümme'ftah aleynâ hikmeteke ve'nşur aleynâ rahmeteke yâ ze'l-celâli ve'l-ikrâm.", "meal": "Allah'ım! Bize hikmetini aç ve üzerimize rahmetini yay, ey celâl ve ikram sahibi!", "kaynak": "Medreselerde ders başında okunagelen geleneksel bir duadır.", "not": "Anlamı güzel olan, ilim ehlinin derslerine başlarken okuduğu bir duadır; hadis olarak rivayet edilmemiştir." },
+      { "id": "ilim_kolaylastir", "ad": "Rabbi Yessir (Geleneksel)", "arapca": "رَبِّ يَسِّرْ وَلَا تُعَسِّرْ رَبِّ تَمِّمْ بِالْخَيْرِ", "okunus": "Rabbi yessir ve lâ tuassir, Rabbi temmim bi'l-hayr.", "meal": "Rabbim! Kolaylaştır, zorlaştırma. Rabbim! Hayırla tamamla.", "kaynak": "Kitap ve derslerin başında okunagelen geleneksel bir duadır.", "not": "Peygamberimizin \"Kolaylaştırın, zorlaştırmayın\" (Buhârî, İlim 11) tavsiyesinin dua hâlidir." }
+    ]
+  },
+  {
+    "id": "sifa",
+    "ad": "Şifa ve Hastalık Duaları",
+    "ikon": "sifa",
+    "aciklama": "Hastaya, ağrıya ve sağlık için okunan sahih dualar.",
+    "dualar": [
+      { "id": "sifa_rabben_nas", "ad": "Şifa Duası (Rabbe'n-nâs)", "arapca": "اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ اشْفِ أَنْتَ الشَّافِي لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا", "okunus": "Allâhümme rabbe'n-nâs, ezhibi'l-be's, işfi ente'ş-şâfî, lâ şifâe illâ şifâük, şifâen lâ yüğâdiru sekamâ.", "meal": "Ey insanların Rabbi olan Allah'ım! Sıkıntıyı gider. Şifa ver; şifa veren ancak sensin. Senin şifandan başka şifa yoktur. Hiçbir hastalık bırakmayan bir şifa ver.", "kaynak": "Buhârî, Merdâ 20; Müslim, Selâm 46" },
+      { "id": "sifa_yedi", "ad": "Hastaya Yedi Kez", "arapca": "أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ", "okunus": "Es'elullâhe'l-azîm, rabbe'l-arşi'l-azîm, en yeşfiyek.", "meal": "Büyük Arş'ın Rabbi olan yüce Allah'tan sana şifa vermesini dilerim.", "kaynak": "Ebû Dâvûd, Cenâiz 7; Tirmizî, Tıb 32", "fazilet": "Eceli gelmemiş bir hastanın yanında yedi kez söylenirse Allah ona şifa verir.", "adet": 7 },
+      { "id": "sifa_agri", "ad": "Ağrıyan Yere El Koyarak", "arapca": "أَعُوذُ بِعِزَّةِ اللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ", "okunus": "Eûzü bi-izzetillâhi ve kudretihî min şerri mâ ecidü ve uhâzir.", "meal": "Hissettiğim ve endişe ettiğim şeyin şerrinden Allah'ın izzetine ve kudretine sığınırım.", "kaynak": "Müslim, Selâm 67", "not": "Elini ağrıyan yere koyup üç kez \"Bismillâh\", ardından yedi kez bu dua okunur.", "adet": 7 },
+      { "id": "sifa_eyyub", "ad": "Hz. Eyyûb'un Duası", "ref": "21:83", "okunus": "Ennî messeniye'd-durru ve ente erhamu'r-râhimîn.", "meal": "Başıma bu dert geldi. Sen merhametlilerin en merhametlisisin.", "kaynak": "Enbiyâ 21:83" }
+    ]
+  },
+  {
+    "id": "gunluk",
+    "ad": "Günlük Hayat Duaları",
+    "ikon": "gunluk",
+    "aciklama": "Uyku, yemek, ev, yolculuk ve gündelik hayatın her anı için sünnette öğretilen dualar.",
+    "dualar": [
+      { "id": "uyku", "ad": "Uyumadan Önce", "arapca": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", "okunus": "Bismike'llâhümme emûtü ve ahyâ.", "meal": "Allah'ım! Senin adınla ölür ve dirilirim.", "kaynak": "Buhârî, Daavât 7, 16" },
+      { "id": "uyaninca", "ad": "Uyanınca", "arapca": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "okunus": "Elhamdü lillâhi'llezî ahyânâ ba'de mâ emâtenâ ve ileyhi'n-nüşûr.", "meal": "Bizi öldürdükten sonra dirilten Allah'a hamdolsun. Dönüş O'nadır.", "kaynak": "Buhârî, Daavât 7" },
+      { "id": "yemek_once", "ad": "Yemeğe Başlarken", "arapca": "بِسْمِ اللَّهِ", "okunus": "Bismillâh. (Unutulursa: Bismillâhi evvelehû ve âhirah.)", "meal": "Allah'ın adıyla. (Başında da sonunda da Allah'ın adıyla.)", "kaynak": "Buhârî, Et'ime 2; Ebû Dâvûd, Et'ime 15; Tirmizî, Et'ime 47" },
+      { "id": "yemek_sonra", "ad": "Yemekten Sonra", "arapca": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ", "okunus": "Elhamdü lillâhi'llezî et'amenî hâzâ ve rezekanîhi min ğayri havlin minnî ve lâ kuvveh.", "meal": "Benim hiçbir güç ve kuvvetim olmadan bana bu yemeği yediren ve onu bana rızık olarak veren Allah'a hamdolsun.", "kaynak": "Ebû Dâvûd, Libâs 1; Tirmizî, Daavât 56", "fazilet": "Bunu söyleyenin geçmiş günahları bağışlanır." },
+      { "id": "evden_cikis", "ad": "Evden Çıkarken", "arapca": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "okunus": "Bismillâhi tevekkeltü ala'llâh, lâ havle ve lâ kuvvete illâ billâh.", "meal": "Allah'ın adıyla. Allah'a tevekkül ettim. Güç ve kuvvet ancak Allah'tandır.", "kaynak": "Ebû Dâvûd, Edeb 103; Tirmizî, Daavât 34", "fazilet": "Bunu söyleyene \"Hidayete erdin, ihtiyacın karşılandı, korundun\" denir." },
+      { "id": "yolculuk", "ad": "Yolculuk Duası", "arapca": "اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى وَمِنَ الْعَمَلِ مَا تَرْضَى اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالْخَلِيفَةُ فِي الْأَهْلِ", "okunus": "Allâhümme innâ nes'elüke fî seferinâ hâze'l-birra ve't-takvâ ve mine'l-ameli mâ terdâ. Allâhümme hevvin aleynâ seferenâ hâzâ ve'tvi annâ bu'deh. Allâhümme ente's-sâhibü fi's-seferi ve'l-halîfetü fi'l-ehl.", "meal": "Allah'ım! Bu yolculuğumuzda senden iyilik, takva ve razı olacağın ameller isteriz. Allah'ım! Bu yolculuğu bize kolaylaştır, uzaklığını yakın et. Allah'ım! Yolculukta yoldaş, geride bıraktığımız ailemizin koruyucusu sensin.", "kaynak": "Müslim, Hac 425", "not": "Bineğe binince önce Zuhruf 43:13-14 okunur: \"Sübhâne'llezî sahhara lenâ hâzâ ve mâ künnâ lehû mukrinîn, ve innâ ilâ rabbinâ le-munkalibûn.\"" },
+      { "id": "aynaya_bakinca", "ad": "Aynaya Bakınca", "arapca": "اللَّهُمَّ كَمَا حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي", "okunus": "Allâhümme kemâ hassente halkî fe-hassin hulukî.", "meal": "Allah'ım! Yaratılışımı güzel yaptığın gibi ahlâkımı da güzelleştir.", "kaynak": "Ahmed b. Hanbel, Müsned, I, 403; VI, 68" },
+      { "id": "yagmur", "ad": "Yağmur Yağarken", "arapca": "اللَّهُمَّ صَيِّبًا نَافِعًا", "okunus": "Allâhümme sayyiben nâfiâ.", "meal": "Allah'ım! Faydalı bir yağmur yağdır.", "kaynak": "Buhârî, İstiskâ 23" },
+      { "id": "ofke", "ad": "Öfkelenince", "arapca": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ", "okunus": "Eûzü billâhi mine'ş-şeytâni'r-racîm.", "meal": "Kovulmuş şeytandan Allah'a sığınırım.", "kaynak": "Buhârî, Edeb 76; Müslim, Birr 109", "not": "Öfkelenen kişi ayaktaysa oturmalı, oturuyorsa uzanmalı ve abdest almalıdır (Ebû Dâvûd, Edeb 3-4)." },
+      { "id": "istihare", "ad": "İstihâre Duası", "arapca": "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ وَتَعْلَمُ وَلَا أَعْلَمُ وَأَنْتَ عَلَّامُ الْغُيُوبِ اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ", "okunus": "Allâhümme innî estehîruke bi-ilmike ve estakdiruke bi-kudretike ve es'elüke min fadlike'l-azîm, fe-inneke takdiru ve lâ akdiru ve ta'lemu ve lâ a'lemu ve ente allâmü'l-ğuyûb. Allâhümme in künte ta'lemu enne hâze'l-emra hayrun lî fî dînî ve meâşî ve âkıbeti emrî fakdurhü lî ve yessirhü lî sümme bârik lî fîh. Ve in künte ta'lemu enne hâze'l-emra şerrun lî fî dînî ve meâşî ve âkıbeti emrî fasrifhü annî vasrifnî anhü vakdur liye'l-hayra haysü kâne sümme erdınî bih.", "meal": "Allah'ım! İlminle senden hayırlısını istiyorum; kudretinle güç istiyorum ve büyük lütfundan istiyorum. Çünkü sen güç yetirirsin, ben yetiremem; sen bilirsin, ben bilmem; gaybları en iyi bilen sensin. Allah'ım! Eğer bu işin dinim, geçimim ve işimin sonu bakımından benim için hayırlı olduğunu biliyorsan onu bana takdir et, kolaylaştır ve bereketli kıl. Eğer bu işin dinim, geçimim ve işimin sonu bakımından benim için şer olduğunu biliyorsan onu benden, beni de ondan uzaklaştır; hayır nerede ise onu bana takdir et ve beni ona razı kıl.", "kaynak": "Buhârî, Teheccüd 25, Daavât 48", "not": "İki rekât nafile namazdan sonra okunur; \"bu iş\" denilen yerde niyet edilen iş düşünülür veya söylenir. İstiharenin sonucu rüyada değil, kalbin bir tarafa yönelmesi ve işlerin kolaylaşmasıyla anlaşılır." }
+    ]
+  },
+  {
+    "id": "rizik",
+    "ad": "Rızık, Borç ve Bereket Duaları",
+    "ikon": "rizik",
+    "aciklama": "Helal rızık, borçtan kurtulma ve bereket için sahih kaynaklarda geçen dualar.",
+    "dualar": [
+      { "id": "borc", "ad": "Borçtan Kurtulma Duası", "arapca": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ", "okunus": "Allâhümme'kfinî bi-halâlike an harâmik, ve ağninî bi-fadlike ammen sivâk.", "meal": "Allah'ım! Helalinle beni haramından müstağni kıl; lütfunla beni senden başkasına muhtaç etme.", "kaynak": "Tirmizî, Daavât 110", "fazilet": "Hz. Ali'ye göre bu duayı okuyanın dağ kadar borcu olsa Allah onu ödemeyi nasip eder." },
+      { "id": "rizik_musa", "ad": "Hz. Mûsâ'nın Medyen'deki Duası", "ref": "28:24", "okunus": "Rabbi innî limâ enzelte ileyye min hayrin fakîr.", "meal": "Rabbim! Bana indireceğin her hayra muhtacım.", "kaynak": "Kasas 28:24", "not": "Hz. Mûsâ bu duadan sonra hem barınak, hem iş, hem de eş bulmuştur." },
+      { "id": "rizik_isa", "ad": "Rızık Duası (Hz. Îsâ)", "ref": "5:114", "okunus": "Allâhümme rabbenâ enzil aleynâ mâideten mine's-semâi tekûnü lenâ îden li-evvelinâ ve âhirinâ ve âyeten mink, verzuknâ ve ente hayru'r-râzikîn.", "meal": "Ey Rabbimiz Allah'ım! Bize gökten bir sofra indir ki o sofra hem öncekilerimiz hem de sonrakilerimiz için bir bayram ve senden bir mucize olsun. Bizi rızıklandır. Sen rızık verenlerin en hayırlısısın.", "kaynak": "Mâide 5:114" },
+      { "id": "istigfar_rizik", "ad": "İstiğfar ile Bereket", "ref": "71:10-12", "okunus": "Estağfirullâh el-azîm ellezî lâ ilâhe illâ hüve'l-hayyü'l-kayyûmü ve etûbü ileyh.", "meal": "Kendisinden başka ilâh olmayan, Hayy ve Kayyûm olan yüce Allah'tan bağışlanma diler ve O'na tövbe ederim.", "kaynak": "Nûh 71:10-12; Tirmizî, Daavât 117", "fazilet": "Nûh sûresinde istiğfarın bol yağmur, mal, evlat, bahçeler ve nehirlere vesile olacağı bildirilmiştir." }
+    ]
+  },
+  {
+    "id": "aile",
+    "ad": "Aile, Evlilik ve Evlat Duaları",
+    "ikon": "aile",
+    "aciklama": "Hayırlı eş, salih evlat ve huzurlu yuva için Kur'an ve Sünnet'teki dualar.",
+    "dualar": [
+      { "id": "evlat_zekeriya", "ad": "Hz. Zekeriyyâ'nın Evlat Duası", "ref": "3:38", "okunus": "Rabbi heb lî min ledünke zürriyyeten tayyibeten inneke semîu'd-duâ.", "meal": "Rabbim! Bana tarafından hayırlı bir nesil bağışla. Şüphesiz sen duayı hakkıyla işitensin.", "kaynak": "Âl-i İmrân 3:38" },
+      { "id": "evlat_ibrahim", "ad": "Salih Evlat Duası (Hz. İbrâhim)", "ref": "37:100", "okunus": "Rabbi heb lî mine's-sâlihîn.", "meal": "Rabbim! Bana salihlerden olacak bir evlat bağışla.", "kaynak": "Sâffât 37:100" },
+      { "id": "namaz_nesil", "ad": "Namaz Kılan Nesil Duası", "ref": "14:40", "okunus": "Rabbi'c'alnî mukîme's-salâti ve min zürriyyetî, rabbenâ ve tekabbel duâ.", "meal": "Rabbim! Beni ve neslimden gelecekleri namazı devamlı kılanlardan eyle. Rabbimiz! Duamı kabul et.", "kaynak": "İbrâhîm 14:40" },
+      { "id": "nikah_tebrik", "ad": "Yeni Evlenenlere Dua", "arapca": "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ", "okunus": "Bârekallâhü leke ve bâreke aleyke ve cemea beynekümâ fî hayr.", "meal": "Allah sana bereket versin, üzerine bereket indirsin ve ikinizi hayır üzere bir araya getirsin.", "kaynak": "Ebû Dâvûd, Nikâh 37; Tirmizî, Nikâh 7" },
+      { "id": "yalniz_zekeriya", "ad": "Yalnız Bırakma Duası", "ref": "21:89", "okunus": "Rabbi lâ tezernî ferden ve ente hayru'l-vârisîn.", "meal": "Rabbim! Beni yalnız bırakma. Sen varislerin en hayırlısısın.", "kaynak": "Enbiyâ 21:89" }
+    ]
+  },
+  {
+    "id": "olum",
+    "ad": "Vefat ve Kabir Ziyareti",
+    "ikon": "olum",
+    "aciklama": "Vefat haberi alındığında, cenaze ve kabir ziyaretinde okunan dualar.",
+    "dualar": [
+      { "id": "kabir_ziyaret", "ad": "Kabir Ziyaretinde", "arapca": "السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَلَاحِقُونَ أَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ", "okunus": "Esselâmü aleyküm ehle'd-diyâri mine'l-mü'minîne ve'l-müslimîn, ve innâ inşâallâhü biküm le-lâhikûn, es'elullâhe lenâ ve lekümü'l-âfiyeh.", "meal": "Ey bu diyarın mümin ve Müslüman sakinleri! Selâm üzerinize olsun. İnşallah biz de size katılacağız. Allah'tan bize de size de âfiyet dilerim.", "kaynak": "Müslim, Cenâiz 104" },
+      { "id": "olu_icin", "ad": "Vefat Edene Dua", "arapca": "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ وَأَكْرِمْ نُزُلَهُ وَوَسِّعْ مُدْخَلَهُ", "okunus": "Allâhümme'ğfir lehû verhamhü ve âfihî va'fü anhü ve ekrim nüzülehû ve vessi' müdhalehû.", "meal": "Allah'ım! Onu bağışla, ona merhamet et, ona âfiyet ver, onu affet, ona güzel bir ikram yeri hazırla ve kabrini genişlet.", "kaynak": "Müslim, Cenâiz 85-86" },
+      { "id": "yasin", "ad": "Yâsîn Sûresi", "ref": "36:1-12", "okunus": "Yâ-sîn. Ve'l-Kur'âni'l-hakîm...", "meal": "Yâ Sîn. Hikmet dolu Kur'an'a andolsun ki...", "kaynak": "Yâsîn 36", "not": "Vefat edenler için Yâsîn okunması Müslümanlar arasında köklü bir gelenektir. Sûrenin tamamını okumak için Kur'an bölümünü kullanabilirsiniz." }
+    ]
+  }
+]

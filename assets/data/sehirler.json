@@ -1,0 +1,793 @@
+[
+{
+"ad": "Adana",
+"lat": 37.0,
+"lng": 35.32,
+"tz": 3
+},
+{
+"ad": "Adıyaman",
+"lat": 37.76,
+"lng": 38.28,
+"tz": 3
+},
+{
+"ad": "Afyonkarahisar",
+"lat": 38.76,
+"lng": 30.54,
+"tz": 3
+},
+{
+"ad": "Ağrı",
+"lat": 39.72,
+"lng": 43.05,
+"tz": 3
+},
+{
+"ad": "Aksaray",
+"lat": 38.37,
+"lng": 34.03,
+"tz": 3
+},
+{
+"ad": "Amasya",
+"lat": 40.65,
+"lng": 35.83,
+"tz": 3
+},
+{
+"ad": "Ankara",
+"lat": 39.93,
+"lng": 32.86,
+"tz": 3
+},
+{
+"ad": "Antalya",
+"lat": 36.89,
+"lng": 30.71,
+"tz": 3
+},
+{
+"ad": "Ardahan",
+"lat": 41.11,
+"lng": 42.7,
+"tz": 3
+},
+{
+"ad": "Artvin",
+"lat": 41.18,
+"lng": 41.82,
+"tz": 3
+},
+{
+"ad": "Aydın",
+"lat": 37.85,
+"lng": 27.85,
+"tz": 3
+},
+{
+"ad": "Balıkesir",
+"lat": 39.65,
+"lng": 27.88,
+"tz": 3
+},
+{
+"ad": "Bartın",
+"lat": 41.63,
+"lng": 32.34,
+"tz": 3
+},
+{
+"ad": "Batman",
+"lat": 37.88,
+"lng": 41.13,
+"tz": 3
+},
+{
+"ad": "Bayburt",
+"lat": 40.26,
+"lng": 40.23,
+"tz": 3
+},
+{
+"ad": "Bilecik",
+"lat": 40.14,
+"lng": 29.98,
+"tz": 3
+},
+{
+"ad": "Bingöl",
+"lat": 38.88,
+"lng": 40.5,
+"tz": 3
+},
+{
+"ad": "Bitlis",
+"lat": 38.4,
+"lng": 42.11,
+"tz": 3
+},
+{
+"ad": "Bolu",
+"lat": 40.74,
+"lng": 31.61,
+"tz": 3
+},
+{
+"ad": "Burdur",
+"lat": 37.72,
+"lng": 30.29,
+"tz": 3
+},
+{
+"ad": "Bursa",
+"lat": 40.19,
+"lng": 29.06,
+"tz": 3
+},
+{
+"ad": "Çanakkale",
+"lat": 40.15,
+"lng": 26.41,
+"tz": 3
+},
+{
+"ad": "Çankırı",
+"lat": 40.6,
+"lng": 33.62,
+"tz": 3
+},
+{
+"ad": "Çorum",
+"lat": 40.55,
+"lng": 34.95,
+"tz": 3
+},
+{
+"ad": "Denizli",
+"lat": 37.78,
+"lng": 29.09,
+"tz": 3
+},
+{
+"ad": "Diyarbakır",
+"lat": 37.91,
+"lng": 40.24,
+"tz": 3
+},
+{
+"ad": "Düzce",
+"lat": 40.84,
+"lng": 31.16,
+"tz": 3
+},
+{
+"ad": "Edirne",
+"lat": 41.68,
+"lng": 26.56,
+"tz": 3
+},
+{
+"ad": "Elazığ",
+"lat": 38.67,
+"lng": 39.22,
+"tz": 3
+},
+{
+"ad": "Erzincan",
+"lat": 39.75,
+"lng": 39.49,
+"tz": 3
+},
+{
+"ad": "Erzurum",
+"lat": 39.9,
+"lng": 41.27,
+"tz": 3
+},
+{
+"ad": "Eskişehir",
+"lat": 39.78,
+"lng": 30.52,
+"tz": 3
+},
+{
+"ad": "Gaziantep",
+"lat": 37.07,
+"lng": 37.38,
+"tz": 3
+},
+{
+"ad": "Giresun",
+"lat": 40.91,
+"lng": 38.39,
+"tz": 3
+},
+{
+"ad": "Gümüşhane",
+"lat": 40.46,
+"lng": 39.48,
+"tz": 3
+},
+{
+"ad": "Hakkâri",
+"lat": 37.57,
+"lng": 43.74,
+"tz": 3
+},
+{
+"ad": "Hatay",
+"lat": 36.2,
+"lng": 36.16,
+"tz": 3
+},
+{
+"ad": "Iğdır",
+"lat": 39.92,
+"lng": 44.04,
+"tz": 3
+},
+{
+"ad": "Isparta",
+"lat": 37.76,
+"lng": 30.55,
+"tz": 3
+},
+{
+"ad": "İstanbul",
+"lat": 41.01,
+"lng": 28.98,
+"tz": 3
+},
+{
+"ad": "İzmir",
+"lat": 38.42,
+"lng": 27.14,
+"tz": 3
+},
+{
+"ad": "Kahramanmaraş",
+"lat": 37.58,
+"lng": 36.94,
+"tz": 3
+},
+{
+"ad": "Karabük",
+"lat": 41.2,
+"lng": 32.62,
+"tz": 3
+},
+{
+"ad": "Karaman",
+"lat": 37.18,
+"lng": 33.22,
+"tz": 3
+},
+{
+"ad": "Kars",
+"lat": 40.6,
+"lng": 43.1,
+"tz": 3
+},
+{
+"ad": "Kastamonu",
+"lat": 41.38,
+"lng": 33.78,
+"tz": 3
+},
+{
+"ad": "Kayseri",
+"lat": 38.73,
+"lng": 35.49,
+"tz": 3
+},
+{
+"ad": "Kırıkkale",
+"lat": 39.85,
+"lng": 33.51,
+"tz": 3
+},
+{
+"ad": "Kırklareli",
+"lat": 41.73,
+"lng": 27.22,
+"tz": 3
+},
+{
+"ad": "Kırşehir",
+"lat": 39.15,
+"lng": 34.16,
+"tz": 3
+},
+{
+"ad": "Kilis",
+"lat": 36.72,
+"lng": 37.12,
+"tz": 3
+},
+{
+"ad": "Kocaeli",
+"lat": 40.77,
+"lng": 29.92,
+"tz": 3
+},
+{
+"ad": "Konya",
+"lat": 37.87,
+"lng": 32.48,
+"tz": 3
+},
+{
+"ad": "Kütahya",
+"lat": 39.42,
+"lng": 29.98,
+"tz": 3
+},
+{
+"ad": "Malatya",
+"lat": 38.35,
+"lng": 38.31,
+"tz": 3
+},
+{
+"ad": "Manisa",
+"lat": 38.61,
+"lng": 27.43,
+"tz": 3
+},
+{
+"ad": "Mardin",
+"lat": 37.31,
+"lng": 40.74,
+"tz": 3
+},
+{
+"ad": "Mersin",
+"lat": 36.81,
+"lng": 34.64,
+"tz": 3
+},
+{
+"ad": "Muğla",
+"lat": 37.22,
+"lng": 28.36,
+"tz": 3
+},
+{
+"ad": "Muş",
+"lat": 38.75,
+"lng": 41.51,
+"tz": 3
+},
+{
+"ad": "Nevşehir",
+"lat": 38.62,
+"lng": 34.71,
+"tz": 3
+},
+{
+"ad": "Niğde",
+"lat": 37.97,
+"lng": 34.68,
+"tz": 3
+},
+{
+"ad": "Ordu",
+"lat": 40.98,
+"lng": 37.88,
+"tz": 3
+},
+{
+"ad": "Osmaniye",
+"lat": 37.07,
+"lng": 36.25,
+"tz": 3
+},
+{
+"ad": "Rize",
+"lat": 41.02,
+"lng": 40.52,
+"tz": 3
+},
+{
+"ad": "Sakarya",
+"lat": 40.78,
+"lng": 30.4,
+"tz": 3
+},
+{
+"ad": "Samsun",
+"lat": 41.29,
+"lng": 36.33,
+"tz": 3
+},
+{
+"ad": "Siirt",
+"lat": 37.93,
+"lng": 41.94,
+"tz": 3
+},
+{
+"ad": "Sinop",
+"lat": 42.03,
+"lng": 35.15,
+"tz": 3
+},
+{
+"ad": "Sivas",
+"lat": 39.75,
+"lng": 37.02,
+"tz": 3
+},
+{
+"ad": "Şanlıurfa",
+"lat": 37.16,
+"lng": 38.79,
+"tz": 3
+},
+{
+"ad": "Şırnak",
+"lat": 37.52,
+"lng": 42.46,
+"tz": 3
+},
+{
+"ad": "Tekirdağ",
+"lat": 40.98,
+"lng": 27.51,
+"tz": 3
+},
+{
+"ad": "Tokat",
+"lat": 40.31,
+"lng": 36.55,
+"tz": 3
+},
+{
+"ad": "Trabzon",
+"lat": 41.0,
+"lng": 39.72,
+"tz": 3
+},
+{
+"ad": "Tunceli",
+"lat": 39.11,
+"lng": 39.55,
+"tz": 3
+},
+{
+"ad": "Uşak",
+"lat": 38.68,
+"lng": 29.41,
+"tz": 3
+},
+{
+"ad": "Van",
+"lat": 38.5,
+"lng": 43.38,
+"tz": 3
+},
+{
+"ad": "Yalova",
+"lat": 40.65,
+"lng": 29.27,
+"tz": 3
+},
+{
+"ad": "Yozgat",
+"lat": 39.82,
+"lng": 34.81,
+"tz": 3
+},
+{
+"ad": "Zonguldak",
+"lat": 41.45,
+"lng": 31.79,
+"tz": 3
+},
+{
+"ad": "Mekke",
+"ulke": "Suudi Arabistan",
+"lat": 21.42,
+"lng": 39.83,
+"tz": 3
+},
+{
+"ad": "Medine",
+"ulke": "Suudi Arabistan",
+"lat": 24.47,
+"lng": 39.61,
+"tz": 3
+},
+{
+"ad": "Kudüs",
+"ulke": "Filistin",
+"lat": 31.78,
+"lng": 35.23,
+"tz": 2,
+"dst": "eu"
+},
+{
+"ad": "Lefkoşa",
+"ulke": "KKTC",
+"lat": 35.19,
+"lng": 33.36,
+"tz": 2,
+"dst": "eu"
+},
+{
+"ad": "Bakü",
+"ulke": "Azerbaycan",
+"lat": 40.41,
+"lng": 49.87,
+"tz": 4
+},
+{
+"ad": "Saraybosna",
+"ulke": "Bosna-Hersek",
+"lat": 43.86,
+"lng": 18.41,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Üsküp",
+"ulke": "Kuzey Makedonya",
+"lat": 41.99,
+"lng": 21.43,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Priştine",
+"ulke": "Kosova",
+"lat": 42.66,
+"lng": 21.17,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Berlin",
+"ulke": "Almanya",
+"lat": 52.52,
+"lng": 13.4,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Köln",
+"ulke": "Almanya",
+"lat": 50.94,
+"lng": 6.96,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Frankfurt",
+"ulke": "Almanya",
+"lat": 50.11,
+"lng": 8.68,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Münih",
+"ulke": "Almanya",
+"lat": 48.14,
+"lng": 11.58,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Hamburg",
+"ulke": "Almanya",
+"lat": 53.55,
+"lng": 9.99,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Stuttgart",
+"ulke": "Almanya",
+"lat": 48.78,
+"lng": 9.18,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Amsterdam",
+"ulke": "Hollanda",
+"lat": 52.37,
+"lng": 4.9,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Rotterdam",
+"ulke": "Hollanda",
+"lat": 51.92,
+"lng": 4.48,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Brüksel",
+"ulke": "Belçika",
+"lat": 50.85,
+"lng": 4.35,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Paris",
+"ulke": "Fransa",
+"lat": 48.86,
+"lng": 2.35,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Strazburg",
+"ulke": "Fransa",
+"lat": 48.57,
+"lng": 7.75,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Londra",
+"ulke": "Birleşik Krallık",
+"lat": 51.51,
+"lng": -0.13,
+"tz": 0,
+"dst": "eu"
+},
+{
+"ad": "Viyana",
+"ulke": "Avusturya",
+"lat": 48.21,
+"lng": 16.37,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Zürih",
+"ulke": "İsviçre",
+"lat": 47.38,
+"lng": 8.54,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Stockholm",
+"ulke": "İsveç",
+"lat": 59.33,
+"lng": 18.07,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Kopenhag",
+"ulke": "Danimarka",
+"lat": 55.68,
+"lng": 12.57,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "Oslo",
+"ulke": "Norveç",
+"lat": 59.91,
+"lng": 10.75,
+"tz": 1,
+"dst": "eu"
+},
+{
+"ad": "New York",
+"ulke": "ABD",
+"lat": 40.71,
+"lng": -74.01,
+"tz": -5,
+"dst": "us"
+},
+{
+"ad": "Chicago",
+"ulke": "ABD",
+"lat": 41.88,
+"lng": -87.63,
+"tz": -6,
+"dst": "us"
+},
+{
+"ad": "Toronto",
+"ulke": "Kanada",
+"lat": 43.65,
+"lng": -79.38,
+"tz": -5,
+"dst": "us"
+},
+{
+"ad": "Doha",
+"ulke": "Katar",
+"lat": 25.29,
+"lng": 51.53,
+"tz": 3
+},
+{
+"ad": "Dubai",
+"ulke": "BAE",
+"lat": 25.2,
+"lng": 55.27,
+"tz": 4
+},
+{
+"ad": "Kahire",
+"ulke": "Mısır",
+"lat": 30.04,
+"lng": 31.24,
+"tz": 2
+},
+{
+"ad": "Taşkent",
+"ulke": "Özbekistan",
+"lat": 41.3,
+"lng": 69.24,
+"tz": 5
+},
+{
+"ad": "Semerkant",
+"ulke": "Özbekistan",
+"lat": 39.65,
+"lng": 66.96,
+"tz": 5
+},
+{
+"ad": "Buhara",
+"ulke": "Özbekistan",
+"lat": 39.77,
+"lng": 64.42,
+"tz": 5
+},
+{
+"ad": "Türkistan",
+"ulke": "Kazakistan",
+"lat": 43.3,
+"lng": 68.25,
+"tz": 5
+},
+{
+"ad": "Almatı",
+"ulke": "Kazakistan",
+"lat": 43.24,
+"lng": 76.89,
+"tz": 5
+},
+{
+"ad": "Bişkek",
+"ulke": "Kırgızistan",
+"lat": 42.87,
+"lng": 74.59,
+"tz": 6
+},
+{
+"ad": "Aşkabat",
+"ulke": "Türkmenistan",
+"lat": 37.96,
+"lng": 58.33,
+"tz": 5
+},
+{
+"ad": "Kuala Lumpur",
+"ulke": "Malezya",
+"lat": 3.14,
+"lng": 101.69,
+"tz": 8
+},
+{
+"ad": "Cakarta",
+"ulke": "Endonezya",
+"lat": -6.21,
+"lng": 106.85,
+"tz": 7
+}
+]

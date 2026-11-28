@@ -1,0 +1,339 @@
+[
+  {
+    "id": "sikintili", "ad": "Sıkıntılıyım", "emoji": "sikinti", "olumlu": false,
+    "anahtar": ["sıkıntı", "sıkıl", "daral", "bunal", "stres", "zor", "dert", "bunalım", "boğul", "nefes alamı", "yetmiyor", "çare"],
+    "teselli": "İçinin daraldığını Allah biliyor. Kur'an, Peygamber Efendimizin (s.a.v.) bile gönlünün daraldığı anları anlatır ve ona tesbih, secde ve ibadeti önerir (Hicr 15:97-99). Her zorluğun yanında bir kolaylık vardır; Rabbimiz bunu İnşirâh sûresinde iki kez tekrar ederek söz vermiştir. Bu daralma geçici; Allah sana taşıyamayacağın bir yük yüklemez. Derdini O'na aç, çünkü kalpler ancak O'nu anmakla huzur bulur.",
+    "ayetler": [
+      {"ref": "94:5-8", "not": "Her zorlukla beraber mutlaka bir kolaylık vardır; iki kez tekrarlanan bir müjde."},
+      {"ref": "2:286", "not": "Allah hiç kimseye gücünün yetmeyeceği bir yük yüklemez."},
+      {"ref": "65:2-3", "not": "Allah'a sığınana bir çıkış yolu açar, ummadığı yerden rızık verir."},
+      {"ref": "13:28", "not": "Kalpler ancak Allah'ı anmakla huzur bulur."},
+      {"ref": "15:97-99", "not": "Gönlün daraldığında tesbih et, secdeye kapan ve ibadete devam et."}
+    ],
+    "dua": {"id": "d_kerb", "ad": "Kerb (sıkıntı) duası", "arapca": "لَا إِلَٰهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ", "okunus": "Lâ ilâhe illallâhü'l-azîmü'l-halîm. Lâ ilâhe illallâhü rabbü'l-arşi'l-azîm. Lâ ilâhe illallâhü rabbü's-semâvâti ve rabbü'l-ardı ve rabbü'l-arşi'l-kerîm.", "meal": "Azîm ve Halîm olan Allah'tan başka ilâh yoktur. Büyük Arş'ın Rabbi Allah'tan başka ilâh yoktur. Göklerin, yerin ve şerefli Arş'ın Rabbi Allah'tan başka ilâh yoktur.", "kaynak": "Buhârî, Daavât 27; Müslim, Zikir 83"},
+    "zikir": "yunus",
+    "oneriler": ["Abdest alıp iki rekât namaz kıl; Peygamberimiz bir iş onu sıkıştırdığında namaza yönelirdi (Ebû Dâvûd, Tatavvu 22).", "Derdini güvendiğin bir yakınınla paylaş; yük paylaşıldıkça hafifler.", "Kısa bir yürüyüş yap, temiz hava al ve nefesini düzenle.", "Sıkıntı uzun sürüyor ve günlük hayatını etkiliyorsa bir uzmandan destek almaktan çekinme."]
+  },
+  {
+    "id": "uzgun", "ad": "Üzgünüm", "emoji": "uzgun", "olumlu": false,
+    "anahtar": ["üzgün", "üzül", "hüzün", "kırgın", "kırıl", "ağla", "mutsuz", "kalbim kırık", "moral", "keder", "gözyaşı"],
+    "teselli": "Hüzün insan olmanın bir parçası; peygamberler de hüzünlendi. Hz. Yâkub, oğlu Yûsuf'u yıllarca özledi ve \"Ben derdimi ve hüznümü yalnız Allah'a açıyorum\" dedi. Peygamberimiz (s.a.v.) mağarada Hz. Ebû Bekir'e \"Üzülme, Allah bizimle beraberdir\" buyurdu. Allah, üzüntünü, ağlayışını ve sabrını görüyor; müminin başına gelen her hüzün, onun günahlarına kefaret olur.",
+    "ayetler": [
+      {"ref": "9:40", "not": "\"Üzülme, şüphesiz Allah bizimle beraberdir.\""},
+      {"ref": "3:139", "not": "Gevşemeyin, üzülmeyin; inanıyorsanız üstün olan sizsiniz."},
+      {"ref": "12:86", "not": "Hz. Yâkub: \"Derdimi ve hüznümü yalnız Allah'a açıyorum.\""},
+      {"ref": "93:3-5", "not": "Rabbin seni terk etmedi, sana darılmadı; sonrası öncesinden hayırlı olacak."},
+      {"ref": "2:155-157", "not": "Sabredenlere müjde: Rablerinden bağışlanma ve rahmet onlaradır."}
+    ],
+    "dua": {"id": "d_huzun", "ad": "Hüznü gideren dua", "okunus": "Allâhümme innî abdüke'bnü abdike'bnü emetik, nâsıyetî bi-yedik... en tec'ale'l-Kur'âne rabîa kalbî ve nûra sadrî ve cilâe huznî ve zehâbe hemmî.", "meal": "Allah'ım! Ben senin kulunum... Kur'an'ı kalbimin baharı, göğsümün nuru, hüznümün cilâsı ve kederimin gidericisi kıl.", "kaynak": "Ahmed b. Hanbel, Müsned, I, 391"},
+    "zikir": "hasbunallah",
+    "oneriler": ["Ağlamaktan utanma; Peygamberimiz oğlu İbrâhim vefat ettiğinde ağlamış ve \"Göz yaşarır, kalp hüzünlenir; ama Rabbimizin razı olacağından başkasını söylemeyiz\" buyurmuştur (Buhârî, Cenâiz 43).", "Kur'an'dan birkaç sayfa oku veya dinle; Kur'an'ı kalbin baharı kılmak için dua et.", "Seni seven biriyle konuş ya da birine küçük bir iyilik yap; iyilik gönle ilaçtır."]
+  },
+  {
+    "id": "kaygili", "ad": "Kaygılıyım", "emoji": "kaygi", "olumlu": false,
+    "anahtar": ["kaygı", "endişe", "panik", "gelecek", "ne olacak", "evham", "tedirgin", "huzursuz", "anksiyete", "sınav", "kaygılan", "telaş"],
+    "teselli": "Geleceği düşünmek seni yoruyorsa hatırla: Yarın da Allah'ın elinde, bugün de. \"Allah'ın bizim için yazdığından başkası başımıza gelmez\" (Tevbe 9:51) diyen mümin, elinden geleni yapar ve gerisini O'na bırakır. Tevekkül, tedbiri bırakmak değil; tedbirden sonra kalbi Allah'a emanet etmektir. Allah'a dayanana O yeter.",
+    "ayetler": [
+      {"ref": "9:51", "not": "Allah'ın yazdığından başkası başımıza gelmez; müminler O'na dayanır."},
+      {"ref": "65:3", "not": "Kim Allah'a tevekkül ederse Allah ona yeter."},
+      {"ref": "3:173", "not": "\"Allah bize yeter, O ne güzel vekildir.\""},
+      {"ref": "20:46", "not": "\"Korkmayın, ben sizinle beraberim; işitirim ve görürüm.\""},
+      {"ref": "2:286", "not": "Allah kimseye gücünün üstünde yük yüklemez."}
+    ],
+    "dua": {"id": "d_hem", "ad": "Kaygı ve üzüntüden sığınma", "arapca": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ وَالْجُبْنِ وَالْبُخْلِ وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ", "okunus": "Allâhümme innî eûzü bike mine'l-hemmi ve'l-hazen, ve'l-aczi ve'l-kesel, ve'l-cübni ve'l-buhl, ve dala'i'd-deyni ve ğalebeti'r-ricâl.", "meal": "Allah'ım! Kaygıdan ve üzüntüden, acizlikten ve tembellikten, korkaklıktan ve cimrilikten, borcun ağırlığından ve insanların baskısından sana sığınırım.", "kaynak": "Buhârî, Daavât 36"},
+    "zikir": "hasbiyallah",
+    "oneriler": ["Endişelendiğin konuda yapabileceğin bir sonraki küçük adımı yaz ve onu yap; gerisini Allah'a bırak.", "Yatmadan önce Âyetü'l-Kürsî ve Felak-Nâs sûrelerini oku.", "Kafein ve ekran süresini azalt, düzenli uyu; beden de bir emanettir.", "Kaygı yoğun ve sürekliyse bir uzmana danış; tedavi olmak da sünnettir."]
+  },
+  {
+    "id": "korkmus", "ad": "Korkuyorum", "emoji": "korku", "olumlu": false,
+    "anahtar": ["kork", "korku", "tehlike", "tehdit", "dehşet", "ürk", "kabus", "karanlık", "güvende değil"],
+    "teselli": "Korku anında Hz. Mûsâ'ya söylenen sözü hatırla: \"Korkma, ben seninleyim; işitirim ve görürüm.\" Allah'ın dostlarına korku yoktur ve onlar üzülmeyeceklerdir. Peygamberimiz (s.a.v.) en zor anlarda bile \"Allah bize yeter\" diyerek güç buldu. Allah'ın kelimelerine sığınan kimseye, sığındığı yerden ayrılıncaya kadar hiçbir şey zarar veremez.",
+    "ayetler": [
+      {"ref": "20:46", "not": "\"Korkmayın, ben sizinle beraberim.\""},
+      {"ref": "3:173-175", "not": "\"Allah bize yeter\" diyenler Allah'ın nimeti ve lütfuyla döndüler."},
+      {"ref": "10:62-64", "not": "Allah'ın dostlarına korku yoktur, onlar üzülmeyeceklerdir."},
+      {"ref": "41:30", "not": "\"Rabbimiz Allah'tır\" deyip dosdoğru olanlara melekler iner: Korkmayın, üzülmeyin."},
+      {"ref": "9:40", "not": "Mağaradaki teselli: Allah bizimle beraberdir."}
+    ],
+    "dua": {"id": "d_korunma", "ad": "Korunma duası", "arapca": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", "okunus": "Eûzü bi-kelimâtillâhi't-tâmmâti min şerri mâ halak.", "meal": "Allah'ın eksiksiz kelimelerine, yarattıklarının şerrinden sığınırım.", "kaynak": "Müslim, Zikir 54-55"},
+    "zikir": "hasbunallah",
+    "oneriler": ["Gerçek bir tehlike varsa önce güvenliğini sağla ve gerekirse 112'yi ara.", "Âyetü'l-Kürsî, İhlâs, Felak ve Nâs sûrelerini oku.", "Korkunu yalnız taşımak zorunda değilsin; güvendiğin birine anlat."]
+  },
+  {
+    "id": "yalniz", "ad": "Yalnız hissediyorum", "emoji": "yalniz", "olumlu": false,
+    "anahtar": ["yalnız", "kimsesiz", "kimse yok", "terk edil", "dışlan", "anlaşılmıyor", "yapayalnız", "gurbet", "arkadaş yok"],
+    "teselli": "Yalnızlık hissi ağırdır; ama sen hiçbir an gerçekten yalnız değilsin. Allah sana şah damarından daha yakındır (Kâf 50:16), nerede olursan ol seninle beraberdir (Hadîd 57:4) ve dua ettiğinde cevap verir (Bakara 2:186). Hz. Zekeriyyâ yalnızlığını Rabbine açtı: \"Rabbim! Beni yalnız bırakma.\" Yalnızlık, O'na yakınlaşmak için bir kapı da olabilir.",
+    "ayetler": [
+      {"ref": "50:16", "not": "Biz ona şah damarından daha yakınız."},
+      {"ref": "2:186", "not": "Kullarım beni sorarsa: Ben yakınım, dua edenin duasına icabet ederim."},
+      {"ref": "57:4", "not": "Nerede olursanız olun O sizinle beraberdir."},
+      {"ref": "93:3-5", "not": "Rabbin seni terk etmedi, sana darılmadı."},
+      {"ref": "21:89-90", "not": "Hz. Zekeriyyâ'nın \"Beni yalnız bırakma\" duası ve kabulü."}
+    ],
+    "dua": {"id": "d_yalniz", "ad": "Hz. Zekeriyyâ'nın duası", "ref": "21:89", "okunus": "Rabbi lâ tezernî ferden ve ente hayru'l-vârisîn.", "meal": "Rabbim! Beni yalnız bırakma. Sen varislerin en hayırlısısın.", "kaynak": "Enbiyâ 21:89"},
+    "zikir": "tevhid",
+    "oneriler": ["Cemaatle namaza, bir camiye veya hayırlı bir sohbete katıl; Peygamberimiz \"Kurt sürüden ayrılanı kapar\" buyurmuştur (Ebû Dâvûd, Salât 46).", "Uzun zamandır aramadığın bir akrabanı ara; sıla-i rahim gönlü genişletir ve rızkı artırır.", "Bir gönüllü faaliyetine katıl; başkasına el uzatmak yalnızlığı azaltır."]
+  },
+  {
+    "id": "ofkeli", "ad": "Öfkeliyim", "emoji": "ofke", "olumlu": false,
+    "anahtar": ["öfke", "kızgın", "sinir", "çıldır", "nefret", "intikam", "kavga", "tartış", "hiddet", "patla"],
+    "teselli": "Öfke, şeytanın en çok kullandığı kıvılcımdır; onu yönetmek güçlülüğün ta kendisidir. Peygamberimiz \"Gerçek güçlü, öfke anında kendine hâkim olandır\" buyurdu. Allah, öfkesini yenen ve insanları affedenleri muttakiler arasında sayar ve onları sever. Kötülüğe iyilikle karşılık vermek, düşmanı bile dosta çevirebilir.",
+    "ayetler": [
+      {"ref": "3:133-134", "not": "Öfkelerini yenen ve insanları affedenler, takva sahipleridir."},
+      {"ref": "41:34-35", "not": "Kötülüğü en güzel şekilde sav; düşmanın sıcak bir dost olur."},
+      {"ref": "7:199-200", "not": "Affı tut; şeytandan bir kışkırtma gelirse Allah'a sığın."},
+      {"ref": "42:37", "not": "Öfkelendiklerinde bağışlayanlar."}
+    ],
+    "dua": {"id": "d_ofke", "ad": "Öfke anında", "arapca": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ", "okunus": "Eûzü billâhi mine'ş-şeytâni'r-racîm.", "meal": "Kovulmuş şeytandan Allah'a sığınırım.", "kaynak": "Buhârî, Edeb 76; Müslim, Birr 109"},
+    "zikir": "euzu",
+    "oneriler": ["Ayaktaysan otur, oturuyorsan uzan (Ebû Dâvûd, Edeb 3).", "Abdest al; öfke ateştendir, ateşi su söndürür (Ebû Dâvûd, Edeb 4).", "Öfkeliyken karar verme ve mesaj gönderme; sakinleşince yeniden değerlendir.", "Sana haksızlık edeni affetmek zorsa, en azından onun için dua et."]
+  },
+  {
+    "id": "pisman", "ad": "Pişmanım, günah işledim", "emoji": "tovbe", "olumlu": false,
+    "anahtar": ["pişman", "günah", "hata", "suçlu", "vicdan", "affedilir mi", "tövbe", "utanıyorum", "yanlış yaptım", "kul hakkı"],
+    "teselli": "Pişmanlık duyman, kalbinin diri olduğunun işaretidir. Allah buyuruyor: \"Ey kendilerine karşı haddi aşan kullarım! Allah'ın rahmetinden ümit kesmeyin; Allah bütün günahları bağışlar\" (Zümer 39:53). Peygamberimiz, Allah'ın kulunun tövbesine, çölde kaybettiği devesini bulan kimseden daha çok sevindiğini haber verdi. Kapı açık; yeter ki samimiyetle dön.",
+    "ayetler": [
+      {"ref": "39:53", "not": "Allah'ın rahmetinden ümit kesmeyin; O bütün günahları bağışlar."},
+      {"ref": "4:110", "not": "Kötülük yapıp sonra bağışlanma dileyen, Allah'ı bağışlayıcı bulur."},
+      {"ref": "3:135-136", "not": "Hata ettiklerinde Allah'ı anıp bağışlanma dileyenlerin mükâfatı."},
+      {"ref": "25:70", "not": "Tövbe edip salih amel işleyenlerin kötülükleri iyiliklere çevrilir."},
+      {"ref": "66:8", "not": "Allah'a samimi bir tövbe ile tövbe edin."}
+    ],
+    "dua": {"id": "d_seyyidul", "ad": "Seyyidü'l-İstiğfâr", "arapca": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ", "okunus": "Allâhümme ente rabbî, lâ ilâhe illâ ente, halaktenî ve ene abdük, ve ene alâ ahdike ve va'dike me'stata'tü, eûzü bike min şerri mâ sana'tü, ebûü leke bi-ni'metike aleyye, ve ebûü bi-zenbî, fağfir lî fe-innehû lâ yağfiru'z-zünûbe illâ ente.", "meal": "Allah'ım! Sen benim Rabbimsin... Günahımı itiraf ediyorum; beni bağışla. Çünkü günahları ancak sen bağışlarsın.", "kaynak": "Buhârî, Daavât 2"},
+    "zikir": "istigfar_tam",
+    "oneriler": ["Tövbenin şartları: günahı hemen bırakmak, pişman olmak ve tekrar etmemeye azmetmek.", "Kul hakkı varsa sahibine iade et veya helallik iste.", "Kötülüğün ardından bir iyilik yap; iyilik onu siler (Tirmizî, Birr 55).", "Tövbe namazı kıl: abdest alıp iki rekât namazdan sonra istiğfar et (Tirmizî, Salât 181)."]
+  },
+  {
+    "id": "umutsuz", "ad": "Umudumu kaybettim", "emoji": "umutsuz", "olumlu": false,
+    "anahtar": ["umut", "ümit", "çaresiz", "vazgeç", "bitti", "anlamsız", "tükendim", "olmayacak", "boşuna", "karanlık"],
+    "teselli": "Ümitsizlik, Kur'an'ın en çok uyardığı hâllerdendir: \"Allah'ın rahmetinden ümidinizi kesmeyin\" (Yûsuf 12:87). Hz. Yûsuf kuyuya atıldı, köle olarak satıldı, zindana girdi; sonunda Mısır'ın hazinelerine emin oldu. Gecenin en karanlık anı sabaha en yakın andır. Senin için de \"bir kolaylık\" vardır; Allah vaadinden dönmez.",
+    "ayetler": [
+      {"ref": "12:87", "not": "Allah'ın rahmetinden ümit kesmeyin."},
+      {"ref": "15:55-56", "not": "Rabbinin rahmetinden ancak sapkınlar ümit keser."},
+      {"ref": "39:53", "not": "Rahmetten ümit kesmeyin."},
+      {"ref": "94:5-6", "not": "Zorlukla beraber kolaylık vardır."},
+      {"ref": "2:214", "not": "Dikkat edin, Allah'ın yardımı yakındır."}
+    ],
+    "dua": {"id": "d_rahmet", "ad": "Rahmet duası", "arapca": "اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ وَأَصْلِحْ لِي شَأْنِي كُلَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ", "okunus": "Allâhümme rahmeteke ercû, fe-lâ tekilnî ilâ nefsî tarfete ayn, ve aslih lî şe'nî küllehû, lâ ilâhe illâ ente.", "meal": "Allah'ım! Rahmetini umuyorum. Beni bir an bile nefsimle baş başa bırakma. Bütün işlerimi düzelt. Senden başka ilâh yoktur.", "kaynak": "Ebû Dâvûd, Edeb 101"},
+    "zikir": "ya_hayyu",
+    "oneriler": ["Bugün için tek bir küçük hedef belirle ve onu tamamla.", "Hz. Yûsuf'un kıssasını (Yûsuf sûresi) baştan sona oku veya dinle.", "Ümitsizlik uzun süredir devam ediyor, uyku ve iştahını etkiliyorsa mutlaka bir uzmana başvur. Kendine zarar verme düşüncesi varsa hemen 112'yi ara."]
+  },
+  {
+    "id": "hasta", "ad": "Hastayım", "emoji": "sifa", "olumlu": false,
+    "anahtar": ["hasta", "ağrı", "ameliyat", "hastane", "tedavi", "şifa", "acı", "sağlık", "teşhis", "doktor", "ateş"],
+    "teselli": "Hastalık, müminin günahlarına kefarettir; ayağa batan diken bile. Hz. İbrâhim \"Hastalandığımda bana şifa veren O'dur\" dedi; Hz. Eyyûb yıllarca süren hastalığında Rabbine sığındı ve şifa buldu. Peygamberimiz hem dua etmeyi hem de tedavi olmayı emretti: \"Allah, şifasını yaratmadığı hiçbir hastalık indirmemiştir\" (Buhârî, Tıb 1).",
+    "ayetler": [
+      {"ref": "26:78-80", "not": "Hastalandığımda bana şifa veren O'dur."},
+      {"ref": "21:83-84", "not": "Hz. Eyyûb'un duası ve şifaya kavuşması."},
+      {"ref": "17:82", "not": "Kur'an'dan müminlere şifa ve rahmet olanı indiriyoruz."},
+      {"ref": "10:57", "not": "Kur'an, kalplerdekine şifadır."},
+      {"ref": "2:155-157", "not": "Sabredenlere müjde."}
+    ],
+    "dua": {"id": "d_sifa", "ad": "Şifa duası", "arapca": "اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ اشْفِ أَنْتَ الشَّافِي لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا", "okunus": "Allâhümme rabbe'n-nâs, ezhibi'l-be's, işfi ente'ş-şâfî, lâ şifâe illâ şifâük, şifâen lâ yüğâdiru sekamâ.", "meal": "Ey insanların Rabbi Allah'ım! Sıkıntıyı gider, şifa ver; şifa veren ancak sensin. Hiçbir hastalık bırakmayan bir şifa ver.", "kaynak": "Buhârî, Merdâ 20; Müslim, Selâm 46"},
+    "zikir": "ya_safi",
+    "oneriler": ["Doktorunun tavsiyelerine uy; tedavi olmak sünnettir (Ebû Dâvûd, Tıb 1).", "Elini ağrıyan yere koyup üç kez \"Bismillâh\", yedi kez \"Eûzü bi-izzetillâhi ve kudretihî min şerri mâ ecidü ve uhâzir\" de (Müslim, Selâm 67).", "Fâtiha sûresini şifa niyetiyle oku (Buhârî, İcâre 16).", "Hastalıkta yapamadığın ibadetlerin sevabı, sağlıklıyken yaptığın gibi yazılır (Buhârî, Cihâd 134)."]
+  },
+  {
+    "id": "yas", "ad": "Birini kaybettim", "emoji": "yas", "olumlu": false,
+    "anahtar": ["vefat", "öldü", "kaybettim", "ölüm", "cenaze", "yas", "rahmetli", "annem", "babam", "kaybı", "hayatını kaybetti", "şehit"],
+    "teselli": "Başın sağ olsun; Allah rahmet eylesin. Kaybın acısı büyüktür ve gözyaşın meşrudur; Peygamberimiz de oğlu İbrâhim'in vefatında ağladı. Ölüm bir son değil, ebedî hayata geçiştir; \"Biz Allah'a aidiz ve O'na döneceğiz.\" Sevdiğin kişiye artık dualarınla, onun adına yapacağın hayırlarla ulaşabilirsin. Allah sabredenlerle beraberdir.",
+    "ayetler": [
+      {"ref": "2:155-157", "not": "\"Biz Allah'a aidiz ve O'na döneceğiz\" diyen sabredenlere müjde."},
+      {"ref": "3:185", "not": "Her nefis ölümü tadacaktır; asıl kurtuluş ahirettedir."},
+      {"ref": "29:57", "not": "Her nefis ölümü tadacak, sonra bize döndürüleceksiniz."},
+      {"ref": "89:27-30", "not": "Ey huzura ermiş nefis! Rabbine dön; cennetime gir."},
+      {"ref": "52:21", "not": "İman eden aileler cennette yeniden bir araya getirilir."}
+    ],
+    "dua": {"id": "d_musibet", "ad": "Musibet duası", "arapca": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا", "okunus": "İnnâ lillâhi ve innâ ileyhi râciûn. Allâhümme'cürnî fî musîbetî ve ahlif lî hayran minhâ.", "meal": "Biz Allah'a aidiz ve O'na döneceğiz. Allah'ım! Bu musibetimde bana ecir ver ve yerine daha hayırlısını ihsan et.", "kaynak": "Müslim, Cenâiz 3-4"},
+    "zikir": "la_havle",
+    "oneriler": ["Vefat eden için dua et, Kur'an oku ve onun adına sadaka ver; bunlar ona ulaşır (Müslim, Vasiyye 12-14).", "Peygamberimiz \"Vefat edenlerinizin iyiliklerini anın\" buyurmuştur (Ebû Dâvûd, Edeb 50).", "Yas tutmak doğaldır; ancak acı uzun süre hayatını durduruyorsa yakınlarından ve uzmanlardan destek al."]
+  },
+  {
+    "id": "borclu", "ad": "Maddi sıkıntıdayım", "emoji": "borc", "olumlu": false,
+    "anahtar": ["borç", "para", "maddi", "geçim", "işsiz", "kira", "fakir", "yoksul", "kredi", "icra", "maaş", "faturalar"],
+    "teselli": "Rızık Allah'ın garantisindedir: \"Yeryüzünde hiçbir canlı yoktur ki rızkı Allah'a ait olmasın\" (Hûd 11:6). Peygamberimiz de borcun ağırlığından Allah'a sığınırdı; yani bu yük, utanılacak değil, dua ve gayretle aşılacak bir imtihandır. Takva ve tevekkül, ummadığın kapıları açar.",
+    "ayetler": [
+      {"ref": "65:2-3", "not": "Allah, kendisinden sakınana bir çıkış yolu açar ve ummadığı yerden rızık verir."},
+      {"ref": "11:6", "not": "Her canlının rızkı Allah'a aittir."},
+      {"ref": "2:268", "not": "Şeytan sizi fakirlikle korkutur; Allah ise bağışlanma ve bolluk vaat eder."},
+      {"ref": "2:280", "not": "Darda olana, eli genişleyinceye kadar mühlet verilmesi emredilir."},
+      {"ref": "71:10-12", "not": "İstiğfar; mal, evlat ve bereketin vesilesidir."}
+    ],
+    "dua": {"id": "d_borc", "ad": "Borç duası", "arapca": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ", "okunus": "Allâhümme'kfinî bi-halâlike an harâmik, ve ağninî bi-fadlike ammen sivâk.", "meal": "Allah'ım! Helalinle beni haramından müstağni kıl; lütfunla beni senden başkasına muhtaç etme.", "kaynak": "Tirmizî, Daavât 110"},
+    "zikir": "borc_duasi",
+    "oneriler": ["Gelir ve giderlerini yazarak bir ödeme planı yap; israftan kaçın (İsrâ 17:26-27).", "Az da olsa sadaka ver; sadaka malı eksiltmez (Müslim, Birr 69).", "Faizli borçtan uzak dur ve alacaklılarınla dürüstçe konuş.", "Gerekirse güvenilir kurumlardan ve yakınlarından destek iste."]
+  },
+  {
+    "id": "haksizlik", "ad": "Haksızlığa uğradım", "emoji": "adalet", "olumlu": false,
+    "anahtar": ["haksızlık", "zulüm", "iftira", "aldatıl", "kandırıl", "ihanet", "mağdur", "hakkım yendi", "suçsuz", "dolandırıl"],
+    "teselli": "Mazlumun duası ile Allah arasında perde yoktur (Buhârî, Zekât 63). Allah, zalimlerin yaptıklarından gafil değildir; sadece onları gözlerin donup kalacağı bir güne erteler. Hakkını meşru yollarla aramak senin hakkın; affetmek ise büyüklüktür ve mükâfatı Allah'a aittir. \"Allah bize yeter, O ne güzel vekildir.\"",
+    "ayetler": [
+      {"ref": "14:42", "not": "Allah'ı zalimlerin yaptıklarından habersiz sanma."},
+      {"ref": "42:40-43", "not": "Affedip barışanın mükâfatı Allah'a aittir; sabredip bağışlamak azim işidir."},
+      {"ref": "16:126-127", "not": "Sabrederseniz, sabredenler için daha hayırlıdır."},
+      {"ref": "3:173", "not": "\"Allah bize yeter.\""}
+    ],
+    "dua": {"id": "d_hasbunallah", "ad": "Tevekkül sözü", "arapca": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ", "okunus": "Hasbünallâhü ve ni'me'l-vekîl.", "meal": "Allah bize yeter; O ne güzel vekildir.", "kaynak": "Âl-i İmrân 3:173"},
+    "zikir": "hasbunallah",
+    "oneriler": ["Hakkını meşru ve hukuki yollarla ara; bu hem senin hem toplumun hakkıdır.", "Öfkeyle karar verme; güvendiğin birine danış.", "Sana zulmedene beddua yerine hidayet duası etmek, Peygamberimizin Taif'teki tavrıdır."]
+  },
+  {
+    "id": "kararsiz", "ad": "Kararsızım", "emoji": "istihare", "olumlu": false,
+    "anahtar": ["karar", "kararsız", "seçemiyorum", "ne yapmalı", "istihare", "yol ayrımı", "tercih", "evlenmeli mi", "iş değiştir"],
+    "teselli": "Karar anları zordur; ama yalnız değilsin. Allah \"Hoşlanmadığınız bir şey hakkınızda hayırlı olabilir\" (Bakara 2:216) buyurarak bize, hayrı O'na sormayı öğretir. Peygamberimiz sahabeye her iş için istihareyi, Kur'an'dan bir sûre öğretir gibi öğretirdi. Danış, araştır, dua et; sonra azmet ve Allah'a tevekkül et.",
+    "ayetler": [
+      {"ref": "2:216", "not": "Hoşlanmadığınız şey hayırlı, sevdiğiniz şey şer olabilir; Allah bilir."},
+      {"ref": "3:159", "not": "İşlerde istişare et; karar verince Allah'a tevekkül et."},
+      {"ref": "65:2-3", "not": "Takva sahibine çıkış yolu açılır."},
+      {"ref": "29:69", "not": "Bizim uğrumuzda çabalayanlara yollarımızı gösteririz."}
+    ],
+    "dua": {"id": "d_istihare", "ad": "İstihâre duası (kısa)", "okunus": "Allâhümme innî estehîruke bi-ilmike ve estakdiruke bi-kudretike ve es'elüke min fadlike'l-azîm...", "meal": "Allah'ım! İlminle senden hayırlısını istiyorum, kudretinle güç istiyorum ve büyük lütfundan istiyorum... (Tam metni Dualar > Günlük Hayat bölümündedir.)", "kaynak": "Buhârî, Teheccüd 25"},
+    "zikir": "ya_hakim",
+    "oneriler": ["İki rekât namaz kılıp istihare duası oku; sonuç rüyada değil, kalbin yönelişinde ve işlerin kolaylaşmasında aranır.", "Konuyu bilen, güvenilir kişilerle istişare et.", "Seçeneklerin artı ve eksilerini yaz; acele etme ama erteleme de."]
+  },
+  {
+    "id": "yorgun", "ad": "Yorgun ve tükenmiş", "emoji": "yorgun", "olumlu": false,
+    "anahtar": ["yorgun", "tüken", "bitkin", "halsiz", "uykusuz", "yoruldum", "enerji yok", "tükenmişlik", "bıktım"],
+    "teselli": "Yorgunluğunu Allah görüyor; emeğin O'nun katında kaybolmaz. Hz. Fâtıma ev işlerinin yükünden yorulup yardımcı istediğinde Peygamberimiz ona yatmadan önce 33 Sübhânallah, 33 Elhamdülillah ve 34 Allâhü ekber demesini öğretti ve \"Bu sizin için bir hizmetçiden daha hayırlıdır\" buyurdu. Dinlenmek de bir haktır: \"Nefsinin de senin üzerinde hakkı var.\"",
+    "ayetler": [
+      {"ref": "94:7-8", "not": "Bir işi bitirince diğerine koyul ve yalnız Rabbine yönel."},
+      {"ref": "2:286", "not": "Allah gücünüzün üstünde yük yüklemez."},
+      {"ref": "13:28", "not": "Kalpler Allah'ı anmakla huzur bulur."},
+      {"ref": "39:10", "not": "Sabredenlere mükâfatları hesapsız verilir."},
+      {"ref": "78:9", "not": "Uykunuzu bir dinlenme kıldık."}
+    ],
+    "dua": {"id": "d_kolaylik", "ad": "Kolaylık duası", "arapca": "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا", "okunus": "Allâhümme lâ sehle illâ mâ cealtehû sehlâ, ve ente tec'alü'l-hazne izâ şi'te sehlâ.", "meal": "Allah'ım! Senin kolaylaştırdığından başka kolay yoktur. Sen dilediğinde zoru da kolaylaştırırsın.", "kaynak": "İbn Hibbân, Sahîh, 974"},
+    "zikir": "tesbih",
+    "oneriler": ["Yatmadan önce 33 Sübhânallah, 33 Elhamdülillah, 34 Allâhü ekber çek (Buhârî, Nafakât 7; Müslim, Zikir 80).", "Öğle vakti kısa bir kaylûle (öğle uykusu) sünnettir.", "Yükünü paylaş, \"hayır\" demeyi öğren; Rabbinin, nefsinin ve ailenin hakkını dengele (Buhârî, Savm 51)."]
+  },
+  {
+    "id": "kiskanc", "ad": "İçimde haset var", "emoji": "kiskanc", "olumlu": false,
+    "anahtar": ["kıskan", "haset", "imren", "neden onda var", "bende yok", "karşılaştır", "gıpta", "çekemiyorum"],
+    "teselli": "Bunu fark edip itiraf etmen, kalbini temizlemenin ilk adımı. Allah \"Allah'ın bazınızı bazınıza üstün kıldığı şeyleri temenni etmeyin; Allah'tan O'nun lütfunu isteyin\" (Nisâ 4:32) buyurur. Başkasındaki nimet senden alınmış bir şey değil; Allah'ın hazineleri tükenmez. Haseti, kardeşine dua ederek gıptaya çevirebilirsin.",
+    "ayetler": [
+      {"ref": "4:32", "not": "Başkalarına verilen üstünlükleri temenni etmeyin; Allah'ın lütfundan isteyin."},
+      {"ref": "20:131", "not": "Başkalarına verilen dünya süslerine gözünü dikme; Rabbinin rızkı daha hayırlıdır."},
+      {"ref": "59:10", "not": "Kalplerimizde müminlere karşı kin bırakma duası."},
+      {"ref": "113:1-5", "not": "Haset edenin şerrinden Allah'a sığınmak."}
+    ],
+    "dua": {"id": "d_kin", "ad": "Kalbi kinden arındırma duası", "ref": "59:10", "okunus": "Rabbenağfir lenâ ve li-ihvâninellezîne sebekûnâ bi'l-îmân, ve lâ tec'al fî kulûbinâ ğıllen li'llezîne âmenû, rabbenâ inneke raûfün rahîm.", "meal": "Rabbimiz! Bizi ve bizden önce iman etmiş kardeşlerimizi bağışla. Kalplerimizde iman edenlere karşı hiçbir kin bırakma. Rabbimiz! Sen çok şefkatlisin, çok merhametlisin.", "kaynak": "Haşr 59:10"},
+    "zikir": "istigfar",
+    "oneriler": ["Kıskandığın kişi için \"Mâşâallah, Allah bereketlendirsin\" diyerek dua et.", "Sahip olduğun üç nimeti yaz ve şükret.", "Sosyal medyada seni sürekli kıyaslamaya iten içerikleri azalt."]
+  },
+  {
+    "id": "mutlu", "ad": "Mutluyum, sevinçliyim", "emoji": "mutlu", "olumlu": true,
+    "anahtar": ["mutlu", "sevinç", "sevin", "neşe", "harika", "güzel bir haber", "müjde", "heyecan", "kutlama", "keyif"],
+    "teselli": "Sevincin daim olsun! Mümin, nimet karşısında şükreden kimsedir ve şükür nimeti artırır: \"Şükrederseniz elbette size (nimetimi) artırırım\" (İbrâhîm 14:7). Peygamberimiz sevindirici bir haber aldığında şükür secdesine kapanırdı. Sevincini Allah'ın lütfu olarak gör ve sevdiklerinle paylaş.",
+    "ayetler": [
+      {"ref": "10:58", "not": "Allah'ın lütfu ve rahmetiyle, işte bununla sevinsinler."},
+      {"ref": "14:7", "not": "Şükrederseniz nimetimi artırırım."},
+      {"ref": "16:53", "not": "Sahip olduğunuz her nimet Allah'tandır."},
+      {"ref": "93:11", "not": "Rabbinin nimetini anlat."},
+      {"ref": "27:19", "not": "Hz. Süleymân'ın gülümseyerek yaptığı şükür duası."}
+    ],
+    "dua": {"id": "d_sukur_suleyman", "ad": "Hz. Süleymân'ın şükür duası", "ref": "27:19", "okunus": "Rabbi evzi'nî en eşküra ni'meteke'lletî en'amte aleyye ve alâ vâlideyye ve en a'mele sâlihan terdâhü ve edhılnî bi-rahmetike fî ibâdike's-sâlihîn.", "meal": "Rabbim! Bana ve anne babama verdiğin nimete şükretmemi ve razı olacağın salih amel işlememi sağla. Rahmetinle beni salih kulların arasına kat.", "kaynak": "Neml 27:19"},
+    "zikir": "tahmid",
+    "oneriler": ["İki rekât şükür namazı kıl veya şükür secdesi yap (Ebû Dâvûd, Cihâd 162).", "Sevincini bir sadaka veya ikramla paylaş.", "Nazardan korunmak için \"Mâşâallah, lâ kuvvete illâ billâh\" de (Kehf 18:39)."]
+  },
+  {
+    "id": "sukur", "ad": "Şükür doluyum", "emoji": "sukur", "olumlu": true,
+    "anahtar": ["şükür", "minnettar", "teşekkür", "elhamdülillah", "nimet", "hamd", "çok şükür", "lütuf"],
+    "teselli": "Ne güzel bir hâl! Şükür, nimetin farkına varmak ve onu Verene yönelmektir. Allah'ın nimetlerini saymaya kalksanız sayamazsınız (Nahl 16:18). Peygamberimiz gece namazında ayakları şişinceye kadar ibadet eder, \"Şükreden bir kul olmayayım mı?\" buyururdu (Buhârî, Teheccüd 6). Şükrün en güzeli, nimeti Allah'ın razı olacağı yolda kullanmaktır.",
+    "ayetler": [
+      {"ref": "14:7", "not": "Şükür nimeti artırır."},
+      {"ref": "16:18", "not": "Allah'ın nimetlerini saymaya kalksanız sayamazsınız."},
+      {"ref": "31:12", "not": "Şükreden kendi lehine şükreder."},
+      {"ref": "2:152", "not": "Beni anın, ben de sizi anayım; bana şükredin."},
+      {"ref": "46:15", "not": "Anne babaya ve kendine verilen nimetlere şükür duası."}
+    ],
+    "dua": {"id": "d_sukur_muaz", "ad": "Zikir ve şükür duası", "arapca": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", "okunus": "Allâhümme e'innî alâ zikrike ve şükrike ve husni ibâdetik.", "meal": "Allah'ım! Seni anmak, sana şükretmek ve sana güzelce ibadet etmek için bana yardım et.", "kaynak": "Ebû Dâvûd, Vitr 26"},
+    "zikir": "tahmid",
+    "oneriler": ["Bir şükür defteri tut; her gün üç nimeti yaz.", "Sana iyilik edenlere teşekkür et; insanlara teşekkür etmeyen Allah'a şükretmez (Tirmizî, Birr 35).", "Nimetinden ihtiyaç sahiplerine pay ayır."]
+  },
+  {
+    "id": "huzurlu", "ad": "Huzurluyum", "emoji": "huzur", "olumlu": true,
+    "anahtar": ["huzur", "sakin", "dingin", "rahat", "sükunet", "iç huzuru", "manevi", "hafiflik"],
+    "teselli": "Kalbine inen bu sükûnet (sekînet) Allah'ın bir hediyesidir. Kur'an, müminlerin imanlarını artırmak için kalplerine sekînet indirenin Allah olduğunu söyler. Bu hâli korumak için zikre devam et; çünkü kalpler ancak O'nu anmakla mutmain olur. Bu güzel anda sevdiklerin ve bütün ümmet için de dua et.",
+    "ayetler": [
+      {"ref": "13:28", "not": "Kalpler ancak Allah'ı anmakla huzur bulur."},
+      {"ref": "48:4", "not": "Müminlerin kalplerine sekînet indiren O'dur."},
+      {"ref": "89:27-30", "not": "Ey mutmain nefis! Rabbine razı olmuş ve razı olunmuş olarak dön."},
+      {"ref": "10:62-64", "not": "Allah'ın dostlarına korku yoktur; onlar için dünyada ve ahirette müjde vardır."}
+    ],
+    "dua": {"id": "d_selam", "ad": "Selâm duası", "arapca": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ", "okunus": "Allâhümme ente's-selâmü ve minke's-selâm, tebârekte yâ ze'l-celâli ve'l-ikrâm.", "meal": "Allah'ım! Sen Selâm'sın, esenlik sendendir. Ey celâl ve ikram sahibi! Sen ne yücesin!", "kaynak": "Müslim, Mesâcid 135"},
+    "zikir": "subhanallahi_ve_bihamdihi",
+    "oneriler": ["Bu hâlde iken Kur'an oku ve anlamını tefekkür et.", "Gecenin son üçte birinde kalkıp dua etmeyi dene; duaların kabul vaktidir.", "Huzurunu, bir yakınının yükünü hafifleterek çoğalt."]
+  },
+  {
+    "id": "umutlu", "ad": "Umutluyum, yeni bir başlangıç", "emoji": "umutlu", "olumlu": true,
+    "anahtar": ["umutlu", "yeni başlangıç", "yeni iş", "taşın", "başlıyorum", "plan", "hedef", "heyecanlı", "fırsat", "yola çık"],
+    "teselli": "Yeni başlangıçlar Allah'ın adıyla güzeldir. Hz. Mûsâ yeni bir yurda vardığında \"Rabbim! Bana indireceğin her hayra muhtacım\" dedi ve Allah ona barınak, iş ve aile verdi. Planlarını yaparken \"inşallah\" demeyi unutma ve azmettiğinde Allah'a tevekkül et; Allah tevekkül edenleri sever.",
+    "ayetler": [
+      {"ref": "3:159", "not": "Azmettiğinde Allah'a tevekkül et; Allah tevekkül edenleri sever."},
+      {"ref": "18:23-24", "not": "Hiçbir şey için \"yarın yapacağım\" deme, ancak \"inşallah\" de."},
+      {"ref": "28:24", "not": "Hz. Mûsâ'nın yeni başlangıç duası."},
+      {"ref": "17:80", "not": "Gireceğim yere doğrulukla girdir, çıkacağım yerden doğrulukla çıkar."},
+      {"ref": "65:3", "not": "Allah'a güvenene Allah yeter."}
+    ],
+    "dua": {"id": "d_kehf", "ad": "Ashâb-ı Kehf'in duası", "ref": "18:10", "okunus": "Rabbenâ âtinâ min ledünke rahmeten ve heyyi' lenâ min emrinâ reşedâ.", "meal": "Rabbimiz! Bize katından bir rahmet ver ve işimizde bize doğruyu kolaylaştır.", "kaynak": "Kehf 18:10"},
+    "zikir": "hasbiyallah",
+    "oneriler": ["İşe besmeleyle başla; besmelesiz başlanan önemli işler bereketsiz kalır.", "Önemli kararlar için istihare ve istişare yap.", "Hedefini küçük adımlara böl; az ama devamlı olan amel Allah'a daha sevimlidir."]
+  },
+  {
+    "id": "sevgi", "ad": "Kalbim sevgi dolu", "emoji": "sevgi", "olumlu": true,
+    "anahtar": ["sevgi", "aşk", "seviyorum", "evlendim", "nişan", "eşim", "bebeğim", "anne oldum", "baba oldum", "muhabbet"],
+    "teselli": "Sevgi, Allah'ın kalplere koyduğu bir rahmettir. Kur'an, eşler arasındaki sevgi ve merhameti Allah'ın ayetlerinden sayar (Rûm 30:21). En güzel sevgi, Allah için ve Allah'ın rızasına uygun olan sevgidir; Allah için sevişenler kıyamet günü Arş'ın gölgesinde olacaklardır. Sevdiklerin için dua et ve sevgini güzel ahlâkla taçlandır.",
+    "ayetler": [
+      {"ref": "30:21", "not": "Eşler arasındaki sevgi ve merhamet Allah'ın ayetlerindendir."},
+      {"ref": "25:74", "not": "Gözümüzü aydınlatacak eşler ve nesiller dilemek."},
+      {"ref": "19:96", "not": "İman edip salih amel işleyenler için Rahmân bir sevgi yaratacaktır."},
+      {"ref": "3:31", "not": "Allah'ı seviyorsanız Peygamber'e uyun ki Allah da sizi sevsin."}
+    ],
+    "dua": {"id": "d_aile", "ad": "Aile duası", "ref": "25:74", "okunus": "Rabbenâ heb lenâ min ezvâcinâ ve zürriyyâtinâ kurrate a'yünin vec'alnâ li'l-müttakîne imâmâ.", "meal": "Rabbimiz! Bize gözümüzü aydınlatacak eşler ve nesiller bağışla ve bizi takva sahiplerine önder kıl.", "kaynak": "Furkân 25:74"},
+    "zikir": "ya_vedud",
+    "oneriler": ["Sevdiğin kişiye sevgini söyle; Peygamberimiz bunu tavsiye etmiştir (Ebû Dâvûd, Edeb 113).", "Hediyeleşin ki birbirinizi sevesiniz.", "Sevgini sabır, saygı ve affedicilikle koru."]
+  },
+  {
+    "id": "basari", "ad": "Bir başarıya ulaştım", "emoji": "basari", "olumlu": true,
+    "anahtar": ["başarı", "kazandım", "geçtim", "terfi", "mezun", "tebrik", "hedefime ulaştım", "sınavı kazandım", "iş buldum", "zafer"],
+    "teselli": "Tebrikler! Emeğinin karşılığını aldın; ama asıl başarı, onu Allah'tan bilmektir. Hz. Süleymân büyük bir nimete eriştiğinde \"Bu, Rabbimin lütfundandır; şükür mü edeceğim yoksa nankörlük mü, beni sınamak için\" dedi. Nasr sûresi, zafer gelince Allah'ı hamd ile tesbih etmeyi ve istiğfarı öğretir; böylece başarı kibre değil, şükre dönüşür.",
+    "ayetler": [
+      {"ref": "27:40", "not": "\"Bu, Rabbimin lütfundandır; beni sınamak içindir.\""},
+      {"ref": "110:1-3", "not": "Zafer gelince Rabbini hamd ile tesbih et ve bağışlanma dile."},
+      {"ref": "11:88", "not": "\"Başarım ancak Allah'ın yardımıyladır.\""},
+      {"ref": "14:7", "not": "Şükür nimeti artırır."}
+    ],
+    "dua": {"id": "d_fadl", "ad": "Hz. Süleymân'ın şükrü", "ref": "27:19", "okunus": "Rabbi evzi'nî en eşküra ni'meteke'lletî en'amte aleyye...", "meal": "Rabbim! Bana verdiğin nimete şükretmemi ve razı olacağın salih amel işlememi sağla.", "kaynak": "Neml 27:19"},
+    "zikir": "istigfar",
+    "oneriler": ["Bir şükür secdesi yap veya şükür namazı kıl.", "Sana emeği geçenlere teşekkür et.", "Başarının bir kısmını ihtiyaç sahipleriyle paylaş; böylece bereketlenir."]
+  },
+  {
+    "id": "ozlem", "ad": "Özlem doluyum", "emoji": "ozlem", "olumlu": false,
+    "anahtar": ["özle", "hasret", "gurbet", "uzakta", "ayrılık", "memleket", "kavuşmak", "görüşemiyorum", "askerde"],
+    "teselli": "Özlem, sevginin diğer adıdır. Hz. Yâkub, Yûsuf'unu yıllarca özledi; gözleri ağardı ama ümidini hiç kaybetmedi ve sonunda kavuştu. Ayrılıklar Allah'ın takdiriyledir; kavuşmalar da O'nun elindedir. Özlediğin kişiyi dualarına ortak et; dua, mesafeleri aşan bir bağdır. Melek, kardeşine gıyabında dua edene \"Aynısı sana da olsun\" der (Müslim, Zikir 86).",
+    "ayetler": [
+      {"ref": "12:84-87", "not": "Hz. Yâkub'un özlemi, sabrı ve ümidi."},
+      {"ref": "12:100", "not": "Hz. Yûsuf'un ailesiyle kavuşması."},
+      {"ref": "94:5-6", "not": "Zorlukla beraber kolaylık vardır."},
+      {"ref": "2:156-157", "not": "Allah'a aidiz, O'na döneceğiz; sabredenlere rahmet vardır."}
+    ],
+    "dua": {"id": "d_yakub", "ad": "Hz. Yâkub'un sözü", "ref": "12:86", "okunus": "İnnemâ eşkû bessî ve huznî ila'llâhi ve a'lemü mina'llâhi mâ lâ ta'lemûn.", "meal": "Ben derdimi ve hüznümü yalnız Allah'a açıyorum. Ben Allah tarafından sizin bilmediğiniz şeyleri biliyorum.", "kaynak": "Yûsuf 12:86"},
+    "zikir": "salavat",
+    "oneriler": ["Özlediğin kişiyi ara, yaz veya ona bir hediye gönder.", "Onun için gıyabında dua et.", "Bulunduğun yerde iyi bir çevre edin; Allah için kurulan dostluklar gurbeti hafifletir."]
+  },
+  {
+    "id": "tefekkur", "ad": "Kâinata hayranlık", "emoji": "tefekkur", "olumlu": true,
+    "anahtar": ["hayran", "tefekkür", "doğa", "gökyüzü", "yıldız", "deniz", "manzara", "yaratılış", "mucize", "harika", "kainat"],
+    "teselli": "Kâinatı seyredip hayranlık duymak, Kur'an'ın bizden istediği tefekkürdür. Akıl sahipleri, göklerin ve yerin yaratılışını düşünür ve \"Rabbimiz! Sen bunu boş yere yaratmadın\" derler. Peygamberimiz bu ayetler indiği gece ağlamış ve \"Bunları okuyup da üzerinde düşünmeyene yazıklar olsun\" buyurmuştur (İbn Hibbân).",
+    "ayetler": [
+      {"ref": "3:190-191", "not": "Göklerin ve yerin yaratılışında akıl sahipleri için ibretler vardır."},
+      {"ref": "67:3-4", "not": "Rahmân'ın yaratmasında hiçbir uyumsuzluk göremezsin."},
+      {"ref": "30:22", "not": "Dillerinizin ve renklerinizin farklılığı O'nun ayetlerindendir."},
+      {"ref": "88:17-20", "not": "Deveye, göğe, dağlara ve yeryüzüne bakmazlar mı?"},
+      {"ref": "55:1-13", "not": "Rahmân sûresi: Rabbinizin hangi nimetini yalanlarsınız?"}
+    ],
+    "dua": {"id": "d_tefekkur", "ad": "Akıl sahiplerinin duası", "ref": "3:191", "okunus": "Rabbenâ mâ halakte hâzâ bâtılâ, sübhâneke fekınâ azâbe'n-nâr.", "meal": "Rabbimiz! Sen bunu boş yere yaratmadın. Seni tenzih ederiz; bizi ateş azabından koru.", "kaynak": "Âl-i İmrân 3:191"},
+    "zikir": "tesbih",
+    "oneriler": ["Gördüğün güzellik karşısında \"Sübhânallah\" de.", "Gece gökyüzüne bakarken Âl-i İmrân 190-194. ayetleri oku.", "Doğayı ve canlıları korumak da şükrün bir parçasıdır."]
+  }
+]
