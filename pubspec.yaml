@@ -69,15 +69,7 @@ flutter:
 
   assets:
     - assets/quran/
-    - assets/quran/ar/
-    - assets/quran/okunus/
-    - assets/quran/tefsir/
-    - assets/quran/meal/diyanet/
-    - assets/quran/meal/vakfi/
-    - assets/quran/meal/elmali/
-    - assets/quran/meal/cantay/
-    - assets/quran/meal/ates/
-    - assets/quran/meal/yavuz/
+    - assets/quran/meal/
     - assets/data/
     - assets/ai/
 

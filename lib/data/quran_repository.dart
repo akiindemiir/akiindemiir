@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
 import '../core/turkish.dart';
@@ -7,8 +8,9 @@ import 'models.dart';
 
 /// Uygulamayla birlikte gelen (çevrimdışı) Kur'an verilerine erişim katmanı.
 ///
-/// Veriler `assets/quran/` altında sûre sûre JSON dosyaları olarak tutulur ve
-/// ihtiyaç duyuldukça yüklenip bellekte önbelleğe alınır.
+/// Her katman (Arapça, okunuş, tefsir, her meal) `assets/quran/` altında
+/// 114 sûrelik tek bir JSON dosyasıdır. Bir katman ilk kez gerektiğinde bir
+/// kez yüklenir ve bellekte tutulur.
 class QuranRepository {
   QuranRepository({AssetBundle? bundle}) : _bundle = bundle ?? rootBundle;
 
@@ -26,6 +28,9 @@ class QuranRepository {
   final Map<int, List<String>> _okunus = {};
   final Map<String, List<String>> _meals = {};
   final Map<int, List<String>> _tefsir = {};
+
+  /// Yüklenmiş (veya yüklenmekte olan) katman dosyaları.
+  final Map<String, Future<List<dynamic>>> _layers = {};
 
   bool get isReady => _ready;
 
@@ -86,14 +91,30 @@ class QuranRepository {
     return juzs.first;
   }
 
-  Future<List<dynamic>> _loadList(String path) async =>
-      jsonDecode(await _bundle.loadString(path)) as List<dynamic>;
+  static List<dynamic> _decodeList(String text) => jsonDecode(text) as List<dynamic>;
+
+  /// Bir katman dosyasını bir kez yükler. Büyük JSON'lar mobil ve masaüstünde
+  /// ayrı bir isolate'te çözülür; ham metin önbellekte tutulmaz.
+  Future<List<dynamic>> _layer(String path) {
+    final future = _layers[path] ??= () async {
+      final text = await _bundle.loadString(path, cache: false);
+      return compute(_decodeList, text);
+    }();
+    // Yükleme başarısız olursa bir sonraki denemede yeniden yüklensin.
+    future.catchError((Object _) {
+      _layers.remove(path);
+      return const <dynamic>[];
+    });
+    return future;
+  }
+
+  Future<List<String>> _surahLayer(String path, int s) async =>
+      ((await _layer(path))[s - 1] as List).cast<String>();
 
   Future<_ArabicData> _arabicData(int s) async {
     final cached = _arabic[s];
     if (cached != null) return cached;
-    final j = jsonDecode(await _bundle.loadString('assets/quran/ar/$s.json'))
-        as Map<String, dynamic>;
+    final j = (await _layer('assets/quran/ar.json'))[s - 1] as Map<String, dynamic>;
     final d = _ArabicData(
       (j['t'] as List).cast<String>(),
       (j['p'] as List).cast<String>(),
@@ -105,16 +126,15 @@ class QuranRepository {
   }
 
   Future<List<String>> okunus(int s) async =>
-      _okunus[s] ??= (await _loadList('assets/quran/okunus/$s.json')).cast<String>();
+      _okunus[s] ??= await _surahLayer('assets/quran/okunus.json', s);
 
   Future<List<String>> meal(String id, int s) async {
     final key = '$id/$s';
-    return _meals[key] ??=
-        (await _loadList('assets/quran/meal/$id/$s.json')).cast<String>();
+    return _meals[key] ??= await _surahLayer('assets/quran/meal/$id.json', s);
   }
 
   Future<List<String>> tefsir(int s) async =>
-      _tefsir[s] ??= (await _loadList('assets/quran/tefsir/$s.json')).cast<String>();
+      _tefsir[s] ??= await _surahLayer('assets/quran/tefsir.json', s);
 
   /// Gruplanmış meal/tefsir metinlerini çözer. `^N` işareti, metnin N. ayetle
   /// birlikte verildiğini gösterir.

@@ -2,8 +2,9 @@
 """The Kur'an – Kur'an veri hattı.
 
 Bu betik uygulamanın çevrimdışı çalışabilmesi için gereken Kur'an verilerini
-açık kaynaklardan indirir, temizler ve `assets/quran/` altına sure sure
-JSON dosyaları olarak yazar.
+açık kaynaklardan indirir, temizler ve `assets/quran/` altına her katman için
+tek bir JSON dosyası (114 sûrelik liste) olarak yazar:
+`ar.json`, `okunus.json`, `tefsir.json`, `meal/<id>.json` ve `meta.json`.
 
 Kaynaklar
 ---------
@@ -21,6 +22,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -222,6 +224,10 @@ def main() -> int:
 
     surahs = []
     global_index = 0
+    all_ar: list = []
+    all_ok: list = []
+    all_tf: list = []
+    all_meal: dict[str, list] = {mid: [] for mid in MEALS}
     for ch in info["chapters"]:
         s = ch["chapter"]
         verses = ch["verses"]
@@ -249,14 +255,25 @@ def main() -> int:
         ok = [clean_okunus(okunus[(s, i)]) for i in range(1, n + 1)]
         pages = [v["page"] for v in verses]
         juz = [v["juz"] for v in verses]
-        dump(OUT / "ar" / f"{s}.json", {"t": ar, "p": plain, "pg": pages, "j": juz})
-        dump(OUT / "okunus" / f"{s}.json", ok)
+        all_ar.append({"t": ar, "p": plain, "pg": pages, "j": juz})
+        all_ok.append(ok)
         for mid in MEALS:
             texts = [clean_tr(meal_data[mid][(s, i)]) for i in range(1, n + 1)]
-            dump(OUT / "meal" / mid / f"{s}.json", punctuate(group_duplicates(texts)))
+            all_meal[mid].append(punctuate(group_duplicates(texts)))
         tf = [clean_tr(tafsirs[s].get(i, "")) for i in range(1, n + 1)]
-        dump(OUT / "tefsir" / f"{s}.json", group_duplicates(tf))
+        all_tf.append(group_duplicates(tf))
         global_index += n
+
+    # Her katman tek dosya: web'de tek istekte yüklenir, dosya sayısı az kalır.
+    for old in ("ar", "okunus", "tefsir"):
+        shutil.rmtree(OUT / old, ignore_errors=True)
+    for mid in MEALS:
+        shutil.rmtree(OUT / "meal" / mid, ignore_errors=True)
+    dump(OUT / "ar.json", all_ar)
+    dump(OUT / "okunus.json", all_ok)
+    dump(OUT / "tefsir.json", all_tf)
+    for mid in MEALS:
+        dump(OUT / "meal" / f"{mid}.json", all_meal[mid])
 
     meta = {
         "surahs": surahs,
