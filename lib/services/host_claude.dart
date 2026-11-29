@@ -15,6 +15,9 @@ abstract class HostClaude {
   /// Kullanılabilirlik denetimi bittiğinde tamamlanır.
   Future<void> get ready;
 
+  /// Bağlantı durumunun kullanıcıya gösterilecek açıklaması (null: geçerli değil).
+  String? get status;
+
   /// Serbest metin yanıtı akış hâlinde üretir; her olay yeni eklenen metindir.
   /// Akışın aboneliği iptal edilirse istek de durdurulur.
   Stream<String> stream(String prompt, {String? model, String? effort});

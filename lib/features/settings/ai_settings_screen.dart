@@ -5,6 +5,7 @@ import '../../core/app_themes.dart';
 import '../../core/settings.dart';
 import '../../services/ai_prompts.dart';
 import '../../services/ai_service.dart';
+import '../../services/host_claude.dart';
 import '../../widgets/common.dart';
 import '../../widgets/ornaments.dart';
 
@@ -79,6 +80,19 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
               style: const TextStyle(height: 1.5),
             ),
             const SizedBox(height: 14),
+            if (!s.hostAiAvailable && HostClaude.instance.status != null) ...[
+              FutureBuilder<void>(
+                future: HostClaude.instance.ready,
+                builder: (context, _) => Card(
+                  child: ListTile(
+                    leading: Icon(Icons.link_off, color: context.kc.gold),
+                    title: const Text('claude.ai sayfa bağlantısı'),
+                    subtitle: Text(HostClaude.instance.status ?? '', style: const TextStyle(height: 1.45)),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
             if (s.hostAiAvailable && s.aiMode != AiMode.off) ...[
               Card(
                 color: cs.primary.withValues(alpha: 0.08),

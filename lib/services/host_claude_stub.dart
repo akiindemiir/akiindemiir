@@ -10,6 +10,9 @@ class _UnavailableHostClaude implements HostClaude {
   Future<void> get ready => Future.value();
 
   @override
+  String? get status => null;
+
+  @override
   Stream<String> stream(String prompt, {String? model, String? effort}) =>
       Stream.error(HostClaudeError('capability_disabled', 'Bu platformda kullanılamaz.'));
 

@@ -14,21 +14,48 @@ class _WebHostClaude implements HostClaude {
   @override
   bool get available => _sample != null;
 
+  String _status = 'Denetleniyor…';
+
+  @override
+  String get status => _status;
+
   @override
   late final Future<void> ready = _probe();
+
+  // `isA<JSFunction>()` bir `instanceof Function` denetimidir ve platformun
+  // nesneleri başka bir JavaScript bağlamından geliyorsa yanlış sonuç verir;
+  // bu yüzden türler `typeof` ile denetlenir.
+  static bool _isObject(JSAny? v) => v != null && (v.typeofEquals('object') || v.typeofEquals('function'));
 
   Future<void> _probe() async {
     try {
       final claude = globalContext['claude'];
-      if (claude == null || !claude.isA<JSObject>()) return;
+      if (!_isObject(claude)) {
+        _status = 'Sayfa claude.ai görüntüleyicisinde açılmamış (window.claude yok).';
+        return;
+      }
       final obj = claude as JSObject;
-      if (!obj.has('use')) return;
+      if (!obj['use'].typeofEquals('function')) {
+        _status = 'Görüntüleyici bu sayfaya Claude erişimi sunmuyor (claude.use yok).';
+        return;
+      }
       final promise = obj.callMethod<JSPromise<JSAny?>>('use'.toJS, 'sample'.toJS);
       // Görüntüleyici yanıt vermezse platform yaklaşık 10 sn sonra null döndürür.
-      final result = await promise.toDart.timeout(const Duration(seconds: 15));
-      if (result != null && result.isA<JSFunction>()) _sample = result as JSFunction;
-    } catch (_) {
+      final result = await promise.toDart.timeout(const Duration(seconds: 20));
+      if (result != null && result.typeofEquals('function')) {
+        _sample = result as JSFunction;
+        _status = 'Bağlı: istekler Claude hesabınız üzerinden gider.';
+      } else if (result == null) {
+        _status = 'Bu görüntüleyici sayfaya Claude erişimi vermedi (use("sample") boş döndü). '
+            'Sayfayı tarayıcıda claude.ai üzerinden açmayı deneyin.';
+      } else {
+        _status = 'Beklenmeyen yanıt türü: ${result.typeofEquals('object') ? 'object' : 'diğer'}.';
+      }
+    } on TimeoutException {
+      _status = 'Görüntüleyici 20 saniye içinde yanıt vermedi. Sayfayı yenileyin.';
+    } catch (e) {
       _sample = null;
+      _status = 'Claude bağlantısı kurulamadı: $e';
     }
   }
 
@@ -63,7 +90,7 @@ class _WebHostClaude implements HostClaude {
 
     void onText(JSObject update) {
       final delta = update['delta'];
-      if (delta != null && delta.isA<JSString>() && !controller.isClosed) {
+      if (delta != null && delta.typeofEquals('string') && !controller.isClosed) {
         controller.add((delta as JSString).toDart);
       }
     }
@@ -77,8 +104,8 @@ class _WebHostClaude implements HostClaude {
     final promise = sample.callAsFunction(null, prompt.toJS, opts) as JSPromise<JSAny?>;
     promise.toDart.then((result) {
       if (controller.isClosed) return;
-      final flag = result != null && result.isA<JSObject>() ? (result as JSObject)['truncated'] : null;
-      final truncated = flag != null && flag.isA<JSBoolean>() && (flag as JSBoolean).toDart;
+      final flag = _isObject(result) ? (result as JSObject)['truncated'] : null;
+      final truncated = flag != null && flag.typeofEquals('boolean') && (flag as JSBoolean).toDart;
       if (truncated) controller.add(hostTruncatedNote);
       controller.close();
     }, onError: (Object e) {
@@ -110,7 +137,7 @@ class _WebHostClaude implements HostClaude {
       final o = e as JSObject;
       String? str(String k) {
         final v = o[k];
-        return v != null && v.isA<JSString>() ? (v as JSString).toDart : null;
+        return v != null && v.typeofEquals('string') ? (v as JSString).toDart : null;
       }
 
       return HostClaudeError(str('code') ?? 'upstream_error', str('message') ?? '', str('reason'));
