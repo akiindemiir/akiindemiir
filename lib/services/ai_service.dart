@@ -88,19 +88,6 @@ class AiService {
         AiTask.zikir => 'Zikir çekmek istediğim niyet / ihtiyaç:\n${input['niyet']}',
       };
 
-  static String systemPrompt(AiTask task) => switch (task) {
-        AiTask.dream => dreamSystemPrompt,
-        AiTask.ayah => ayahSystemPrompt,
-        AiTask.feeling => feelingSystemPrompt,
-        AiTask.zikir => zikirSystemPrompt,
-      };
-
-  static Map<String, dynamic>? schema(AiTask task) => switch (task) {
-        AiTask.feeling => feelingSchema,
-        AiTask.zikir => zikirSchema,
-        _ => null,
-      };
-
   void _ensureConfigured() {
     switch (_settings.aiMode) {
       case AiMode.off:
@@ -122,7 +109,7 @@ class AiService {
     _ensureConfigured();
     final request = _settings.aiMode == AiMode.server
         ? _serverRequest(task, input)
-        : _anthropicRequest(task, input, stream: true);
+        : await _anthropicRequest(task, input, stream: true);
 
     final http.StreamedResponse response;
     try {
@@ -180,7 +167,7 @@ class AiService {
     _ensureConfigured();
     final request = _settings.aiMode == AiMode.server
         ? _serverRequest(task, input)
-        : _anthropicRequest(task, input, stream: false);
+        : await _anthropicRequest(task, input, stream: false);
     final http.Response response;
     try {
       response = await http.Response.fromStream(await _client.send(request).timeout(_timeout));
@@ -223,17 +210,18 @@ class AiService {
       ..body = jsonEncode(input);
   }
 
-  http.Request _anthropicRequest(AiTask task, Map<String, dynamic> input, {required bool stream}) {
-    final schema = AiService.schema(task);
+  Future<http.Request> _anthropicRequest(AiTask task, Map<String, dynamic> input, {required bool stream}) async {
+    final prompts = await AiPrompts.load();
+    final schema = prompts.schemas[task.path];
     final body = <String, dynamic>{
-      'model': aiModel,
+      'model': prompts.model,
       'max_tokens': stream ? 16000 : 8000,
-      'system': systemPrompt(task),
+      'system': prompts.system[task.path],
       'messages': [
         {'role': 'user', 'content': userMessage(task, input)},
       ],
       'output_config': {
-        'effort': 'medium',
+        'effort': prompts.effort,
         'format': ?(schema == null ? null : {'type': 'json_schema', 'schema': schema}),
       },
       // Güvenlik sınıflandırıcısı reddederse Anthropic'in önerdiği modelle

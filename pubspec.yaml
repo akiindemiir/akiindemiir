@@ -79,6 +79,7 @@ flutter:
     - assets/quran/meal/ates/
     - assets/quran/meal/yavuz/
     - assets/data/
+    - assets/ai/
 
   fonts:
     - family: Hafs
