@@ -16,12 +16,20 @@ class AiException implements Exception {
   String toString() => message;
 }
 
+/// Dini Sorular sohbetinde bir mesaj.
+class ChatTurn {
+  const ChatTurn({required this.fromUser, required this.text});
+  final bool fromUser;
+  final String text;
+}
+
 /// Yapay zekâ görevleri.
 enum AiTask {
   dream('ruya', true),
   ayah('ayet', true),
   feeling('hal', false),
-  zikir('zikir', false);
+  zikir('zikir', false),
+  soru('soru', true);
 
   const AiTask(this.path, this.streaming);
   final String path;
@@ -81,6 +89,45 @@ class AiService {
   Future<Map<String, dynamic>> zikirAdvice(String intent) =>
       _json(AiTask.zikir, {'niyet': intent});
 
+  /// Dini Sorular: çok turlu sohbet. Son mesaj kullanıcınındır.
+  Stream<String> askReligious(List<ChatTurn> turns) async* {
+    _ensureConfigured();
+    final convo = trimConversation(turns);
+    final prompts = await AiPrompts.load();
+    if (_useHost) {
+      yield* _host
+          .chat([
+            (true, 'Aşağıdaki talimatlara harfiyen uyarak yanıt ver.\n<talimatlar>\n${prompts.system['soru']}\n</talimatlar>'),
+            for (final t in convo) (t.fromUser, t.text),
+          ], model: prompts.model, effort: prompts.effort)
+          .handleError((Object e) => throw _hostError(e));
+      return;
+    }
+    final mesajlar = [
+      for (final t in convo) {'rol': t.fromUser ? 'kullanici' : 'asistan', 'metin': t.text},
+    ];
+    final request = _settings.aiMode == AiMode.server
+        ? _serverRequest(AiTask.soru, {'mesajlar': mesajlar})
+        : _anthropicChatRequest(prompts, convo);
+    yield* _streamResponse(request);
+  }
+
+  /// Sohbeti son 12 mesaj ve yaklaşık 16.000 karakterle sınırlar; ilk mesaj
+  /// her zaman kullanıcınındır.
+  static List<ChatTurn> trimConversation(List<ChatTurn> turns, {int maxTurns = 12, int maxChars = 16000}) {
+    final out = <ChatTurn>[];
+    var chars = 0;
+    for (final t in turns.reversed) {
+      if (out.length >= maxTurns || (out.isNotEmpty && chars + t.text.length > maxChars)) break;
+      out.insert(0, t);
+      chars += t.text.length;
+    }
+    while (out.isNotEmpty && !out.first.fromUser) {
+      out.removeAt(0);
+    }
+    return out;
+  }
+
   // ---------------- İstem oluşturma ----------------
 
   static String userMessage(AiTask task, Map<String, dynamic> input) => switch (task) {
@@ -93,6 +140,7 @@ class AiService {
             'Bu ayetin iniş ortamını, varsa nüzul sebebini ve anlamını açıklar mısın?',
         AiTask.feeling => 'Şu anki hâlim:\n${input['metin']}',
         AiTask.zikir => 'Zikir çekmek istediğim niyet / ihtiyaç:\n${input['niyet']}',
+        AiTask.soru => '${input['soru'] ?? ''}',
       };
 
   void _ensureConfigured() {
@@ -125,7 +173,10 @@ class AiService {
     final request = _settings.aiMode == AiMode.server
         ? _serverRequest(task, input)
         : await _anthropicRequest(task, input, stream: true);
+    yield* _streamResponse(request);
+  }
 
+  Stream<String> _streamResponse(http.Request request) async* {
     final http.StreamedResponse response;
     try {
       response = await _client.send(request).timeout(_timeout);
@@ -279,6 +330,32 @@ class AiService {
       ..body = jsonEncode(input);
   }
 
+  http.Request _anthropicChatRequest(AiPrompts prompts, List<ChatTurn> convo) {
+    final body = <String, dynamic>{
+      'model': prompts.model,
+      'max_tokens': 8000,
+      'system': prompts.system['soru'],
+      'messages': [
+        for (final t in convo) {'role': t.fromUser ? 'user' : 'assistant', 'content': t.text},
+      ],
+      'output_config': {'effort': prompts.effort},
+      'fallbacks': 'default',
+      'stream': true,
+    };
+    return http.Request('POST', Uri.parse(_anthropicUrl))
+      ..headers.addAll(_anthropicHeaders)
+      ..body = jsonEncode(body);
+  }
+
+  Map<String, String> get _anthropicHeaders => {
+        'content-type': 'application/json',
+        'x-api-key': _settings.apiKey ?? '',
+        'anthropic-version': _apiVersion,
+        'anthropic-beta': _fallbackBeta,
+        // Web sürümünde tarayıcıdan doğrudan erişim için gereklidir.
+        if (kIsWeb) 'anthropic-dangerous-direct-browser-access': 'true',
+      };
+
   Future<http.Request> _anthropicRequest(AiTask task, Map<String, dynamic> input, {required bool stream}) async {
     final prompts = await AiPrompts.load();
     final schema = prompts.schemas[task.path];
@@ -298,17 +375,9 @@ class AiService {
       'fallbacks': 'default',
       if (stream) 'stream': true,
     };
-    final request = http.Request('POST', Uri.parse(_anthropicUrl))
-      ..headers.addAll({
-        'content-type': 'application/json',
-        'x-api-key': _settings.apiKey ?? '',
-        'anthropic-version': _apiVersion,
-        'anthropic-beta': _fallbackBeta,
-        // Web sürümünde tarayıcıdan doğrudan erişim için gereklidir.
-        if (kIsWeb) 'anthropic-dangerous-direct-browser-access': 'true',
-      })
+    return http.Request('POST', Uri.parse(_anthropicUrl))
+      ..headers.addAll(_anthropicHeaders)
       ..body = jsonEncode(body);
-    return request;
   }
 
   String _describeError(int status, String body) {

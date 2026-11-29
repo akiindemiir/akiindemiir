@@ -52,8 +52,25 @@ class ContentRepository {
         if (d.id == id) return d;
       }
     }
+    return (await namazGuide()).duas[id];
+  }
+
+  Future<List<IlmihalSection>> ilmihal() => _load('ilmihal',
+      (raw) => _list((raw as Map<String, dynamic>)['bolumler'], IlmihalSection.fromJson));
+
+  Future<(IlmihalSection, IlmihalTopic)?> ilmihalTopic(String id) async {
+    for (final s in await ilmihal()) {
+      for (final t in s.topics) {
+        if (t.id == id) return (s, t);
+      }
+    }
     return null;
   }
+
+  Future<List<FaqItem>> faq() => _load('sss', (raw) => _list(raw, FaqItem.fromJson));
+
+  Future<NamazGuide> namazGuide() =>
+      _load('namaz', (raw) => NamazGuide.fromJson(raw as Map<String, dynamic>));
 
   Future<List<Zikir>> zikirs() => _load('zikirler', (raw) => _list(raw, Zikir.fromJson));
 

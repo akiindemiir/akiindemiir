@@ -400,7 +400,7 @@ class DreamSymbol {
 }
 
 class City {
-  const City(this.name, this.lat, this.lng, this.tz, {this.country = 'Türkiye', this.dst});
+  const City(this.name, this.lat, this.lng, this.tz, {this.country = 'Türkiye', this.dst, this.declination = 0});
 
   factory City.fromJson(Map<String, dynamic> j) => City(
         j['ad'] as String,
@@ -409,6 +409,7 @@ class City {
         (j['tz'] as num).toDouble(),
         country: j['ulke'] as String? ?? 'Türkiye',
         dst: j['dst'] as String?,
+        declination: (j['dek'] as num?)?.toDouble() ?? 0,
       );
 
   final String name;
@@ -421,6 +422,10 @@ class City {
 
   /// Yaz saati kuralı: "eu" (Avrupa) veya "us" (Kuzey Amerika)
   final String? dst;
+
+  /// Manyetik sapma (derece, doğuya pozitif; WMM 2025, 2027.0 için).
+  /// Pusulanın manyetik kuzeyini coğrafi kuzeye çevirmekte kullanılır.
+  final double declination;
 
   String get id => '$country/$name';
 }
@@ -444,4 +449,221 @@ class ReligiousDay {
 
   /// Kandil gibi, bir önceki günün akşamından başlayan geceler
   final bool eveOf;
+}
+
+// ---------------------------------------------------------------------------
+// İlmihal
+// ---------------------------------------------------------------------------
+
+/// İlmihalin bir bölümü (İman, Temizlik, Namaz…).
+class IlmihalSection {
+  const IlmihalSection({
+    required this.id,
+    required this.name,
+    required this.icon,
+    required this.description,
+    required this.topics,
+  });
+
+  factory IlmihalSection.fromJson(Map<String, dynamic> j) => IlmihalSection(
+        id: j['id'] as String,
+        name: j['ad'] as String,
+        icon: j['ikon'] as String? ?? 'ilmihal',
+        description: j['aciklama'] as String? ?? '',
+        topics: (j['konular'] as List).map((e) => IlmihalTopic.fromJson(e as Map<String, dynamic>)).toList(),
+      );
+
+  final String id;
+  final String name;
+  final String icon;
+  final String description;
+  final List<IlmihalTopic> topics;
+}
+
+class IlmihalTopic {
+  const IlmihalTopic({
+    required this.id,
+    required this.title,
+    required this.summary,
+    required this.body,
+    required this.source,
+    this.duaIds = const [],
+    this.ayahRefs = const [],
+    this.link,
+  });
+
+  factory IlmihalTopic.fromJson(Map<String, dynamic> j) => IlmihalTopic(
+        id: j['id'] as String,
+        title: j['baslik'] as String,
+        summary: j['ozet'] as String? ?? '',
+        body: j['metin'] as String,
+        source: j['kaynak'] as String? ?? '',
+        duaIds: _strings(j['dualar']),
+        ayahRefs: _strings(j['ayetler']),
+        link: j['ara'] as String?,
+      );
+
+  final String id;
+  final String title;
+  final String summary;
+
+  /// Basit Markdown biçiminde metin
+  final String body;
+  final String source;
+  final List<String> duaIds;
+  final List<String> ayahRefs;
+
+  /// Uygulama içi bağlantı: namaz_rehberi, namaz_vakitleri, esma, abdest_adim
+  final String? link;
+}
+
+/// Sık sorulan soru (çevrimdışı).
+class FaqItem {
+  const FaqItem(this.question, this.answer, this.keywords, this.topicId);
+
+  factory FaqItem.fromJson(Map<String, dynamic> j) =>
+      FaqItem(j['s'] as String, j['c'] as String, _strings(j['k']), j['konu'] as String?);
+
+  final String question;
+  final String answer;
+  final List<String> keywords;
+  final String? topicId;
+}
+
+// ---------------------------------------------------------------------------
+// Namaz rehberi
+// ---------------------------------------------------------------------------
+
+enum NamazKind {
+  farz('Farz'),
+  vacip('Vacip'),
+  sunnetMuekked('Müekked sünnet'),
+  sunnetGayriMuekked('Gayr-i müekked sünnet');
+
+  const NamazKind(this.label);
+  final String label;
+
+  static NamazKind parse(String s) => switch (s) {
+        'farz' => farz,
+        'vacip' => vacip,
+        'sunnet_gayrimuekked' => sunnetGayriMuekked,
+        _ => sunnetMuekked,
+      };
+}
+
+/// Bir vaktin içindeki tek namaz (ör. öğlenin ilk sünneti).
+class NamazSpec {
+  const NamazSpec({
+    required this.id,
+    required this.name,
+    required this.rekat,
+    required this.kind,
+    required this.niyet,
+    this.cehri = false,
+    this.cemaat = false,
+  });
+
+  factory NamazSpec.fromJson(Map<String, dynamic> j) => NamazSpec(
+        id: j['id'] as String,
+        name: j['ad'] as String,
+        rekat: j['rekat'] as int,
+        kind: NamazKind.parse(j['tur'] as String),
+        niyet: j['niyet'] as String,
+        cehri: j['cehri'] as bool? ?? false,
+        cemaat: j['cemaat'] as bool? ?? false,
+      );
+
+  final String id;
+  final String name;
+  final int rekat;
+  final NamazKind kind;
+  final String niyet;
+
+  /// İmam kıraati sesli mi okur?
+  final bool cehri;
+
+  /// Yalnız cemaatle kılınır (Cuma farzı)
+  final bool cemaat;
+
+  bool get isVitir => kind == NamazKind.vacip;
+}
+
+class NamazVakit {
+  const NamazVakit({required this.id, required this.name, required this.description, required this.prayers});
+
+  factory NamazVakit.fromJson(Map<String, dynamic> j) => NamazVakit(
+        id: j['id'] as String,
+        name: j['ad'] as String,
+        description: j['aciklama'] as String? ?? '',
+        prayers: (j['namazlar'] as List).map((e) => NamazSpec.fromJson(e as Map<String, dynamic>)).toList(),
+      );
+
+  final String id;
+  final String name;
+  final String description;
+  final List<NamazSpec> prayers;
+
+  int get totalRekat => prayers.fold(0, (s, p) => s + p.rekat);
+}
+
+/// Namazdaki duruşlar.
+enum Posture { kiyam, tekbir, ruku, kavme, secde, celse, kade, selam }
+
+/// Namaz rehberinde bir adım.
+class NamazStep {
+  const NamazStep({
+    required this.posture,
+    required this.title,
+    this.text,
+    this.duaIds = const [],
+    this.rekat,
+  });
+
+  factory NamazStep.fromJson(Map<String, dynamic> j) => NamazStep(
+        posture: Posture.values.firstWhere((p) => p.name == j['durus'], orElse: () => Posture.kiyam),
+        title: j['baslik'] as String,
+        text: j['metin'] as String?,
+        duaIds: _strings(j['dualar']),
+      );
+
+  final Posture posture;
+  final String title;
+  final String? text;
+  final List<String> duaIds;
+
+  /// Kaçıncı rekâtta olduğu (özel namazlarda null)
+  final int? rekat;
+}
+
+/// Bayram ve cenaze gibi adımları özel olarak tanımlanmış namazlar.
+class SpecialNamaz {
+  const SpecialNamaz({required this.id, required this.name, required this.description, required this.steps});
+
+  factory SpecialNamaz.fromJson(Map<String, dynamic> j) => SpecialNamaz(
+        id: j['id'] as String,
+        name: j['ad'] as String,
+        description: j['aciklama'] as String? ?? '',
+        steps: (j['adimlar'] as List).map((e) => NamazStep.fromJson(e as Map<String, dynamic>)).toList(),
+      );
+
+  final String id;
+  final String name;
+  final String description;
+  final List<NamazStep> steps;
+}
+
+class NamazGuide {
+  const NamazGuide({required this.duas, required this.vakitler, required this.special});
+
+  factory NamazGuide.fromJson(Map<String, dynamic> j) => NamazGuide(
+        duas: {
+          for (final d in (j['dualar'] as List).map((e) => DuaText.fromJson(e as Map<String, dynamic>))) d.id: d,
+        },
+        vakitler: (j['vakitler'] as List).map((e) => NamazVakit.fromJson(e as Map<String, dynamic>)).toList(),
+        special: (j['ozel'] as List).map((e) => SpecialNamaz.fromJson(e as Map<String, dynamic>)).toList(),
+      );
+
+  final Map<String, DuaText> duas;
+  final List<NamazVakit> vakitler;
+  final List<SpecialNamaz> special;
 }

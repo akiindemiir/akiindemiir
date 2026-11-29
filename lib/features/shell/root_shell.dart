@@ -6,6 +6,8 @@ import '../../services/audio_service.dart';
 import '../dream/dream_screen.dart';
 import '../feelings/feelings_screen.dart';
 import '../home/home_screen.dart';
+import '../ilmihal/ilmihal_screen.dart';
+import '../prayer/ezan_widgets.dart';
 import '../quran/audio_bar.dart';
 import '../quran/quran_home_screen.dart';
 import '../zikir/zikir_home_screen.dart';
@@ -26,6 +28,7 @@ class RootShellState extends State<RootShell> {
   static const _destinations = [
     (Icons.home_outlined, Icons.home, 'Ana Sayfa'),
     (Icons.menu_book_outlined, Icons.menu_book, 'Kur\'an'),
+    (Icons.mosque_outlined, Icons.mosque, 'İlmihal'),
     (Icons.nightlight_outlined, Icons.nightlight, 'Rüya'),
     (Icons.favorite_border, Icons.favorite, 'Hâlim'),
     (Icons.radio_button_unchecked, Icons.radio_button_checked, 'Zikir'),
@@ -34,6 +37,7 @@ class RootShellState extends State<RootShell> {
   final _pages = const [
     HomeScreen(),
     QuranHomeScreen(),
+    IlmihalScreen(),
     DreamScreen(),
     FeelingsScreen(),
     ZikirHomeScreen(),
@@ -80,6 +84,7 @@ class RootShellState extends State<RootShell> {
               child: Column(
                 children: [
                   Expanded(child: body),
+                  const EzanBar(),
                   if (audio.isActive) const NowPlayingBar(),
                 ],
               ),
@@ -94,6 +99,7 @@ class RootShellState extends State<RootShell> {
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          const EzanBar(),
           if (audio.isActive) const NowPlayingBar(),
           NavigationBar(
             selectedIndex: _index,

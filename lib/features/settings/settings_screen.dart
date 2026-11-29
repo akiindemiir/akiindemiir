@@ -138,6 +138,15 @@ class SettingsScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(PrayerScreen.route()),
               ),
             ),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.campaign_outlined),
+                title: const Text('Ezan'),
+                subtitle: Text(s.ezanEnabled ? 'Açık · ${s.ezanVakitler.length} vakit' : 'Kapalı'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(PrayerScreen.route()),
+              ),
+            ),
             const _Header('Yapay Zekâ (Claude Opus 5.5)'),
             Card(
               child: ListTile(

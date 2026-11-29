@@ -6,11 +6,16 @@ import 'core/settings.dart';
 import 'core/user_data.dart';
 import 'data/content_repository.dart';
 import 'data/quran_repository.dart';
+import 'features/prayer/ezan_widgets.dart';
 import 'features/shell/root_shell.dart';
 import 'services/ai_service.dart';
 import 'services/audio_service.dart';
 import 'services/diyanet_api.dart';
+import 'services/ezan_service.dart';
 import 'services/tts_service.dart';
+
+/// Bildirimden gelen yönlendirmeler için kök gezgin.
+final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 
 class TheKuranApp extends StatelessWidget {
   const TheKuranApp({
@@ -42,6 +47,19 @@ class TheKuranApp extends StatelessWidget {
           return audio;
         }),
         ChangeNotifierProvider(create: (_) => TtsService()),
+        ChangeNotifierProvider(
+          lazy: false,
+          create: (ctx) {
+            final ezan = EzanService(settings, content, beforePlay: () {
+              final audio = ctx.read<AudioController>();
+              if (audio.isPlaying) audio.pause();
+            });
+            ezan.onNotificationTap =
+                (vakit) => rootNavigatorKey.currentState?.push(EzanDuaScreen.route(vakit: vakit));
+            ezan.init();
+            return ezan;
+          },
+        ),
       ],
       child: Consumer<AppSettings>(
         builder: (context, s, _) {
@@ -56,6 +74,7 @@ class TheKuranApp extends StatelessWidget {
                   false => ThemeMode.light,
                 };
           return MaterialApp(
+            navigatorKey: rootNavigatorKey,
             title: 'The Kur\'an',
             debugShowCheckedModeBanner: false,
             theme: light,

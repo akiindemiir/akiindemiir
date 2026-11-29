@@ -6,10 +6,13 @@ plugins {
 
 android {
     namespace = "com.thekuran.the_kuran"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications en az 37 istiyor.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // Zamanlanmış (ezan) bildirimleri için gerekli.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -46,4 +49,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

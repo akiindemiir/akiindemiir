@@ -1,0 +1,401 @@
+[
+ {
+  "s": "Abdestli iken kadına (veya erkeğe) dokunmak abdesti bozar mı?",
+  "c": "Hanefî mezhebine göre bozmaz. Şâfiî mezhebine göre akraba olmayan karşı cinsin tenine doğrudan dokunmak abdesti bozar.",
+  "k": [
+   "abdest",
+   "dokunmak",
+   "kadın",
+   "bozar"
+  ],
+  "konu": "abdest_bozan"
+ },
+ {
+  "s": "Vücudumdan kan çıkarsa abdestim bozulur mu?",
+  "c": "Hanefî mezhebine göre kan çıkıp yarasının etrafına akarsa abdest bozulur; sadece görünüp akmazsa bozulmaz. Şâfiî mezhebine göre kan çıkması abdesti bozmaz.",
+  "k": [
+   "kan",
+   "abdest",
+   "yara"
+  ],
+  "konu": "abdest_bozan"
+ },
+ {
+  "s": "Ojeli veya kalıcı makyajlı tırnakla abdest olur mu?",
+  "c": "Suyun tırnağa ulaşmasına engel olan oje ile alınan abdest ve gusül geçerli değildir; abdest almadan önce çıkarılması gerekir. Kına ise su geçirmeyen bir tabaka oluşturmadığı için engel değildir.",
+  "k": [
+   "oje",
+   "tırnak",
+   "makyaj",
+   "abdest"
+  ],
+  "konu": "abdest_farz"
+ },
+ {
+  "s": "Çorap üzerine mesh edilebilir mi?",
+  "c": "Normal ince çoraplar üzerine mesh caiz değildir. Ayağı örten, su geçirmeyen ve onunla bir süre yürünebilecek kalınlıktaki mest veya çorapların üzerine mesh edilebilir.",
+  "k": [
+   "çorap",
+   "mesh",
+   "mest"
+  ],
+  "konu": "mest"
+ },
+ {
+  "s": "Abdest alırken konuşmak abdesti bozar mı?",
+  "c": "Bozmaz; ancak gereksiz konuşmamak abdestin âdâbındandır.",
+  "k": [
+   "konuşmak",
+   "abdest"
+  ],
+  "konu": "abdest_farz"
+ },
+ {
+  "s": "Namazda kaç rekât kıldığımı unuttum, ne yapmalıyım?",
+  "c": "İlk defa şüpheye düşen kişi namazı yeniden kılar. Sık sık şüpheye düşen kişi ise galip zannına göre hareket eder; galip zannı yoksa az olan rekât sayısını esas alır ve her rekâtın sonunda oturur. Sonunda sehiv secdesi yapar.",
+  "k": [
+   "rekât",
+   "unuttum",
+   "şüphe",
+   "sehiv"
+  ],
+  "konu": "sehiv"
+ },
+ {
+  "s": "İlk oturuşu unutup kalktım, ne yapmalıyım?",
+  "c": "Tam olarak ayağa kalkmadıysanız geri oturursunuz. Ayağa kalktıysanız oturuşa dönmez, namaza devam eder ve sonunda sehiv secdesi yaparsınız.",
+  "k": [
+   "ilk oturuş",
+   "unuttum",
+   "kalktım",
+   "sehiv"
+  ],
+  "konu": "sehiv"
+ },
+ {
+  "s": "Namazı oturarak kılabilir miyim?",
+  "c": "Ayakta durmaya gücü yetmeyen veya ayakta durmakla hastalığı artacak olan kişi farz namazları oturarak kılar; rükû ve secdeyi yapamıyorsa işaretle yapar. Nafile namazları sağlıklı kişi de oturarak kılabilir, ancak sevabı yarıdır.",
+  "k": [
+   "oturarak",
+   "sandalye",
+   "hasta",
+   "namaz"
+  ],
+  "konu": "namaz_onemi"
+ },
+ {
+  "s": "Kaza namazı nasıl kılınır?",
+  "c": "Kaza namazı, vakit namazı gibi kılınır; yalnız niyet farklıdır: “Niyet ettim Allah rızası için kılamadığım ilk (veya son) öğle namazının farzını kaza etmeye.” Sadece farzlar ve vitir kaza edilir.",
+  "k": [
+   "kaza",
+   "namaz",
+   "niyet"
+  ],
+  "konu": "kaza"
+ },
+ {
+  "s": "Vitir namazı vacip mi, sünnet mi?",
+  "c": "Hanefî mezhebine göre vitir namazı vaciptir ve kaza edilir. Şâfiî mezhebine göre müekked sünnettir; bir, üç veya daha fazla tek rekât olarak kılınabilir.",
+  "k": [
+   "vitir",
+   "vacip"
+  ],
+  "konu": "namaz_vacipleri"
+ },
+ {
+  "s": "Cuma namazı kadınlara farz mı?",
+  "c": "Cuma namazı kadınlara farz değildir; kadınlar o günün öğle namazını kılar. Camiye gidip Cuma namazını kılarlarsa geçerlidir ve öğle namazı yerine geçer.",
+  "k": [
+   "cuma",
+   "kadın"
+  ],
+  "konu": "cuma"
+ },
+ {
+  "s": "Yolculukta namazlar nasıl kılınır?",
+  "c": "Hanefî mezhebine göre yaklaşık 90 km ve üzeri yolculuğa çıkan kişi öğle, ikindi ve yatsının farzlarını iki rekât kılar. Sabah, akşam ve vitir değişmez. Gidilen yerde 15 günden az kalınacaksa seferîlik sürer.",
+  "k": [
+   "yolculuk",
+   "seferi",
+   "sefer",
+   "kısaltma"
+  ],
+  "konu": "seferilik"
+ },
+ {
+  "s": "Namaz kılarken üzerime necaset bulaştığını fark ettim, ne yapmalıyım?",
+  "c": "Necaset, galîz türden ve avuç içi genişliğinden fazla ise namaz geçerli değildir; temizlenip namaz yeniden kılınır. Daha azı namaza engel olmasa da temizlenmesi gerekir.",
+  "k": [
+   "necaset",
+   "pislik",
+   "elbise"
+  ],
+  "konu": "taharet"
+ },
+ {
+  "s": "Sabah namazına kalkamadım; sünnetini de kılayım mı?",
+  "c": "Aynı günün öğle vaktinden önce kaza edilirse sabah namazı sünnetiyle birlikte kılınır. Öğleden sonra kaza edilirse yalnız farzı kaza edilir.",
+  "k": [
+   "sabah",
+   "sünnet",
+   "kaza",
+   "uyuyakaldım"
+  ],
+  "konu": "kaza"
+ },
+ {
+  "s": "Oruçluyken unutarak yiyip içersem orucum bozulur mu?",
+  "c": "Bozulmaz. Oruçlu olduğunu hatırladığı anda bırakır ve orucuna devam eder (Buhârî, Savm 26).",
+  "k": [
+   "unutarak",
+   "yemek",
+   "oruç"
+  ],
+  "konu": "oruc_bozan"
+ },
+ {
+  "s": "Oruçluyken diş fırçalamak orucu bozar mı?",
+  "c": "Macun veya su yutulmadıkça orucu bozmaz. Ancak boğaza kaçma ihtimali yüzünden dikkatli olmak gerekir; misvak kullanmak ise sünnettir.",
+  "k": [
+   "diş",
+   "fırça",
+   "macun",
+   "oruç"
+  ],
+  "konu": "oruc_bozan"
+ },
+ {
+  "s": "Oruçluyken iğne yaptırmak veya kan vermek orucu bozar mı?",
+  "c": "Diyanet'e göre beslenme amacı taşımayan iğneler (ağrı kesici, antibiyotik, aşı vb.) ve kan vermek-aldırmak orucu bozmaz. Besleyici serum ve iğneler orucu bozar.",
+  "k": [
+   "iğne",
+   "kan",
+   "serum",
+   "oruç"
+  ],
+  "konu": "oruc_bozan"
+ },
+ {
+  "s": "Oruçluyken göz veya kulak damlası kullanılabilir mi?",
+  "c": "Diyanet İşleri Başkanlığı Din İşleri Yüksek Kurulu'na göre göz damlası orucu bozmaz. Kulak zarı sağlam olan kişinin kulağa damlattığı ilacın da orucu bozmadığı belirtilmiştir.",
+  "k": [
+   "göz",
+   "kulak",
+   "damla",
+   "oruç"
+  ],
+  "konu": "oruc_bozan"
+ },
+ {
+  "s": "Ramazan orucunu tutamayan hasta veya yaşlı ne yapmalı?",
+  "c": "İyileşme ümidi olan hasta, iyileşince kaza eder. Yaşlılık veya iyileşme ümidi olmayan hastalık nedeniyle tutamayan kişi, her gün için bir fidye verir.",
+  "k": [
+   "hasta",
+   "yaşlı",
+   "fidye",
+   "oruç"
+  ],
+  "konu": "oruc_nedir"
+ },
+ {
+  "s": "Sahur yapmadan oruç tutulur mu?",
+  "c": "Tutulur; sahur orucun şartı değil, sünnetidir. Ancak sahurda bereket olduğu için ihmal edilmemelidir.",
+  "k": [
+   "sahur",
+   "oruç"
+  ],
+  "konu": "oruc_niyet"
+ },
+ {
+  "s": "Orucun niyeti ne zamana kadar yapılabilir?",
+  "c": "Ramazan orucu, adak ve nafile oruçlar için niyet akşamdan ertesi günün öğle vaktine yaklaşık bir saat kalana kadar (dahve-i kübrâ) yapılabilir. Kaza ve keffaret oruçlarında imsaktan önce niyet şarttır.",
+  "k": [
+   "niyet",
+   "oruç"
+  ],
+  "konu": "oruc_niyet"
+ },
+ {
+  "s": "Zekâtın nisabı ne kadardır?",
+  "c": "Diyanet'in esas aldığı ölçüye göre 80,18 gram altın veya bunun değerinde para ve ticaret malıdır. Temel ihtiyaçlar ve borçlar düşüldükten sonra bu miktara sahip olan ve üzerinden bir yıl geçen kişi %2,5 oranında zekât verir.",
+  "k": [
+   "nisap",
+   "zekât",
+   "altın"
+  ],
+  "konu": "zekat_nedir"
+ },
+ {
+  "s": "Kardeşime zekât verebilir miyim?",
+  "c": "Evet; ihtiyaç sahibi kardeşe, amca, dayı, hala, teyze ve onların çocuklarına zekât verilebilir. Anne-baba, dede-nine, çocuk-torun ve eşe zekât verilemez.",
+  "k": [
+   "kardeş",
+   "akraba",
+   "zekât"
+  ],
+  "konu": "zekat_kime"
+ },
+ {
+  "s": "Takı olarak kullanılan altına zekât düşer mi?",
+  "c": "Hanefî mezhebine göre takı olarak kullanılan altın ve gümüş de zekâta tabidir. Şâfiî mezhebine göre ölçülü miktarda kullanılan takıya zekât düşmez.",
+  "k": [
+   "takı",
+   "altın",
+   "zekât",
+   "bilezik"
+  ],
+  "konu": "zekat_oran"
+ },
+ {
+  "s": "Fitre ne zaman verilir ve ne kadardır?",
+  "c": "Fitre Ramazan Bayramı sabahı vacip olur; ancak ihtiyaç sahiplerinin bayram hazırlığı yapabilmesi için Ramazan içinde verilmesi tavsiye edilir. Asgari miktarı her yıl Diyanet İşleri Başkanlığı tarafından açıklanır.",
+  "k": [
+   "fitre",
+   "sadaka-i fıtır"
+  ],
+  "konu": "fitre"
+ },
+ {
+  "s": "Kurban kimlere vaciptir?",
+  "c": "Hanefî mezhebine göre bayram günlerinde temel ihtiyaçlarından ve borçlarından fazla nisap miktarı mala sahip olan, mukim, akıllı ve ergen Müslümanlara vaciptir.",
+  "k": [
+   "kurban",
+   "vacip"
+  ],
+  "konu": "kurban_hukum"
+ },
+ {
+  "s": "Büyükbaş kurbana kaç kişi ortak olabilir?",
+  "c": "Sığır, manda ve deveye yedi kişiye kadar ortak olunabilir. Ortakların hepsinin ibadet niyetiyle katılması gerekir.",
+  "k": [
+   "ortak",
+   "hisse",
+   "büyükbaş",
+   "kurban"
+  ],
+  "konu": "kurban_hayvan"
+ },
+ {
+  "s": "Kurban eti nasıl dağıtılır?",
+  "c": "Etin üçte birini fakirlere, üçte birini akraba ve komşulara dağıtmak, üçte birini aile için ayırmak tavsiye edilir. Adak kurbanının ise tamamı fakirlere verilir.",
+  "k": [
+   "kurban eti",
+   "dağıtım"
+  ],
+  "konu": "kurban_hayvan"
+ },
+ {
+  "s": "Adet hâlinde Kur'an okunur mu?",
+  "c": "Hayız ve nifas hâlindeki kadın Kur'an okuyamaz ve Mushaf'a dokunamaz; ancak dua ve zikir niyetiyle dua ayetlerini okuyabilir, dinleyebilir, tesbih ve salavat getirebilir.",
+  "k": [
+   "adet",
+   "hayız",
+   "kuran",
+   "okumak"
+  ],
+  "konu": "ozur"
+ },
+ {
+  "s": "Cünüp iken ne yapılamaz?",
+  "c": "Namaz kılınamaz, Kâbe tavaf edilemez, Mushaf'a dokunulamaz ve Kur'an okunamaz; mescide girilmez. Gusül en kısa zamanda alınmalıdır; namaz vaktini geçirecek kadar geciktirmek günahtır.",
+  "k": [
+   "cünüp",
+   "gusül"
+  ],
+  "konu": "gusul"
+ },
+ {
+  "s": "Gusülde ağza ve buruna su vermeyi unuttum, guslüm geçerli mi?",
+  "c": "Hanefî mezhebine göre ağza ve buruna su vermek guslün farzıdır; unutulduysa yalnızca bunlar yapılarak gusül tamamlanır. Bu arada kılınan namazlar iade edilir. Şâfiî mezhebine göre bunlar sünnettir.",
+  "k": [
+   "gusül",
+   "ağız",
+   "burun",
+   "unuttum"
+  ],
+  "konu": "gusul"
+ },
+ {
+  "s": "Kıble yönünü bilmiyorsam nasıl namaz kılarım?",
+  "c": "Kıble yönünü sorabileceği kimse ve araç yoksa, kişi araştırıp kanaatine göre bir yöne dönerek kılar; namazı geçerlidir. Uygulamadaki kıble pusulası ile yönünüzü bulabilirsiniz.",
+  "k": [
+   "kıble",
+   "yön",
+   "pusula"
+  ],
+  "konu": "namaz_farzlari"
+ },
+ {
+  "s": "Kerahat vaktinde namaz kılınır mı?",
+  "c": "Güneş doğarken, tam tepedeyken ve batarken hiçbir namaz kılınmaz. Yalnız o günün ikindi namazı, güneş batarken de kılınabilir.",
+  "k": [
+   "kerahat",
+   "vakit"
+  ],
+  "konu": "namaz_vakitleri"
+ },
+ {
+  "s": "Teravih namazı kaç rekâttır?",
+  "c": "Hanefî mezhebine göre 20 rekâttır ve müekked sünnettir. İkişer veya dörder rekâtta bir selam verilir.",
+  "k": [
+   "teravih",
+   "rekât"
+  ],
+  "konu": "teravih"
+ },
+ {
+  "s": "Tesbih namazı nasıl kılınır?",
+  "c": "Dört rekâttır. Her rekâtta Fâtiha ve sureden sonra 15, rükûda 10, doğrulunca 10, secdelerde ve aralarında 10'ar, ikinci secdeden sonra 10 kez “Sübhânallâhi ve'l-hamdü lillâhi ve lâ ilâhe illallâhu vallâhu ekber” denir; her rekâtta 75, toplam 300 tesbih olur.",
+  "k": [
+   "tesbih namazı"
+  ],
+  "konu": "nafile_namazlar"
+ },
+ {
+  "s": "İstihare nasıl yapılır? Rüya görmek şart mı?",
+  "c": "Yatsıdan sonra iki rekât namaz kılınıp istihare duası okunur. Rüya görmek şart değildir; kalbin huzurla yöneldiği tarafa göre karar verilir. İstihare, danışma ile birlikte yapılmalıdır.",
+  "k": [
+   "istihare",
+   "rüya"
+  ],
+  "konu": "nafile_namazlar"
+ },
+ {
+  "s": "Faiz neden haramdır? Kredi kartı kullanmak caiz mi?",
+  "c": "Faiz Kur'an'da kesin olarak haram kılınmıştır (Bakara 2/275-279). Kredi kartını, borcu faiz işletilmeden zamanında ödenecek şekilde kullanmak caizdir; gecikme faizine düşmemek gerekir.",
+  "k": [
+   "faiz",
+   "kredi",
+   "kart"
+  ],
+  "konu": "kazanc"
+ },
+ {
+  "s": "Kabir ziyaretinde ne yapılır?",
+  "c": "Kabristana girerken selam verilir, ölüler için Kur'an okunur, dua ve istiğfar edilir. Kabirlerden medet ummak, mum yakmak, bez bağlamak dinde yeri olmayan uygulamalardır.",
+  "k": [
+   "kabir",
+   "ziyaret"
+  ],
+  "konu": "taziye"
+ },
+ {
+  "s": "Ezan okunurken ne yapılır?",
+  "c": "Ezanı duyan kişi konuşmayı bırakıp müezzinin söylediklerini tekrar eder; “Hayye ale's-salâh” ve “Hayye ale'l-felâh” denildiğinde “Lâ havle velâ kuvvete illâ billâh” der. Ezan bitince salavât getirip ezan duasını okur.",
+  "k": [
+   "ezan",
+   "dua"
+  ],
+  "konu": "namaz_vakitleri"
+ },
+ {
+  "s": "Dinî bir konuda kesin bilgi için kime danışmalıyım?",
+  "c": "Bu uygulamadaki bilgiler genel ilmihal bilgileridir. Özel durumunuzla ilgili kesin hüküm için Diyanet İşleri Başkanlığı'nın ALO 190 hattını arayabilir, il ve ilçe müftülüklerine başvurabilir veya Din İşleri Yüksek Kurulu'nun yayınlarına bakabilirsiniz.",
+  "k": [
+   "fetva",
+   "danışmak",
+   "alo 190",
+   "müftülük"
+  ]
+ }
+]

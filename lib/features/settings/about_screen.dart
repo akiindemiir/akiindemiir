@@ -61,6 +61,18 @@ class AboutScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             const SectionCard(
+              title: 'İlmihal, Ezan ve Kıble',
+              icon: Icons.mosque_outlined,
+              child: SimpleMarkdown(
+                '''- **İlmihal ve namaz rehberi:** Hanefî mezhebine göre, Diyanet İşleri Başkanlığı'nın İlmihal (I-II) ve Temel Dinî Bilgiler yayınları ile Din İşleri Yüksek Kurulu kararları esas alınarak bu uygulama için hazırlanmıştır.
+- **Ezan sesi:** “Beautiful adhan”, Adam-synagda, Wikimedia Commons; kamu malı (CC0). Kayıt, sabah ezanına özgü “es-salâtü hayrun mine'n-nevm” cümlesini içermez.
+- **Kıble:** Kâbe'ye büyük daire yönü şehir merkezine göre hesaplanır; manyetik sapma NOAA/BGS Dünya Manyetik Modeli (WMM 2025) ile düzeltilir.
+- **Dini Sorular:** Claude Opus 5.5 ile cevaplanır; cevaplar fetva yerine geçmez.''',
+                selectable: false,
+              ),
+            ),
+            const SizedBox(height: 12),
+            const SectionCard(
               title: 'Hadis, Dua ve Zikirler',
               icon: Icons.format_quote,
               child: SimpleMarkdown(

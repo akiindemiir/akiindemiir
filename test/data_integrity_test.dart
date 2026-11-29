@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:the_kuran/data/content_repository.dart';
 import 'package:the_kuran/data/models.dart';
 import 'package:the_kuran/data/quran_repository.dart';
+import 'package:the_kuran/features/ilmihal/namaz_steps.dart';
 import 'package:the_kuran/services/ai_prompts.dart';
 
 /// Uygulama ile gelen tüm verilerin tutarlılığını denetler:
@@ -161,10 +162,56 @@ void main() {
     });
   });
 
+  group('İlmihal', () {
+    test('konular, dualar ve ayet referansları geçerli', () async {
+      final sections = await content.ilmihal();
+      expect(sections.length, greaterThanOrEqualTo(10));
+      final ids = <String>{};
+      for (final s in sections) {
+        expect(s.topics, isNotEmpty, reason: s.id);
+        for (final t in s.topics) {
+          expect(ids.add(t.id), isTrue, reason: 'tekrarlanan konu: ${t.id}');
+          expect(t.body.length, greaterThan(200), reason: t.id);
+          for (final d in t.duaIds) {
+            expect(await content.duaById(d), isNotNull, reason: '${t.id}: $d');
+          }
+          for (final r in t.ayahRefs) {
+            expectValidRange(r, t.id);
+          }
+        }
+      }
+      final faq = await content.faq();
+      expect(faq.length, greaterThanOrEqualTo(30));
+      for (final f in faq) {
+        if (f.topicId != null) expect(ids, contains(f.topicId), reason: f.question);
+      }
+    });
+
+    test('namaz rehberi: her vakit ve özel namazın duaları mevcut', () async {
+      final g = await content.namazGuide();
+      expect(g.vakitler.map((v) => v.id), containsAll(['sabah', 'ogle', 'ikindi', 'aksam', 'yatsi', 'cuma']));
+      Future<void> check(Iterable<String> duaIds, String where) async {
+        for (final d in duaIds) {
+          expect(await content.duaById(d), isNotNull, reason: '$where: $d');
+        }
+      }
+      for (final v in g.vakitler) {
+        for (final p in v.prayers) {
+          final steps = buildNamazSteps(p);
+          expect(steps.first.title, contains('Niyet'), reason: p.id);
+          await check(steps.expand((s) => s.duaIds), p.id);
+        }
+      }
+      for (final sp in g.special) {
+        await check(sp.steps.expand((s) => s.duaIds), sp.id);
+      }
+    });
+  });
+
   test('yapay zekâ talimatları', () async {
     final p = await AiPrompts.load(rootBundle);
     expect(p.model, 'claude-opus-5-5');
-    expect(p.system.keys, containsAll(['ruya', 'ayet', 'hal', 'zikir']));
+    expect(p.system.keys, containsAll(['ruya', 'ayet', 'hal', 'zikir', 'soru']));
     for (final s in p.system.values) {
       expect(s.contains('{common}'), isFalse);
     }

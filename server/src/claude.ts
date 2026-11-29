@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 
-import { type Prompts, type Task, userMessage } from "./prompts.js";
+import { chatMessages, type Prompts, type Task, type TaskInput, userMessage } from "./prompts.js";
 
 /** Kullanıcıya gösterilebilecek, Türkçe hata. */
 export class PublicError extends Error {
@@ -50,12 +50,12 @@ export class ClaudeGateway {
     return this.prompts.model;
   }
 
-  private base(task: Task, input: Record<string, string | number>, maxTokens: number) {
+  private base(task: Task, input: TaskInput, maxTokens: number) {
     return {
       model: this.prompts.model,
       max_tokens: maxTokens,
       system: this.prompts.system[task],
-      messages: [{ role: "user" as const, content: userMessage(task, input) }],
+      messages: task === "soru" ? chatMessages(input) : [{ role: "user" as const, content: userMessage(task, input) }],
       betas: [FALLBACK_BETA],
       // Güvenlik sınıflandırıcısı reddederse Anthropic'in önerdiği modelle
       // aynı çağrı içinde yeniden denenir.
@@ -69,7 +69,7 @@ export class ClaudeGateway {
    */
   async stream(
     task: Task,
-    input: Record<string, string | number>,
+    input: TaskInput,
     onText: (text: string) => void,
     signal?: AbortSignal,
   ): Promise<void> {
@@ -90,7 +90,7 @@ export class ClaudeGateway {
    * Hâl ayetleri ve zikir önerisi gibi yapılandırılmış yanıtları, görevin
    * JSON şemasına uygun bir nesne olarak döndürür.
    */
-  async json(task: Task, input: Record<string, string | number>, signal?: AbortSignal): Promise<unknown> {
+  async json(task: Task, input: TaskInput, signal?: AbortSignal): Promise<unknown> {
     const schema = this.prompts.schemas[task];
     if (!schema) throw new PublicError("Bu görev için şema tanımlı değil.", 500);
     const message = await this.client.beta.messages.create(

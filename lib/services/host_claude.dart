@@ -22,6 +22,10 @@ abstract class HostClaude {
   /// Akışın aboneliği iptal edilirse istek de durdurulur.
   Stream<String> stream(String prompt, {String? model, String? effort});
 
+  /// Çok turlu sohbet: (kullanıcı mı, metin) listesi; son mesaj kullanıcınındır.
+  /// Ardışık kullanıcı mesajları tek mesaj gibi okunur.
+  Stream<String> chat(List<(bool, String)> turns, {String? model, String? effort});
+
   /// Yanıtı tek bir JSON değeri olarak döndürür.
   Future<Object?> json(String prompt, {String? model, String? effort});
 }

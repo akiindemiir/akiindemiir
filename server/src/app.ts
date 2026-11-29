@@ -1,15 +1,15 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 
 import { PublicError, toPublicError } from "./claude.js";
-import { JSON_TASKS, STREAMING_TASKS, type Task } from "./prompts.js";
+import { JSON_TASKS, STREAMING_TASKS, type Task, type TaskInput } from "./prompts.js";
 import { RateLimiter } from "./ratelimit.js";
 import { ValidationError, validateInput } from "./validate.js";
 
 /** Uygulamanın ihtiyaç duyduğu yapay zekâ işlemleri (test için soyutlanmıştır). */
 export interface Gateway {
   readonly model: string;
-  stream(task: Task, input: Record<string, string | number>, onText: (t: string) => void, signal?: AbortSignal): Promise<void>;
-  json(task: Task, input: Record<string, string | number>, signal?: AbortSignal): Promise<unknown>;
+  stream(task: Task, input: TaskInput, onText: (t: string) => void, signal?: AbortSignal): Promise<void>;
+  json(task: Task, input: TaskInput, signal?: AbortSignal): Promise<unknown>;
 }
 
 export interface AppOptions {
@@ -123,7 +123,7 @@ export function createHandler(opts: AppOptions) {
       return;
     }
 
-    let input: Record<string, string | number>;
+    let input: TaskInput;
     try {
       input = validateInput(task, await readBody(req));
     } catch (error) {

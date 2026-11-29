@@ -50,6 +50,9 @@ class AppSettings extends ChangeNotifier {
   static const _kKeepAwake = 'keep_awake';
   static const _kHaptics = 'haptics';
   static const _kOnboarded = 'onboarded';
+  static const _kEzan = 'ezan_on';
+  static const _kEzanVakit = 'ezan_vakitler';
+  static const _kEzanSes = 'ezan_ses';
   static const _kApiKeySecure = 'anthropic_api_key';
   static const _kDiyanetTokenSecure = 'diyanet_token';
 
@@ -60,6 +63,7 @@ class AppSettings extends ChangeNotifier {
     _kTheme, _kDark, _kArabicFont, _kArabicSize, _kTextSize, _kShowArabic,
     _kShowOkunus, _kShowMeal, _kMeal, _kReciter, _kAutoScroll, _kPlayMeal,
     _kAiMode, _kServerUrl, _kCity, _kKeepAwake, _kHaptics, _kOnboarded,
+    _kEzan, _kEzanVakit, _kEzanSes,
     '$_kSecretPrefix$_kApiKeySecure', '$_kSecretPrefix$_kDiyanetTokenSecure',
   };
 
@@ -180,6 +184,26 @@ class AppSettings extends ChangeNotifier {
       _set(_kCity, v);
     }
   }
+
+  // ---- Ezan ----
+  /// Vakit girince ezan okunsun mu?
+  bool get ezanEnabled => _prefs.getBool(_kEzan) ?? false;
+  set ezanEnabled(bool v) => _set(_kEzan, v);
+
+  static const ezanVakitIds = ['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi'];
+
+  /// Ezan okunacak vakitler ([ezanVakitIds] alt kümesi).
+  Set<String> get ezanVakitler {
+    final v = _prefs.getString(_kEzanVakit);
+    if (v == null) return ezanVakitIds.toSet();
+    return v.split(',').where(ezanVakitIds.contains).toSet();
+  }
+
+  set ezanVakitler(Set<String> v) => _set(_kEzanVakit, ezanVakitIds.where(v.contains).join(','));
+
+  /// true: tam ezan sesi, false: yalnızca kısa bildirim sesi.
+  bool get ezanFullSound => _prefs.getString(_kEzanSes) != 'bildirim';
+  set ezanFullSound(bool v) => _set(_kEzanSes, v ? 'ezan' : 'bildirim');
 
   // ---- Yapay zekâ ----
   AiMode get aiMode {

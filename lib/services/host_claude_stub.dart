@@ -17,6 +17,10 @@ class _UnavailableHostClaude implements HostClaude {
       Stream.error(HostClaudeError('capability_disabled', 'Bu platformda kullanılamaz.'));
 
   @override
+  Stream<String> chat(List<(bool, String)> turns, {String? model, String? effort}) =>
+      Stream.error(HostClaudeError('capability_disabled', 'Bu platformda kullanılamaz.'));
+
+  @override
   Future<Object?> json(String prompt, {String? model, String? effort}) =>
       Future.error(HostClaudeError('capability_disabled', 'Bu platformda kullanılamaz.'));
 }

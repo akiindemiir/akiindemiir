@@ -20,12 +20,15 @@ import '../dualar/dualar_screen.dart';
 import '../esma/esma_screen.dart';
 import '../hadis/hadis_screen.dart';
 import '../heritage/heritage_screen.dart';
+import '../ilmihal/namaz_guide_screen.dart';
+import '../prayer/qibla_compass_screen.dart';
 import '../prayer/prayer_screen.dart';
 import '../quiz/quiz_home_screen.dart';
 import '../quran/reader_screen.dart';
 import '../settings/about_screen.dart';
 import '../settings/settings_screen.dart';
 import '../shell/root_shell.dart';
+import '../soru/soru_screen.dart';
 
 /// Ana sayfa: günün ayeti, sahih hadis, peygamber duası, namaz vakti,
 /// yaklaşan dinî gün ve keşfet menüsü.
@@ -527,14 +530,18 @@ class _ExploreGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = <(IconData, String, String, VoidCallback)>[
+      (Icons.self_improvement, 'Namaz Rehberi', 'Adım adım, rekât rekât',
+          () => Navigator.of(context).push(NamazGuideScreen.route())),
+      (Icons.forum_outlined, 'Dini Sorular', 'İlmihal sorularına cevap', () => Navigator.of(context).push(SoruScreen.route())),
+      (Icons.explore_outlined, 'Kıble Pusulası', 'Canlı pusula ile kıble', () => Navigator.of(context).push(QiblaCompassScreen.route())),
       (Icons.front_hand_outlined, 'Dualar', 'İsm-i Âzam, Kenzü\'l-Arş, ilim duaları…',
           () => Navigator.of(context).push(DualarScreen.route())),
       (Icons.quiz_outlined, 'Bilgi Yarışması', '8 kategori, 290+ soru', () => Navigator.of(context).push(QuizHomeScreen.route())),
       (Icons.brightness_7_outlined, 'Esmâü\'l-Hüsnâ', 'Allah\'ın 99 güzel ismi', () => Navigator.of(context).push(EsmaScreen.route())),
       (Icons.format_quote, 'Hadisler', 'Sahih hadisler ve Kırk Hadis', () => Navigator.of(context).push(HadisScreen.route())),
-      (Icons.access_time, 'Namaz Vakitleri', 'Vakitler ve kıble yönü', () => Navigator.of(context).push(PrayerScreen.route())),
+      (Icons.access_time, 'Namaz Vakitleri', 'Vakitler ve ezan', () => Navigator.of(context).push(PrayerScreen.route())),
       (Icons.castle_outlined, 'Türk-İslâm Mirası', 'Büyükler, devletler, sanatlar', () => Navigator.of(context).push(HeritageScreen.route())),
-      (Icons.nightlight_outlined, 'Rüya Tabiri', 'Opus 5.5 ile İslâmî yorum', () => RootShell.of(context)?.goTo(2)),
+      (Icons.nightlight_outlined, 'Rüya Tabiri', 'Opus 5.5 ile İslâmî yorum', () => RootShell.of(context)?.goTo(3)),
       (Icons.info_outline, 'Kaynaklar', 'Veriler, izinler, hakkında', () => Navigator.of(context).push(AboutScreen.route())),
     ];
     return Column(

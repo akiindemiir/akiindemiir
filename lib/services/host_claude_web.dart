@@ -62,8 +62,9 @@ class _WebHostClaude implements HostClaude {
     }
   }
 
-  JSObject _options({String? model, String? effort, JSObject? signal, JSFunction? onText}) {
+  JSObject _options({String? model, String? effort, JSObject? signal, JSFunction? onText, bool cache = true}) {
     final o = JSObject();
+    if (!cache) o['cache'] = false.toJS;
     // Kişi belirli bir model istediyse adıyla istenir; kullanılamazsa
     // platform en yetenekli katmanla (complex) yanıtlar.
     o['modelTier'] = 'complex'.toJS;
@@ -75,7 +76,23 @@ class _WebHostClaude implements HostClaude {
   }
 
   @override
-  Stream<String> stream(String prompt, {String? model, String? effort}) {
+  Stream<String> stream(String prompt, {String? model, String? effort}) =>
+      _streamInput(prompt.toJS, model: model, effort: effort, cache: true);
+
+  @override
+  Stream<String> chat(List<(bool, String)> turns, {String? model, String? effort}) {
+    final input = <JSObject>[
+      for (final (fromUser, text) in turns)
+        if (text.trim().isNotEmpty)
+          (JSObject()
+            ..['role'] = (fromUser ? 'user' : 'assistant').toJS
+            ..['content'] = text.toJS),
+    ].toJS;
+    // Sohbette her mesaj yeni bir cevap ister; önbellek kapalı.
+    return _streamInput(input, model: model, effort: effort, cache: false);
+  }
+
+  Stream<String> _streamInput(JSAny input, {String? model, String? effort, required bool cache}) {
     final sample = _sample;
     if (sample == null) {
       return Stream.error(HostClaudeError('capability_disabled', 'Sayfanın Claude özelliği yok.'));
@@ -103,8 +120,9 @@ class _WebHostClaude implements HostClaude {
       effort: effort,
       signal: abort['signal'] as JSObject?,
       onText: onText.toJS,
+      cache: cache,
     );
-    final promise = sample.callAsFunction(null, prompt.toJS, opts) as JSPromise<JSAny?>;
+    final promise = sample.callAsFunction(null, input, opts) as JSPromise<JSAny?>;
     promise.toDart.then((result) {
       if (controller.isClosed) return;
       final flag = _isObject(result) ? (result as JSObject)['truncated'] : null;

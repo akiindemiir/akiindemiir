@@ -5,20 +5,20 @@ import { after, before, describe, it } from "node:test";
 
 import { createHandler, type Gateway } from "./app.js";
 import { PublicError } from "./claude.js";
-import { loadPrompts, userMessage } from "./prompts.js";
+import { loadPrompts, type TaskInput, userMessage } from "./prompts.js";
 import { RateLimiter } from "./ratelimit.js";
 import { ValidationError, validateInput } from "./validate.js";
 
 class FakeGateway implements Gateway {
   readonly model = "test-model";
-  calls: { task: string; input: Record<string, string | number> }[] = [];
-  async stream(task: string, input: Record<string, string | number>, onText: (t: string) => void) {
+  calls: { task: string; input: TaskInput }[] = [];
+  async stream(task: string, input: TaskInput, onText: (t: string) => void) {
     this.calls.push({ task, input });
     if (input.ruya === "reddedilecek bir rüya") throw new PublicError("reddedildi", 422);
     onText("Merhaba ");
     onText("dünya");
   }
-  async json(task: string, input: Record<string, string | number>) {
+  async json(task: string, input: TaskInput) {
     this.calls.push({ task, input });
     return { ozet: `özet: ${input.metin ?? input.niyet}` };
   }
@@ -28,7 +28,7 @@ describe("prompts", () => {
   it("ortak talimatlar her göreve yerleştirilir", () => {
     const p = loadPrompts();
     assert.equal(p.model, "claude-opus-5-5");
-    for (const task of ["ruya", "ayet", "hal", "zikir"] as const) {
+    for (const task of ["ruya", "ayet", "hal", "zikir", "soru"] as const) {
       assert.ok(p.system[task].length > 200, task);
       assert.ok(!p.system[task].includes("{common}"), task);
     }
@@ -56,6 +56,25 @@ describe("validateInput", () => {
     assert.throws(() => validateInput("ayet", { sure: 115, ayet: 1, sure_adi: "x", arapca: "x" }), ValidationError);
     assert.throws(() => validateInput("zikir", { niyet: "x".repeat(501) }), ValidationError);
     assert.throws(() => validateInput("zikir", [1, 2]), ValidationError);
+  });
+});
+
+describe("sohbet doğrulaması", () => {
+  it("geçerli sohbeti kabul eder", () => {
+    const out = validateInput("soru", {
+      mesajlar: [
+        { rol: "kullanici", metin: " Abdest nasıl alınır? " },
+        { rol: "asistan", metin: "..." },
+        { rol: "kullanici", metin: "Ya mest varsa?" },
+      ],
+    });
+    assert.equal((out.mesajlar as unknown[]).length, 3);
+  });
+  it("geçersiz sohbetleri reddeder", () => {
+    assert.throws(() => validateInput("soru", { mesajlar: [] }), ValidationError);
+    assert.throws(() => validateInput("soru", { mesajlar: [{ rol: "asistan", metin: "x" }] }), ValidationError);
+    assert.throws(() => validateInput("soru", { mesajlar: [{ rol: "kullanici", metin: "x".repeat(4001) }] }), ValidationError);
+    assert.throws(() => validateInput("soru", { mesajlar: [{ rol: "sistem", metin: "x" }] }), ValidationError);
   });
 });
 
@@ -109,6 +128,13 @@ describe("HTTP sunucusu", () => {
     const res = await post("/api/ruya", { ruya: "reddedilecek bir rüya" });
     const text = await res.text();
     assert.ok(text.startsWith('data: {"error":"reddedildi"}'));
+  });
+
+  it("Dini Sorular sohbeti SSE ile akar", async () => {
+    const res = await post("/api/soru", { mesajlar: [{ rol: "kullanici", metin: "Sehiv secdesi nedir?" }] });
+    assert.equal(res.status, 200);
+    assert.match(await res.text(), /data: \[DONE\]/);
+    assert.equal(gateway.calls.at(-1)?.task, "soru");
   });
 
   it("JSON görevleri result döndürür", async () => {

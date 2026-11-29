@@ -12,8 +12,10 @@ import '../../data/content_repository.dart';
 import '../../services/prayer_times.dart';
 import '../../widgets/common.dart';
 import '../../widgets/ornaments.dart';
+import 'ezan_widgets.dart';
+import 'qibla_compass_screen.dart';
 
-/// Namaz vakitleri (Diyanet hesap yöntemi) ve kıble yönü.
+/// Namaz vakitleri (Diyanet hesap yöntemi), ezan ayarları ve kıble yönü.
 class PrayerScreen extends StatefulWidget {
   const PrayerScreen({super.key});
 
@@ -155,9 +157,17 @@ class _CityTimes extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
+          const EzanSettingsCard(),
+          const SizedBox(height: 12),
           SectionCard(
             title: 'Kıble Yönü',
             icon: Icons.explore_outlined,
+            trailing: FilledButton.tonalIcon(
+              icon: const Icon(Icons.navigation_outlined, size: 18),
+              label: const Text('Pusula'),
+              onPressed: () => Navigator.of(context).push(QiblaCompassScreen.route()),
+            ),
+            onTap: () => Navigator.of(context).push(QiblaCompassScreen.route()),
             child: Row(
               children: [
                 SizedBox(width: 140, height: 140, child: CustomPaint(painter: _QiblaPainter(qibla, kc.gold, cs.primary, cs.onSurface))),
@@ -172,7 +182,7 @@ class _CityTimes extends StatelessWidget {
                       Text('Kâbe\'ye uzaklık: ${dist.toStringAsFixed(0)} km', style: TextStyle(color: cs.onSurface.withValues(alpha: 0.7))),
                       const SizedBox(height: 6),
                       Text(
-                        'Pusulanızın kuzeyini kuzeye çevirip bu açıya yönelin.',
+                        'Canlı kıble pusulası için “Pusula”ya dokunun.',
                         style: TextStyle(fontSize: 12.5, color: cs.onSurface.withValues(alpha: 0.65)),
                       ),
                     ],

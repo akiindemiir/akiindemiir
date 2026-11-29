@@ -1,8 +1,10 @@
 # The Kur'an
 
 Kur'an-ı Kerîm'i baştan sona **Arapça metin, Türkçe okunuş, meal ve tefsir** ile
-sunan; rüya tabiri, hâle göre ayet önerisi, zikir rehberi ve zikirmatik, dualar,
-hadisler, namaz vakitleri ve bilgi yarışması içeren, Türk-İslâm sanatından ilham
+sunan; Hanefî mezhebine göre tam bir **ilmihal**, adım adım **namaz rehberi**,
+vakitlerde okunan **ezan**, canlı **kıble pusulası**, **dini sorular** bölümü,
+rüya tabiri, hâle göre ayet önerisi, zikir rehberi ve zikirmatik, dualar,
+hadisler ve bilgi yarışması içeren, Türk-İslâm sanatından ilham
 alan temalara sahip, **Android, iOS, Web, Windows, macOS ve Linux** üzerinde
 çalışan bir Flutter uygulaması.
 
@@ -30,6 +32,30 @@ alan temalara sahip, **Android, iOS, Web, Windows, macOS ve Linux** üzerinde
 - 17 ünlü kâri daha (Husarî, Minşâvî, Abdülbâsıt, Alafasy, Sudeys vb.).
 - Sûreyi baştan sona çalma, ayet takibi ve otomatik kaydırma, Arapça + meal
   art arda okuma, tekrar ve hız ayarı, arka planda çalma.
+
+### İlmihal
+- **10 bölüm, 56 konu**: iman esasları, İslam'ın şartları, temizlik (abdest,
+  gusül, teyemmüm, mestler üzerine mesh), namaz, oruç, zekât ve fitre, kurban,
+  hac ve umre, günlük hayat (helal-haram, adak, yemin, kaza ve fidye), cenaze.
+  Hanefî mezhebine göre, Diyanet İlmihali çizgisinde; önemli Şâfiî farkları
+  belirtilir. Konular arama, ilgili dualar ve ayetlerle birlikte gelir.
+- **Sık sorulanlar**: 40 kısa soru-cevap (abdesti bozan durumlar, sehiv secdesi,
+  seferîlik, oruçta ilaç, zekât nisabı…).
+- **Namaz rehberi**: sabah, öğle, ikindi, akşam, yatsı (vitir dahil) ve cuma
+  namazları ile bayram ve cenaze namazları; her rekât adım adım, duruş
+  çizimleri, okunacak duaların Arapçası, okunuşu ve anlamı; erkek/kadın
+  farkları. Zamm-ı sûre, gayr-i müekked sünnetlerde Sübhâneke ve salavat,
+  vitirde kunut gibi Hanefî kuralları otomatik uygulanır.
+- **Ezan**: vakit girince ezan okunur. Android ve iOS'ta önümüzdeki günlerin
+  ezanları bildirim olarak kurulur (uygulama kapalıyken de çalar; vakit seçimi,
+  tam ezan ya da kısa bildirim sesi). Web ve masaüstünde uygulama açıkken
+  çalınır. Bildirime dokununca ezan duası açılır.
+- **Kıble pusulası**: telefonun pusulasıyla canlı kıble yönü; manyetik sapma
+  her şehir için Dünya Manyetik Modeli (WMM 2025) ile düzeltilir, iPhone'da
+  sistemin kalibre edilmiş yön bilgisi kullanılır; kıbleye dönünce titreşim.
+- **Dini Sorular**: Claude Opus 5.5 ile sohbet; Hanefî/Diyanet çizgisinde kısa
+  ve kaynaklı cevaplar, ilmihalden ilgili hazır cevaplar. Yapay zekâ kapalıyken
+  soru, sık sorulanlarla eşleştirilir.
 
 ### Yapay zekâ (Claude Opus 5.5)
 - **Rüya Tabiri**: Rüya, Kur'an ve sahih hadislerdeki ilkelere, İbn Sîrîn ve
@@ -61,9 +87,9 @@ alan temalara sahip, **Android, iOS, Web, Windows, macOS ve Linux** üzerinde
 - **Hadisler**: 122 sahih hadis (konu filtresi, favoriler) ve Nevevî'nin
   Kırk Hadis'i.
 - **Esmâü'l-Hüsnâ**: 99 isim, anlamları, ebced değerleri ve zikirmatik.
-- **Namaz vakitleri ve kıble**: Türkiye'nin 81 ili ve dünya şehirleri; Diyanet'in
+- **Namaz vakitleri**: Türkiye'nin 81 ili ve dünya şehirleri; Diyanet'in
   esas aldığı parametrelerle hesaplama (fecr 18°, işâ 17°, temkin süreleri),
-  kıble açısı ve Kâbe'ye uzaklık, haftalık tablo.
+  ezan ayarları, kıble açısı ve Kâbe'ye uzaklık, haftalık tablo.
 - **Bilgi yarışması**: 8 kategoride 294 soru; klasik, seviye seviye (jokerli)
   ve zamana karşı modları, her sorudan sonra açıklama, rekorlar.
 - **Türk-İslâm mirası**: âlimler, mutasavvıflar, devletler, mimari ve sanatlar.
@@ -81,17 +107,20 @@ desteklenir.
 lib/
   core/        ayarlar, kullanıcı verisi, temalar, Türkçe metin, ebced
   data/        Kur'an deposu, içerik deposu, modeller
-  services/    ses, yapay zekâ, namaz vakti, dinî takvim, Diyanet API, sesli okuma
-  features/    ekranlar (home, quran, dream, feelings, zikir, dualar, hadis,
-               esma, prayer, quiz, heritage, settings)
+  services/    ses, yapay zekâ, namaz vakti, ezan, pusula (heading), dinî takvim,
+               Diyanet API, sesli okuma
+  features/    ekranlar (home, quran, ilmihal, soru, dream, feelings, zikir,
+               dualar, hadis, esma, prayer, quiz, heritage, settings)
   widgets/     süslemeler, dua kartı, ortak bileşenler
 assets/
   quran/       Arapça metin, okunuş, 6 meal, tefsir, meta (araçla üretilir)
-  data/        sûre tanıtımları, dualar, hadisler, zikirler, sorular vb.
+  data/        sûre tanıtımları, ilmihal, namaz rehberi, dualar, hadisler,
+               zikirler, sorular vb.
+  audio/       ezan sesi
   ai/          yapay zekâ talimatları ve JSON şemaları (uygulama + sunucu ortak)
   fonts/       Hafs, Amiri, Scheherazade, Noto Sans, Playfair Display
 server/        Claude ara sunucusu (Node.js, TypeScript)
-tool/          Kur'an verisini üreten Python betiği
+tool/          Kur'an verisini ve ilmihali üreten Python betikleri
 test/          birim ve veri bütünlüğü testleri
 ```
 
@@ -170,6 +199,24 @@ Betik kaynak verileri `tool/.cache/` klasörüne indirir, Arapça metindeki
 tenvin-elif kaymalarını düzeltir, birlikte verilmiş mealleri gruplar, ayet
 sonlarındaki noktalamayı tamamlar ve `assets/quran/` altına yazar.
 
+İlmihal, sık sorulanlar ve namaz rehberi `tool/ilmihal_data.py` içinde yazılıdır;
+betik dua kimliklerini ve ayet referanslarını denetleyip `assets/data/ilmihal.json`,
+`sss.json` ve `namaz.json` dosyalarını üretir:
+
+```bash
+python3 tool/ilmihal_data.py
+```
+
+## Ezan bildirimleri (Android/iOS)
+
+- Ezan sesi `android/app/src/main/res/raw/ezan.mp3` ve iOS için 30 saniyelik
+  `ios/Runner/ezan_kisa.caf` olarak uygulamaya gömülüdür (iOS bildirim seslerini
+  30 saniyeyle sınırlar).
+- Android 13+ bildirim izni, Android 12+ için "Alarmlar ve hatırlatıcılar" izni
+  uygulama içinden istenir; izin verilmezse ezan birkaç dakika gecikebilir.
+- Ezanlar Android'de 14, iOS'ta 11 gün için kurulur (iOS en fazla 64 bekleyen
+  bildirime izin verir); uygulama her açılışta ve şehir/ayar değişince yeniden kurar.
+
 ## claude.ai sayfası için tilavet paketi
 
 claude.ai'de yayınlanan sayfa dış sitelerden ses çalamadığı için Diyanet'in
@@ -197,6 +244,12 @@ tilaveti buradan çalar.
 - **Hadis doğrulaması**: [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api)
   (Buhârî, Müslim ve Nevevî'nin Kırk Hadis'i).
 - **Diyanet Açık Kaynak Kur'an API'si**: [acikkaynakkuran.diyanet.gov.tr](https://acikkaynakkuran.diyanet.gov.tr/developers).
+- **Ezan sesi**: "Beautiful adhan", Adam-synagda,
+  [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg), kamu malı (CC0).
+  Kayıt, sabah ezanına özgü "es-salâtü hayrun mine'n-nevm" cümlesini içermez.
+- **Manyetik sapma**: NOAA/BGS Dünya Manyetik Modeli WMM 2025.
+- **İlmihal**: Diyanet İşleri Başkanlığı İlmihal I-II, Temel Dinî Bilgiler ve
+  Din İşleri Yüksek Kurulu kararları esas alınarak hazırlanmıştır.
 - Sûre tanıtımları, dualar, zikirler, sorular ve diğer içerikler; Kur'an,
   Kütüb-i Sitte ve Diyanet yayınları (Kur'an Yolu Tefsiri, İlmihal, DİA)
   esas alınarak hazırlanmıştır. Hadislerin kaynak numaraları yukarıdaki
