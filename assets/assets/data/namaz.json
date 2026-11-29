@@ -1,0 +1,484 @@
+{
+ "dualar": [
+  {
+   "id": "tekbir",
+   "baslik": "Tekbir",
+   "arapca": "اللَّهُ أَكْبَرُ",
+   "okunus": "Allâhu ekber.",
+   "meal": "Allah en büyüktür.",
+   "kaynak": "Namazın başlangıcı ve her intikal (geçiş) tekbiri."
+  },
+  {
+   "id": "euzu_besmele",
+   "baslik": "Eûzü – Besmele",
+   "arapca": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ ۝ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+   "okunus": "Eûzü billâhi mine'ş-şeytâni'r-racîm. Bismillâhirrahmânirrahîm.",
+   "meal": "Kovulmuş şeytandan Allah'a sığınırım. Rahmân ve Rahîm olan Allah'ın adıyla.",
+   "kaynak": "Nahl 16/98; Fâtiha 1/1"
+  },
+  {
+   "id": "besmele",
+   "baslik": "Besmele",
+   "arapca": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+   "okunus": "Bismillâhirrahmânirrahîm.",
+   "meal": "Rahmân ve Rahîm olan Allah'ın adıyla.",
+   "kaynak": "Fâtiha 1/1"
+  },
+  {
+   "id": "zamm_kevser",
+   "baslik": "Kevser Sûresi (zamm-ı sure örneği)",
+   "ref": "108:1-3",
+   "kaynak": "Fâtiha'dan sonra okunabilecek kısa surelerden"
+  },
+  {
+   "id": "zamm_ihlas",
+   "baslik": "İhlâs Sûresi (zamm-ı sure örneği)",
+   "ref": "112:1-4",
+   "kaynak": "Fâtiha'dan sonra okunabilecek kısa surelerden"
+  },
+  {
+   "id": "zamm_asr",
+   "baslik": "Asr Sûresi (zamm-ı sure örneği)",
+   "ref": "103:1-3",
+   "kaynak": "Fâtiha'dan sonra okunabilecek kısa surelerden"
+  },
+  {
+   "id": "zamm_nasr",
+   "baslik": "Nasr Sûresi (zamm-ı sure örneği)",
+   "ref": "110:1-3",
+   "kaynak": "Fâtiha'dan sonra okunabilecek kısa surelerden"
+  },
+  {
+   "id": "ruku_tesbih",
+   "baslik": "Rükû tesbihi",
+   "arapca": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+   "okunus": "Sübhâne rabbiye'l-azîm.",
+   "meal": "Yüce Rabbimi her türlü noksanlıktan tenzih ederim.",
+   "kaynak": "Müslim, Müsâfirîn 203",
+   "adet": 3
+  },
+  {
+   "id": "kavme",
+   "baslik": "Rükûdan doğrulurken",
+   "arapca": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ ۝ رَبَّنَا لَكَ الْحَمْدُ",
+   "okunus": "Semiallâhü li men hamideh. Rabbenâ leke'l-hamd.",
+   "meal": "Allah kendisine hamd edeni işitir. Rabbimiz, hamd yalnız sana mahsustur.",
+   "kaynak": "Buhârî, Ezân 74; Müslim, Salât 71"
+  },
+  {
+   "id": "secde_tesbih",
+   "baslik": "Secde tesbihi",
+   "arapca": "سُبْحَانَ رَبِّيَ الْأَعْلَى",
+   "okunus": "Sübhâne rabbiye'l-a'lâ.",
+   "meal": "En yüce olan Rabbimi her türlü noksanlıktan tenzih ederim.",
+   "kaynak": "Müslim, Müsâfirîn 203",
+   "adet": 3
+  },
+  {
+   "id": "selam",
+   "baslik": "Selam",
+   "arapca": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+   "okunus": "Esselâmü aleyküm ve rahmetullâh.",
+   "meal": "Allah'ın selamı ve rahmeti üzerinize olsun.",
+   "kaynak": "Önce sağa, sonra sola verilir (Ebû Dâvûd, Salât 184)."
+  },
+  {
+   "id": "amentu",
+   "baslik": "Âmentü",
+   "arapca": "آمَنْتُ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآخِرِ وَبِالْقَدَرِ خَيْرِهِ وَشَرِّهِ مِنَ اللَّهِ تَعَالَى وَالْبَعْثُ بَعْدَ الْمَوْتِ حَقٌّ أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+   "okunus": "Âmentü billâhi ve melâiketihî ve kütübihî ve rusülihî ve'l-yevmi'l-âhiri ve bi'l-kaderi hayrihî ve şerrihî minallâhi teâlâ ve'l-ba'sü ba'de'l-mevti hakkun. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve rasûlüh.",
+   "meal": "Allah'a, meleklerine, kitaplarına, peygamberlerine, ahiret gününe, hayır ve şerrin Allah'tan olduğuna inandım. Öldükten sonra dirilmek haktır. Şahitlik ederim ki Allah'tan başka ilah yoktur ve yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir.",
+   "kaynak": "İman esaslarını özetleyen geleneksel metin (Bakara 2/285; Müslim, Îmân 1)."
+  },
+  {
+   "id": "kelime_sehadet",
+   "baslik": "Kelime-i Şehadet",
+   "arapca": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+   "okunus": "Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve rasûlüh.",
+   "meal": "Şahitlik ederim ki Allah'tan başka ilah yoktur; yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir.",
+   "kaynak": "Buhârî, Îmân 1; Müslim, Îmân 19"
+  },
+  {
+   "id": "abdest_sonrasi",
+   "baslik": "Abdestten sonra",
+   "arapca": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ ۝ اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ",
+   "okunus": "Eşhedü en lâ ilâhe illallâhu vahdehû lâ şerîke leh ve eşhedü enne Muhammeden abdühû ve rasûlüh. Allâhümme'c'alnî mine't-tevvâbîne vec'alnî mine'l-mütetahhirîn.",
+   "meal": "Şahitlik ederim ki Allah'tan başka ilah yoktur; O tektir, ortağı yoktur. Şahitlik ederim ki Muhammed O'nun kulu ve elçisidir. Allah'ım! Beni tövbe edenlerden ve temizlenenlerden eyle.",
+   "kaynak": "Müslim, Tahâret 17; ikinci cümle Tirmizî, Tahâret 41",
+   "fazilet": "Abdestini güzelce alıp bu şahitliği getiren kişiye cennetin sekiz kapısının açılacağı bildirilmiştir (Müslim, Tahâret 17)."
+  },
+  {
+   "id": "ezan",
+   "baslik": "Ezan",
+   "arapca": "اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ ۝ اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ ۝ أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ ۝ أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ ۝ أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ ۝ أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ ۝ حَيَّ عَلَى الصَّلَاةِ ۝ حَيَّ عَلَى الصَّلَاةِ ۝ حَيَّ عَلَى الْفَلَاحِ ۝ حَيَّ عَلَى الْفَلَاحِ ۝ اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ ۝ لَا إِلَٰهَ إِلَّا اللَّهُ",
+   "okunus": "Allâhu ekber, Allâhu ekber (2 kez). Eşhedü en lâ ilâhe illallâh (2 kez). Eşhedü enne Muhammeden rasûlullâh (2 kez). Hayye ale's-salâh (2 kez). Hayye ale'l-felâh (2 kez). Allâhu ekber, Allâhu ekber. Lâ ilâhe illallâh.",
+   "meal": "Allah en büyüktür. Şahitlik ederim ki Allah'tan başka ilah yoktur. Şahitlik ederim ki Muhammed Allah'ın elçisidir. Haydi namaza! Haydi kurtuluşa! Allah en büyüktür. Allah'tan başka ilah yoktur.",
+   "kaynak": "Ebû Dâvûd, Salât 28; Tirmizî, Salât 25",
+   "not": "Sabah ezanında “Hayye ale'l-felâh”tan sonra iki kez “es-Salâtü hayrun mine'n-nevm” (Namaz uykudan hayırlıdır) eklenir. Ezanı duyan kişi müezzinin söylediklerini tekrar eder; “Hayye ale's-salâh” ve “Hayye ale'l-felâh” denildiğinde “Lâ havle velâ kuvvete illâ billâh” der (Müslim, Salât 12)."
+  },
+  {
+   "id": "ezan_duasi",
+   "baslik": "Ezan duası",
+   "arapca": "اللَّهُمَّ رَبَّ هَٰذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ",
+   "okunus": "Allâhümme rabbe hâzihi'd-da'veti't-tâmmeti ve's-salâti'l-kâimeti âti Muhammedeni'l-vesîlete ve'l-fadîlete veb'ashü makâmen mahmûdenillezî veadteh.",
+   "meal": "Allah'ım! Ey bu eksiksiz davetin ve kılınmak üzere olan namazın Rabbi! Muhammed'e vesîleyi ve fazileti ver; onu vaad ettiğin Makâm-ı Mahmûd'a ulaştır.",
+   "kaynak": "Buhârî, Ezân 8",
+   "fazilet": "Ezanı duyduktan sonra bu duayı okuyana kıyamet günü Peygamberimizin şefaatinin vacip olacağı bildirilmiştir (Buhârî, Ezân 8)."
+  },
+  {
+   "id": "tesrik_tekbiri",
+   "baslik": "Teşrik tekbiri",
+   "arapca": "اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ لَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ وَلِلَّهِ الْحَمْدُ",
+   "okunus": "Allâhu ekber, Allâhu ekber. Lâ ilâhe illallâhu vallâhu ekber. Allâhu ekber ve lillâhi'l-hamd.",
+   "meal": "Allah en büyüktür, Allah en büyüktür. Allah'tan başka ilah yoktur ve Allah en büyüktür. Allah en büyüktür; hamd Allah'a mahsustur.",
+   "kaynak": "Kurban Bayramı arefesinin sabahından bayramın dördüncü günü ikindisine kadar farzlardan sonra okunur."
+  },
+  {
+   "id": "cenaze_duasi",
+   "baslik": "Cenaze namazı duası",
+   "arapca": "اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا وَشَاهِدِنَا وَغَائِبِنَا وَصَغِيرِنَا وَكَبِيرِنَا وَذَكَرِنَا وَأُنْثَانَا ۝ اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِسْلَامِ وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الْإِيمَانِ",
+   "okunus": "Allâhümme'ğfir li hayyinâ ve meyyitinâ ve şâhidinâ ve ğâibinâ ve sağîrinâ ve kebîrinâ ve zekerinâ ve ünsânâ. Allâhümme men ahyeytehû minnâ fe ahyihî ale'l-İslâm, ve men teveffeytehû minnâ fe teveffehû ale'l-îmân.",
+   "meal": "Allah'ım! Dirimizi ve ölümüzü, burada bulunanımızı ve bulunmayanımızı, küçüğümüzü ve büyüğümüzü, erkeğimizi ve kadınımızı bağışla. Allah'ım! Aramızdan yaşattığını İslam üzere yaşat, canını aldığının canını iman üzere al.",
+   "kaynak": "Tirmizî, Cenâiz 38; Ebû Dâvûd, Cenâiz 56"
+  },
+  {
+   "id": "iftar_duasi",
+   "baslik": "İftar duası",
+   "arapca": "اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ ۝ ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
+   "okunus": "Allâhümme leke sumtü ve alâ rızkıke eftartü. Zehebe'z-zameü vebtelleti'l-urûku ve sebete'l-ecru inşâallâh.",
+   "meal": "Allah'ım! Senin için oruç tuttum ve senin rızkınla orucumu açtım. Susuzluk gitti, damarlar ıslandı; Allah dilerse sevap da kesinleşti.",
+   "kaynak": "Ebû Dâvûd, Savm 22 (ilk cümle mürsel rivayettir)"
+  },
+  {
+   "id": "telbiye",
+   "baslik": "Telbiye",
+   "arapca": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ ۝ لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ ۝ إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ ۝ لَا شَرِيكَ لَكَ",
+   "okunus": "Lebbeyk Allâhümme lebbeyk, lebbeyke lâ şerîke leke lebbeyk, inne'l-hamde ve'n-ni'mete leke ve'l-mülk, lâ şerîke lek.",
+   "meal": "Buyur Allah'ım, buyur! Emrindeyim, ortağın yoktur, emrindeyim. Hamd sana, nimet senin, mülk de senindir. Ortağın yoktur.",
+   "kaynak": "Buhârî, Hac 26; Müslim, Hac 19"
+  }
+ ],
+ "vakitler": [
+  {
+   "id": "sabah",
+   "ad": "Sabah Namazı",
+   "aciklama": "İmsaktan güneşin doğuşuna kadar kılınır. 2 sünnet + 2 farz.",
+   "namazlar": [
+    {
+     "id": "sabah_sunnet",
+     "ad": "Sünnet",
+     "rekat": 2,
+     "tur": "sunnet_muekked",
+     "niyet": "Niyet ettim Allah rızası için bugünkü sabah namazının sünnetini kılmaya."
+    },
+    {
+     "id": "sabah_farz",
+     "ad": "Farz",
+     "rekat": 2,
+     "tur": "farz",
+     "cehri": true,
+     "niyet": "Niyet ettim Allah rızası için bugünkü sabah namazının farzını kılmaya."
+    }
+   ]
+  },
+  {
+   "id": "ogle",
+   "ad": "Öğle Namazı",
+   "aciklama": "4 ilk sünnet + 4 farz + 2 son sünnet.",
+   "namazlar": [
+    {
+     "id": "ogle_ilk_sunnet",
+     "ad": "İlk sünnet",
+     "rekat": 4,
+     "tur": "sunnet_muekked",
+     "niyet": "Niyet ettim Allah rızası için bugünkü öğle namazının ilk sünnetini kılmaya."
+    },
+    {
+     "id": "ogle_farz",
+     "ad": "Farz",
+     "rekat": 4,
+     "tur": "farz",
+     "niyet": "Niyet ettim Allah rızası için bugünkü öğle namazının farzını kılmaya."
+    },
+    {
+     "id": "ogle_son_sunnet",
+     "ad": "Son sünnet",
+     "rekat": 2,
+     "tur": "sunnet_muekked",
+     "niyet": "Niyet ettim Allah rızası için bugünkü öğle namazının son sünnetini kılmaya."
+    }
+   ]
+  },
+  {
+   "id": "ikindi",
+   "ad": "İkindi Namazı",
+   "aciklama": "4 sünnet (gayr-i müekked) + 4 farz.",
+   "namazlar": [
+    {
+     "id": "ikindi_sunnet",
+     "ad": "Sünnet",
+     "rekat": 4,
+     "tur": "sunnet_gayrimuekked",
+     "niyet": "Niyet ettim Allah rızası için bugünkü ikindi namazının sünnetini kılmaya."
+    },
+    {
+     "id": "ikindi_farz",
+     "ad": "Farz",
+     "rekat": 4,
+     "tur": "farz",
+     "niyet": "Niyet ettim Allah rızası için bugünkü ikindi namazının farzını kılmaya."
+    }
+   ]
+  },
+  {
+   "id": "aksam",
+   "ad": "Akşam Namazı",
+   "aciklama": "3 farz + 2 sünnet.",
+   "namazlar": [
+    {
+     "id": "aksam_farz",
+     "ad": "Farz",
+     "rekat": 3,
+     "tur": "farz",
+     "cehri": true,
+     "niyet": "Niyet ettim Allah rızası için bugünkü akşam namazının farzını kılmaya."
+    },
+    {
+     "id": "aksam_sunnet",
+     "ad": "Sünnet",
+     "rekat": 2,
+     "tur": "sunnet_muekked",
+     "niyet": "Niyet ettim Allah rızası için bugünkü akşam namazının sünnetini kılmaya."
+    }
+   ]
+  },
+  {
+   "id": "yatsi",
+   "ad": "Yatsı Namazı",
+   "aciklama": "4 ilk sünnet (gayr-i müekked) + 4 farz + 2 son sünnet + 3 vitir.",
+   "namazlar": [
+    {
+     "id": "yatsi_ilk_sunnet",
+     "ad": "İlk sünnet",
+     "rekat": 4,
+     "tur": "sunnet_gayrimuekked",
+     "niyet": "Niyet ettim Allah rızası için bugünkü yatsı namazının ilk sünnetini kılmaya."
+    },
+    {
+     "id": "yatsi_farz",
+     "ad": "Farz",
+     "rekat": 4,
+     "tur": "farz",
+     "cehri": true,
+     "niyet": "Niyet ettim Allah rızası için bugünkü yatsı namazının farzını kılmaya."
+    },
+    {
+     "id": "yatsi_son_sunnet",
+     "ad": "Son sünnet",
+     "rekat": 2,
+     "tur": "sunnet_muekked",
+     "niyet": "Niyet ettim Allah rızası için bugünkü yatsı namazının son sünnetini kılmaya."
+    },
+    {
+     "id": "vitir",
+     "ad": "Vitir",
+     "rekat": 3,
+     "tur": "vacip",
+     "niyet": "Niyet ettim Allah rızası için vitir namazını kılmaya."
+    }
+   ]
+  },
+  {
+   "id": "cuma",
+   "ad": "Cuma Namazı",
+   "aciklama": "4 ilk sünnet + hutbe + 2 farz (cemaatle) + 4 son sünnet.",
+   "namazlar": [
+    {
+     "id": "cuma_ilk_sunnet",
+     "ad": "İlk sünnet",
+     "rekat": 4,
+     "tur": "sunnet_muekked",
+     "niyet": "Niyet ettim Allah rızası için Cuma namazının ilk sünnetini kılmaya."
+    },
+    {
+     "id": "cuma_farz",
+     "ad": "Farz (cemaatle)",
+     "rekat": 2,
+     "tur": "farz",
+     "cehri": true,
+     "cemaat": true,
+     "niyet": "Niyet ettim Allah rızası için Cuma namazının farzını kılmaya, uydum hazır olan imama."
+    },
+    {
+     "id": "cuma_son_sunnet",
+     "ad": "Son sünnet",
+     "rekat": 4,
+     "tur": "sunnet_muekked",
+     "niyet": "Niyet ettim Allah rızası için Cuma namazının son sünnetini kılmaya."
+    }
+   ]
+  }
+ ],
+ "ozel": [
+  {
+   "id": "bayram",
+   "ad": "Bayram Namazı",
+   "aciklama": "İki rekât, cemaatle; her rekâtta üçer zevâid tekbiri.",
+   "adimlar": [
+    {
+     "durus": "kiyam",
+     "baslik": "Niyet",
+     "metin": "Niyet ettim Allah rızası için bayram namazını kılmaya, uydum hazır olan imama."
+    },
+    {
+     "durus": "tekbir",
+     "baslik": "İftitah tekbiri",
+     "metin": "İmamla birlikte “Allâhu ekber” denilerek eller kaldırılır ve bağlanır.",
+     "dualar": [
+      "tekbir"
+     ]
+    },
+    {
+     "durus": "kiyam",
+     "baslik": "Sübhâneke",
+     "metin": "Sübhâneke okunur.",
+     "dualar": [
+      "subhaneke"
+     ]
+    },
+    {
+     "durus": "tekbir",
+     "baslik": "Üç zevâid tekbiri",
+     "metin": "İmamla birlikte üç kez “Allâhu ekber” denir. İlk ikisinde eller kulaklara kaldırılıp yanlara salınır; üçüncüde eller bağlanır."
+    },
+    {
+     "durus": "kiyam",
+     "baslik": "Kıraat",
+     "metin": "İmam Fâtiha ve bir sure okur; cemaat sessizce dinler."
+    },
+    {
+     "durus": "ruku",
+     "baslik": "Rükû",
+     "metin": "Rükûda üç kez tesbih edilir.",
+     "dualar": [
+      "ruku_tesbih"
+     ]
+    },
+    {
+     "durus": "kavme",
+     "baslik": "Doğrulma",
+     "dualar": [
+      "kavme"
+     ]
+    },
+    {
+     "durus": "secde",
+     "baslik": "İki secde",
+     "metin": "Secdelerde üçer kez tesbih edilir; aralarında kısa oturulur.",
+     "dualar": [
+      "secde_tesbih"
+     ]
+    },
+    {
+     "durus": "kiyam",
+     "baslik": "İkinci rekât: kıraat",
+     "metin": "İkinci rekâta kalkılır; imam Fâtiha ve bir sure okur."
+    },
+    {
+     "durus": "tekbir",
+     "baslik": "Üç zevâid tekbiri",
+     "metin": "Rükûdan önce imamla birlikte üç kez “Allâhu ekber” denir; üçünde de eller kaldırılıp yanlara salınır. Dördüncü tekbirle eller kaldırılmadan rükûya gidilir."
+    },
+    {
+     "durus": "ruku",
+     "baslik": "Rükû",
+     "dualar": [
+      "ruku_tesbih"
+     ]
+    },
+    {
+     "durus": "kavme",
+     "baslik": "Doğrulma",
+     "dualar": [
+      "kavme"
+     ]
+    },
+    {
+     "durus": "secde",
+     "baslik": "İki secde",
+     "dualar": [
+      "secde_tesbih"
+     ]
+    },
+    {
+     "durus": "kade",
+     "baslik": "Son oturuş",
+     "metin": "Ettehiyyâtü, salavâtlar ve dualar okunur.",
+     "dualar": [
+      "ettehiyyatu",
+      "salli_barik",
+      "rabbena_atina",
+      "rabbenagfirli"
+     ]
+    },
+    {
+     "durus": "selam",
+     "baslik": "Selam",
+     "metin": "Sağa ve sola selam verilir. Ardından imam hutbe okur; dinlemek sünnettir.",
+     "dualar": [
+      "selam"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cenaze",
+   "ad": "Cenaze Namazı",
+   "aciklama": "Ayakta dört tekbirle kılınır; rükû, secde ve oturuş yoktur.",
+   "adimlar": [
+    {
+     "durus": "kiyam",
+     "baslik": "Niyet",
+     "metin": "Niyet ettim Allah rızası için şu cenaze namazını kılmaya, uydum hazır olan imama."
+    },
+    {
+     "durus": "tekbir",
+     "baslik": "Birinci tekbir",
+     "metin": "Eller kaldırılıp bağlanır. Sübhâneke “ve celle senâük” ilavesiyle okunur.",
+     "dualar": [
+      "subhaneke"
+     ]
+    },
+    {
+     "durus": "kiyam",
+     "baslik": "İkinci tekbir",
+     "metin": "Eller kaldırılmadan “Allâhu ekber” denir; Allâhümme salli ve Allâhümme bârik okunur.",
+     "dualar": [
+      "salli_barik"
+     ]
+    },
+    {
+     "durus": "kiyam",
+     "baslik": "Üçüncü tekbir",
+     "metin": "Eller kaldırılmadan “Allâhu ekber” denir; cenaze duası okunur. Bilmeyen Fâtiha'yı dua niyetiyle okuyabilir.",
+     "dualar": [
+      "cenaze_duasi"
+     ]
+    },
+    {
+     "durus": "kiyam",
+     "baslik": "Dördüncü tekbir",
+     "metin": "Eller kaldırılmadan “Allâhu ekber” denir."
+    },
+    {
+     "durus": "selam",
+     "baslik": "Selam",
+     "metin": "Önce sağa, sonra sola selam verilir.",
+     "dualar": [
+      "selam"
+     ]
+    }
+   ]
+  }
+ ]
+}

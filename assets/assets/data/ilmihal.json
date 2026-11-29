@@ -1,0 +1,616 @@
+{
+ "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+ "bolumler": [
+  {
+   "id": "iman",
+   "ad": "İman Esasları",
+   "ikon": "iman",
+   "aciklama": "İmanın tanımı, altı iman esası, Allah'ın sıfatları ve Âmentü",
+   "konular": [
+    {
+     "id": "iman_nedir",
+     "baslik": "İman nedir?",
+     "ozet": "Hz. Peygamber'in Allah'tan getirdiklerini kalben tasdik etmek.",
+     "metin": "İman, sözlükte “güvenmek, tasdik etmek” demektir. Dinde ise Hz. Muhammed'in (s.a.v.) Allah'tan\ngetirdiği kesin olarak bilinen esasları kalp ile tasdik etmektir. Hanefî âlimlerine göre imanın\naslı kalbin tasdikidir; bunu dil ile söylemek (ikrar), dünyada Müslüman muamelesi görmenin şartıdır.\n\n## İman ve amel\n- Amel (ibadet ve iyi davranışlar) imanın bir parçası değil, onun meyvesi ve olgunlaşmasıdır.\n- Büyük günah işleyen mümin imandan çıkmaz; tövbe etmesi gerekir.\n- İman ile İslam birbirinden ayrılmaz: İman kalbin teslimiyeti, İslam bu teslimiyetin hayata yansımasıdır.\n\n## Taklîdî ve tahkîkî iman\nDelilini bilmeden, çevresinden öğrendiği şekilde inanmaya **taklîdî iman**, inandığı esasları\ndelilleriyle bilerek inanmaya **tahkîkî iman** denir. Taklîdî iman geçerlidir; ancak her müminin\nimanını bilgiyle güçlendirmesi tavsiye edilir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ayetler": [
+      "2:285",
+      "4:136",
+      "49:14-15"
+     ]
+    },
+    {
+     "id": "iman_esaslari",
+     "baslik": "İmanın altı esası",
+     "ozet": "Allah'a, meleklere, kitaplara, peygamberlere, ahiret gününe, kader ve kazaya iman.",
+     "metin": "Kur'an'da (Bakara 2/285; Nisâ 4/136) ve Cibrîl hadisinde (Müslim, Îmân 1) bildirilen iman esasları altıdır:\n\n1. **Allah'a iman:** Allah'ın varlığına, birliğine, eşi, benzeri ve ortağı olmadığına; her türlü kusurdan uzak ve bütün yetkinlik sıfatlarıyla nitelendiğine inanmak.\n2. **Meleklere iman:** Nurdan yaratılmış, Allah'a isyan etmeyen, verilen görevleri yapan varlıkların varlığına inanmak. Dört büyük melek: Cebrâil (vahiy), Mîkâil (tabiat olayları), İsrâfil (Sûr'a üfleme), Azrâil (can alma). Ayrıca Kirâmen Kâtibîn, Münker-Nekîr, Hafaza melekleri bildirilmiştir.\n3. **Kitaplara iman:** Allah'ın peygamberlerine kitaplar ve sahifeler indirdiğine inanmak. Dört büyük kitap: Tevrat (Hz. Mûsâ), Zebur (Hz. Dâvûd), İncil (Hz. Îsâ) ve Kur'an-ı Kerîm (Hz. Muhammed). Kur'an son ilahi kitaptır ve korunmuştur (Hicr 15/9).\n4. **Peygamberlere iman:** Allah'ın insanlara yol göstermek için peygamberler gönderdiğine inanmak. Kur'an'da adı geçen 25 peygamber vardır; ilki Hz. Âdem, sonuncusu Hz. Muhammed'dir (Ahzâb 33/40). Peygamberlerin sıfatları: sıdk (doğruluk), emanet (güvenilirlik), ismet (günah işlememe), fetânet (akıl ve zekâ), tebliğ (vahyi eksiksiz iletme).\n5. **Ahiret gününe iman:** Ölümden sonra dirilişe, hesaba, mizana, sırata, cennet ve cehenneme inanmak. Kabir hayatı ahiretin ilk durağıdır.\n6. **Kader ve kazaya iman:** Allah'ın olacak her şeyi ezelî ilmiyle bildiğine ve takdir ettiğine (kader), zamanı gelince de yarattığına (kaza) inanmak. İnsan, cüz'î iradesiyle yaptığı seçimlerden sorumludur; kader, insanı zorlayan bir güç değildir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "dualar": [
+      "amentu"
+     ],
+     "ayetler": [
+      "2:285",
+      "4:136",
+      "2:177"
+     ]
+    },
+    {
+     "id": "allah_sifatlari",
+     "baslik": "Allah'ın sıfatları",
+     "ozet": "Zâtî ve sübûtî sıfatlar; Esmâü'l-Hüsnâ.",
+     "metin": "## Zâtî sıfatlar\nYalnız Allah'a ait olan, başka hiçbir varlıkta bulunmayan sıfatlardır:\n- **Vücûd:** Allah vardır; varlığı başkasına bağlı değildir.\n- **Kıdem:** Varlığının başlangıcı yoktur.\n- **Bekâ:** Varlığının sonu yoktur.\n- **Vahdâniyyet:** Zâtında, sıfatlarında ve fiillerinde birdir; ortağı yoktur.\n- **Muhâlefetün li'l-havâdis:** Yaratılmışların hiçbirine benzemez (Şûrâ 42/11).\n- **Kıyâm bi-nefsihî:** Varlığı için hiçbir şeye muhtaç değildir.\n\n## Sübûtî sıfatlar\nAllah'ın yetkinlik sıfatlarıdır; Mâtürîdî âlimlere göre sekizdir:\n- **Hayat:** Diridir.\n- **İlim:** Olmuş, olacak, gizli, açık her şeyi bilir.\n- **Semi':** Her şeyi işitir.\n- **Basar:** Her şeyi görür.\n- **İrâde:** Dilediğini dilediği gibi yapar.\n- **Kudret:** Her şeye gücü yeter.\n- **Kelâm:** Konuşur; kitaplarını bu sıfatıyla indirmiştir.\n- **Tekvîn:** Yaratır, var eder.\n\nAllah'ın Kur'an ve sünnette bildirilen güzel isimlerine **Esmâü'l-Hüsnâ** denir\n(A'râf 7/180). Uygulamanın “Esmâü'l-Hüsnâ” bölümünde 99 ismin anlamları yer alır.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ayetler": [
+      "112:1-4",
+      "42:11",
+      "59:22-24"
+     ],
+     "ara": "esma"
+    },
+    {
+     "id": "kelime_tevhid",
+     "baslik": "Kelime-i tevhid ve şehadet",
+     "ozet": "İslam'a girişin ve imanın özünü ifade eden cümleler.",
+     "metin": "**Kelime-i tevhid:** “Lâ ilâhe illallâh Muhammedün rasûlullâh.”\nAnlamı: Allah'tan başka ilah yoktur; Muhammed Allah'ın elçisidir.\n\n**Kelime-i şehadet:** “Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve rasûlüh.”\nAnlamı: Şahitlik ederim ki Allah'tan başka ilah yoktur; yine şahitlik ederim ki Muhammed\nO'nun kulu ve elçisidir.\n\nİslam'a girmek isteyen kişi bu cümlenin anlamına inanarak dili ile söyler. Şehadet aynı zamanda\nİslam'ın beş şartının ilkidir; namazdaki Ettehiyyâtü duası da bu şahitlikle sona erer.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "dualar": [
+      "kelime_sehadet"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "islam",
+   "ad": "İslam'ın Şartları",
+   "ikon": "islam",
+   "aciklama": "Beş şart ve fıkhın temel hükümleri: farz, vacip, sünnet, haram…",
+   "konular": [
+    {
+     "id": "islamin_sartlari",
+     "baslik": "İslam'ın beş şartı",
+     "ozet": "Şehadet, namaz, oruç, zekât ve hac.",
+     "metin": "Hz. Peygamber “İslam beş temel üzerine kurulmuştur” buyurmuştur (Buhârî, Îmân 1; Müslim, Îmân 19-22):\n\n1. **Kelime-i şehadet getirmek** — Allah'ın birliğine ve Hz. Muhammed'in peygamberliğine şahitlik.\n2. **Namaz kılmak** — Akıllı ve ergen her Müslümana günde beş vakit farzdır.\n3. **Ramazan orucunu tutmak** — Sağlıklı ve mukim (yolcu olmayan) her Müslümana farzdır.\n4. **Zekât vermek** — Nisap miktarı mala sahip olana yılda bir kez farzdır.\n5. **Hacca gitmek** — Gücü yeten Müslümana ömründe bir defa farzdır.\n\nBu ibadetler kişiyi Allah'a yaklaştırır, ahlakını güzelleştirir ve toplumda dayanışmayı güçlendirir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "hukumler",
+     "baslik": "Farz, vacip, sünnet, haram…",
+     "ozet": "Dinî hükümlerin (ef'âl-i mükellefîn) anlamları.",
+     "metin": "Mükellefin (dinen sorumlu olan kişinin) yapıp etmelerine ilişkin hükümler şunlardır:\n\n- **Farz:** Kesin delille yapılması emredilen iş. İnkâr eden dinden çıkar; özürsüz terk eden büyük günah işlemiş olur. Ör. beş vakit namaz, Ramazan orucu. Herkese ayrı ayrı farz olana **farz-ı ayn**, bir kısmının yapmasıyla diğerlerinden düşene **farz-ı kifâye** denir (ör. cenaze namazı).\n- **Vacip:** Hanefî mezhebine göre farz kadar kesin olmayan bir delille emredilen iş. Terk eden günaha girer; inkâr eden dinden çıkmaz. Ör. vitir namazı, bayram namazları, kurban, fitre.\n- **Sünnet:** Hz. Peygamber'in yaptığı ve tavsiye ettiği işler. Devamlı yaptıklarına **müekked**, ara sıra yaptıklarına **gayr-i müekked** sünnet denir.\n- **Müstehap (mendup, âdâb):** Yapılması sevap olan, terki günah olmayan güzel davranışlar.\n- **Mübah:** Yapılıp yapılmaması serbest bırakılan işler.\n- **Mekruh:** Yapılmaması istenen iş. Harama yakın olana **tahrîmen**, helale yakın olana **tenzîhen** mekruh denir.\n- **Haram:** Kesin delille yasaklanan iş. Ör. içki, kumar, faiz, zina, yalan, gıybet.\n- **Müfsid:** Başlanmış bir ibadeti bozan iş.\n\n## Mükellef kimdir?\nAkıllı ve ergenlik çağına ulaşmış (bâliğ) kişidir. Çocuklar ve akıl hastaları ibadetlerle\nyükümlü değildir; ancak çocuklara ibadetler sevdirilerek öğretilir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "mezhepler",
+     "baslik": "Mezhepler",
+     "ozet": "Hanefî, Şâfiî, Mâlikî ve Hanbelî fıkıh mezhepleri.",
+     "metin": "Mezhep, Kur'an ve sünneti anlama ve yorumlama yöntemi bakımından âlimlerin oluşturduğu ekollerdir.\nEhl-i sünnetin dört fıkıh mezhebi: **Hanefî** (İmam-ı Âzam Ebû Hanîfe), **Şâfiî** (İmam Şâfiî),\n**Mâlikî** (İmam Mâlik) ve **Hanbelî** (Ahmed b. Hanbel). İnanç alanında ise **Mâtürîdî** ve\n**Eş'arî** ekolleri vardır.\n\nTürkiye'de Müslümanların büyük çoğunluğu Hanefî, Doğu ve Güneydoğu Anadolu'da önemli bir kesim\nŞâfiîdir. Mezhepler arasındaki farklar ayrıntılarla ilgilidir; temel inanç ve ibadetlerde birlik\nvardır. Bu uygulamadaki hükümler Hanefî mezhebine göredir; önemli Şâfiî farkları ayrıca belirtilmiştir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    }
+   ]
+  },
+  {
+   "id": "temizlik",
+   "ad": "Temizlik",
+   "ikon": "temizlik",
+   "aciklama": "Abdest, gusül, teyemmüm, mest üzerine mesh, necâsetten temizlik",
+   "konular": [
+    {
+     "id": "taharet",
+     "baslik": "Temizliğin önemi ve necâset",
+     "ozet": "Maddî ve manevî kirden arınma; necâset türleri ve temizlenme yolları.",
+     "metin": "“Temizlik imanın yarısıdır” (Müslim, Tahâret 1). İslam'da temizlik iki türlüdür:\n- **Hadesten tahâret:** Abdestsizlik ve cünüplük gibi hükmî kirden abdest, gusül veya teyemmümle arınmak.\n- **Necâsetten tahâret:** Beden, elbise ve namaz kılınacak yerin maddî pislikten temizlenmesi.\n\n## Necâset türleri\n- **Galîz (ağır) necâset:** İnsan idrarı ve dışkısı, akıcı kan, şarap, domuz eti, eti yenmeyen hayvanların idrarı ve dışkısı gibi. Avuç içi genişliğinden (yaklaşık bir dirhem) fazlası namaza engeldir.\n- **Hafîf necâset:** Eti yenen hayvanların (koyun, sığır vb.) idrarı gibi. Elbisenin veya bedenin bir bölümünün dörtte birinden azı namaza engel olmaz.\n\n## Temizleme\nNecâset bulaşan yer temiz suyla, pislik ve izi gidinceye kadar yıkanır. Görünmeyen necâset\niçin üç kez yıkayıp her defasında sıkmak yeterlidir. Su bulunmazsa sirke gibi temizleyici\nsıvılarla da temizlenebilir.\n\n## Sular\nYağmur, deniz, kaynak, kuyu ve şebeke suyu gibi **mutlak su** ile abdest ve gusül alınır.\nMeyve suyu, gül suyu gibi **mukayyed sular** ve kendisine necâset karışmış su ile abdest alınmaz.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "abdest_farz",
+     "baslik": "Abdestin farzları ve sünnetleri",
+     "ozet": "Hanefî mezhebine göre dört farz; Şâfiî'de niyet ve tertip de farzdır.",
+     "metin": "Namaz kılmak, Kâbe'yi tavaf etmek ve Mushaf'a dokunmak için abdest gerekir (Mâide 5/6).\n\n## Abdestin farzları (Hanefî: 4)\n1. Yüzü bir kere yıkamak (alnın saç bitiminden çene altına, iki kulak yumuşağı arasına kadar).\n2. Kolları dirseklerle birlikte bir kere yıkamak.\n3. Başın dörtte birini meshetmek (ıslak elle sıvamak).\n4. Ayakları topuklarla birlikte bir kere yıkamak.\n\n> Şâfiî mezhebinde bunlara ek olarak **niyet** ve **tertip** (sıraya uymak) de farzdır;\n> başın küçük bir bölümünü meshetmek yeterlidir.\n\n## Abdestin sünnetleri\n- Niyet etmek ve besmele ile başlamak\n- Elleri bileklere kadar yıkamak\n- Misvak kullanmak veya dişleri fırçalamak\n- Ağza üç kere su vermek (mazmaza) ve buruna üç kere su çekmek (istinşâk)\n- Başın tamamını ve kulakları meshetmek\n- Her organı üçer kere yıkamak\n- Parmak aralarını ve sık sakalı hilâllemek\n- Organları ovmak, ara vermeden (muvâlât) ve sırasına göre (tertip) yıkamak\n- Sağdan başlamak\n\n## Abdestin âdâbı ve mekruhları\nKıbleye karşı ve yüksekçe bir yerde oturmak, suyu israf etmemek, gereksiz konuşmamak âdâbdandır.\nSuyu israf etmek, yüze şiddetle su çarpmak, sünnetleri terk etmek mekruhtur.\nAbdestten sonra kelime-i şehadet getirmek sünnettir (Müslim, Tahâret 17).",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "dualar": [
+      "abdest_sonrasi"
+     ],
+     "ayetler": [
+      "5:6"
+     ],
+     "ara": "abdest_adim"
+    },
+    {
+     "id": "abdest_nasil",
+     "baslik": "Abdest nasıl alınır?",
+     "ozet": "Sünnete uygun abdestin adım adım alınışı.",
+     "metin": "1. **Niyet ve besmele:** “Niyet ettim Allah rızası için abdest almaya” diye niyet edilir, “Bismillâhirrahmânirrahîm” denir.\n2. **Eller:** Eller bileklere kadar üç kere yıkanır; yüzük varsa oynatılır.\n3. **Ağız:** Sağ avuçla ağza üç kere su verilip çalkalanır.\n4. **Burun:** Sağ avuçla buruna üç kere su çekilir, sol elle sümkürülür.\n5. **Yüz:** Alından çene altına, kulak yumuşakları arasına kadar üç kere yıkanır.\n6. **Kollar:** Önce sağ, sonra sol kol dirseklerle birlikte üçer kere yıkanır.\n7. **Baş:** Eller ıslatılıp başın tamamı (en az dörtte biri) meshedilir.\n8. **Kulaklar:** Şehadet parmaklarıyla kulakların içi, başparmaklarla arkası meshedilir.\n9. **Boyun:** Ellerin dışıyla ense meshedilir (müstehap).\n10. **Ayaklar:** Önce sağ, sonra sol ayak topuklarla birlikte üçer kere yıkanır; parmak araları sol elin küçük parmağıyla hilâllenir.\n11. Abdestten sonra kelime-i şehadet getirilir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "dualar": [
+      "abdest_sonrasi"
+     ]
+    },
+    {
+     "id": "abdest_bozan",
+     "baslik": "Abdesti bozan durumlar",
+     "ozet": "Hanefî ve Şâfiî mezheplerine göre abdesti bozan ve bozmayan şeyler.",
+     "metin": "## Hanefî mezhebine göre abdesti bozanlar\n- Ön ve arka yoldan idrar, dışkı, yel gibi bir şeyin çıkması\n- Vücudun herhangi bir yerinden kan, irin veya sarı suyun çıkıp akması\n- Ağız dolusu kusmak\n- Bayılmak, delirmek, sarhoş olmak\n- Yan yatarak veya bir yere dayanarak uyumak\n- Rükû ve secdesi olan bir namazda, yanındakilerin duyacağı şekilde gülmek (kahkaha); bu durumda hem namaz hem abdest bozulur\n- Gusül gerektiren durumlar\n\n## Hanefî'ye göre bozmayanlar\nKadına dokunmak, tükürükte kanın baskın olmaması, ağız dolusu olmayan kusmak, ayakta veya\nnamazda uyuklamak, tırnak veya saç kesmek abdesti bozmaz.\n\n> **Şâfiî farkı:** Şâfiî mezhebinde akraba olmayan karşı cinse (yabancı kadın veya erkeğe)\n> doğrudan dokunmak ve avuç içiyle avret yerine dokunmak abdesti bozar; vücuttan kan\n> akması ve kusmak ise bozmaz.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "gusul",
+     "baslik": "Gusül (boy abdesti)",
+     "ozet": "Gusül gerektiren durumlar, farzları ve alınışı.",
+     "metin": "## Guslü gerektiren durumlar\n- Cünüplük (cinsel ilişki veya uykuda ya da uyanıkken şehvetle meninin gelmesi)\n- Kadınlarda hayız (adet) ve nifas (lohusalık) halinin sona ermesi\n\nCuma ve bayram namazları, ihrama girmek ve Arafat'ta bulunmak için gusletmek sünnettir.\n\n## Guslün farzları (Hanefî: 3)\n1. Ağza su vermek (mazmaza)\n2. Buruna su vermek (istinşâk)\n3. Bütün bedeni, kuru yer kalmayacak şekilde yıkamak\n\n> **Şâfiî farkı:** Şâfiî mezhebinde guslün farzı niyet ve bütün bedeni yıkamaktır;\n> ağız ve buruna su vermek sünnettir.\n\n## Gusül nasıl alınır?\n1. Niyet edilir: “Niyet ettim Allah rızası için gusül abdesti almaya.” Besmele çekilir.\n2. Eller ve avret yerleri yıkanır, bedende necâset varsa temizlenir.\n3. Namaz abdesti gibi abdest alınır (ayaklar su biriken yerde ise sona bırakılır).\n4. Ağza ve buruna üçer kere bolca su verilir.\n5. Önce başa, sonra sağ omuza, sonra sol omuza üçer kere su dökülür; beden ovulur.\n6. Kuru yer kalmadığından emin olunur; yüzük, küpe delikleri, göbek çukuru ihmal edilmez.\n\nCünüp kişi namaz kılamaz, Kâbe'yi tavaf edemez, Mushaf'a dokunamaz ve Kur'an okuyamaz;\nancak dua ve zikir niyetiyle dua ayetlerini okuyabilir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "teyemmum",
+     "baslik": "Teyemmüm",
+     "ozet": "Su bulunamadığında veya kullanılamadığında toprakla temizlenme.",
+     "metin": "Su bulunmadığında (yaklaşık 2 km uzaklıkta), suyu kullanmak hastalığa yol açacaksa veya\nsuya ulaşmak tehlikeliyse abdest ve gusül yerine teyemmüm yapılır (Mâide 5/6).\n\n## Teyemmümün farzları\n1. **Niyet**\n2. **İki darp:** Elleri temiz toprağa (taş, kum, kireç gibi toprak cinsinden şeylere) vurup önce yüzü, ikinci vuruşta kolları dirseklerle birlikte meshetmek\n\n## Nasıl yapılır?\n1. “Niyet ettim Allah rızası için abdest (veya gusül) yerine teyemmüm etmeye” diye niyet edilir.\n2. Eller toprağa vurulup silkelenir ve yüzün tamamı meshedilir.\n3. Eller tekrar toprağa vurulur; sol elle sağ kol, sağ elle sol kol dirseklerle birlikte meshedilir.\n\nAbdesti bozan her şey teyemmümü de bozar. Su bulunması veya özrün ortadan kalkmasıyla\nteyemmüm geçersiz olur.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "mest",
+     "baslik": "Mest ve sargı üzerine mesh",
+     "ozet": "Mest üzerine meshin şartları ve süresi.",
+     "metin": "Abdestli olarak giyilen, ayağın yıkanması gereken yerlerini örten ve onunla yürünebilen mestlerin\n(veya bu nitelikteki ayakkabı ve çorapların) üzerine abdestte ayak yıkamak yerine mesh edilebilir.\n\n- **Süre:** Mukim (yerleşik) için 24 saat, yolcu için 72 saattir. Süre, mest giyildikten sonra abdestin ilk bozulduğu andan başlar.\n- **Nasıl:** Sağ elin ıslak parmakları sağ mestin, sol elin parmakları sol mestin üzerine, ayak parmaklarının ucundan bileğe doğru en az üç parmak genişliğinde çekilir.\n- **Bozan durumlar:** Abdesti bozan her şey, mestlerin çıkarılması ve sürenin dolması.\n- Normal ince çoraplar üzerine mesh caiz değildir; kalın ve su geçirmez olması gerekir.\n\n**Sargı (cebîre):** Yaralı veya kırık bir organdaki sargının üzerine, yıkamak zarar verecekse\nsüre sınırı olmadan mesh edilir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "ozur",
+     "baslik": "Özür sahipleri, hayız ve nifas",
+     "ozet": "Sürekli idrar kaçırma, kanama gibi durumlarda abdest; kadınlara özel hâller.",
+     "metin": "## Özür sahibi\nİdrar kaçırma, sürekli yel çıkması, durmayan kanama gibi bir durum bir namaz vaktinin\ntamamında abdest alıp namaz kılmaya fırsat vermeyecek kadar devam ederse kişi **özür sahibi** olur.\nÖzür sahibi her namaz vakti için abdest alır; bu abdestle o vakit içinde dilediği kadar\nfarz ve nafile namaz kılar. Vaktin çıkmasıyla abdesti bozulur.\n\n## Hayız (adet) ve nifas (lohusalık)\n- Hanefî mezhebine göre hayız süresi en az 3, en çok 10 gündür; nifasın en çok süresi 40 gündür.\n- Bu hâllerde namaz kılınmaz, oruç tutulmaz, Kâbe tavaf edilmez, Kur'an okunmaz ve Mushaf'a dokunulmaz.\n- Kılınmayan namazlar kaza edilmez; tutulamayan Ramazan oruçları daha sonra kaza edilir.\n- Dua, zikir, tesbih, salavat ve dinleme serbesttir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    }
+   ]
+  },
+  {
+   "id": "namaz",
+   "ad": "Namaz",
+   "ikon": "namaz",
+   "aciklama": "Farzları, vacipleri, vakitleri, rekâtları ve adım adım kılınışı",
+   "konular": [
+    {
+     "id": "namaz_onemi",
+     "baslik": "Namazın önemi ve kimlere farz olduğu",
+     "ozet": "Günde beş vakit namaz, akıllı ve ergen her Müslümana farzdır.",
+     "metin": "Namaz, imandan sonra İslam'ın en önemli esasıdır. Kur'an'da “Namazı dosdoğru kılın” emri\ndefalarca tekrarlanır (Bakara 2/43, 110). Hz. Peygamber namazı “dinin direği” olarak nitelemiş,\nkıyamet gününde kulun ilk hesaba çekileceği amelin namaz olduğunu bildirmiştir\n(Tirmizî, Salât 188).\n\n- Günde beş vakit namaz, akıllı ve ergenlik çağına girmiş her Müslümana **farz-ı ayn**dır.\n- Hz. Peygamber çocuklara yedi yaşında namazın öğretilmesini tavsiye etmiştir (Ebû Dâvûd, Salât 26).\n- Hayız ve nifas hâlindeki kadınlar namaz kılmaz ve bu namazları kaza etmez.\n- Hasta olan kişi gücü yettiği şekilde (oturarak, yatarak, işaretle) namazını kılar.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ayetler": [
+      "2:238",
+      "20:14",
+      "29:45"
+     ]
+    },
+    {
+     "id": "namaz_farzlari",
+     "baslik": "Namazın farzları (12)",
+     "ozet": "Namazdan önceki altı şart ve namazın içindeki altı rükün.",
+     "metin": "## Namazın dışındaki farzlar (şartlar)\n1. **Hadesten tahâret:** Abdestli olmak; gerekiyorsa gusletmek.\n2. **Necâsetten tahâret:** Beden, elbise ve namaz kılınan yerin temiz olması.\n3. **Setr-i avret:** Örtülmesi gereken yerlerin örtülmesi. Erkekler için göbek ile diz arası; kadınlar için yüz, eller ve ayaklar dışında bütün beden.\n4. **İstikbâl-i kıble:** Kıbleye (Kâbe yönüne) dönmek.\n5. **Vakit:** Namazı vaktinde kılmak.\n6. **Niyet:** Hangi namazı kıldığını kalben belirlemek.\n\n## Namazın içindeki farzlar (rükünler)\n1. **İftitah tekbiri:** Namaza “Allâhu ekber” diyerek başlamak.\n2. **Kıyam:** Gücü yeten için ayakta durmak.\n3. **Kıraat:** Kur'an'dan bir miktar okumak (Hanefî'ye göre en az bir uzun veya üç kısa ayet).\n4. **Rükû:** Elleri dizlere koyacak kadar eğilmek.\n5. **Sücûd:** Her rekâtta iki kez secde etmek (alın, burun, iki el, iki diz ve ayak parmakları yerde).\n6. **Ka'de-i ahîre:** Son oturuşta Ettehiyyâtü okunacak kadar oturmak.\n\nFarzlardan biri terk edilirse namaz geçersiz olur ve yeniden kılınması gerekir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ara": "namaz_rehberi"
+    },
+    {
+     "id": "namaz_vacipleri",
+     "baslik": "Namazın vacipleri, sünnetleri ve mekruhları",
+     "ozet": "Vacibin unutulmasında sehiv secdesi yapılır.",
+     "metin": "## Başlıca vacipler\n- Farz namazların ilk iki rekâtında, vitir ve nafile namazların her rekâtında Fâtiha okumak\n- Fâtiha'dan sonra bir sure veya en az üç kısa ayet okumak (zamm-ı sure)\n- Fâtiha'yı zamm-ı sureden önce okumak\n- Secdede alınla birlikte burnu da yere koymak\n- Ta'dîl-i erkân: Rükû, secde ve aralarındaki doğrulmalarda organlar yatışıncaya kadar durmak\n- Üç ve dört rekâtlı namazlarda ilk oturuş (ka'de-i ûlâ)\n- Oturuşlarda Ettehiyyâtü'yü okumak\n- Namazdan “Esselâmü aleyküm ve rahmetullâh” diyerek çıkmak\n- Vitir namazında Kunut duasını okumak\n- Bayram namazlarında zevâid tekbirlerini almak\n- İmamın sabah, Cuma, bayram, teravih ve vitir (Ramazan'da) ile akşam ve yatsının ilk iki rekâtında sesli; öğle ve ikindide gizli okuması\n\nVacip unutularak terk edilirse **sehiv secdesi** gerekir; bilerek terk edilirse namaz iade edilir.\n\n## Bazı sünnetler\nİftitah tekbirinde elleri kaldırmak, Sübhâneke'yi okumak, Eûzü-Besmele çekmek, rükû ve secdede\nüçer kere tesbih etmek, son oturuşta salavât ve dua okumak, selamda başı sağa ve sola çevirmek.\n\n## Mekruhlar\nElbise veya bedenle oynamak, gözleri yummak, etrafa bakınmak, esnemek, parmakları çıtlatmak,\ntuvalet ihtiyacını sıkıştırarak kılmak, iştahla beklenen yemek hazırken kılmak, insanların\nönünden geçebileceği yerde sütre koymadan kılmak.\n\n## Namazı bozanlar\nKonuşmak, yemek-içmek, kahkaha ile gülmek, namaz dışı amel-i kesîr (uzaktan bakanın namazda\ndeğil sanacağı hareket), göğsü kıbleden çevirmek, abdestin bozulması, farzlardan birinin terk edilmesi.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "namaz_vakitleri",
+     "baslik": "Namaz vakitleri ve kerahat vakitleri",
+     "ozet": "Beş vakit namazın başlangıç ve bitişleri; namaz kılınmayan anlar.",
+     "metin": "- **Sabah:** İmsak (tan yerinin ağarması) ile güneşin doğuşu arası.\n- **Öğle:** Güneşin tepe noktasından batıya kaymasıyla başlar; bir cismin gölgesinin, zeval anındaki gölgesi hariç kendi boyunun bir katı (Ebû Hanîfe'ye göre iki katı) olmasına kadar sürer.\n- **İkindi:** Öğle vaktinin çıkışından güneşin batışına kadar. Güneşin sararmasından sonraya bırakmak mekruhtur.\n- **Akşam:** Güneşin batışından kırmızı (veya beyaz) şafağın kaybolmasına kadar.\n- **Yatsı:** Akşam vaktinin bitişinden imsak vaktine kadar. Vitir namazı yatsıdan sonra kılınır.\n\nTürkiye'de Diyanet takvimindeki vakitler, astronomik hesaplara güvenlik amacıyla temkin\nsüreleri eklenerek belirlenir. Uygulamadaki **Namaz Vakitleri** bölümü bu yöntemi kullanır.\n\n## Kerahat vakitleri\nŞu üç vakitte hiçbir namaz kılınmaz, cenaze namazı ve tilavet secdesi de yapılmaz:\n1. Güneş doğarken (doğuştan yaklaşık 45 dakika sonrasına kadar)\n2. Güneş tam tepedeyken (istivâ)\n3. Güneş batarken (o günün ikindi namazı hariç)\n\nAyrıca sabah namazından sonra güneş doğuncaya, ikindi namazından sonra güneş batıncaya kadar\nnafile namaz kılınmaz; kaza namazı kılınabilir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ara": "namaz_vakitleri"
+    },
+    {
+     "id": "rekatlar",
+     "baslik": "Beş vakit namazın rekâtları",
+     "ozet": "Günde 40 rekât: farz, vacip ve sünnetler.",
+     "metin": "- **Sabah:** 2 rekât sünnet + 2 rekât farz\n- **Öğle:** 4 rekât ilk sünnet + 4 rekât farz + 2 rekât son sünnet\n- **İkindi:** 4 rekât sünnet (gayr-i müekked) + 4 rekât farz\n- **Akşam:** 3 rekât farz + 2 rekât sünnet\n- **Yatsı:** 4 rekât ilk sünnet (gayr-i müekked) + 4 rekât farz + 2 rekât son sünnet + 3 rekât vitir (vacip)\n- **Cuma:** 4 rekât ilk sünnet + 2 rekât farz (cemaatle) + 4 rekât son sünnet\n\nGünlük toplam 40 rekâttır: 17 rekât farz, 3 rekât vacip (vitir), 20 rekât sünnet.\nSabah namazının sünneti, sünnetlerin en kuvvetlisidir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ara": "namaz_rehberi"
+    },
+    {
+     "id": "namaz_nasil",
+     "baslik": "Namaz nasıl kılınır?",
+     "ozet": "İki, üç ve dört rekâtlı namazların kılınışı; erkek ve kadın farkları.",
+     "metin": "Namazın adım adım kılınışını, okunacak dualarla birlikte görmek için **Namaz Rehberi**ni açın.\nRehberde her vaktin her namazı (sünnet, farz, vitir) rekât rekât gösterilir.\n\n## Kısaca iki rekâtlı namaz\n1. Kıbleye dönülür, niyet edilir.\n2. “Allâhu ekber” denilerek eller kaldırılır (iftitah tekbiri) ve bağlanır.\n3. Sübhâneke, Eûzü-Besmele, Fâtiha ve bir sure okunur.\n4. Rükûya varılıp üç kez “Sübhâne rabbiye'l-azîm” denir.\n5. “Semiallâhü li men hamideh” diyerek doğrulunur, “Rabbenâ leke'l-hamd” denir.\n6. Secdeye varılıp üç kez “Sübhâne rabbiye'l-a'lâ” denir; oturulup ikinci secde yapılır.\n7. İkinci rekâta kalkılır; Besmele, Fâtiha ve sure okunur; rükû ve secdeler yapılır.\n8. Oturulur; Ettehiyyâtü, Allâhümme salli, Allâhümme bârik, Rabbenâ âtinâ ve Rabbenağfirlî okunur.\n9. Önce sağa, sonra sola “Esselâmü aleyküm ve rahmetullâh” diye selam verilir.\n\n## Kadın ve erkek farkları\n- **Tekbir:** Erkekler ellerini kulak hizasına, kadınlar omuz hizasına kaldırır.\n- **El bağlama:** Erkekler göbek altında sağ eli sol elin üzerine koyar; kadınlar göğüs üzerinde bağlar.\n- **Rükû:** Erkekler sırtı ve başı düz tutacak şekilde eğilir; kadınlar biraz daha az eğilir.\n- **Secde:** Erkekler kollarını yanlarından ayırır; kadınlar kollarını yanlarına bitiştirir.\n- **Oturuş:** Erkekler sol ayağı yatırıp üzerine oturur, sağ ayağı dikerler; kadınlar ayaklarını sağ taraftan çıkarıp yere otururlar.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "dualar": [
+      "subhaneke",
+      "ettehiyyatu",
+      "salli_barik",
+      "rabbena_atina",
+      "rabbenagfirli"
+     ],
+     "ara": "namaz_rehberi"
+    },
+    {
+     "id": "sehiv",
+     "baslik": "Sehiv secdesi",
+     "ozet": "Namazda yapılan yanılmaları telafi eden secde.",
+     "metin": "Namazda bir vacip unutularak terk edilir, geciktirilir veya bir farz geciktirilirse namazın\nsonunda **sehiv (yanılma) secdesi** yapılır.\n\n## Gerektiren durumlar\n- Fâtiha'yı veya zamm-ı sureyi unutmak\n- İlk oturuşu unutup kalkmak (ayağa tamamen kalkıldıysa geri dönülmez)\n- Ettehiyyâtü'yü unutmak\n- Kunut duasını unutmak\n- İmamın sesli okuması gereken yerde gizli, gizli okuması gereken yerde sesli okuması\n- Rekât sayısında şüpheye düşüp düşünürken bir rükün miktarı beklemek\n\n## Nasıl yapılır? (Hanefî)\nSon oturuşta yalnız Ettehiyyâtü okunur, sağa selam verilir; “Allâhu ekber” diyerek iki\nsecde yapılır. Sonra oturulup Ettehiyyâtü, salavâtlar ve dualar okunarak iki tarafa selam verilir.\n\nCemaatle kılınan namazda imamın sehvi için cemaat de imamla birlikte secde eder;\ncemaatin kendi sehvi için secde gerekmez.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "cemaat",
+     "baslik": "Cemaatle namaz ve imamet",
+     "ozet": "Cemaatin fazileti, imama uymanın şekli ve mescid âdâbı.",
+     "metin": "Hz. Peygamber cemaatle kılınan namazın tek başına kılınandan yirmi yedi derece daha faziletli\nolduğunu bildirmiştir (Buhârî, Ezân 30; Müslim, Mesâcid 249). Beş vakit farz namazları cemaatle\nkılmak erkekler için müekked sünnettir.\n\n- İmama uyan kişi “Uydum hazır olan imama” diye niyet eder.\n- Hanefî mezhebine göre imama uyan kişi Fâtiha ve sure okumaz; Sübhâneke'yi okur, rükû, secde ve oturuşlardaki zikirleri kendisi yapar.\n- Namazın bir kısmını kaçıran kişiye **mesbûk** denir; imam selam verince kalkıp kaçırdığı rekâtları tamamlar.\n- İmamlık için en lâyık olan, namazla ilgili hükümleri en iyi bilen ve Kur'an'ı en güzel okuyandır.\n\n## Mescid âdâbı\nMescide sağ ayakla girilir; girişte iki rekât **tahiyyetü'l-mescid** namazı kılmak sünnettir.\nSarımsak, soğan gibi rahatsız edici kokularla girilmez; temiz ve güzel giyinilir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "cuma",
+     "baslik": "Cuma namazı",
+     "ozet": "Hür, mukim ve sağlıklı erkeklere farz olan haftalık toplu namaz.",
+     "metin": "Cuma namazı, Cuma günü öğle vaktinde cemaatle kılınan iki rekâtlık farz namazdır\n(Cum'a 62/9). Hür, akıllı, ergen, mukim ve sağlıklı erkeklere farzdır; kadınlar, yolcular ve\nhastalar kılarsa geçerlidir ve o günün öğle namazı yerine geçer.\n\n## Kılınışı\n1. **İlk sünnet:** 4 rekât (öğlenin ilk sünneti gibi).\n2. **Hutbe:** İmam minberde hutbe okur; cemaat konuşmadan dinler. Hutbe Cuma'nın şartıdır.\n3. **Farz:** İmamla birlikte 2 rekât (imam kıraati sesli yapar).\n4. **Son sünnet:** 4 rekât.\n\nDiyanet uygulamasında bunlardan sonra **zuhr-i âhir** (4 rekât) ve **vaktin sünneti**\n(2 rekât) de kılınır; bunlar Cuma'nın şartlarına dair bazı tereddütlerden ötürü ihtiyaten\nkılınan namazlardır.\n\nCuma günü gusletmek, güzel kokular sürünmek, temiz elbiseler giymek, Kehf sûresini okumak ve\nçokça salavât getirmek sünnettir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ayetler": [
+      "62:9-10"
+     ],
+     "ara": "namaz_rehberi"
+    },
+    {
+     "id": "bayram_namazi",
+     "baslik": "Bayram namazı",
+     "ozet": "Ramazan ve Kurban bayramlarında kılınan iki rekâtlık vacip namaz.",
+     "metin": "Bayram namazları, Cuma namazı kılmakla yükümlü olanlara **vacip**tir. Güneş doğup kerahat\nvakti çıktıktan sonra cemaatle kılınır; ezan ve kamet yoktur. Hutbe namazdan sonra okunur.\n\n## Kılınışı\n1. “Niyet ettim Allah rızası için bayram namazını kılmaya, uydum hazır olan imama” diye niyet edilir.\n2. İftitah tekbiri alınır, eller bağlanır ve Sübhâneke okunur.\n3. **Üç zevâid tekbiri:** İmamla birlikte “Allâhu ekber” diyerek eller kulaklara kaldırılıp yanlara salınır; bu iki kez yapılır, üçüncüde eller bağlanır.\n4. İmam Fâtiha ve sure okur; rükû ve secdeler yapılır.\n5. İkinci rekâtta imam Fâtiha ve sureyi okur. Rükûdan önce **üç zevâid tekbiri** daha alınır (üçünde de eller yanlara salınır), dördüncü tekbirle rükûya gidilir.\n6. Oturuş ve selam diğer namazlardaki gibidir.\n\n**Teşrik tekbirleri:** Kurban Bayramı arifesinin sabah namazından bayramın dördüncü günü\nikindi namazına kadar (23 vakit) her farz namazdan sonra teşrik tekbiri getirmek vaciptir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "dualar": [
+      "tesrik_tekbiri"
+     ],
+     "ara": "namaz_rehberi"
+    },
+    {
+     "id": "cenaze_namazi",
+     "baslik": "Cenaze namazı",
+     "ozet": "Rükû ve secdesi olmayan, ayakta dört tekbirle kılınan farz-ı kifâye namaz.",
+     "metin": "Ölen Müslüman için kılınan cenaze namazı **farz-ı kifâye**dir: Bir kısım Müslümanların\nkılmasıyla diğerlerinden sorumluluk düşer.\n\n## Farzları\nDört tekbir ve kıyam (ayakta durmak).\n\n## Kılınışı\n1. “Niyet ettim Allah rızası için şu cenaze namazını kılmaya, uydum hazır olan imama” diye niyet edilir (cenaze erkekse “şu erkek”, kadınsa “şu kadın” denebilir).\n2. **Birinci tekbir:** Eller kaldırılıp bağlanır; Sübhâneke okunur (“ve celle senâük” ilavesiyle).\n3. **İkinci tekbir:** Eller kaldırılmadan tekbir alınır; Allâhümme salli ve Allâhümme bârik okunur.\n4. **Üçüncü tekbir:** Cenaze duası okunur; bilmeyen Fâtiha'yı dua niyetiyle okuyabilir.\n5. **Dördüncü tekbir:** Sonra önce sağa, sonra sola selam verilir.\n\nCenaze namazında rükû, secde ve oturuş yoktur; imam erkeğin başı, kadının orta hizasında durur.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "dualar": [
+      "subhaneke",
+      "salli_barik",
+      "cenaze_duasi"
+     ],
+     "ara": "namaz_rehberi"
+    },
+    {
+     "id": "teravih",
+     "baslik": "Teravih namazı",
+     "ozet": "Ramazan gecelerinde yatsıdan sonra kılınan 20 rekâtlık müekked sünnet.",
+     "metin": "Teravih, Ramazan ayı boyunca yatsı namazından sonra, vitirden önce kılınan **müekked sünnet**\nbir namazdır. Hanefî mezhebine göre 20 rekâttır; ikişer veya dörder rekâtta bir selam verilir.\nCemaatle kılınması sünnet-i kifâyedir.\n\n- Her iki veya dört rekâtın sonunda bir miktar oturup dinlenilir (terâvih “dinlenmeler” demektir); bu sırada tesbih, salavât ve dua edilir.\n- Teravihi yatsıdan önce kılmak geçerli değildir; vitirden sonra da kılınabilir.\n- Ramazan'da vitir namazı cemaatle kılınabilir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "seferilik",
+     "baslik": "Yolculukta namaz (seferilik)",
+     "ozet": "Seferî kişi dört rekâtlı farzları iki rekât kılar.",
+     "metin": "Hanefî mezhebine göre yaklaşık **90 km** veya daha uzak bir yere gitmek niyetiyle yerleşim yerinden\nayrılan kişi seferî (yolcu) olur. Gittiği yerde **15 günden az** kalmaya niyet ederse seferîliği sürer.\n\n- Seferî kişi öğle, ikindi ve yatsının **farzlarını ikişer rekât** kılar (kasr). Sabah ve akşam namazlarıyla vitir değişmez.\n- Sünnetler, imkân varsa kılınır; yolculuğun zorluğunda terk edilebilir.\n- Seferî kişi mukim imama uyarsa namazı imamla birlikte dört rekât kılar.\n- Hanefî mezhebinde iki namazı bir vakitte birleştirmek (cem') yalnız hacda Arafat ve Müzdelife'de caizdir.\n\n> **Şâfiî farkı:** Şâfiî mezhebinde seferîlik mesafesi yaklaşık 80 km'dir; yolculukta öğle\n> ile ikindiyi, akşam ile yatsıyı birleştirerek (cem') kılmak caizdir. Diyanet, zorluk\n> durumlarında bu ruhsattan yararlanılabileceğini belirtir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "kaza",
+     "baslik": "Kaza namazı",
+     "ozet": "Vaktinde kılınamayan farz ve vacip namazların sonradan kılınması.",
+     "metin": "Vaktinde kılınamayan farz namazların ve vitrin kaza edilmesi gerekir. Sünnetler kaza edilmez;\nancak aynı günün öğle vakti çıkmadan kaza edilen sabah namazı sünnetiyle birlikte kılınır.\n\n- Kaza namazları kerahat vakitleri dışında her zaman kılınabilir.\n- Niyet: “Niyet ettim Allah rızası için kılamadığım ilk (veya son) öğle namazının farzını kaza etmeye.”\n- Altı vakitten az kaza namazı olan kişi (sâhib-i tertîp), önce kazalarını sonra vakit namazını kılar.\n- Çok sayıda kaza namazı olan kişi, kılmaya fırsat buldukça bunları kaza eder; Hanefî âlimleri nafile namazlardan önce kazaların kılınmasını tavsiye etmiştir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "tilavet_secdesi",
+     "baslik": "Tilavet secdesi",
+     "ozet": "Secde ayeti okununca veya dinlenince yapılan secde.",
+     "metin": "Kur'an'da 14 secde ayeti vardır. Bu ayetlerden birini okuyan veya duyan kişiye Hanefî\nmezhebine göre bir secde yapmak **vacip** olur.\n\n## Nasıl yapılır?\nAbdestli olarak kıbleye dönülür, niyet edilir ve el kaldırmadan “Allâhu ekber” diyerek secdeye\nvarılır; üç kez “Sübhâne rabbiye'l-a'lâ” denir; “Allâhu ekber” diyerek kalkılır. Ayakta başlamak\nve bitirmek müstehaptır. Teşehhüt ve selam yoktur.\n\nNamazda secde ayeti okunduğunda ya hemen ayrı bir secde yapılır ya da ayetten hemen sonra\nrükû ve secdeye gidilerek bu secde ile birlikte yerine getirilir.\n\nUygulamadaki Kur'an okuyucusu secde ayetlerini işaretler.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "nafile_namazlar",
+     "baslik": "Nafile namazlar",
+     "ozet": "Teheccüd, kuşluk, evvâbîn, istihâre, tesbih, tahiyyetü'l-mescid, hâcet namazları.",
+     "metin": "- **Teheccüd:** Gece uyuduktan sonra kalkıp kılınan, 2 ile 12 rekât arası nafile namaz. Farzlardan sonra en faziletli namazdır (Müslim, Sıyâm 202).\n- **Kuşluk (duhâ):** Güneşin doğup yükselmesinden öğleye yakın vakte kadar kılınan 2–12 rekât namaz.\n- **Evvâbîn:** Akşam namazından sonra kılınan 6 rekât nafile namaz.\n- **Tahiyyetü'l-mescid:** Mescide girildiğinde oturmadan önce kılınan 2 rekât namaz.\n- **İstihâre:** Bir işin hayırlı olup olmadığı konusunda Allah'tan yardım dilemek için kılınan 2 rekât namaz ve ardından okunan dua (Buhârî, Teheccüd 25). Rüya görmek şart değildir; kalbin yöneldiği tarafa göre karar verilir.\n- **Tesbih namazı:** Her rekâtında 75'er, toplam 300 kez “Sübhânallâhi ve'l-hamdü lillâhi ve lâ ilâhe illallâhu vallâhu ekber” denilerek kılınan 4 rekâtlık namaz.\n- **Hâcet namazı:** Bir ihtiyacın giderilmesi için kılınan 2 veya 4 rekât namaz.\n- **Abdest ve yolculuk namazları:** Abdestten sonra ve yolculuğa çıkarken iki rekât kılmak müstehaptır.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "dualar": [
+      "istihare"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oruc",
+   "ad": "Oruç",
+   "ikon": "oruc",
+   "aciklama": "Ramazan orucu, niyet, bozan şeyler, kaza ve keffaret, fitre, itikâf",
+   "konular": [
+    {
+     "id": "oruc_nedir",
+     "baslik": "Oruç ve kimlere farz olduğu",
+     "ozet": "İmsaktan iftara kadar yemek, içmek ve cinsel ilişkiden uzak durmak.",
+     "metin": "Oruç, imsak vaktinden (tan yerinin ağarması) güneşin batışına kadar ibadet niyetiyle yemek,\niçmek ve cinsel ilişkiden uzak durmaktır. Ramazan orucu hicretin ikinci yılında farz kılınmıştır\n(Bakara 2/183-185).\n\nRamazan orucu akıllı, ergen, sağlıklı ve mukim her Müslümana farzdır.\n\n## Oruç tutmayabilecekler\n- **Hastalar:** Oruç hastalığını artıracak veya iyileşmeyi geciktirecekse; sonra kaza ederler.\n- **Yolcular:** Seferî olanlar; sonra kaza ederler. Zorluk yoksa tutmaları daha faziletlidir.\n- **Hamile ve emziren kadınlar:** Kendilerine veya çocuğa zarar gelmesinden korkarlarsa; sonra kaza ederler.\n- **Hayız ve nifas hâlindeki kadınlar:** Tutamazlar; sonra kaza ederler.\n- **Yaşlılar ve iyileşme ümidi olmayan hastalar:** Tutamadıkları her gün için **fidye** verirler (bir fakiri bir gün doyuracak miktar; Diyanet her yıl tutarını açıklar).",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ayetler": [
+      "2:183-185"
+     ]
+    },
+    {
+     "id": "oruc_niyet",
+     "baslik": "Niyet, sahur ve iftar",
+     "ozet": "Ramazan orucuna niyet vakti; sahurun ve iftarın sünnetleri.",
+     "metin": "## Niyet\nNiyet, kalben hangi orucun tutulacağını bilmektir. Ramazan orucu, adak ve nafile oruçlar için\nniyet, akşamdan itibaren **ertesi günün “dahve-i kübrâ” vaktine** (imsak ile akşam arasının\nyarısı; yaklaşık öğleden bir saat önce) kadar yapılabilir. Kaza ve keffaret oruçları için ise\nniyetin imsaktan önce yapılması gerekir.\n\nÖrnek niyet: “Niyet ettim Allah rızası için bugünkü Ramazan orucunu tutmaya.”\n\n## Sahur\nSahur yemeği yemek sünnettir: “Sahur yapın; çünkü sahurda bereket vardır” (Buhârî, Savm 20).\nSahuru imsak vaktine yakın yapmak müstehaptır.\n\n## İftar\nGüneşin battığı kesinleşince iftarı geciktirmemek sünnettir (Buhârî, Savm 45). Hurma veya su\nile iftar etmek ve iftarda dua etmek tavsiye edilmiştir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "dualar": [
+      "iftar_duasi"
+     ]
+    },
+    {
+     "id": "oruc_bozan",
+     "baslik": "Orucu bozan ve bozmayan şeyler",
+     "ozet": "Kaza gerektirenler, kaza ve keffaret gerektirenler, bozmayanlar.",
+     "metin": "## Kaza ve keffaret gerektirenler\nRamazan orucunu, oruçlu olduğunu bilerek ve geçerli bir mazeret olmadan kasten yemek, içmek\nveya cinsel ilişkide bulunmak. Bu durumda hem o gün kaza edilir hem de **keffaret** gerekir:\nAralıksız 60 gün oruç tutmak; buna gücü yetmeyen 60 fakiri doyurur.\n\n## Yalnız kaza gerektirenler (Hanefî)\n- Yanlışlıkla (abdest alırken boğaza su kaçması gibi) bir şey yutmak\n- Ağız dolusu kasten kusmak\n- İmsak vakti girdiği hâlde girmedi sanarak yemek; güneş batmadığı hâlde battı sanarak iftar etmek\n- Unutarak yedikten sonra orucun bozulduğunu sanıp yemeye devam etmek\n- Yenmeyen bir şeyi (taş, toprak gibi) yutmak\n- Burna ilaç damlatmak, makattan lavman veya fitil kullanmak\n\n## Orucu bozmayanlar\n- Unutarak yemek ve içmek (Buhârî, Savm 26; hatırlayınca hemen bırakılır)\n- Kendiliğinden kusmak\n- Diş fırçalamak (macun yutulmamak şartıyla), misvak kullanmak\n- Göze damla, kulağa damla damlatmak (Diyanet'in görüşüne göre), göze sürme çekmek\n- Kan vermek, kan aldırmak; damar dışı iğne yaptırmak\n- Gusülü sabaha bırakmak, ihtilam olmak\n- Yıkanmak, yüzmek (su yutulmamak şartıyla)\n\n> Diyanet, beslenme amacı taşımayan enjeksiyonların orucu bozmadığını; serum ve besleyici\n> iğnelerin ise bozduğunu belirtir. Tereddüt edilen durumlarda Diyanet'in **ALO 190** hattına danışılabilir.\n\n## Mekruhlar\nBir şeyi tadına bakmak veya çiğnemek, gıybet etmek, kötü söz söylemek, oruçlu iken\nağzında aşırı su ile oynamak, zayıf düşürecek işlere girişmek.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "nafile_oruc",
+     "baslik": "Nafile oruçlar ve tutulması yasak günler",
+     "ozet": "Aşure, Şevval, beyaz günler, pazartesi-perşembe; bayram günleri.",
+     "metin": "## Sünnet ve müstehap oruçlar\n- **Muharrem ayının 9 ve 10. günleri (Aşure):** Önceki bir yılın günahlarına kefarettir (Müslim, Sıyâm 196).\n- **Şevval ayında altı gün:** Ramazan'dan sonra tutulan altı gün oruç, bütün yılı oruçlu geçirmiş gibi sevap kazandırır (Müslim, Sıyâm 204).\n- **Arefe günü** (hacda olmayanlar için).\n- **Her ayın 13, 14 ve 15. günleri** (eyyâm-ı bîz).\n- **Pazartesi ve perşembe günleri.**\n- **Dâvûd orucu:** Bir gün tutup bir gün tutmamak.\n\n## Tutulması haram olan günler\nRamazan Bayramı'nın birinci günü ve Kurban Bayramı'nın dört günü.\n\n## Mekruh olanlar\nYalnız Cuma veya yalnız cumartesi gününü oruçla tahsis etmek, aralıksız (iftarsız) oruç\ntutmak ve kadının kocasının izni olmadan nafile oruç tutması.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "fitre",
+     "baslik": "Fitre (sadaka-i fıtır)",
+     "ozet": "Ramazan Bayramı'na yetişen ve nisaba sahip olanların verdiği vacip sadaka.",
+     "metin": "Fitre, temel ihtiyaçlarından ve borcundan fazla nisap miktarı mala sahip olan Müslümanın, kendisi\nve bakmakla yükümlü olduğu küçük çocukları için verdiği **vacip** bir sadakadır. Ramazan\nBayramı'nın birinci günü tan yeri ağarınca vacip olur; ancak ihtiyaç sahiplerinin bayram\nhazırlığı yapabilmesi için Ramazan içinde verilmesi daha uygundur.\n\n- Miktarı, bir kişinin bir günlük temel gıda ihtiyacı kadardır. Diyanet İşleri Başkanlığı her yıl asgari fitre miktarını Türk lirası olarak açıklar; imkânı olanların hurma, kuru üzüm gibi ölçülerle daha fazla vermesi tavsiye edilir.\n- Fitre, zekât verilebilen kişilere verilir.\n- Fitrede **nisap** şartı aranır; ancak malın üzerinden bir yıl geçmesi gerekmez.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "itikaf",
+     "baslik": "İtikâf",
+     "ozet": "Ramazan'ın son on gününde mescitte ibadet için kalmak.",
+     "metin": "İtikâf, ibadet niyetiyle belirli bir süre mescitte kalmaktır. Ramazan'ın son on gününde itikâfa\ngirmek **sünnet-i müekkede alel-kifâye**dir; Hz. Peygamber vefatına kadar bunu sürdürmüştür\n(Buhârî, İ'tikâf 1).\n\n- Erkekler cemaatle namaz kılınan bir mescitte, kadınlar evlerinde namaz için ayırdıkları yerde itikâf yapabilir (Hanefî).\n- Mutad itikâf oruçla birlikte yapılır; zorunlu ihtiyaçlar (abdest, gusül, Cuma namazı) dışında mescitten çıkılmaz.\n- İtikâfta Kur'an okumak, namaz, zikir, dua ve tefekkür ile vakit geçirilir; Kadir gecesi aranır.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    }
+   ]
+  },
+  {
+   "id": "zekat",
+   "ad": "Zekât ve Sadaka",
+   "ikon": "zekat",
+   "aciklama": "Nisap, zekâta tabi mallar ve oranlar, kimlere verilir",
+   "konular": [
+    {
+     "id": "zekat_nedir",
+     "baslik": "Zekât kimlere farzdır?",
+     "ozet": "Nisap miktarı mala sahip olan ve üzerinden bir yıl geçen Müslümana.",
+     "metin": "Zekât, belirli bir zenginliğe sahip olan Müslümanın malının bir kısmını, Kur'an'da bildirilen\nkimselere vermesidir. Kur'an'da çoğu zaman namazla birlikte anılır (Bakara 2/43).\n\n## Zekâtın farz olmasının şartları\n1. Müslüman, akıllı ve ergen olmak (Hanefî; Şâfiî'ye göre çocuk ve akıl hastasının malından da velisi zekât verir)\n2. Temel ihtiyaçlarından (ev, eşya, binek, geçim) ve borçlarından fazla **nisap** miktarı mala sahip olmak\n3. Malın artıcı nitelikte olması (para, altın, gümüş, ticaret malı, hayvan, ürün)\n4. Nisaba ulaşan mal üzerinden kamerî takvime göre **bir yıl** geçmesi (havliyet)\n\n## Nisap\n- **Altın:** 80,18 gram altın (Diyanet'in esas aldığı ölçü). Para, döviz ve ticaret malının nisabı da buna göre hesaplanır.\n- **Gümüş:** 561 gram.\n- **Hayvanlar:** Koyun-keçide 40, sığırda 30, devede 5 baş.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ayetler": [
+      "9:60",
+      "2:267",
+      "9:103"
+     ]
+    },
+    {
+     "id": "zekat_oran",
+     "baslik": "Zekâta tabi mallar ve oranlar",
+     "ozet": "Para, altın, ticaret malı için kırkta bir; toprak ürünlerinde öşür.",
+     "metin": "- **Para, altın, gümüş, döviz, alacaklar:** %2,5 (kırkta bir).\n- **Ticaret malları:** Yıl sonundaki piyasa değeri üzerinden %2,5.\n- **Toprak ürünleri (öşür):** Yağmur veya kaynak suyuyla sulanan üründe onda bir (%10), emek ve masrafla sulanan üründe yirmide bir (%5). Öşürde nisap ve yıl şartı Ebû Hanîfe'ye göre aranmaz.\n- **Hayvanlar:** Meraya salınan koyun-keçide 40-120 baş için 1 koyun; sığırda 30 baş için 1 yaşında bir dana gibi belirlenmiş oranlar.\n- **Kira gelirleri, maaş ve kazançlar:** Biriktirilip nisaba ulaşan ve üzerinden bir yıl geçen miktar için %2,5. Diyanet, gelir getiren ev, araba gibi mülklerin net gelirinin de bu şekilde zekâta tabi olduğunu belirtir.\n\nKişinin oturduğu ev, kullandığı araba, ev eşyası, giyim, iş aletleri ve kitapları zekâta tabi değildir.\nKadınların takı olarak kullandığı altınların zekâtı konusunda Hanefî mezhebine göre zekât gerekir;\nŞâfiî mezhebine göre ölçülü kullanılan takıya zekât düşmez.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "zekat_kime",
+     "baslik": "Zekât kimlere verilir?",
+     "ozet": "Tevbe sûresi 60. ayette bildirilen sekiz sınıf.",
+     "metin": "Zekâtın verileceği yerler Kur'an'da sayılmıştır (Tevbe 9/60):\n1. **Fakirler:** Nisap miktarı malı olmayanlar.\n2. **Miskinler:** Hiçbir şeyi olmayan yoksullar.\n3. **Zekât toplayan görevliler** (âmiller).\n4. **Müellefe-i kulûb:** Kalpleri İslam'a ısındırılmak istenenler.\n5. **Kölelerin özgürlüğüne kavuşturulması.**\n6. **Borçlular:** Borcunu ödeyemeyecek durumda olanlar.\n7. **Fî sebîlillah:** Allah yolunda olanlar (ilim öğrenenler, hayır hizmetleri gibi).\n8. **İbn's-sebîl:** Yolda kalmış yolcular.\n\n## Zekât verilemeyenler\n- Anne, baba, dede, nine (usul) ve çocuklar, torunlar (fürû)\n- Eşler birbirine\n- Nisap miktarı mala sahip olan zenginler\n- Hanefî mezhebine göre gayrimüslimler (onlara sadaka verilebilir)\n\nKardeşler, amca, dayı, hala, teyze ve bunların çocukları ihtiyaç sahibiyse onlara zekât vermek\nhem zekât hem sıla-i rahim sevabı kazandırır.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ayetler": [
+      "9:60"
+     ]
+    },
+    {
+     "id": "sadaka",
+     "baslik": "Sadaka ve infak",
+     "ozet": "Farz olan zekât dışında yapılan her türlü iyilik.",
+     "metin": "Sadaka, karşılık beklemeden Allah rızası için yapılan her türlü yardımdır. Hz. Peygamber\n“Her iyilik sadakadır” buyurmuştur (Buhârî, Edeb 33). Güler yüz, yoldan bir taşı kaldırmak,\ngüzel söz söylemek de sadakadır.\n\n- **Sadaka-i câriye:** Ölümden sonra da sevabı devam eden hayırlar: kalıcı bir eser, faydalı ilim ve hayırlı evlat (Müslim, Vasiyye 14).\n- Sadakayı gizli vermek daha faziletlidir; gösteriş ve başa kakmak sevabı yok eder (Bakara 2/264).\n- Sadaka belayı defeder, malı eksiltmez; bilakis bereketlendirir (Müslim, Birr 69).",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ayetler": [
+      "2:261-264",
+      "2:274"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kurban",
+   "ad": "Kurban ve Adak",
+   "ikon": "kurban",
+   "aciklama": "Kurbanın hükmü, hayvanlar ve yaşları, kesim vakti, adak, akîka",
+   "konular": [
+    {
+     "id": "kurban_hukum",
+     "baslik": "Kurban kimlere vaciptir?",
+     "ozet": "Hanefî mezhebine göre nisap miktarı mala sahip mukim Müslümanlara.",
+     "metin": "Kurban, Kurban Bayramı günlerinde Allah'a yakınlaşmak niyetiyle belirli şartları taşıyan bir\nhayvanı kesmektir (Kevser 108/2; Hac 22/36-37).\n\n- **Hanefî mezhebine göre** akıllı, ergen, mukim (yolcu olmayan) ve temel ihtiyaçlarından ile borçlarından fazla nisap miktarı mala sahip olan Müslümana **vacip**tir.\n- Malın üzerinden bir yıl geçmesi şart değildir; bayram günlerinde nisaba sahip olmak yeterlidir.\n- **Şâfiî mezhebine göre** kurban müekked sünnettir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ayetler": [
+      "108:2",
+      "22:34-37"
+     ]
+    },
+    {
+     "id": "kurban_hayvan",
+     "baslik": "Kurbanlık hayvanlar ve kesim",
+     "ozet": "Hangi hayvanlar, hangi yaşta; kesim vakti ve etin dağıtımı.",
+     "metin": "## Hayvanlar ve yaşları\n- **Koyun ve keçi:** Bir yaşını doldurmuş olmalı. Altı ayını doldurmuş, bir yaşındakiler kadar iri görünen kuzu da kesilebilir. Bir kişi adına kesilir.\n- **Sığır ve manda:** İki yaşını doldurmuş olmalı.\n- **Deve:** Beş yaşını doldurmuş olmalı.\n- Sığır, manda ve deve **yedi kişiye kadar** ortak kesilebilir; ortakların hepsinin ibadet niyetiyle katılması gerekir.\n\n## Kusurlar\nİki gözü veya bir gözü kör, topallığı belirgin, çok zayıf, kulağının veya kuyruğunun yarıdan\nfazlası kesik, dişlerinin çoğu dökük hayvanlar kurban edilemez.\n\n## Kesim vakti\nBayramın birinci günü bayram namazı kılındıktan sonra başlar, dördüncü günü güneş batmadan önce\nbiter (üç gün). En faziletlisi birinci gündür. Geceleyin kesmek mekruhtur.\n\n## Kesim ve dağıtım\nHayvan kıbleye yöneltilir, eziyet etmeden keskin bıçakla, “Bismillâhi Allâhu ekber” denilerek\nkesilir. Mümkünse kişinin kurbanını kendisinin kesmesi veya kesimde hazır bulunması müstehaptır.\nEtin üçte birini yoksullara, üçte birini akraba ve komşulara dağıtmak, üçte birini aile için\nayırmak tavsiye edilir. Deri ve et kasaba ücret olarak verilemez.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "adak",
+     "baslik": "Adak ve akîka",
+     "ozet": "Bir şeyi yerine getirmeyi Allah'a karşı söz vermek; doğum şükrü kurbanı.",
+     "metin": "## Adak (nezir)\nAdak, kişinin dinen gerekli olmayan bir ibadeti (namaz, oruç, kurban, sadaka) yapmayı Allah'a\nkarşı söz vermesidir. “Şu işim olursa bir kurban keseceğim” gibi şarta bağlı adaklar, şart\ngerçekleşince yerine getirilmesi gereken bir borç hâline gelir.\n\n- Adak kurbanının etinden adakta bulunan kişi, eşi, usul ve fürûu yiyemez; tamamı fakirlere verilir.\n- Günah olan bir şeyi yapmaya adakta bulunulmaz.\n- Yerine getirilemeyecek adak için yemin keffareti gibi keffaret gerekir.\n\n## Akîka\nÇocuğun doğumu şükrü olarak kesilen kurbandır; doğumun yedinci günü kesilmesi, çocuğa isim\nverilmesi ve saçlarının ağırlığınca gümüş sadaka verilmesi müstehaptır. Hanefî mezhebine göre\nmübah veya müstehap, Şâfiî mezhebine göre müekked sünnettir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "yemin",
+     "baslik": "Yemin ve keffareti",
+     "ozet": "Bozulan yeminin keffareti; yalan yeminin büyüklüğü.",
+     "metin": "Yemin ancak Allah'ın adı veya sıfatlarıyla yapılır. Gelecekte bir şeyi yapmak veya yapmamak\nüzere edilen yemin bozulursa **keffaret** gerekir (Mâide 5/89):\n\n1. On fakiri sabah-akşam doyurmak veya giydirmek,\n2. Buna gücü yetmeyen **aralıksız üç gün oruç** tutar.\n\nBilerek yalan yere yemin etmek (gamus yemin) büyük günahtır; keffaretle telafi edilmez, tövbe\nve istiğfar gerekir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ayetler": [
+      "5:89"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hac",
+   "ad": "Hac ve Umre",
+   "ikon": "hac",
+   "aciklama": "Haccın şartları, farzları, vacipleri, çeşitleri ve umrenin yapılışı",
+   "konular": [
+    {
+     "id": "hac_farz",
+     "baslik": "Hac kimlere farzdır?",
+     "ozet": "Gücü yeten Müslümana ömründe bir defa.",
+     "metin": "Hac, Zilhicce ayının belirli günlerinde Arafat'ta vakfe yapmak ve Kâbe'yi tavaf etmekle yerine\ngetirilen bir ibadettir (Âl-i İmrân 3/97). Hicretin dokuzuncu yılında farz kılınmıştır.\n\n## Farz olmasının şartları\nMüslüman, akıllı, ergen ve hür olmak; yol ve geçim masraflarına (dönene kadar ailesinin\nihtiyaçları dahil) gücü yetmek; sağlıklı olmak; yol güvenliğinin bulunması. Kadının yanında\nmahremi veya Diyanet'in belirttiği güvenli bir kafile bulunması.\n\n## Haccın farzları\n1. **İhram:** Hac niyetiyle telbiye getirerek ihrama girmek (şart).\n2. **Arafat vakfesi:** Arefe günü zevalden bayram sabahı tan yerinin ağarmasına kadar bir süre Arafat'ta bulunmak.\n3. **Ziyaret tavafı:** Bayram günlerinde Kâbe'yi yedi kez tavaf etmek.\n\n## Başlıca vacipler\nMüzdelife vakfesi, Safâ ile Merve arasında sa'y, şeytan taşlamak, saçları tıraş ettirmek veya\nkısaltmak, temettu ve kıran haccında kurban kesmek, Mekke dışından gelenler için veda tavafı.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "dualar": [
+      "telbiye"
+     ],
+     "ayetler": [
+      "3:96-97",
+      "2:196-203",
+      "22:27-29"
+     ]
+    },
+    {
+     "id": "hac_cesit",
+     "baslik": "Hac çeşitleri ve yapılışı",
+     "ozet": "İfrad, temettu ve kıran hacları; adım adım hac.",
+     "metin": "## Hac çeşitleri\n- **İfrad haccı:** Yalnız hac için ihrama girilir.\n- **Temettu haccı:** Hac aylarında önce umre yapılıp ihramdan çıkılır; sonra hac için yeniden ihrama girilir. Şükür kurbanı kesmek vaciptir. Türkiye'den gidenlerin çoğu bunu yapar.\n- **Kıran haccı:** Umre ve hac için tek ihramla niyet edilir. Şükür kurbanı vaciptir.\n\n## Adım adım (temettu)\n1. Mîkat'ta umre için ihrama girilir; telbiye getirilir.\n2. Mekke'de umre tavafı ve sa'y yapılır; saçlar kısaltılarak ihramdan çıkılır.\n3. Zilhiccenin 8. günü hac için ihrama girilir; Mina'ya geçilir.\n4. 9. gün (arefe) **Arafat vakfesi** yapılır.\n5. Bayram gecesi **Müzdelife**'de vakfe yapılır, taşlar toplanır.\n6. Bayramın 1. günü Akabe cemresine yedi taş atılır, şükür kurbanı kesilir, tıraş olunur (ilk tahallül) ve **ziyaret tavafı** ile sa'y yapılır.\n7. Bayramın 2., 3. (ve isteğe bağlı 4.) günleri üç cemreye yedişer taş atılır.\n8. Mekke'den ayrılırken **veda tavafı** yapılır.\n\n## İhram yasakları\nErkeklerin dikişli elbise giymesi ve başını örtmesi, saç-tırnak kesmek, koku sürünmek,\navlanmak, cinsel ilişki ve tartışma, Harem bölgesinde ağaç kesmek.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre)."
+    },
+    {
+     "id": "umre",
+     "baslik": "Umre nasıl yapılır?",
+     "ozet": "İhram, tavaf, sa'y ve tıraş.",
+     "metin": "Umre, yılın her zamanında yapılabilen, Hanefî mezhebine göre ömürde bir defa yapılması müekked\nsünnet olan bir ibadettir. (Şâfiî mezhebine göre farzdır.)\n\n1. **İhram:** Mîkat sınırında gusledilir veya abdest alınır, ihram giyilir, iki rekât namaz kılınır; “Allah'ım umre yapmak istiyorum, onu bana kolaylaştır ve kabul et” diye niyet edilip telbiye getirilir.\n2. **Tavaf:** Hacerülesved hizasından başlanarak Kâbe sol tarafta kalacak şekilde yedi şavt tavaf yapılır; ardından Makâm-ı İbrâhim'in arkasında iki rekât tavaf namazı kılınır.\n3. **Sa'y:** Safâ tepesinden başlanarak Merve'ye dört gidiş, Safâ'ya üç dönüş olmak üzere yedi şavt yapılır.\n4. **Tıraş:** Erkekler saçlarını kazıtır veya kısaltır; kadınlar saçlarının ucundan bir miktar keser. Böylece ihramdan çıkılır.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "dualar": [
+      "telbiye"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hayat",
+   "ad": "Helal, Haram ve Ahlak",
+   "ikon": "hayat",
+   "aciklama": "Yiyecek ve içecekler, kazanç, kul hakkı, aile ve toplum ahlakı",
+   "konular": [
+    {
+     "id": "yiyecek",
+     "baslik": "Yiyecek ve içecekler",
+     "ozet": "Haram kılınan yiyecek ve içecekler; kesim ve helal gıda.",
+     "metin": "Temel ilke, temiz ve güzel olan şeylerin helal, pis ve zararlı olanların haram olmasıdır\n(A'râf 7/157).\n\n## Haram olanlar\n- Domuz eti ve domuzdan elde edilen ürünler (Bakara 2/173)\n- Leş (usulüne uygun kesilmeden ölen hayvan) ve akıtılmış kan\n- Allah'tan başkası adına kesilen hayvanlar\n- Şarap ve sarhoşluk veren her türlü içki ve uyuşturucu (Mâide 5/90-91)\n- Yırtıcı hayvanlar, pençeli kuşlar, haşereler (Hanefî)\n\n## Deniz ürünleri\nHanefî mezhebine göre denizden yalnızca balık türleri yenir; Şâfiî mezhebine göre denizde\nyaşayan hayvanların hepsi helaldir.\n\n## Ehl-i kitabın kestiği\nEhl-i kitabın (Yahudi ve Hristiyanlar) usulüne uygun kestiği hayvanların eti helaldir (Mâide 5/5).\nZorunluluk (ölüm tehlikesi) hâlinde haram olan şeyden hayatı kurtaracak kadar yemek caizdir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ayetler": [
+      "2:172-173",
+      "5:3",
+      "5:90-91"
+     ]
+    },
+    {
+     "id": "kazanc",
+     "baslik": "Kazanç, faiz ve kul hakkı",
+     "ozet": "Helal kazanç, faiz yasağı, ticarette dürüstlük, kul hakkı.",
+     "metin": "- **Helal kazanç:** Emeğiyle kazanmak övülmüştür: “Hiç kimse kendi elinin emeğinden daha hayırlı bir yiyecek yememiştir” (Buhârî, Büyû' 15).\n- **Faiz (ribâ):** Kesin olarak haramdır (Bakara 2/275-279). Borç verilen paraya şart koşulan fazlalık faizdir.\n- **Ticarette dürüstlük:** Eksik ölçmek ve tartmak, malın kusurunu gizlemek, karaborsacılık, aldatma (gabin ve tağrîr) haramdır.\n- **Rüşvet, hırsızlık, gasp, kumar** haramdır.\n- **Kul hakkı:** Başkasının malına, canına, onuruna verilen zarardır. Allah, kul hakkını hak sahibi helal etmedikçe affetmez; tövbenin şartı hakkı sahibine iade etmek veya helallik almaktır.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ayetler": [
+      "2:275-279",
+      "83:1-3",
+      "4:29"
+     ]
+    },
+    {
+     "id": "ahlak",
+     "baslik": "Dil ve toplum ahlakı",
+     "ozet": "Yalan, gıybet, iftira, kibir; güzel ahlakın önemi.",
+     "metin": "Hz. Peygamber “Ben güzel ahlakı tamamlamak için gönderildim” buyurmuştur (Muvatta', Hüsnü'l-hulk 8).\n\n## Kaçınılması gereken davranışlar\n- **Yalan** ve **iftira**\n- **Gıybet:** Bir kimsenin arkasından hoşlanmayacağı şekilde konuşmak (Hucurât 49/12)\n- **Koğuculuk** (söz taşımak), **alay etmek**, **lakap takmak** (Hucurât 49/11)\n- **Su-i zan** ve **tecessüs** (kusur araştırmak)\n- **Kibir, haset, kin**\n- **İsraf** ve **cimrilik**\n\n## Teşvik edilen davranışlar\nDoğruluk, emanete riayet, sözünde durmak, merhamet, tevazu, sabır, şükür, affetmek, anne-babaya\niyilik, akrabayı ziyaret (sıla-i rahim), komşu hakkını gözetmek, selamı yaymak, hastayı ziyaret etmek.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ayetler": [
+      "49:11-12",
+      "17:23-24",
+      "31:18-19"
+     ]
+    },
+    {
+     "id": "aile",
+     "baslik": "Aile hayatı",
+     "ozet": "Nikâh, eşlerin hakları, anne-baba ve çocuk hakları.",
+     "metin": "- **Nikâh:** İslam'da evlilik bir sözleşme ve ibadettir. Taraflar arasında rıza, iki şahit ve mehir gerekir. Türkiye'de dinî nikâhtan önce resmî nikâhın kıyılması, kadının ve çocukların haklarının korunması için Diyanet tarafından da tavsiye edilir.\n- **Eşlerin hakları:** Eşler birbirine iyilikle davranmak, sadakat, saygı ve sevgi göstermekle yükümlüdür (Nisâ 4/19; Rûm 30/21). Evin geçimi kocanın sorumluluğundadır.\n- **Anne-baba hakkı:** Allah'a ibadetten sonra en çok vurgulanan haktır (İsrâ 17/23-24).\n- **Çocuk hakkı:** Güzel bir isim, iyi bir eğitim ve terbiye, helal rızık ve sevgi.\n- **Boşanma:** Mübah olmakla birlikte Allah katında helallerin en hoş görülmeyenidir (Ebû Dâvûd, Talâk 3).",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ayetler": [
+      "30:21",
+      "4:19",
+      "17:23-24"
+     ]
+    },
+    {
+     "id": "tovbe",
+     "baslik": "Tövbe ve istiğfar",
+     "ozet": "Günahtan dönüş; tövbenin şartları.",
+     "metin": "Tövbe, işlenen günahtan pişmanlık duyup Allah'a yönelmektir. Allah, samimi tövbeleri kabul eder\n(Zümer 39/53).\n\n## Tövbenin şartları\n1. Günahı hemen bırakmak\n2. İşlenen günahtan pişmanlık duymak\n3. Bir daha yapmamaya kesin karar vermek\n4. Kul hakkı varsa sahibine ödemek veya helallik almak\n5. Kaçırılan farz ibadetleri kaza etmek\n\nHz. Peygamber günde yetmişten fazla istiğfar ettiğini bildirmiştir (Buhârî, Daavât 3).\nSeyyidü'l-istiğfâr duası, istiğfarın en faziletlisidir.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "dualar": [
+      "seyyidul_istigfar"
+     ],
+     "ayetler": [
+      "39:53",
+      "66:8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cenaze",
+   "ad": "Ölüm ve Cenaze",
+   "ikon": "cenaze",
+   "aciklama": "Ölüm döşeğindeki kişiye yapılacaklar, gasil, kefen, namaz, defin, taziye",
+   "konular": [
+    {
+     "id": "olum",
+     "baslik": "Ölüm döşeğinde ve vefatın ardından",
+     "ozet": "Telkin, vefat eden kişiye yapılacak ilk işler.",
+     "metin": "- Ölüm döşeğindeki kişinin yanında kelime-i şehadet getirilerek ona hatırlatılır (telkin); ısrar edilmez (Müslim, Cenâiz 1).\n- Yâsîn sûresi okunması tavsiye edilmiştir.\n- Vefat edince gözleri kapatılır, çenesi bağlanır, elleri yanlarına uzatılır, üzeri örtülür. Yakınlarına haber verilir, borçları varsa ödenmesi için hazırlık yapılır.\n- Cenaze hizmetlerinde acele etmek sünnettir.\n- Musibet anında “İnnâ lillâhi ve innâ ileyhi râciûn” denir (Bakara 2/156).",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "dualar": [
+      "musibet"
+     ],
+     "ayetler": [
+      "2:155-157"
+     ]
+    },
+    {
+     "id": "gasil",
+     "baslik": "Cenazenin yıkanması ve kefenlenmesi",
+     "ozet": "Gasil, kefen ve cenazenin taşınması.",
+     "metin": "## Yıkama (gasil)\nCenazeyi yıkamak farz-ı kifâyedir. Erkeği erkekler, kadını kadınlar yıkar; eşler birbirini\nyıkayabilir (Hanefî'ye göre kadın kocasını yıkayabilir). Avret yeri örtülür, önce abdest\naldırılır (ağza ve buruna su verilmeden), sonra sağ ve sol tarafı ılık suyla üçer kez yıkanır.\n\n## Kefen\n- **Erkek için sünnet kefen:** Gömlek, izar ve lifâfe (üç parça).\n- **Kadın için sünnet kefen:** Bunlara ek olarak başörtüsü ve göğüs bezi (beş parça).\n\n## Cenaze namazı ve defin\nCenaze namazı kılınır; cenaze omuzlarda taşınarak kabre götürülür. Kabre kıble tarafından\nkonulup sağ yanı üzerine kıbleye çevrilir, “Bismillâhi ve alâ milleti rasûlillâh” denir.\nDefnin ardından bir süre kabrin başında durup ölü için dua ve istiğfar etmek sünnettir\n(Ebû Dâvûd, Cenâiz 69).",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "ara": "namaz_rehberi"
+    },
+    {
+     "id": "taziye",
+     "baslik": "Taziye ve kabir ziyareti",
+     "ozet": "Ölü sahiplerini teselli etmek, kabir ziyareti âdâbı.",
+     "metin": "- **Taziye:** Ölü sahiplerine sabır tavsiye edip onları teselli etmek sünnettir. Üç günden sonra taziye mekruh görülmüştür (uzakta olanlar hariç). Ölü evine yemek götürmek sünnettir; ölü evinin taziyecilere ziyafet vermesi ise uygun görülmemiştir.\n- **Yas:** Ağıt yakmak, üst baş yırtmak, yüksek sesle feryat etmek yasaklanmıştır; gözyaşı dökmek ise rahmettir (Buhârî, Cenâiz 32).\n- **Kabir ziyareti:** Ölümü hatırlatması ve ölülere dua edilmesi için sünnettir. Kabristana girerken selam verilir, Kur'an okunup dua edilir. Kabirlerden medet ummak, kabirlere bez bağlamak gibi davranışlar dinde yeri olmayan uygulamalardır.",
+     "kaynak": "Diyanet İşleri Başkanlığı, İlmihal I–II (Hanefî mezhebine göre).",
+     "dualar": [
+      "kabir_ziyaret",
+      "olu_icin"
+     ]
+    }
+   ]
+  }
+ ]
+}
