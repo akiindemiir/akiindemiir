@@ -154,6 +154,22 @@ Betik kaynak verileri `tool/.cache/` klasörüne indirir, Arapça metindeki
 tenvin-elif kaymalarını düzeltir, birlikte verilmiş mealleri gruplar, ayet
 sonlarındaki noktalamayı tamamlar ve `assets/quran/` altına yazar.
 
+## claude.ai sayfası için tilavet paketi
+
+claude.ai'de yayınlanan sayfa dış sitelerden ses çalamadığı için Diyanet'in
+Osman Şahin tilaveti sayfanın dosya deposuna yüklenir. Paket şöyle üretilir:
+
+```bash
+python3 tool/fetch_audio.py assets/quran/meta.json raw/          # 6348 MP3, ~840 MB
+python3 tool/pack_audio.py assets/quran/meta.json raw/ pack/ 48 15
+```
+
+Sonuç ~15 dakikalık 122 AAC parçası (yaklaşık 30 saat, 667 MB) ve her ayetin
+parça içindeki zaman aralığını tutan `index.local.json` dosyasıdır. Parçalar
+yüklendikten sonra dosya adları depo adresleriyle değiştirilip
+`audio/index.json` olarak sayfayla yayınlanır; uygulama bu dosyayı bulursa
+tilaveti buradan çalar.
+
 ## Kaynaklar
 
 - **Arapça metin, okunuş, mealler**: [fawazahmed0/quran-api](https://github.com/fawazahmed0/quran-api)
