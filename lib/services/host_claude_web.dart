@@ -14,10 +14,10 @@ class _WebHostClaude implements HostClaude {
   @override
   bool get available => _sample != null;
 
-  String _status = 'Denetleniyor…';
+  String? _status = 'Denetleniyor…';
 
   @override
-  String get status => _status;
+  String? get status => _status;
 
   @override
   late final Future<void> ready = _probe();
@@ -31,7 +31,10 @@ class _WebHostClaude implements HostClaude {
     try {
       final claude = globalContext['claude'];
       if (!_isObject(claude)) {
-        _status = 'Sayfa claude.ai görüntüleyicisinde açılmamış (window.claude yok).';
+        // Normal bir web sitesi (ör. GitHub Pages) olarak açıldıysa bu bağlantı
+        // söz konusu değildir; yalnızca bir çerçeve içindeyse uyarı gösterilir.
+        final framed = !(globalContext['top']?.strictEquals(globalContext['self']).toDart ?? true);
+        _status = framed ? 'Sayfa claude.ai görüntüleyicisinde açılmamış (window.claude yok).' : null;
         return;
       }
       final obj = claude as JSObject;

@@ -123,6 +123,22 @@ Yapay zekâ sunucusunun adresi derleme sırasında verilebilir:
 flutter build apk --dart-define=AI_SERVER_URL=https://ai.alanadiniz.com
 ```
 
+## Web sürümü (GitHub Pages)
+
+Uygulamanın web sürümü https://akiindemiir.github.io/akiindemiir/ adresinde
+yayındadır (`gh-pages` dalı). Bu sürümde tüm kâriler ve Diyanet'in sesli meali
+doğrudan çalar; yapay zekâ için **Ayarlar › Yapay Zekâ › Kendi Anthropic API
+anahtarım** bölümüne anahtar girilir. Anahtar yalnızca tarayıcıda (şifreli
+olarak) saklanır ve istekler doğrudan `api.anthropic.com`'a gider.
+
+Güncellemek için:
+
+```bash
+flutter build web --release --base-href /akiindemiir/ --no-web-resources-cdn
+# build/web içeriğini (.symbols ve .map dosyaları hariç, .nojekyll eklenerek)
+# gh-pages dalına commit edip gönderin
+```
+
 ## Yapay zekâ kurulumu
 
 Uygulamada **Ayarlar › Yapay Zekâ** bölümünden iki yol seçilebilir:
