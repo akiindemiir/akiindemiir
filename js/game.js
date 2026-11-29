@@ -1321,7 +1321,7 @@ export class Game {
     P.speed = 0;
     this.avalanche = null;
     const B = this.world.buse;
-    this.cut = { t: 0, stage: 0, heli: { x: B.x - 8, y: this.cam.y - 260, rot: 0 }, flare: P.inv.flare > 0 };
+    this.cut = { t: 0, stage: 0, heli: { x: B.x - 8, y: B.y - 720, rot: 0 }, flare: P.inv.flare > 0 };
     if (this.cut.flare) P.inv.flare--;
     this.buse.rescued = true;
     this.radio('Buse', RADIO.win.buse);
@@ -1334,8 +1334,8 @@ export class Game {
     const P = this.P;
     C.t += dt;
     P.face = angleApproach(P.face, Math.atan2(B.y - P.y, B.x - P.x), dt * 6);
-    const tx = B.x - 4;
-    const ty = B.y + 24;
+    const tx = B.x - 30;
+    const ty = B.y + 20;
     const k = Math.min(1, dt * 3);
     P.x += (tx - P.x) * k;
     P.y += (ty - P.y) * k;

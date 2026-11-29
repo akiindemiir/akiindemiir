@@ -1,6 +1,6 @@
 # El Buse’yi Kurtarma
 
-Erciyes Dağı’nda geçen, telefon için tasarlanmış bir hayatta kalma ve kurtarma oyunu.
+Erciyes Dağı’nda geçen, telefon için tasarlanmış **3 boyutlu** bir hayatta kalma ve kurtarma oyunu.
 
 Dağcı **Buse**, kuzey sırtında 3.750 metrede mahsur kalmıştır: bileği burkulmuş, termosu bitmiş, telsizinin pili azalmaktadır. Kurtarma timinden **Akın**, 2.200 metredeki Tekir’den yola çıkar ve fırtına bastırmadan Buse’ye ulaşmak zorundadır.
 
@@ -20,6 +20,8 @@ Dağcı **Buse**, kuzey sırtında 3.750 metrede mahsur kalmıştır: bileği bu
 
 Buse’nin durumu her saniye kötüleşir; telsizden ara ara sesini duyarsın. Kamplarda dinlenmek canını yeniler ama zaman kaybettirir. Bayılırsan son kamptan devam edebilirsin, bunun bedeli Buse’nin durumundan %12’dir.
 
+Oyun Three.js ile 3D çizilir: kamera Akın’ı arkadan ve yukarıdan izler, arazi zirveye doğru yükselir, koridorun iki yanında kayalık sırtlar yükselir. Kurtarma ekibinin turuncu montlu Akın’ı, Buse, kurtlar, ayılar, ardıçlar, kamp çadırları ve helikopter düşük poligonlu modellerdir; güneş gölgeleri, kamp ateşi ve fişek ışıkları, tipide sis ve Buse’nin durumu kötüleştikçe çöken alacakaranlık vardır. Cihazda WebGL yoksa oyun aynı kurallarla 2D kuşbakışı görünüme geçer.
+
 Dört bölge vardır: **Ardıç Eteği**, **Kayalık Yamaç**, **Çığ Koridoru** ve **Buzul Sırtı**. Harita her oyunda yeniden üretilir; zorluk Kolay, Normal ve Zor olarak seçilebilir.
 
 ## Kontroller
@@ -35,7 +37,7 @@ Dört bölge vardır: **Ardıç Eteği**, **Kayalık Yamaç**, **Çığ Koridoru
 
 ## Çalıştırma
 
-Kurulum ya da derleme gerekmez; oyun düz HTML, CSS ve JavaScript modüllerinden oluşur. ES modülleri `file://` üzerinden açılmadığı için basit bir yerel sunucu yeterlidir:
+Kurulum ya da derleme gerekmez; oyun düz HTML, CSS ve JavaScript modüllerinden oluşur. Three.js depoda `vendor/` klasöründe hazır bulunur, internet bağlantısı gerektirmez. ES modülleri `file://` üzerinden açılmadığı için basit bir yerel sunucu yeterlidir:
 
 ```bash
 python3 -m http.server 8000
@@ -54,7 +56,8 @@ css/style.css         Arayüz tasarımı (telefon dikey ekranı esas)
 js/main.js            Başlatma, oyun döngüsü, düğme bağlantıları
 js/game.js            Oyun mantığı: hareket, hayatta kalma, kurt/ayı yapay zekâsı, çığ, tipi, sonuçlar
 js/world.js           Harita üretimi (kayalar, ağaçlar, yarıklar, kamplar, inler, sürüler)
-js/render.js          Canvas çizimleri ve ekran efektleri
+js/render3d.js        3D görünüm (Three.js): arazi, modeller, ışık, gölge, sis, efektler, menüdeki Erciyes
+js/render.js          2D yedek görünüm (WebGL olmayan cihazlar için)
 js/hud.js             Gösterge paneli, telsiz, bildirimler, sonuç ekranları
 js/input.js           Yüzer joystick ve klavye
 js/audio.js           Web Audio ile üretilen sesler (ses dosyası yok)
@@ -63,12 +66,13 @@ js/config.js          Ölçüler, bölgeler, zorluk ayarları
 js/story.js           Telsiz konuşmaları ve ipuçları
 manifest.webmanifest  PWA tanımı
 sw.js                 Çevrimdışı önbellek
+vendor/               Three.js r160 (MIT lisansı: vendor/THREE-LICENSE.txt)
 ```
 
 Hata ayıklama için tarayıcı konsolunda `window.__ebk` oyun nesnesine erişilebilir.
 
 ## Hukuki not
 
-- Oyundaki tüm görseller kodla çizilir, tüm sesler Web Audio ile üretilir; üçüncü kişilere ait görsel, ses ya da yazı tipi dosyası depoda yer almaz. Yazı tipleri (Big Shoulders Display, Barlow, Barlow Condensed) SIL Open Font License kapsamında Google Fonts’tan yüklenir; bağlantı yoksa sistem yazı tiplerine düşülür.
+- Oyundaki tüm görseller ve 3D modeller kodla üretilir, tüm sesler Web Audio ile üretilir; üçüncü kişilere ait görsel, model, ses ya da yazı tipi dosyası depoda yer almaz. Depodaki tek üçüncü taraf kod Three.js kütüphanesidir; MIT lisansıyla ve lisans metniyle birlikte (`vendor/THREE-LICENSE.txt`) dağıtılır. Yazı tipleri (Big Shoulders Display, Barlow, Barlow Condensed) SIL Open Font License kapsamında Google Fonts’tan yüklenir; bağlantı yoksa sistem yazı tiplerine düşülür.
 - Herhangi bir resmî kurumun adı, logosu veya amblemi kullanılmamıştır; “Merkez” ve “kurtarma timi” kurgusal ve genel ifadelerdir. Erciyes ve Tekir yalnızca coğrafi yer adı olarak geçer.
 - Oyun kişisel veri toplamaz ve hiçbir sunucuya veri göndermez. Tarayıcının yerel deposunda yalnızca zorluk seçimi, ses tercihi ve en iyi süre tutulur.

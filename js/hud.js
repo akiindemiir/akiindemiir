@@ -124,7 +124,8 @@ export class Hud {
     const off = B.y < g.cam.y + 24;
     this.flag('bm', this.el.buseMark, 'on', off && g.mode === 'play');
     if (off) {
-      const left = clamp(B.x * g.renderer.s, 40, g.renderer.cssW - 40).toFixed(0);
+      const bx = g.renderer.screenX ? g.renderer.screenX(B.x, B.y) : B.x * g.renderer.s;
+      const left = clamp(bx, 40, g.renderer.cssW - 40).toFixed(0);
       if (this.cache.get('bmx') !== left) {
         this.cache.set('bmx', left);
         this.el.buseMark.style.left = `${left}px`;

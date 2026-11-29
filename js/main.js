@@ -1,5 +1,6 @@
 import { Game } from './game.js';
-import { Renderer } from './render.js';
+import { Renderer as Renderer2D } from './render.js';
+import { Renderer3D } from './render3d.js';
 import { Hud } from './hud.js';
 import { Input } from './input.js';
 import { Sfx } from './audio.js';
@@ -8,10 +9,21 @@ import { storage, fmtTime } from './util.js';
 
 const $ = (id) => document.getElementById(id);
 const app = $('app');
-const canvas = $('game');
+let canvas = $('game');
 
 const audio = new Sfx();
-const renderer = new Renderer(canvas);
+let renderer;
+try {
+  renderer = new Renderer3D(canvas, $('fx'), $('labels'));
+} catch (err) {
+  // WebGL yoksa oyun 2D görünümle devam eder
+  console.warn('3D görünüm başlatılamadı, 2D görünüme geçiliyor.', err);
+  const flat = canvas.cloneNode(false);
+  canvas.replaceWith(flat);
+  canvas = flat;
+  $('fx').hidden = true;
+  renderer = new Renderer2D(canvas);
+}
 const hud = new Hud(audio);
 const input = new Input(canvas, app, $('joy'), $('joyKnob'));
 const game = new Game({ hud, audio, input, renderer });

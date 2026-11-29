@@ -1,8 +1,8 @@
 // Çevrimdışı oynama için basit önbellek
-const CACHE = 'ebk-v1';
+const CACHE = 'ebk-v2';
 const FILES = [
   './', './index.html', './css/style.css', './manifest.webmanifest', './assets/icon.svg',
-  './js/main.js', './js/game.js', './js/world.js', './js/render.js', './js/hud.js', './js/input.js',
+  './js/main.js', './js/render3d.js', './vendor/three.module.min.js', './js/game.js', './js/world.js', './js/render.js', './js/hud.js', './js/input.js',
   './js/audio.js', './js/icons.js', './js/config.js', './js/util.js', './js/rng.js', './js/story.js',
 ];
 
