@@ -1,4 +1,4 @@
-# Yöntem ve Doğrulama Belgesi – WA-iOS Adli Analiz Aracı v2.0
+# Yöntem ve Doğrulama Belgesi – WA-iOS Adli Analiz Aracı v2.1
 
 Bu belge aracın hangi adli bilişim standart ve ilkelerine göre tasarlandığını, her gerekliliğin araçta hangi
 mekanizmayla karşılandığını ve bunun hangi testle kanıtlandığını gösterir. Bir uzman mütalaası ya da bilirkişi
@@ -29,6 +29,16 @@ raporunun “kullanılan yazılım ve yöntem” bölümüne dayanak olarak kull
 | Kişisel veri ve gizlilik | KVKK; ISO/IEC 27037 §6.8 | Parola hiçbir dosyaya yazılmaz; raporlar bulut eşitlemeli klasörlere yazılmaz (uyarı); tanı raporunda IMEI/seri no maskelenir | `test_password_never_written`, `test_report_masks_identifiers` |
 | Sorumlu kişi ve beyan | ACPO İlke 4; CMK m.67/6, HMK m.293 | Raporda “Beyan ve imza” bölümü (inceleyen, unvan, tarih, imza) | rapor içeriği |
 
+### Telefon Dosya Gezgini
+
+| Gereklilik | Araçtaki karşılığı | Kanıt (test) |
+|---|---|---|
+| Delile dokunmama | Yedekler salt-okunur açılır (SQLite `immutable`); şifreli dosyalar yalnızca oturumun `2_calisma` klasörüne çözülür; cihaza yalnızca okuma işlemleri (AFC listeleme/okuma) gönderilir | `test_previews_and_content`, `test_device_media_area` |
+| Denetlenebilirlik | Yedek açma (dizin dosyalarının SHA-256'sıyla), cihaz bağlantısı, her önizleme, indirme ve dışa aktarım hash zincirli işlem kaydına yazılır | `test_zz_export_and_integrity` |
+| Bütünlük | Dışa aktarılan her dosya kopya öncesi ve sonrası hash'lenip karşılaştırılır; delil no + MD5/SHA-1/SHA-256 + yedekteki ham dosya SHA-256; oturum klasörü `dogrula` ile denetlenir | `test_zz_export_and_integrity`, `test_full_backup_job_then_browse` |
+| Erişim güvenliği | Yalnızca 127.0.0.1; oturuma özel 256 bit erişim anahtarı; Host başlığı denetimi; telefondan gelen içerik `sandbox` politikasıyla, etkin içerik olarak çalıştırılmadan sunulur | `test_security` |
+| Gizlilik | Yedek parolası hiçbir dosyaya ve kayda yazılmaz | `test_zz_export_and_integrity` |
+
 ## 2. Delil zinciri mekanizması
 
 1. **Edinim.** USB modunda cihaz kimliği okunur ve kayda geçer. Yedek akışından alınan dosyalar ve yedeğin dizin
@@ -58,7 +68,7 @@ raporunun “kullanılan yazılım ve yöntem” bölümüne dayanak olarak kull
 
 ```bash
 python -m wa_forensic dogrulama            # yöntem doğrulaması → WA_Dogrulama_<tarih>/DOGRULAMA_RAPORU.pdf
-python -m unittest discover -s tests       # 42 otomatik test
+python -m unittest discover -s tests       # 49 otomatik test
 python -m wa_forensic dogrula <klasör>     # bir rapor klasörünün sonradan bütünlük denetimi
 ```
 

@@ -227,7 +227,7 @@ async def _connect(create, exc, serial: str, say):
 
 
 async def _acquire(dest_root: str, say, udid: str | None, full_backup: bool, wait_timeout: float | None,
-                   choose, poll: float, log):
+                   choose, poll: float, log, progress=None):
     usbmux, create, backup_cls, exc = _pmd3()
     devices = await _wait_for_devices(usbmux, exc, say, poll, wait_timeout)
     dev = _pick(devices, udid, choose)
@@ -240,19 +240,19 @@ async def _acquire(dest_root: str, say, udid: str | None, full_backup: bool, wai
             log.log("Cihaz bağlandı ve eşleştirildi", **{k: v for k, v in info.items() if k != "Edinim yöntemi"})
         service_cls = _service_class(backup_cls, say)
         udid_dir = getattr(lockdown, "udid", None) or dev.serial
-        audit, encrypted = await _run_backup(service_cls, lockdown, dest_root, full_backup, say, log)
+        audit, encrypted = await _run_backup(service_cls, lockdown, dest_root, full_backup, say, log, progress)
         backup_dir = _locate_backup_dir(dest_root, udid_dir)
         if not full_backup and not _has_whatsapp_payload(backup_dir, audit):
             say("WhatsApp veritabanı süzgeçli yedekte yok. Kesin sonuç için bir kez tam yedek alınıyor "
                 "(daha uzun sürer ve yedeğin tamamı kadar disk kullanır)…")
             if log:
                 log.log("Süzgeçli yedekte WhatsApp veritabanı yok; tam yedeğe geçiliyor")
-            audit, encrypted = await _run_backup(service_cls, lockdown, dest_root, True, say, log)
+            audit, encrypted = await _run_backup(service_cls, lockdown, dest_root, True, say, log, progress)
             backup_dir = _locate_backup_dir(dest_root, udid_dir)
     return backup_dir, info, encrypted
 
 
-async def _run_backup(service_cls, lockdown, dest_root, keep_all, say, log):
+async def _run_backup(service_cls, lockdown, dest_root, keep_all, say, log, progress=None):
     async with service_cls(lockdown) as svc:
         encrypted = bool(await svc.get_will_encrypt())
         say("Yedek şifreleme açık: yedek, telefonda tanımlı yedek parolasıyla şifrelenecek." if encrypted else
@@ -265,7 +265,7 @@ async def _run_backup(service_cls, lockdown, dest_root, keep_all, say, log):
                     hedef=dest_root)
         t0 = time.monotonic()
         audit = TransferAudit(keep_all=keep_all)
-        await svc.backup(full=True, backup_directory=dest_root, progress_callback=_progress_printer(),
+        await svc.backup(full=True, backup_directory=dest_root, progress_callback=progress or _progress_printer(),
                          filter_callback=audit)
     if log:
         log.log("Yedekleme bitti", sure_sn=round(time.monotonic() - t0, 1))
@@ -297,14 +297,14 @@ def _has_whatsapp_payload(backup_dir: str, audit) -> bool:
 
 
 def acquire_from_device(dest_root: str, say=print, udid: str | None = None, full_backup: bool = False,
-                        wait_timeout: float | None = None, choose=None, poll: float = 1.5, log=None):
+                        wait_timeout: float | None = None, choose=None, poll: float = 1.5, log=None, progress=None):
     """iPhone takılana kadar bekler, eşleştirir ve WhatsApp verisini yedek servisiyle edinir.
 
     Dönüş: (yedek klasörü, cihaz bilgisi sözlüğü, yedek şifreli mi)
     """
     os.makedirs(dest_root, exist_ok=True)
     try:
-        return asyncio.run(_acquire(dest_root, say, udid, full_backup, wait_timeout, choose, poll, log))
+        return asyncio.run(_acquire(dest_root, say, udid, full_backup, wait_timeout, choose, poll, log, progress))
     except DeviceError:
         raise
     except KeyboardInterrupt:

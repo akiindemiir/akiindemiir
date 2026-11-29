@@ -45,7 +45,37 @@ HTML, CSV, JSON** raporları üretir. WhatsApp Business de desteklenir.
 * Telefonun kilidini açmak, “Güven” onayı ve ekran parolası gerekir; yani edinim yalnızca telefonun sahibi ya da
   parolayı bilen yetkili kişi tarafından yapılabilir.
 
-## 2. Silinen mesajlar ve sohbetler nasıl geri gelir?
+## 2. Telefon Dosya Gezgini
+
+`DOSYA_GEZGINI_Windows.bat` (macOS: `DOSYA_GEZGINI_Mac.command`), menüde **[4]** ya da
+`python -m wa_forensic gezgin`. Bilgisayarda tarayıcıda bir dosya gezgini açılır:
+
+* **Bağlı iPhone – medya alanı:** USB üzerinden doğrudan (Apple AFC servisi) fotoğraflar, videolar (DCIM),
+  indirilenler ve diğer medya dosyaları.
+* **Tam yedek al:** Telefonun tam yedeğini alır ve hemen açar. Mesajlar (SMS/iMessage), kişiler, arama geçmişi,
+  notlar, takvim, Safari geçmişi ve uygulama verileri (WhatsApp, Telegram vb.) burada bulunur.
+* **Bilgisayardaki yedekler:** iTunes / Finder / Apple Aygıtları yedekleri otomatik bulunur; şifreliler parolayla
+  açılır.
+
+**Öne çıkanlar** sekmesi önemli dosyaları (mesajlar, kişiler, arama geçmişi, fotoğraflar, WhatsApp…) tek tıkla
+gösterir. **Tüm alanlar ve uygulamalar** sekmesinde her uygulamanın klasörleri gezilebilir, dosya adı ya da yolu
+aranabilir. Önizleme: resim, video, ses, metin, plist (okunur biçimde) ve SQLite veritabanı (tablo tablo).
+
+**Delil olarak dışa aktar:** Seçilen dosyalar oturum klasörüne (`WhatsApp_Adli_Raporlar/Dosya_Erisimi_<tarih>/`)
+kopyalanır. Her biri delil numarası (D-001…) ve MD5 / SHA-1 / SHA-256 değeri alır; yedekteki ham dosyanın hash'i de
+kaydedilir. Görüntüleme ve indirme dahil her işlem hash zincirli `islem_kaydi.jsonl` dosyasına yazılır. Oturum
+kapanınca `HASH_LISTESI.txt` oluşur; klasör `python -m wa_forensic dogrula` ile denetlenebilir.
+
+**Sınırlar ve güvenlik:**
+
+* iOS, başka uygulamaların ve sistemin dosyalarına doğrudan erişime izin vermez. Uygulama verileri, Apple'ın
+  resmî yedekleme servisi üzerinden gelir. Doğrudan USB erişimi yalnızca medya alanını kapsar. Telefonun
+  güvenliğini aşan (jailbreak / istismar) erişim yapılmaz.
+* Gezgin yalnızca bu bilgisayardan (`127.0.0.1`) ve oturuma özel rastgele erişim anahtarıyla açılır.
+* Telefondan gelen dosyalar tarayıcıda etkin içerik olarak çalıştırılmaz; delil incelemesi tarayıcıya zarar
+  veremez.
+
+## 3. Silinen mesajlar ve sohbetler nasıl geri gelir?
 
 Program iki bağımsız yöntem kullanır ve sonuçları birleştirir:
 
@@ -82,7 +112,7 @@ kayıtta kaynağı (ör. `WAL (önceki nesil), çerçeve #12, sayfa 431, ofset 0
 bunu garanti edemez. iCloud yedeklerine ve WhatsApp'ın kendi (uçtan uca şifreli) iCloud yedeğine erişilmez.
 Medya dosyalarının kendisi değil, mesaj kayıtları kurtarılır.
 
-## 3. Adli standartlar
+## 4. Adli standartlar
 
 Araç ISO/IEC 27037 (delilin edinimi ve korunması), ISO/IEC 27041 (yöntem doğrulaması), ISO/IEC 27042 (analiz ve
 yorum), ACPO ilkeleri ve NIST mobil adli inceleme yönergeleri esas alınarak tasarlanmıştır. Her gerekliliğin
@@ -105,7 +135,7 @@ araçtaki karşılığı ve kanıtı **[YONTEM_VE_DOGRULAMA.md](YONTEM_VE_DOGRUL
 * **Rapor:** delil numaraları, sınırlamalar, inceleme parametreleri, araç ve ortam bilgisi, isabet listesi,
   beyan ve imza bölümü, “Sayfa N / Toplam” ve PDF yer imleri.
 
-## 4. “Hash kodunu kırmak” ne demek? (üç ayrı kavram)
+## 5. “Hash kodunu kırmak” ne demek? (üç ayrı kavram)
 
 1. **Yedekteki 40 karakterlik dosya adı bir şifre değildir.** iOS yedeğinde her dosya
    `SHA1("<alan>-<göreli yol>")` adıyla saklanır. WhatsApp veritabanı için:
@@ -114,11 +144,11 @@ araçtaki karşılığı ve kanıtı **[YONTEM_VE_DOGRULAMA.md](YONTEM_VE_DOGRUL
 2. **Şifreli yedek parolası.** Telefonda “yedeği şifrele” açıksa yedek, telefonda kayıtlı yedek parolasıyla
    şifrelenir. Araç bunu **sizin bildiğiniz** parolayla çözer (PBKDF2-SHA256 10.000.000 tur → PBKDF2-SHA1 → AES Key
    Unwrap → AES-256-CBC). Parolayı kaba kuvvetle bulmak pratikte imkânsızdır ve araç bunu denemez; unuttuysanız
-   bkz. bölüm 8.
+   bkz. bölüm 9.
 3. **Adli bilişimde “hash”, bütünlük kanıtıdır.** Araç delil dosyalarının MD5, SHA-1 ve SHA-256 değerlerini edinim
    anında hesaplar, inceleme sonunda yeniden hesaplayıp değişmediğini doğrular ve rapora yazar.
 
-## 5. Diğer kullanım biçimleri
+## 6. Diğer kullanım biçimleri
 
 Çift tıklamayla açılan menü:
 
@@ -126,6 +156,7 @@ araçtaki karşılığı ve kanıtı **[YONTEM_VE_DOGRULAMA.md](YONTEM_VE_DOGRUL
 [1] iPhone'u USB ile bağla – otomatik algıla ve WhatsApp verisini çek (önerilen)
 [2] Bilgisayardaki iPhone yedeklerini otomatik bul ve incele (klasör/dosya da sürükleyebilirsiniz)
 [3] Sorun tespiti raporu oluştur
+[4] Telefon Dosya Gezgini – telefonun ve yedeklerin tüm dosyalarına tarayıcıdan eriş
 ```
 
 [2] bilgisayarı tarar (iTunes / Apple Aygıtları yedek konumları, Masaüstü, Belgeler, İndirilenler, OneDrive
@@ -159,7 +190,7 @@ Ortak seçenekler: `--uygulama business`, `--onceki-yedek <yol>` (birden çok), 
 Doğrulama komutları: `python -m wa_forensic dogrula <rapor klasörü>` · `python -m wa_forensic dogrulama`. Parola komut satırında görünmesin diye `--password` yerine
 `WA_YEDEK_PAROLA` ortam değişkeni ya da istem kullanın.
 
-## 6. Çıktılar
+## 7. Çıktılar
 
 ```
 WhatsApp_Adli_Rapor_YYYYAAGG_SSDDss/   (varsayılan: <kullanıcı klasörü>\WhatsApp_Adli_Raporlar)
@@ -202,7 +233,7 @@ adresleri maskelenir.
 * **Windows'ta iPhone algılanmıyor:** *Apple Aygıtları* ya da iTunes kurulu olmalı; kabloyu değiştirip telefonun
   kilidini açın.
 
-## 7. iPhone'da: *Sohbet Delil Dökümü*
+## 8. iPhone'da: *Sohbet Delil Dökümü*
 
 `iphone/index.html` telefonda Safari'de (ya da Claude uygulamasında) açılan bir sayfadır; dosyalar cihazdan çıkmaz.
 WhatsApp → sohbet → kişi/grup adı → **Sohbeti Dışa Aktar** → **Dosyalar'a Kaydet**; sayfada **Dosya seç** ile
@@ -210,13 +241,13 @@ açın, **PDF / Word / CSV** indirin. Sayfa ayrıca ChatStorage.sqlite'ı (adı 
 yedeğinin ya da rapor klasörünün .zip arşivini ve yedekteki 40 karakterlik dosyayı da açar; şifreli yedekler
 yalnızca bilgisayar programıyla açılır. Dışa aktarım yalnızca o an görünen mesajları içerir (silinmişleri içermez).
 
-## 8. Yedek parolasını unuttum
+## 9. Yedek parolasını unuttum
 
 iPhone'da **Ayarlar → Genel → Aktar veya Sıfırla → Sıfırla → Tüm Ayarları Sıfırla**. Veriler silinmez; Wi-Fi
 parolaları, duvar kâğıdı gibi ayarlarla birlikte **yedek şifreleme parolası** kalkar. Ardından programı yeniden
 çalıştırın. (Bu yol yalnızca telefonun ekran parolasını bilen kişi için mümkündür.)
 
-## 9. Hukuki çerçeve (özet)
+## 10. Hukuki çerçeve (özet)
 
 * **Kendi cihazınız ve kendi verileriniz** üzerinde inceleme hukuka uygundur.
 * Başkasının cihazına ya da mesajlarına rızası veya yetkili makam kararı olmadan erişmek; TCK m.243 (bilişim
@@ -229,10 +260,10 @@ parolaları, duvar kâğıdı gibi ayarlarla birlikte **yedek şifreleme parolas
   geçmez. `0_cihaz_yedegi/`, `1_delil/` ve `HASH_LISTESI.txt`'yi değiştirmeden saklayın.
 * Kişisel verilerin işlenmesinde 6698 sayılı KVKK'ya uyun.
 
-## 10. Test
+## 11. Test
 
 ```bash
-python -m unittest discover -s tests      # 42 otomatik test
+python -m unittest discover -s tests      # 49 otomatik test
 python -m wa_forensic dogrulama           # imzalanabilir yöntem doğrulama raporu
 ```
 

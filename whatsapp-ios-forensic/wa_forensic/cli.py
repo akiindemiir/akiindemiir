@@ -795,11 +795,16 @@ def interactive():
     print("  [1] iPhone'u USB ile bağla – otomatik algıla ve WhatsApp verisini çek (önerilen)")
     print("  [2] Bilgisayardaki iPhone yedeklerini otomatik bul ve incele (klasör/dosya da sürükleyebilirsiniz)")
     print("  [3] Sorun tespiti raporu oluştur")
+    print("  [4] Telefon Dosya Gezgini – telefonun ve yedeklerin tüm dosyalarına tarayıcıdan eriş")
     try:
         choice = (input("Seçiminiz [1]: ").strip() or "1")
         ns = make_args()
         if choice == "3":
             _problem_report(None)
+            return
+        if choice == "4":
+            from .gezgin import run as run_gezgin
+            run_gezgin(default_out_root())
             return
         if choice == "1":
             ns.device = True
@@ -863,6 +868,9 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list", help="Bilgisayardaki iOS yedeklerini listele")
     sub.add_parser("tani", help="Bilgisayardaki tüm iPhone yedeklerini tara, sorun tespiti raporu yaz")
+    gz = sub.add_parser("gezgin", help="Telefon Dosya Gezgini: telefonun ve yedeklerin dosyalarına tarayıcıdan eriş")
+    gz.add_argument("--out", help="Oturum klasörünün oluşturulacağı yer (varsayılan: WhatsApp_Adli_Raporlar)")
+    gz.add_argument("--tarayici-acma", dest="no_browser", action="store_true", help="Tarayıcıyı otomatik açma")
     vf = sub.add_parser("dogrula", help="Bir rapor klasörünün bütünlüğünü (hash listesi, işlem kaydı zinciri) doğrula")
     vf.add_argument("klasor", help="WhatsApp_Adli_Rapor_… klasörü")
     vl = sub.add_parser("dogrulama", help="Yöntem doğrulaması: başvuru veri setiyle aracı sına, doğrulama raporu üret")
@@ -885,6 +893,9 @@ def main(argv=None):
     parsed = ap.parse_args(argv)
     if parsed.cmd == "list":
         return cmd_list(parsed)
+    if parsed.cmd == "gezgin":
+        from .gezgin import run as run_gezgin
+        return run_gezgin(parsed.out or default_out_root(), open_browser=not parsed.no_browser)
     if parsed.cmd == "dogrula":
         from .dogrulama import print_verification, verify_case_folder
         r = verify_case_folder(parsed.klasor)

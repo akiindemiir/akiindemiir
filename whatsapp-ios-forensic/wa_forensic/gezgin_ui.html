@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telefon Dosya Gezgini</title>
+<style>
+/* Yerleşim: üst şerit + sol kaynak paneli + ana dosya listesi + sağdan açılan önizleme çekmecesi */
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --sunk: #f6f8fa; --ink: #15212d; --muted: #5a6b7c; --line: #d3dbe3;
+  --tag: #b86e00; --tag-ink: #ffffff; --ok: #1d7448; --danger: #b3261e; --sel: #fff4e0; --focus: #2f6fd6;
+  --f-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e141b; --surface: #16202a; --sunk: #111a23; --ink: #e4ebf1; --muted: #93a4b4; --line: #2a3746;
+    --tag: #f0a43c; --tag-ink: #1a1206; --ok: #59c48c; --danger: #f08a80; --sel: #3a2c14; --focus: #7fb0ff;
+    color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--f-body); display: flex; flex-direction: column; }
+button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 11px; cursor: pointer; }
+button:hover { border-color: var(--ink); }
+button.primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+button.link { border: 0; background: none; padding: 2px 4px; color: var(--focus); text-decoration: underline; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, .row:focus-visible, .card:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+input { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; min-width: 0; }
+.muted { color: var(--muted); } .small { font-size: 12px; } .mono { font-family: var(--f-mono); }
+
+header { display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.evtag { background: var(--tag); color: var(--tag-ink); font: 600 11px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; padding: 6px 9px; border-radius: 3px; }
+header h1 { font-size: 17px; margin: 0; }
+#sessionpath { flex: 1 1 240px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.app { flex: 1; display: grid; grid-template-columns: 310px minmax(0, 1fr); min-height: 0; }
+aside#side { border-right: 1px solid var(--line); overflow-y: auto; overflow-x: hidden; padding: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; min-width: 0; }
+aside#side .mono, .card span, #srcmeta, #pvmeta span { overflow-wrap: anywhere; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: grid; gap: 8px; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; display: flex; justify-content: space-between; align-items: center; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.bar { height: 6px; background: var(--sunk); border-radius: 3px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--tag); width: 0; transition: width .3s; }
+#backups { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+#backups li { border: 1px solid var(--line); border-radius: 6px; padding: 8px; cursor: pointer; display: grid; gap: 3px; }
+#backups li:hover, #backups li.active { border-color: var(--tag); }
+.badge { display: inline-block; font: 600 10px/1 var(--f-mono); padding: 3px 6px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.badge.wa { border-color: var(--ok); color: var(--ok); }
+.badge.enc { border-color: var(--tag); color: var(--tag); }
+.pwform { display: flex; gap: 6px; }
+.pwform input { flex: 1; }
+
+main { overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+#srcbar { padding: 12px 16px 0; display: grid; gap: 2px; }
+#srcbar h2 { margin: 0; font-size: 16px; }
+#tabs { display: flex; gap: 6px; padding: 10px 16px; align-items: center; flex-wrap: wrap; }
+#tabs button.on { background: var(--ink); color: var(--surface); }
+#q { flex: 1 1 200px; }
+#crumbs { padding: 0 16px 8px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 13px; }
+#crumbs span.sep { color: var(--muted); }
+#content { flex: 1; overflow: auto; padding: 0 16px 80px; }
+.empty { padding: 40px 12px; text-align: center; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; text-align: left; min-width: 0; }
+.card:hover { border-color: var(--tag); }
+.card b { font-size: 14px; }
+table.files { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+table.files th, table.files td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.files th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--sunk); position: sticky; top: 0; }
+table.files td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.files td.name { overflow-wrap: anywhere; }
+.row { cursor: pointer; } .row:hover td { background: var(--sunk); } .row.sel td { background: var(--sel); }
+.kind { font: 600 10px/1 var(--f-mono); color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 2px 4px; margin-right: 6px; }
+.kind.dir { color: var(--tag); border-color: var(--tag); }
+.group td { background: var(--sunk); font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+
+#preview { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); background: var(--surface); border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgba(0,0,0,.12); display: flex; flex-direction: column; z-index: 5; }
+#preview header { padding: 12px 14px; }
+#preview h3 { margin: 0; font-size: 15px; overflow-wrap: anywhere; flex: 1; }
+#pvmeta { padding: 0 14px; display: grid; gap: 2px; }
+#pvbody { flex: 1; overflow: auto; padding: 12px 14px; display: grid; gap: 10px; align-content: start; }
+#pvbody img, #pvbody video { max-width: 100%; border: 1px solid var(--line); border-radius: 6px; background: repeating-conic-gradient(var(--sunk) 0 25%, var(--surface) 0 50%) 50% / 16px 16px; }
+#pvbody pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.45 var(--f-mono); background: var(--sunk); border: 1px solid var(--line); border-radius: 6px; padding: 10px; }
+.tlist { display: flex; flex-wrap: wrap; gap: 4px; }
+.tlist button.on { background: var(--ink); color: var(--surface); }
+.gridwrap { overflow: auto; border: 1px solid var(--line); border-radius: 6px; max-height: 60vh; }
+table.grid { border-collapse: collapse; font: 12px/1.35 var(--f-mono); }
+table.grid th, table.grid td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; max-width: 320px; overflow-wrap: anywhere; }
+table.grid th { background: var(--sunk); position: sticky; top: 0; }
+
+#actionbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; background: var(--ink); color: var(--surface); border-radius: 10px; padding: 8px 10px 8px 16px; display: flex; gap: 10px; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 4; }
+#actionbar button { background: var(--surface); color: var(--ink); }
+#toast { position: fixed; left: 16px; bottom: 16px; max-width: min(560px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: 8px; padding: 10px 12px; box-shadow: 0 8px 24px rgba(0,0,0,.15); z-index: 6; overflow-wrap: anywhere; }
+#toast.err { border-left-color: var(--danger); }
+#closed { position: fixed; inset: 0; background: var(--bg); display: grid; place-items: center; z-index: 10; padding: 24px; text-align: center; }
+@media (max-width: 760px) { .app { grid-template-columns: 1fr; } aside#side { border-right: 0; border-bottom: 1px solid var(--line); max-height: 45vh; } }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="evtag">Delil · iOS</span>
+  <h1>Telefon Dosya Gezgini</h1>
+  <span id="tool" class="muted small"></span>
+  <span id="sessionpath" class="muted small mono" title=""></span>
+  <button id="closebtn" type="button">Oturumu kapat</button>
+</header>
+
+<div class="app">
+  <aside id="side">
+    <section class="panel" aria-labelledby="h-dev">
+      <h2 id="h-dev">Bağlı iPhone</h2>
+      <p id="devstatus" class="small muted">Telefonu USB kablosuyla bağlayın ve kilidini açın.</p>
+      <div class="btnrow">
+        <button id="devconnect" type="button">Medya alanını aç</button>
+        <button id="fullbackup" type="button">Tam yedek al</button>
+      </div>
+      <p class="small muted">Medya alanı: fotoğraf, video ve indirilenler. Tam yedek: mesajlar, kişiler, arama geçmişi, notlar ve uygulama verileri; telefondaki veri miktarına göre birkaç dakika ile bir saat sürer.</p>
+      <div id="job" hidden>
+        <div class="bar"><i id="jobbar"></i></div>
+        <p id="jobmsg" class="small muted"></p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-bk">
+      <h2 id="h-bk">Yedekler <button id="refresh" class="link" type="button">Yenile</button></h2>
+      <ul id="backups"><li class="muted small">Bilgisayar taranıyor…</li></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="h-ex">
+      <h2 id="h-ex">Delil olarak dışa aktarılan</h2>
+      <p id="exported" class="small">Henüz dosya yok.</p>
+      <p class="small muted">Her dosya delil numarası, MD5 / SHA-1 / SHA-256 değeri ve işlem kaydıyla oturum klasörüne kopyalanır.</p>
+    </section>
+  </aside>
+
+  <main>
+    <div id="srcbar"><h2 id="srctitle">Kaynak seçin</h2><p id="srcmeta" class="small muted">Soldan bir yedek açın ya da bağlı iPhone'un medya alanına bağlanın.</p></div>
+    <nav id="tabs" hidden>
+      <button id="tab-kisayol" type="button">Öne çıkanlar</button>
+      <button id="tab-alanlar" type="button">Tüm alanlar ve uygulamalar</button>
+      <input id="q" type="search" placeholder="Dosya adı ya da yolu ara (ör. sms.db, DCIM, .jpg)" aria-label="Dosya ara">
+    </nav>
+    <div id="crumbs"></div>
+    <div id="content"><div class="empty">Henüz bir kaynak açılmadı.</div></div>
+  </main>
+</div>
+
+<aside id="preview" hidden aria-label="Önizleme">
+  <header>
+    <h3 id="pvtitle"></h3>
+    <button id="pvclose" type="button" aria-label="Önizlemeyi kapat">Kapat</button>
+  </header>
+  <div id="pvmeta" class="small muted"></div>
+  <div class="btnrow" style="padding: 8px 14px 0">
+    <a id="pvdownload" href="#"><button type="button" tabindex="-1">İndir</button></a>
+    <button id="pvexport" class="primary" type="button">Delil olarak dışa aktar</button>
+  </div>
+  <div id="pvbody"></div>
+</aside>
+
+<div id="actionbar" hidden>
+  <span id="selcount"></span>
+  <button id="exportsel" type="button">Seçilenleri delil olarak dışa aktar</button>
+  <button id="clearsel" type="button">Seçimi temizle</button>
+</div>
+<div id="toast" hidden role="status"></div>
+<div id="closed" hidden><div><h2>Oturum kapatıldı</h2><p id="closedmsg" class="mono small"></p><p class="muted">Bu sekmeyi kapatabilirsiniz.</p></div></div>
+
+<script>
+"use strict";
+const TOKEN = new URLSearchParams(location.search).get("t") || "";
+const $ = (id) => document.getElementById(id);
+const st = { src: null, view: null, alan: "", alanAdi: "", yol: "", selected: new Map(), current: null, jobTimer: null };
+
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") n.className = v; else if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else if (v !== null && v !== undefined) n.setAttribute(k, v);
+  }
+  for (const c of kids) if (c !== null && c !== undefined) n.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return n;
+}
+async function api(path, body) {
+  const r = await fetch(path, { method: body ? "POST" : "GET", headers: { "X-Belirtec": TOKEN, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  let j = {};
+  try { j = await r.json(); } catch { j = { hata: "Sunucu yanıtı okunamadı (" + r.status + ")" }; }
+  if (!r.ok) { const e = new Error(j.hata || ("Hata " + r.status)); e.data = j; e.status = r.status; throw e; }
+  return j;
+}
+function toast(msg, err) {
+  const t = $("toast"); t.textContent = msg; t.className = err ? "err" : ""; t.hidden = false;
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => { t.hidden = true; }, err ? 9000 : 6000);
+}
+const fmtSize = (n) => n == null ? "—" : n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(1) + " KB" : n < 1073741824 ? (n / 1048576).toFixed(1) + " MB" : (n / 1073741824).toFixed(2) + " GB";
+const q = (o) => Object.entries(o).filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => encodeURIComponent(k) + "=" + encodeURIComponent(v)).join("&");
+const keyOf = (it) => it.kaynak + "|" + (it.fileID || it.yol);
+function contentUrl(it, download) { return "/api/icerik?" + q({ kaynak: it.kaynak, fileID: it.fileID, yol: it.fileID ? undefined : it.yol, indir: download ? "1" : undefined, t: TOKEN }); }
+
+/* ---------------- durum ve kaynaklar ---------------- */
+async function loadStatus() {
+  const s = await api("/api/durum");
+  $("tool").textContent = s.arac;
+  $("sessionpath").textContent = "Oturum: " + s.oturum_klasoru; $("sessionpath").title = s.oturum_klasoru;
+  $("exported").textContent = s.disa_aktarilan ? `${s.disa_aktarilan} dosya · ${s.oturum_klasoru}` : "Henüz dosya yok.";
+  if (s.cihaz.bagli) $("devstatus").textContent = `Bağlı: ${s.cihaz.cihaz || "iPhone"} – ${s.cihaz.model || ""} – iOS ${s.cihaz.ios || ""}`;
+  const running = s.isler.find((j) => j.durum === "calisiyor");
+  if (running && !st.jobTimer) watchJob(running.id);
+}
+async function loadBackups(refresh) {
+  const ul = $("backups");
+  ul.replaceChildren(el("li", { class: "muted small", text: "Bilgisayar taranıyor…" }));
+  try {
+    const r = await api("/api/yedekler" + (refresh ? "?yenile=1" : ""));
+    ul.replaceChildren();
+    if (!r.yedekler.length) ul.append(el("li", { class: "muted small", text: "Bu bilgisayarda iPhone yedeği bulunamadı. Telefonu bağlayıp 'Tam yedek al' düğmesini kullanın." }));
+    for (const b of r.yedekler) {
+      const li = el("li", { tabindex: "0", "data-yol": b.klasor },
+        el("b", { text: `${b.cihaz || "iPhone"} · ${b.model || ""}` }),
+        el("span", { class: "small muted", text: `iOS ${b.ios || "?"} · ${b.tarih || "tarih yok"} · ${b.boyut_mb ?? "?"} MB` }),
+        el("span", {}, b.sifreli ? el("span", { class: "badge enc", text: "ŞİFRELİ" }) : null, " ",
+          b.whatsapp_veritabani_dosyasi && b.whatsapp_veritabani_dosyasi.length ? el("span", { class: "badge wa", text: "WHATSAPP VAR" }) : null),
+        el("span", { class: "small muted mono", text: b.klasor }));
+      li.addEventListener("click", (e) => { if (!e.target.closest(".pwform")) openBackup(b.klasor, null, li); });
+      li.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.target.closest(".pwform")) openBackup(b.klasor, null, li); });
+      ul.append(li);
+    }
+  } catch (e) { ul.replaceChildren(el("li", { class: "small", text: "Yedekler listelenemedi: " + e.message })); }
+}
+async function openBackup(path, password, li) {
+  try {
+    const b = await api("/api/yedek/ac", { yol: path, parola: password });
+    document.querySelectorAll("#backups li").forEach((x) => x.classList.toggle("active", x === li));
+    li && li.querySelector(".pwform")?.remove();
+    st.src = { kind: "yedek", id: b.id, title: `${b.cihaz || "iPhone"} – yedek` };
+    $("srctitle").textContent = st.src.title;
+    $("srcmeta").textContent = `${b.model || ""} · iOS ${b.ios || "?"} · ${b.tarih || ""} · ${b.dosya.toLocaleString("tr-TR")} dosya${b.sifreli ? " · şifreli (parolayla açıldı)" : ""} · ${b.yol}`;
+    $("tabs").hidden = false; $("q").value = "";
+    showShortcuts();
+  } catch (e) {
+    if (e.data && e.data.parola_gerekli && li) {
+      let form = li.querySelector(".pwform");
+      if (!form) {
+        const inp = el("input", { type: "password", placeholder: "Yedek parolası", "aria-label": "Yedek parolası", autocomplete: "off" });
+        form = el("form", { class: "pwform" }, inp, el("button", { type: "submit", class: "primary", text: "Aç" }));
+        form.addEventListener("submit", (ev) => { ev.preventDefault(); openBackup(path, inp.value, li); });
+        li.append(form);
+      }
+      form.querySelector("input").focus();
+      if (password) toast(e.message, true);
+    } else toast("Yedek açılamadı: " + e.message, true);
+  }
+}
+
+/* ---------------- görünümler ---------------- */
+function setTab(name) { $("tab-kisayol").classList.toggle("on", name === "kisayol"); $("tab-alanlar").classList.toggle("on", name === "alanlar"); }
+function crumbs(parts) {
+  const c = $("crumbs"); c.replaceChildren();
+  parts.forEach((p, i) => {
+    if (i) c.append(el("span", { class: "sep", text: "›" }));
+    c.append(p.go ? el("button", { class: "link", type: "button", text: p.label, onclick: p.go }) : el("b", { text: p.label }));
+  });
+}
+async function showShortcuts() {
+  st.view = "kisayol"; setTab("kisayol"); crumbs([{ label: "Öne çıkanlar" }]);
+  const box = $("content"); box.replaceChildren(el("div", { class: "empty", text: "Yükleniyor…" }));
+  const r = await api("/api/yedek/kisayollar?" + q({ id: st.src.id }));
+  box.replaceChildren();
+  if (!r.kisayollar.length) { box.append(el("div", { class: "empty", text: "Bu yedekte bilinen önemli dosyalar bulunamadı. 'Tüm alanlar ve uygulamalar' sekmesinden gezinebilirsiniz." })); return; }
+  const g = el("div", { class: "cards" });
+  for (const k of r.kisayollar) {
+    const card = el("button", { class: "card", type: "button" }, el("b", { text: k.baslik }), el("span", { class: "small muted", text: k.aciklama }),
+      el("span", { class: "small mono muted", text: (k.tur === "dosya" ? fmtSize(k.boyut) + " · " : "") + k.alan + (k.yol ? "/" + k.yol : "") }));
+    card.addEventListener("click", () => k.tur === "dosya" ? preview({ kaynak: st.src.id, fileID: k.fileID, ad: k.yol.split("/").pop(), yol: k.yol, boyut: k.boyut }) : openFolder(k.alan, k.yol, k.alan));
+    g.append(card);
+  }
+  box.append(g);
+}
+async function showDomains() {
+  st.view = "alanlar"; setTab("alanlar"); crumbs([{ label: "Tüm alanlar ve uygulamalar" }]);
+  const r = await api("/api/yedek/alanlar?" + q({ id: st.src.id }));
+  const tb = el("tbody");
+  let group = null;
+  for (const a of r.alanlar) {
+    if (a.grup !== group) { group = a.grup; tb.append(el("tr", { class: "group" }, el("td", { colspan: "2", text: group }))); }
+    const tr = el("tr", { class: "row", tabindex: "0" }, el("td", { class: "name" }, el("span", { class: "kind dir", text: "ALAN" }), a.ad, el("div", { class: "small muted mono", text: a.alan })), el("td", { class: "num", text: a.dosya.toLocaleString("tr-TR") + " dosya" }));
+    const go = () => openFolder(a.alan, "", a.ad);
+    tr.addEventListener("click", go); tr.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    tb.append(tr);
+  }
+  $("content").replaceChildren(el("table", { class: "files" }, el("thead", {}, el("tr", {}, el("th", { text: "Alan / uygulama" }), el("th", { text: "Dosya" }))), tb));
+}
+async function openFolder(alan, yol, alanAdi) {
+  st.view = "klasor"; st.alan = alan; st.yol = yol; if (alanAdi) st.alanAdi = alanAdi; setTab(null);
+  const parts = [{ label: "Tüm alanlar", go: showDomains }, { label: st.alanAdi || alan, go: yol ? () => openFolder(alan, "") : null }];
+  const segs = yol ? yol.split("/") : [];
+  segs.forEach((s, i) => parts.push({ label: s, go: i < segs.length - 1 ? () => openFolder(alan, segs.slice(0, i + 1).join("/")) : null }));
+  crumbs(parts);
+  $("content").replaceChildren(el("div", { class: "empty", text: "Yükleniyor…" }));
+  const r = await api("/api/yedek/liste?" + q({ id: st.src.id, alan, yol }));
+  renderList(r, (d) => openFolder(alan, (yol ? yol + "/" : "") + d.ad), (f) => ({ kaynak: st.src.id, fileID: f.fileID, ad: f.ad, yol: f.yol, boyut: f.boyut, degistirilme: f.degistirilme }));
+}
+async function openDevice(path) {
+  st.view = "cihaz"; st.yol = path; setTab(null);
+  const segs = path.split("/").filter(Boolean);
+  const parts = [{ label: "iPhone medya alanı", go: segs.length ? () => openDevice("/") : null }];
+  segs.forEach((s, i) => parts.push({ label: s, go: i < segs.length - 1 ? () => openDevice("/" + segs.slice(0, i + 1).join("/")) : null }));
+  crumbs(parts);
+  $("content").replaceChildren(el("div", { class: "empty", text: "Yükleniyor…" }));
+  try {
+    const r = await api("/api/cihaz/liste?" + q({ yol: path }));
+    renderList(r, (d) => openDevice((path === "/" ? "" : path) + "/" + d.ad), (f) => ({ kaynak: "cihaz", yol: f.yol, ad: f.ad, boyut: f.boyut, degistirilme: f.degistirilme }));
+  } catch (e) { $("content").replaceChildren(el("div", { class: "empty", text: e.message })); }
+}
+function renderList(r, onDir, toItem, withDomain) {
+  const tb = el("tbody");
+  for (const d of r.klasorler || []) {
+    const tr = el("tr", { class: "row", tabindex: "0" }, el("td", {}), el("td", { class: "name" }, el("span", { class: "kind dir", text: "KLASÖR" }), d.ad), el("td", { class: "num", text: d.oge != null ? d.oge + " dosya" : "" }), el("td", {}));
+    tr.addEventListener("click", () => onDir(d)); tr.addEventListener("keydown", (e) => { if (e.key === "Enter") onDir(d); });
+    tb.append(tr);
+  }
+  for (const f of r.dosyalar || []) {
+    const it = toItem(f);
+    const cb = el("input", { type: "checkbox", "aria-label": f.ad + " seç" });
+    cb.checked = st.selected.has(keyOf(it));
+    const tr = el("tr", { class: "row" + (cb.checked ? " sel" : ""), tabindex: "0" }, el("td", {}, cb),
+      el("td", { class: "name" }, el("span", { class: "kind", text: (f.ad.split(".").pop() || "").slice(0, 5).toUpperCase() || "DOSYA" }), f.ad,
+        withDomain ? el("div", { class: "small muted mono", text: f.alan_adi + " · " + f.yol }) : null),
+      el("td", { class: "num", text: fmtSize(f.boyut) }), el("td", { class: "small muted", text: f.degistirilme || "" }));
+    cb.addEventListener("click", (e) => { e.stopPropagation(); toggleSel(it, cb.checked); tr.classList.toggle("sel", cb.checked); });
+    tr.addEventListener("click", () => preview(it)); tr.addEventListener("keydown", (e) => { if (e.key === "Enter") preview(it); });
+    tb.append(tr);
+  }
+  const box = $("content"); box.replaceChildren();
+  if (!tb.children.length) { box.append(el("div", { class: "empty", text: "Bu klasör boş." })); return; }
+  box.append(el("table", { class: "files" }, el("thead", {}, el("tr", {}, el("th", { text: "" }), el("th", { text: "Ad" }), el("th", { text: "Boyut" }), el("th", { text: "Değiştirilme" }))), tb));
+  if (r.kesildi) box.append(el("p", { class: "small muted", text: "İlk 5.000 öğe gösteriliyor; daraltmak için aramayı kullanın." }));
+}
+async function search(term) {
+  if (term.length < 2) return;
+  st.view = "arama"; setTab(null); crumbs([{ label: "Tüm alanlar", go: showDomains }, { label: `Arama: “${term}”` }]);
+  const r = await api("/api/yedek/ara?" + q({ id: st.src.id, q: term }));
+  renderList({ klasorler: [], dosyalar: r.sonuclar }, null, (f) => ({ kaynak: st.src.id, fileID: f.fileID, ad: f.ad, yol: f.yol, boyut: f.boyut, degistirilme: f.degistirilme }), true);
+  if (r.sonuclar.length >= 500) $("content").append(el("p", { class: "small muted", text: "İlk 500 sonuç gösteriliyor." }));
+}
+
+/* ---------------- seçim ve dışa aktarım ---------------- */
+function toggleSel(it, on) { if (on) st.selected.set(keyOf(it), it); else st.selected.delete(keyOf(it)); updateBar(); }
+function updateBar() { const n = st.selected.size; $("actionbar").hidden = !n; $("selcount").textContent = `${n} dosya seçili`; }
+async function exportItems(items) {
+  try {
+    toast(`${items.length} dosya dışa aktarılıyor ve hash'leniyor…`);
+    const r = await api("/api/disa-aktar", { ogeler: items.map((i) => ({ kaynak: i.kaynak, fileID: i.fileID, yol: i.fileID ? undefined : i.yol })) });
+    const nos = r.sonuc.map((x) => x.delil_no);
+    toast(`${r.sonuc.length} dosya delil olarak dışa aktarıldı (${nos[0]}${nos.length > 1 ? "–" + nos[nos.length - 1] : ""}). Klasör: ${r.klasor}`);
+    loadStatus();
+    return r;
+  } catch (e) { toast("Dışa aktarılamadı: " + e.message, true); }
+}
+
+/* ---------------- önizleme ---------------- */
+async function preview(it, table) {
+  st.current = it;
+  $("preview").hidden = false;
+  $("pvtitle").textContent = it.ad;
+  $("pvdownload").href = contentUrl(it, true);
+  const body = $("pvbody"); body.replaceChildren(el("p", { class: "muted", text: "Yükleniyor…" }));
+  try {
+    const r = await api("/api/onizle?" + q({ kaynak: it.kaynak, fileID: it.fileID, yol: it.fileID ? undefined : it.yol, tablo: table }));
+    $("pvmeta").replaceChildren(
+      el("span", { text: `${fmtSize(r.boyut)}${r.degistirilme ? " · değiştirilme " + r.degistirilme : ""}${r.olusturulma ? " · oluşturulma " + r.olusturulma : ""}` }),
+      el("span", { class: "mono", text: (r.alan ? r.alan + " / " : "") + (r.yol || "") }),
+      r.fileID ? el("span", { class: "mono", text: "Yedek dosya kimliği: " + r.fileID }) : null);
+    const p = r.onizleme; body.replaceChildren();
+    if (p.tur === "resim" || p.tur === "resim-heic") {
+      if (p.tur === "resim-heic") body.append(el("p", { class: "small muted", text: "HEIC biçimi her tarayıcıda gösterilemez; görünmezse İndir'i kullanın." }));
+      body.append(el("img", { src: contentUrl(it, false), alt: it.ad }));
+    } else if (p.tur === "video") body.append(el("video", { src: contentUrl(it, false), controls: "" }));
+    else if (p.tur === "ses") body.append(el("audio", { src: contentUrl(it, false), controls: "" }));
+    else if (p.tur === "metin" || p.tur === "plist") {
+      if (p.tur === "plist") body.append(el("p", { class: "small muted", text: "Özellik listesi (plist) okunur biçimde gösteriliyor." }));
+      body.append(el("pre", { text: p.icerik }));
+      if (p.kesildi) body.append(el("p", { class: "small muted", text: "Dosyanın başı gösteriliyor; tamamı için İndir'i kullanın." }));
+    } else if (p.tur === "sqlite") {
+      body.append(el("p", { class: "small muted", text: `SQLite veritabanı · ${p.tablolar.length} tablo. ${p.not}` }));
+      const tl = el("div", { class: "tlist" });
+      for (const t of p.tablolar) tl.append(el("button", { type: "button", class: p.tablo === t.ad ? "on" : "", text: `${t.ad} (${t.satir ?? "?"})`, onclick: () => preview(it, t.ad) }));
+      body.append(tl);
+      if (p.tablo) {
+        const head = el("tr", {}, ...p.sutunlar.map((c) => el("th", { text: c })));
+        const rows = p.satirlar.map((row) => el("tr", {}, ...row.map((v) => el("td", { text: v === null ? "NULL" : String(v) }))));
+        body.append(el("div", { class: "gridwrap" }, el("table", { class: "grid" }, el("thead", {}, head), el("tbody", {}, ...rows))));
+        if (p.satirlar.length >= 300) body.append(el("p", { class: "small muted", text: "İlk 300 satır gösteriliyor." }));
+      }
+    } else body.append(el("p", { class: "small muted", text: "İkili dosya; ilk baytlar onaltılık gösteriliyor." }), el("pre", { text: p.onaltilik }));
+  } catch (e) { body.replaceChildren(el("p", { text: "Önizlenemedi: " + e.message })); }
+}
+
+/* ---------------- cihaz ve iş takibi ---------------- */
+async function connectDevice() {
+  $("devconnect").disabled = true; $("devstatus").textContent = "Bağlanılıyor… Telefonda 'Bu bilgisayara güvenilsin mi?' çıkarsa 'Güven'e dokunun.";
+  try {
+    const s = await api("/api/cihaz/baglan", {});
+    $("devstatus").textContent = `Bağlı: ${s.cihaz || "iPhone"} – ${s.model || ""} – iOS ${s.ios || ""}`;
+    st.src = { kind: "cihaz", title: "Bağlı iPhone – medya alanı" };
+    $("srctitle").textContent = st.src.title; $("srcmeta").textContent = "Fotoğraflar (DCIM), videolar, indirilenler ve diğer medya dosyaları; doğrudan USB üzerinden.";
+    $("tabs").hidden = true; openDevice("/");
+  } catch (e) { $("devstatus").textContent = e.message; toast(e.message, true); }
+  finally { $("devconnect").disabled = false; }
+}
+async function fullBackup() {
+  try { const j = await api("/api/cihaz/tam-yedek", {}); watchJob(j.id); } catch (e) { toast(e.message, true); }
+}
+function watchJob(id) {
+  $("job").hidden = false; $("fullbackup").disabled = true;
+  const tick = async () => {
+    try {
+      const j = await api("/api/is?" + q({ id }));
+      $("jobbar").style.width = Math.max(2, j.yuzde) + "%";
+      $("jobmsg").textContent = (j.mesajlar[j.mesajlar.length - 1] || "Çalışıyor…") + ` (${j.yuzde}%)`;
+      if (j.durum === "calisiyor") { st.jobTimer = setTimeout(tick, 1500); return; }
+      st.jobTimer = null; $("fullbackup").disabled = false;
+      if (j.durum === "hata") { $("jobmsg").textContent = "Tam yedek alınamadı: " + j.hata; toast(j.hata, true); return; }
+      $("jobmsg").textContent = "Tam yedek tamamlandı: " + j.sonuc.yol;
+      await loadBackups(true);
+      const li = [...document.querySelectorAll("#backups li")].find((x) => x.dataset.yol === j.sonuc.yol);
+      openBackup(j.sonuc.yol, null, li);
+    } catch (e) { st.jobTimer = setTimeout(tick, 3000); }
+  };
+  tick();
+}
+
+/* ---------------- olaylar ---------------- */
+$("devconnect").addEventListener("click", connectDevice);
+$("fullbackup").addEventListener("click", fullBackup);
+$("refresh").addEventListener("click", (e) => { e.stopPropagation(); loadBackups(true); });
+$("tab-kisayol").addEventListener("click", showShortcuts);
+$("tab-alanlar").addEventListener("click", showDomains);
+let searchTimer = null;
+$("q").addEventListener("input", (e) => { clearTimeout(searchTimer); const v = e.target.value.trim(); searchTimer = setTimeout(() => v.length >= 2 ? search(v) : null, 350); });
+$("pvclose").addEventListener("click", () => { $("preview").hidden = true; });
+$("pvexport").addEventListener("click", () => st.current && exportItems([st.current]));
+$("exportsel").addEventListener("click", async () => { const r = await exportItems([...st.selected.values()]); if (r) { st.selected.clear(); updateBar(); document.querySelectorAll(".row.sel").forEach((x) => { x.classList.remove("sel"); const c = x.querySelector("input"); if (c) c.checked = false; }); } });
+$("clearsel").addEventListener("click", () => { st.selected.clear(); updateBar(); document.querySelectorAll(".row.sel input").forEach((c) => { c.checked = false; }); document.querySelectorAll(".row.sel").forEach((x) => x.classList.remove("sel")); });
+$("closebtn").addEventListener("click", async () => {
+  try { const r = await api("/api/kapat", {}); $("closedmsg").textContent = "Oturum klasörü: " + r.oturum_klasoru; $("closed").hidden = false; }
+  catch (e) { toast(e.message, true); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("preview").hidden = true; });
+
+loadStatus().catch((e) => toast("Bağlantı kurulamadı: " + e.message, true));
+loadBackups(false);
+</script>
+</body>
+</html>

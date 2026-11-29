@@ -6,5 +6,5 @@ alan, canlı ve silinmiş (WAL / serbest sayfa / ayrılmamış alan) kayıtları
 çözümleyip PDF, DOCX, HTML, CSV ve JSON raporları üreten araç.
 """
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 TOOL_NAME = "WA-iOS Adli Analiz Aracı"

@@ -340,3 +340,154 @@ def main(out_dir: str) -> dict:
 
 if __name__ == "__main__":
     print(main(sys.argv[1] if len(sys.argv) > 1 else "fixtures"))
+
+
+# --------------------------------------------------------------------------- #
+# Dosya gezgini için gerçekçi tam telefon yedeği
+# --------------------------------------------------------------------------- #
+
+def _png(width: int = 2, height: int = 2, rgb=(200, 30, 30)) -> bytes:
+    import zlib
+    raw = b"".join(b"\x00" + bytes(rgb) * width for _ in range(height))
+
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+
+
+def _sqlite_bytes(schema: str, rows: list[tuple[str, tuple]]) -> bytes:
+    import tempfile
+    d = tempfile.mkdtemp()
+    p = os.path.join(d, "x.db")
+    con = sqlite3.connect(p)
+    con.executescript(schema)
+    for sql, params in rows:
+        con.execute(sql, params)
+    con.commit()
+    con.close()
+    with open(p, "rb") as fh:
+        data = fh.read()
+    shutil.rmtree(d, ignore_errors=True)
+    return data
+
+
+def full_phone_entries(db_dir: str | None = None) -> list[tuple[str, str, bytes | None]]:
+    """(alan, göreli yol, içerik) listesi; içerik None ise klasör."""
+    sms = _sqlite_bytes("CREATE TABLE message (ROWID INTEGER PRIMARY KEY, text TEXT, date INTEGER, is_from_me INTEGER);"
+                        "CREATE TABLE handle (ROWID INTEGER PRIMARY KEY, id TEXT);",
+                        [("INSERT INTO handle VALUES (1, '+905551112233')", ()),
+                         ("INSERT INTO message VALUES (1, 'Kargonuz yola çıktı', 784000000000000000, 0)", ()),
+                         ("INSERT INTO message VALUES (2, 'Teşekkürler', 784000100000000000, 1)", ())])
+    contacts = _sqlite_bytes("CREATE TABLE ABPerson (ROWID INTEGER PRIMARY KEY, First TEXT, Last TEXT);"
+                             "CREATE TABLE ABMultiValue (UID INTEGER PRIMARY KEY, record_id INTEGER, value TEXT);",
+                             [("INSERT INTO ABPerson VALUES (1, 'Ayşe', 'Yılmaz')", ()),
+                              ("INSERT INTO ABMultiValue VALUES (1, 1, '+90 555 111 22 33')", ())])
+    calls = _sqlite_bytes("CREATE TABLE ZCALLRECORD (Z_PK INTEGER PRIMARY KEY, ZADDRESS TEXT, ZDATE TIMESTAMP, "
+                          "ZDURATION FLOAT, ZORIGINATED INTEGER);",
+                          [("INSERT INTO ZCALLRECORD VALUES (1, '+905551112233', 784000200, 62.5, 1)", ())])
+    notes = _sqlite_bytes("CREATE TABLE ZICCLOUDSYNCINGOBJECT (Z_PK INTEGER PRIMARY KEY, ZTITLE1 TEXT, ZSNIPPET TEXT);",
+                          [("INSERT INTO ZICCLOUDSYNCINGOBJECT VALUES (1, 'Alışveriş', 'süt, ekmek, çay')", ())])
+    prefs = plistlib.dumps({"DeviceName": "Test iPhone 17", "Dil": "tr-TR", "Sürüm": 3}, fmt=plistlib.FMT_BINARY)
+    entries = [
+        ("HomeDomain", "Library", None), ("HomeDomain", "Library/SMS", None),
+        ("HomeDomain", "Library/SMS/sms.db", sms),
+        ("HomeDomain", "Library/AddressBook", None),
+        ("HomeDomain", "Library/AddressBook/AddressBook.sqlitedb", contacts),
+        ("HomeDomain", "Library/CallHistoryDB", None),
+        ("HomeDomain", "Library/CallHistoryDB/CallHistory.storedata", calls),
+        ("HomeDomain", "Library/Preferences", None),
+        ("HomeDomain", "Library/Preferences/com.apple.ornek.plist", prefs),
+        ("AppDomainGroup-group.com.apple.notes", "NoteStore.sqlite", notes),
+        ("CameraRollDomain", "Media", None), ("CameraRollDomain", "Media/DCIM", None),
+        ("CameraRollDomain", "Media/DCIM/100APPLE", None),
+        ("CameraRollDomain", "Media/DCIM/100APPLE/IMG_0001.PNG", _png(4, 3, (30, 120, 200))),
+        ("CameraRollDomain", "Media/DCIM/100APPLE/IMG_0002.PNG", _png(3, 3, (200, 160, 30))),
+        ("MediaDomain", "Media/Recordings", None),
+        ("MediaDomain", "Media/Recordings/Kayıt 1.txt", "Sesli not yer tutucusu – ğüşıöç".encode("utf-8")),
+        ("AppDomain-com.example.notlar", "Documents/okubeni.txt", "Uygulama belgesi\nikinci satır".encode("utf-8")),
+    ]
+    if db_dir:
+        for name in ("ChatStorage.sqlite", "ChatStorage.sqlite-wal"):
+            p = os.path.join(db_dir, name)
+            if os.path.exists(p):
+                with open(p, "rb") as fh:
+                    entries.append((DOMAIN, name, fh.read()))
+        entries.append((DOMAIN, "Message", None))
+    return entries
+
+
+def build_custom_backup(root: str, entries, encrypted: bool, folder: str | None = None) -> str:
+    """Verilen (alan, yol, içerik) listesinden iTunes/Finder biçiminde (şifreli ya da şifresiz) yedek üretir."""
+    bdir = os.path.join(root, folder or UDID)
+    if os.path.exists(bdir):
+        shutil.rmtree(bdir)
+    os.makedirs(bdir)
+    info = {"Device Name": "Test iPhone 17", "Product Type": "iPhone18,3", "Product Version": "26.1",
+            "Build Version": "23B85", "Serial Number": "TESTSERIAL01", "Unique Identifier": UDID,
+            "Last Backup Date": dt.datetime(2026, 11, 25, 9, 0, 0),
+            "Installed Applications": ["net.whatsapp.WhatsApp", "com.example.notlar"]}
+    with open(os.path.join(bdir, "Info.plist"), "wb") as fh:
+        plistlib.dump(info, fh)
+    rng = hashlib.sha256(b"custom-backup-seed")
+
+    def rand(n):
+        nonlocal rng
+        out = b""
+        while len(out) < n:
+            rng = hashlib.sha256(rng.digest())
+            out += rng.digest()
+        return out[:n]
+
+    class_keys = {c: rand(32) for c in (1, 2, 3, 4)}
+    manifest = {"IsEncrypted": encrypted, "Version": "10.0",
+                "Lockdown": {"DeviceName": "Test iPhone 17", "ProductType": "iPhone18,3", "ProductVersion": "26.1"}}
+    mkey = rand(32)
+    if encrypted:
+        salt, dpsl = rand(20), rand(20)
+        pk1 = hashlib.pbkdf2_hmac("sha256", PASSWORD.encode(), dpsl, 2000, 32)
+        pkey = hashlib.pbkdf2_hmac("sha1", pk1, salt, 1000, 32)
+        kb = _tlv(b"VERS", 4) + _tlv(b"TYPE", 1) + _tlv(b"UUID", rand(16)) + _tlv(b"HMCK", rand(40)) + \
+            _tlv(b"WRAP", 0) + _tlv(b"SALT", salt) + _tlv(b"ITER", 1000) + _tlv(b"DPWT", 1) + \
+            _tlv(b"DPIC", 2000) + _tlv(b"DPSL", dpsl)
+        for c, k in class_keys.items():
+            kb += _tlv(b"UUID", rand(16)) + _tlv(b"CLAS", c) + _tlv(b"WRAP", 2) + _tlv(b"KTYP", 0) + \
+                _tlv(b"WPKY", aes_key_wrap(pkey, k))
+        manifest["BackupKeyBag"] = kb
+        manifest["ManifestKey"] = struct.pack("<I", 4) + aes_key_wrap(class_keys[4], mkey)
+    mdb_plain = os.path.join(bdir, "Manifest.plain.db")
+    con = sqlite3.connect(mdb_plain)
+    con.execute("CREATE TABLE Files (fileID TEXT PRIMARY KEY, domain TEXT, relativePath TEXT, flags INTEGER, "
+                "file BLOB)")
+    con.execute("CREATE TABLE Properties (key TEXT PRIMARY KEY, value BLOB)")
+    for i, (domain, rel, data) in enumerate(entries):
+        fid = hashlib.sha1(f"{domain}-{rel}".encode()).hexdigest()
+        if data is None:
+            con.execute("INSERT INTO Files VALUES (?,?,?,2,NULL)", (fid, domain, rel))
+            continue
+        mtime = 1764000000 + i * 3600
+        if encrypted:
+            fkey = rand(32)
+            wrapped = struct.pack("<I", 3) + aes_key_wrap(class_keys[3], fkey)
+            blob = _mbfile_blob(len(data), 3, wrapped, mtime=mtime)
+            payload = _encrypt(data, fkey)
+        else:
+            blob = _mbfile_blob(len(data), mtime=mtime)
+            payload = data
+        os.makedirs(os.path.join(bdir, fid[:2]), exist_ok=True)
+        with open(os.path.join(bdir, fid[:2], fid), "wb") as fh:
+            fh.write(payload)
+        con.execute("INSERT INTO Files VALUES (?,?,?,1,?)", (fid, domain, rel, blob))
+    con.commit()
+    con.close()
+    with open(mdb_plain, "rb") as fh:
+        mdb = fh.read()
+    os.remove(mdb_plain)
+    with open(os.path.join(bdir, "Manifest.db"), "wb") as fh:
+        fh.write(_encrypt(mdb, mkey) if encrypted else mdb)
+    with open(os.path.join(bdir, "Manifest.plist"), "wb") as fh:
+        plistlib.dump(manifest, fh)
+    with open(os.path.join(bdir, "Status.plist"), "wb") as fh:
+        plistlib.dump({"IsFullBackup": True, "Version": "3.3", "SnapshotState": "finished",
+                       "Date": dt.datetime(2026, 11, 25, 9, 0, 0)}, fh)
+    return bdir

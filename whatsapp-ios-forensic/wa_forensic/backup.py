@@ -326,9 +326,16 @@ class IOSBackup:
                     raise WrongPassword("Manifest.db çözülemedi (parola hatalı olabilir).")
             if self.log:
                 self.log.log("Manifest.db şifresi çözüldü", hedef=plain)
+            self.manifest_path = plain
             self.conn = sqlite3.connect(plain)
         else:
+            self.manifest_path = manifest_db
             self.conn = sqlite3.connect(_file_uri(manifest_db, "mode=ro&immutable=1"), uri=True)
+
+    def open_manifest(self):
+        """İş parçacığına özel, salt-okunur yeni bir Manifest.db bağlantısı."""
+        return sqlite3.connect(_file_uri(self.manifest_path, "mode=ro&immutable=1"), uri=True,
+                               check_same_thread=False)
 
     def close(self):
         try:
