@@ -1,0 +1,723 @@
+[
+ {
+  "id": "tesbihat",
+  "ad": "Namaz Sonrası Tesbihat",
+  "ikon": "namaz",
+  "aciklama": "Farz namazlardan sonra çekilen, sünnette sayısı belirtilmiş tesbihat.",
+  "anahtar": [
+   "namaz",
+   "tesbihat",
+   "tesbih",
+   "namazdan sonra",
+   "farz"
+  ],
+  "zikirler": [
+   {
+    "id": "tesbih",
+    "adet": 33
+   },
+   {
+    "id": "tahmid",
+    "adet": 33
+   },
+   {
+    "id": "tekbir",
+    "adet": 33
+   },
+   {
+    "id": "tevhid_tam",
+    "adet": 1
+   }
+  ],
+  "ayetler": [
+   "33:41-42"
+  ],
+  "tavsiye": "Selam verdikten sonra üç kez istiğfar edilir, \"Allâhümme ente's-selâm\" okunur, ardından Âyetü'l-Kürsî ve tesbihat yapılır."
+ },
+ {
+  "id": "sabah_aksam",
+  "ad": "Sabah ve Akşam Zikirleri",
+  "ikon": "sabah",
+  "aciklama": "Günü ve geceyi Allah'ın korumasına emanet eden, sahih hadislerde sayısıyla bildirilmiş zikirler.",
+  "anahtar": [
+   "sabah",
+   "akşam",
+   "günlük",
+   "her gün",
+   "evrad",
+   "vird"
+  ],
+  "zikirler": [
+   {
+    "id": "bismillahillezi",
+    "adet": 3
+   },
+   {
+    "id": "euzu_kelimat",
+    "adet": 3
+   },
+   {
+    "id": "ihlas",
+    "adet": 3
+   },
+   {
+    "id": "hasbiyallah",
+    "adet": 7
+   },
+   {
+    "id": "subhanallahi_ve_bihamdihi",
+    "adet": 100
+   },
+   {
+    "id": "tevhid_tam",
+    "adet": 10
+   }
+  ],
+  "ayetler": [
+   "2:255",
+   "2:285-286"
+  ],
+  "tavsiye": "Sabah zikirleri sabah namazından sonra güneş doğana kadar, akşam zikirleri ikindiden sonra veya akşam okunur."
+ },
+ {
+  "id": "rizik",
+  "ad": "Rızık ve Bereket",
+  "ikon": "rizik",
+  "aciklama": "Helal rızkın genişlemesi, işlerin açılması ve bereket için.",
+  "anahtar": [
+   "rızık",
+   "rizik",
+   "bereket",
+   "para",
+   "iş",
+   "kazanç",
+   "geçim",
+   "maaş",
+   "işsiz",
+   "iş bulmak",
+   "ticaret",
+   "kısmet",
+   "bolluk",
+   "zengin"
+  ],
+  "zikirler": [
+   {
+    "id": "istigfar",
+    "adet": 100
+   },
+   {
+    "id": "ya_rezzak",
+    "adet": 308
+   },
+   {
+    "id": "ya_fettah",
+    "adet": 489
+   },
+   {
+    "id": "salavat",
+    "adet": 100
+   }
+  ],
+  "ayetler": [
+   "71:10-12",
+   "65:2-3",
+   "11:6",
+   "14:7"
+  ],
+  "tavsiye": "Rızık için en etkili zikir istiğfardır (Nûh 71:10-12). Zikirle birlikte helal yoldan çalışmak, sadaka vermek ve akrabayı gözetmek (Buhârî, Edeb 12) rızkın genişlemesine vesiledir."
+ },
+ {
+  "id": "sikinti",
+  "ad": "Sıkıntı ve Daralma",
+  "ikon": "sikinti",
+  "aciklama": "İç daralması, dert, keder ve zor anlar için.",
+  "anahtar": [
+   "sıkıntı",
+   "sikinti",
+   "daral",
+   "dert",
+   "keder",
+   "stres",
+   "bunal",
+   "zor",
+   "bunalım",
+   "gam",
+   "tasa",
+   "çare",
+   "kriz",
+   "imtihan"
+  ],
+  "zikirler": [
+   {
+    "id": "yunus",
+    "adet": 100
+   },
+   {
+    "id": "la_havle",
+    "adet": 100
+   },
+   {
+    "id": "ya_hayyu",
+    "adet": 33
+   },
+   {
+    "id": "hasbunallah",
+    "adet": 100
+   }
+  ],
+  "ayetler": [
+   "94:5-8",
+   "21:87-88",
+   "65:2-3",
+   "13:28"
+  ],
+  "tavsiye": "Hz. Yûnus'un zikri sıkıntı anlarının duasıdır. Abdest alıp iki rekât namaz kılmak ve kerb duasını okumak da sünnettir."
+ },
+ {
+  "id": "sifa",
+  "ad": "Şifa ve Sağlık",
+  "ikon": "sifa",
+  "aciklama": "Hastalıktan kurtulmak, sağlık ve âfiyet için.",
+  "anahtar": [
+   "şifa",
+   "sifa",
+   "hasta",
+   "hastalık",
+   "sağlık",
+   "ameliyat",
+   "ağrı",
+   "iyileş",
+   "tedavi",
+   "kanser",
+   "doktor"
+  ],
+  "zikirler": [
+   {
+    "id": "ya_safi",
+    "adet": 391
+   },
+   {
+    "id": "eyyub",
+    "adet": 33
+   },
+   {
+    "id": "la_havle",
+    "adet": 100
+   }
+  ],
+  "ayetler": [
+   "26:80",
+   "17:82",
+   "10:57",
+   "21:83-84"
+  ],
+  "tavsiye": "Şifa için Fâtiha okumak (Buhârî, İcâre 16), hastanın yanında yedi kez \"Es'elullâhe'l-azîm...\" demek sünnettir. Dua ve zikirle birlikte tedaviye başvurmak da Peygamberimizin emridir: \"Tedavi olunuz\" (Ebû Dâvûd, Tıb 1)."
+ },
+ {
+  "id": "tovbe",
+  "ad": "Tövbe ve Bağışlanma",
+  "ikon": "tovbe",
+  "aciklama": "Günahlardan arınmak, Allah'a yeniden dönmek için.",
+  "anahtar": [
+   "tövbe",
+   "tovbe",
+   "günah",
+   "bağışlan",
+   "af",
+   "pişman",
+   "hata",
+   "istiğfar",
+   "kul hakkı",
+   "arın"
+  ],
+  "zikirler": [
+   {
+    "id": "istigfar_tam",
+    "adet": 100
+   },
+   {
+    "id": "istigfar",
+    "adet": 100
+   },
+   {
+    "id": "yunus",
+    "adet": 100
+   },
+   {
+    "id": "ya_tevvab",
+    "adet": 409
+   }
+  ],
+  "ayetler": [
+   "39:53",
+   "66:8",
+   "4:110",
+   "3:135"
+  ],
+  "tavsiye": "Tövbenin şartları: günahı bırakmak, pişman olmak, bir daha yapmamaya azmetmek; kul hakkı varsa sahibine ödemek veya helallik almaktır."
+ },
+ {
+  "id": "huzur",
+  "ad": "Kalp Huzuru",
+  "ikon": "huzur",
+  "aciklama": "Kalbin sükûnet ve itminan bulması için.",
+  "anahtar": [
+   "huzur",
+   "sükun",
+   "kalp",
+   "gönül",
+   "iç huzur",
+   "rahatlık",
+   "dinginlik",
+   "maneviyat",
+   "ruh"
+  ],
+  "zikirler": [
+   {
+    "id": "tevhid",
+    "adet": 100
+   },
+   {
+    "id": "subhanallahi_ve_bihamdihi",
+    "adet": 100
+   },
+   {
+    "id": "salavat",
+    "adet": 100
+   },
+   {
+    "id": "ya_selam",
+    "adet": 131
+   }
+  ],
+  "ayetler": [
+   "13:28",
+   "48:4",
+   "89:27-30"
+  ],
+  "tavsiye": "\"Kalpler ancak Allah'ı anmakla huzur bulur\" (Ra'd 13:28). Zikri sessiz bir yerde, anlamını düşünerek yapmak etkisini artırır."
+ },
+ {
+  "id": "evlilik",
+  "ad": "Hayırlı Eş ve Evlilik",
+  "ikon": "evlilik",
+  "aciklama": "Hayırlı bir eş, huzurlu bir yuva ve eşler arası muhabbet için.",
+  "anahtar": [
+   "evlilik",
+   "evlen",
+   "eş",
+   "kısmet",
+   "nikah",
+   "nikâh",
+   "yuva",
+   "sevgi",
+   "muhabbet",
+   "bekar",
+   "aile huzuru"
+  ],
+  "zikirler": [
+   {
+    "id": "ya_vedud",
+    "adet": 20
+   },
+   {
+    "id": "ya_latif",
+    "adet": 129
+   },
+   {
+    "id": "musa_hayr",
+    "adet": 33
+   },
+   {
+    "id": "istigfar",
+    "adet": 100
+   }
+  ],
+  "ayetler": [
+   "25:74",
+   "30:21",
+   "28:24",
+   "24:32"
+  ],
+  "tavsiye": "Hz. Mûsâ'nın \"Rabbi innî limâ enzelte...\" duasından sonra Allah ona eş nasip etmiştir. Hayırlı eş için istihare yapmak da sünnettir."
+ },
+ {
+  "id": "evlat",
+  "ad": "Evlat ve Salih Nesil",
+  "ikon": "evlat",
+  "aciklama": "Evlat nimeti ve çocukların salih olması için.",
+  "anahtar": [
+   "evlat",
+   "çocuk",
+   "bebek",
+   "hamile",
+   "hamilelik",
+   "nesil",
+   "doğum",
+   "zürriyet"
+  ],
+  "zikirler": [
+   {
+    "id": "zekeriya",
+    "adet": 33
+   },
+   {
+    "id": "ya_vehhab",
+    "adet": 14
+   },
+   {
+    "id": "istigfar",
+    "adet": 100
+   }
+  ],
+  "ayetler": [
+   "3:38",
+   "21:89-90",
+   "37:100",
+   "25:74"
+  ],
+  "tavsiye": "Hz. Zekeriyyâ yaşlılığında evlat için dua etmiş, Allah ona Yahyâ'yı vermiştir. İstiğfarın evlat nimetine vesile olduğu Nûh 71:12'de bildirilmiştir."
+ },
+ {
+  "id": "sinav",
+  "ad": "İlim, Sınav ve Başarı",
+  "ikon": "sinav",
+  "aciklama": "Öğrenme, hafıza, sınav ve iş başarısı için.",
+  "anahtar": [
+   "sınav",
+   "sinav",
+   "ders",
+   "ilim",
+   "okul",
+   "üniversite",
+   "yks",
+   "kpss",
+   "lgs",
+   "başarı",
+   "ezber",
+   "hafıza",
+   "öğrenci",
+   "test",
+   "mülakat"
+  ],
+  "zikirler": [
+   {
+    "id": "rabbi_esrah",
+    "adet": 33
+   },
+   {
+    "id": "rabbi_zidni",
+    "adet": 100
+   },
+   {
+    "id": "ya_alim",
+    "adet": 150
+   },
+   {
+    "id": "ya_fettah",
+    "adet": 489
+   }
+  ],
+  "ayetler": [
+   "20:25-28",
+   "20:114",
+   "96:1-5",
+   "94:5-8"
+  ],
+  "tavsiye": "Çalışmadan önce besmele, \"Rabbi yessir velâ tuassir\" ve Hz. Mûsâ'nın duası okunabilir. Gayret etmek de tevekkülün parçasıdır: \"İnsan için ancak çalıştığı vardır\" (Necm 53:39)."
+ },
+ {
+  "id": "borc",
+  "ad": "Borçtan Kurtulma",
+  "ikon": "borc",
+  "aciklama": "Borç yükünden kurtulmak ve kimseye muhtaç olmamak için.",
+  "anahtar": [
+   "borç",
+   "borc",
+   "kredi",
+   "icra",
+   "ödeme",
+   "taksit",
+   "fakir",
+   "yoksul",
+   "muhtaç"
+  ],
+  "zikirler": [
+   {
+    "id": "borc_duasi",
+    "adet": 33
+   },
+   {
+    "id": "la_havle",
+    "adet": 100
+   },
+   {
+    "id": "istigfar",
+    "adet": 100
+   },
+   {
+    "id": "ya_ganiyy",
+    "adet": 1060
+   }
+  ],
+  "ayetler": [
+   "65:2-3",
+   "11:6",
+   "2:286"
+  ],
+  "tavsiye": "Peygamberimiz borcun ağırlığından Allah'a sığınırdı (Buhârî, Daavât 40). Borç ödemeye niyetli olana Allah yardım eder (Buhârî, İstikrâz 2)."
+ },
+ {
+  "id": "korunma",
+  "ad": "Kötülüklerden Korunma (Nazar)",
+  "ikon": "koruma",
+  "aciklama": "Nazar, haset, büyü ve her türlü kötülükten korunma için.",
+  "anahtar": [
+   "nazar",
+   "korun",
+   "büyü",
+   "haset",
+   "kıskanç",
+   "kem göz",
+   "şer",
+   "kötülük",
+   "cin",
+   "korku",
+   "kabus"
+  ],
+  "zikirler": [
+   {
+    "id": "bismillahillezi",
+    "adet": 3
+   },
+   {
+    "id": "euzu_kelimat",
+    "adet": 3
+   },
+   {
+    "id": "ihlas",
+    "adet": 3
+   },
+   {
+    "id": "hasbiyallah",
+    "adet": 7
+   },
+   {
+    "id": "ya_hafiz",
+    "adet": 998
+   }
+  ],
+  "ayetler": [
+   "2:255",
+   "113:1-5",
+   "114:1-6",
+   "68:51-52"
+  ],
+  "tavsiye": "Sabah-akşam İhlâs, Felak ve Nâs'ı üçer kez okumak her şeye karşı yeterlidir (Ebû Dâvûd, Edeb 101). Yatarken Âyetü'l-Kürsî okumak sabaha kadar korur (Buhârî, Vekâlet 10)."
+ },
+ {
+  "id": "sukur",
+  "ad": "Şükür ve Sevinç",
+  "ikon": "sukur",
+  "aciklama": "Bir nimete kavuşmanın, sevincin ve mutluluğun şükrü için.",
+  "anahtar": [
+   "şükür",
+   "sukur",
+   "sevinç",
+   "mutlu",
+   "nimet",
+   "teşekkür",
+   "hamd",
+   "müjde",
+   "sevindim",
+   "kavuştum"
+  ],
+  "zikirler": [
+   {
+    "id": "tahmid",
+    "adet": 100
+   },
+   {
+    "id": "subhanallahi_ve_bihamdihi",
+    "adet": 100
+   },
+   {
+    "id": "ya_kerim",
+    "adet": 270
+   }
+  ],
+  "ayetler": [
+   "14:7",
+   "16:18",
+   "27:19",
+   "93:11"
+  ],
+  "tavsiye": "Peygamberimiz sevindirici bir haber aldığında şükür secdesi yapardı (Ebû Dâvûd, Cihâd 162). Nimeti başkalarıyla paylaşmak da şükürdür."
+ },
+ {
+  "id": "cuma",
+  "ad": "Cuma Günü",
+  "ikon": "cuma",
+  "aciklama": "Cuma gününe ve gecesine mahsus zikirler.",
+  "anahtar": [
+   "cuma",
+   "cuma günü",
+   "cuma gecesi"
+  ],
+  "zikirler": [
+   {
+    "id": "salavat",
+    "adet": 100
+   },
+   {
+    "id": "istigfar",
+    "adet": 100
+   },
+   {
+    "id": "tevhid",
+    "adet": 100
+   }
+  ],
+  "ayetler": [
+   "62:9-10",
+   "18:1-10"
+  ],
+  "tavsiye": "\"Cuma günü bana çok salavat getirin; çünkü salavatınız bana arz olunur\" (Ebû Dâvûd, Salât 207). Cuma günü Kehf sûresini okumak da tavsiye edilmiştir."
+ },
+ {
+  "id": "ofke",
+  "ad": "Öfke ve Sükûnet",
+  "ikon": "huzur",
+  "aciklama": "Öfkeyi yatıştırmak ve yumuşak huylu olmak için.",
+  "anahtar": [
+   "öfke",
+   "ofke",
+   "sinir",
+   "kızgın",
+   "sabırsız",
+   "tartışma",
+   "kavga",
+   "gergin",
+   "hiddet"
+  ],
+  "zikirler": [
+   {
+    "id": "euzu",
+    "adet": 7
+   },
+   {
+    "id": "ya_halim",
+    "adet": 88
+   },
+   {
+    "id": "ya_sabur",
+    "adet": 298
+   }
+  ],
+  "ayetler": [
+   "3:134",
+   "41:34",
+   "7:200"
+  ],
+  "tavsiye": "Öfkelenince eûzü besmele çekilir; ayaktaysa oturulur, oturuyorsa uzanılır ve abdest alınır (Ebû Dâvûd, Edeb 3-4)."
+ },
+ {
+  "id": "hidayet",
+  "ad": "Hidayet (Kendim ve Sevdiklerim İçin)",
+  "ikon": "ozel",
+  "aciklama": "Kendisi, eşi, çocukları ve sevdikleri için hidayet niyetiyle.",
+  "anahtar": [
+   "hidayet",
+   "namaz kılmıyor",
+   "dinden uzak",
+   "yola gelsin",
+   "iman",
+   "doğru yol"
+  ],
+  "zikirler": [
+   {
+    "id": "ya_hadi",
+    "adet": 20
+   },
+   {
+    "id": "ya_nur",
+    "adet": 256
+   },
+   {
+    "id": "salavat",
+    "adet": 100
+   }
+  ],
+  "ayetler": [
+   "3:8",
+   "28:56",
+   "1:6-7"
+  ],
+  "tavsiye": "Hidayet Allah'ın elindedir (Kasas 28:56). Sevdiklerimiz için dua etmek, güzel örnek olmak ve yumuşak dil kullanmak (Tâhâ 20:44) en etkili yoldur."
+ },
+ {
+  "id": "karar",
+  "ad": "Karar ve İstihare",
+  "ikon": "istihare",
+  "aciklama": "Bir işin hayırlı olup olmadığına karar verirken.",
+  "anahtar": [
+   "karar",
+   "istihare",
+   "seçim",
+   "emin değilim",
+   "hayırlı mı",
+   "tercih",
+   "kararsız"
+  ],
+  "zikirler": [
+   {
+    "id": "ya_hakim",
+    "adet": 78
+   },
+   {
+    "id": "ya_alim",
+    "adet": 150
+   },
+   {
+    "id": "ya_latif",
+    "adet": 129
+   }
+  ],
+  "ayetler": [
+   "2:216",
+   "3:159",
+   "65:3"
+  ],
+  "tavsiye": "Karar öncesi iki rekât namaz kılıp istihare duası okumak sünnettir (Buhârî, Teheccüd 25). Ehil kişilerle istişare etmek de emredilmiştir (Âl-i İmrân 3:159)."
+ },
+ {
+  "id": "salavat_genel",
+  "ad": "Peygamber Sevgisi ve Salavat",
+  "ikon": "salavat",
+  "aciklama": "Peygamber Efendimize (s.a.v.) salavat ve muhabbet için.",
+  "anahtar": [
+   "salavat",
+   "peygamber",
+   "efendimiz",
+   "kandil",
+   "mevlid",
+   "şefaat"
+  ],
+  "zikirler": [
+   {
+    "id": "salavat",
+    "adet": 100
+   },
+   {
+    "id": "tevhid",
+    "adet": 100
+   }
+  ],
+  "ayetler": [
+   "33:56",
+   "21:107",
+   "9:128-129"
+  ],
+  "tavsiye": "Salavat duaların kabulüne vesiledir; dua salavatla başlayıp salavatla bitirilir (Tirmizî, Daavât 64)."
+ }
+]

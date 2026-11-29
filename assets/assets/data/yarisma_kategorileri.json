@@ -1,0 +1,50 @@
+[
+ {
+  "id": "kuran",
+  "ad": "Kur'an-ı Kerim",
+  "ikon": "kuran",
+  "aciklama": "Sûreler, ayetler, nüzul ve Kur'an ilimleri"
+ },
+ {
+  "id": "peygamberler",
+  "ad": "Peygamberler",
+  "ikon": "peygamberler",
+  "aciklama": "Kur'an'da anlatılan peygamberler ve kıssaları"
+ },
+ {
+  "id": "siyer",
+  "ad": "Siyer-i Nebî",
+  "ikon": "siyer",
+  "aciklama": "Peygamber Efendimizin (s.a.v.) hayatı"
+ },
+ {
+  "id": "ibadet",
+  "ad": "İbadet ve İlmihal",
+  "ikon": "ibadet",
+  "aciklama": "Namaz, oruç, zekât, hac ve temel bilgiler (Hanefî)"
+ },
+ {
+  "id": "hadis",
+  "ad": "Hadis ve Sünnet",
+  "ikon": "hadis",
+  "aciklama": "Hadis kitapları, ravileri ve meşhur hadisler"
+ },
+ {
+  "id": "tarih",
+  "ad": "İslâm Tarihi",
+  "ikon": "tarih",
+  "aciklama": "Hulefâ-yi Râşidîn, İslâm devletleri ve âlimler"
+ },
+ {
+  "id": "turk",
+  "ad": "Türk-İslâm Tarihi",
+  "ikon": "turk",
+  "aciklama": "Karahanlılardan Osmanlı'ya Türk-İslâm medeniyeti"
+ },
+ {
+  "id": "genel",
+  "ad": "İman, Esmâ ve Genel Kültür",
+  "ikon": "esma",
+  "aciklama": "Esmâü'l-Hüsnâ, melekler, ahiret ve dini günler"
+ }
+]

@@ -1,0 +1,695 @@
+[
+ {
+  "n": 1,
+  "ar": "اللّٰهُ",
+  "okunus": "Allah",
+  "anlam": "Bütün güzel isimlerin sahibi, ibadete lâyık tek ilâh",
+  "aciklama": "Zât'ın özel ismidir; diğer isimlerin hepsi O'nun sıfatlarını bildirir."
+ },
+ {
+  "n": 2,
+  "ar": "الرَّحْمٰنُ",
+  "okunus": "er-Rahmân",
+  "anlam": "Dünyada bütün yaratılmışlara merhamet eden",
+  "aciklama": "Rahmeti mümin-kâfir ayırt etmeksizin bütün varlıkları kuşatır."
+ },
+ {
+  "n": 3,
+  "ar": "الرَّحِيمُ",
+  "okunus": "er-Rahîm",
+  "anlam": "Ahirette müminlere sonsuz merhamet eden",
+  "aciklama": "Rahmetinin ebedî tecellisi, müminlere ahirette olacaktır."
+ },
+ {
+  "n": 4,
+  "ar": "الْمَلِكُ",
+  "okunus": "el-Melik",
+  "anlam": "Mülkün ve kâinatın gerçek sahibi, hükümdarı",
+  "aciklama": "Her şeyin mutlak sahibi ve yöneticisidir."
+ },
+ {
+  "n": 5,
+  "ar": "الْقُدُّوسُ",
+  "okunus": "el-Kuddûs",
+  "anlam": "Her türlü eksiklik ve kusurdan uzak, tertemiz",
+  "aciklama": "Akla gelebilecek her noksanlıktan münezzehtir."
+ },
+ {
+  "n": 6,
+  "ar": "السَّلَامُ",
+  "okunus": "es-Selâm",
+  "anlam": "Esenlik veren, her türlü tehlikeden selamete çıkaran",
+  "aciklama": "Kullarına güven ve esenlik bahşeder."
+ },
+ {
+  "n": 7,
+  "ar": "الْمُؤْمِنُ",
+  "okunus": "el-Mü'min",
+  "anlam": "Güven veren, kalplere iman ışığı koyan",
+  "aciklama": "Kullarını korkudan emin kılar."
+ },
+ {
+  "n": 8,
+  "ar": "الْمُهَيْمِنُ",
+  "okunus": "el-Müheymin",
+  "anlam": "Her şeyi gözetip koruyan",
+  "aciklama": "Bütün varlıkları görüp gözetir ve korur."
+ },
+ {
+  "n": 9,
+  "ar": "الْعَزِيزُ",
+  "okunus": "el-Azîz",
+  "anlam": "İzzet sahibi, mağlup edilemeyen",
+  "aciklama": "Her şeye galiptir, hiçbir güç O'na karşı koyamaz."
+ },
+ {
+  "n": 10,
+  "ar": "الْجَبَّارُ",
+  "okunus": "el-Cebbâr",
+  "anlam": "Dilediğini yaptıran, kırıkları onaran",
+  "aciklama": "Kudretiyle işleri düzene koyar, gönül kırıklarını onarır."
+ },
+ {
+  "n": 11,
+  "ar": "الْمُتَكَبِّرُ",
+  "okunus": "el-Mütekebbir",
+  "anlam": "Büyüklükte eşi olmayan",
+  "aciklama": "Büyüklük yalnız O'na yaraşır."
+ },
+ {
+  "n": 12,
+  "ar": "الْخَالِقُ",
+  "okunus": "el-Hâlık",
+  "anlam": "Yoktan var eden, yaratan",
+  "aciklama": "Her şeyi bir ölçüye göre yaratır."
+ },
+ {
+  "n": 13,
+  "ar": "الْبَارِئُ",
+  "okunus": "el-Bâri'",
+  "anlam": "Her şeyi kusursuz ve uyumlu yaratan",
+  "aciklama": "Yarattıklarını birbirine uygun ve ahenkli kılar."
+ },
+ {
+  "n": 14,
+  "ar": "الْمُصَوِّرُ",
+  "okunus": "el-Musavvir",
+  "anlam": "Her varlığa ayrı bir şekil ve özellik veren",
+  "aciklama": "Her yaratılmışa kendine has bir suret verir."
+ },
+ {
+  "n": 15,
+  "ar": "الْغَفَّارُ",
+  "okunus": "el-Gaffâr",
+  "anlam": "Günahları çokça bağışlayan",
+  "aciklama": "Tövbe edenlerin günahlarını tekrar tekrar örter."
+ },
+ {
+  "n": 16,
+  "ar": "الْقَهَّارُ",
+  "okunus": "el-Kahhâr",
+  "anlam": "Her şeye galip gelen, dilediğini yapan",
+  "aciklama": "Hiçbir şey O'nun iradesine karşı duramaz."
+ },
+ {
+  "n": 17,
+  "ar": "الْوَهَّابُ",
+  "okunus": "el-Vehhâb",
+  "anlam": "Karşılıksız bol bol veren",
+  "aciklama": "İhsanını hiçbir karşılık beklemeden verir."
+ },
+ {
+  "n": 18,
+  "ar": "الرَّزَّاقُ",
+  "okunus": "er-Rezzâk",
+  "anlam": "Bütün yaratılmışların rızkını veren",
+  "aciklama": "Maddi ve manevi her rızık O'ndandır."
+ },
+ {
+  "n": 19,
+  "ar": "الْفَتَّاحُ",
+  "okunus": "el-Fettâh",
+  "anlam": "Hayır kapılarını açan, darlıkları gideren",
+  "aciklama": "Sıkışan işlerin anahtarı O'nun elindedir."
+ },
+ {
+  "n": 20,
+  "ar": "الْعَلِيمُ",
+  "okunus": "el-Alîm",
+  "anlam": "Her şeyi hakkıyla bilen",
+  "aciklama": "İlmi gizli ve açık her şeyi kuşatır."
+ },
+ {
+  "n": 21,
+  "ar": "الْقَابِضُ",
+  "okunus": "el-Kâbıd",
+  "anlam": "Dilediğine darlık veren, ruhları alan",
+  "aciklama": "Rızkı ve imkânları dilediği gibi daraltır."
+ },
+ {
+  "n": 22,
+  "ar": "الْبَاسِطُ",
+  "okunus": "el-Bâsıt",
+  "anlam": "Dilediğine bolluk veren",
+  "aciklama": "Rızkı ve rahmeti genişletir."
+ },
+ {
+  "n": 23,
+  "ar": "الْخَافِضُ",
+  "okunus": "el-Hâfıd",
+  "anlam": "Dilediğini alçaltan",
+  "aciklama": "Haddini aşanları alçaltır."
+ },
+ {
+  "n": 24,
+  "ar": "الرَّافِعُ",
+  "okunus": "er-Râfi'",
+  "anlam": "Dilediğini yükselten",
+  "aciklama": "Müminlerin derecelerini yükseltir."
+ },
+ {
+  "n": 25,
+  "ar": "الْمُعِزُّ",
+  "okunus": "el-Muizz",
+  "anlam": "Dilediğini aziz kılan",
+  "aciklama": "İzzet ve şeref verir."
+ },
+ {
+  "n": 26,
+  "ar": "الْمُذِلُّ",
+  "okunus": "el-Müzill",
+  "anlam": "Dilediğini zillete düşüren",
+  "aciklama": "Zalimleri hor ve hakir kılar."
+ },
+ {
+  "n": 27,
+  "ar": "السَّمِيعُ",
+  "okunus": "es-Semî'",
+  "anlam": "Her şeyi işiten",
+  "aciklama": "Gizli fısıltıları ve kalbin dualarını işitir."
+ },
+ {
+  "n": 28,
+  "ar": "الْبَصِيرُ",
+  "okunus": "el-Basîr",
+  "anlam": "Her şeyi gören",
+  "aciklama": "Hiçbir şey O'nun görmesinden gizli kalmaz."
+ },
+ {
+  "n": 29,
+  "ar": "الْحَكَمُ",
+  "okunus": "el-Hakem",
+  "anlam": "Hükmeden, hakkı yerine getiren",
+  "aciklama": "Hakkı batıldan ayırır ve hüküm verir."
+ },
+ {
+  "n": 30,
+  "ar": "الْعَدْلُ",
+  "okunus": "el-Adl",
+  "anlam": "Mutlak adalet sahibi",
+  "aciklama": "Hiç kimseye zerre kadar zulmetmez."
+ },
+ {
+  "n": 31,
+  "ar": "اللَّطِيفُ",
+  "okunus": "el-Latîf",
+  "anlam": "Lütfu bol, en ince işleri bilen",
+  "aciklama": "Kullarına yumuşaklık ve lütufla muamele eder."
+ },
+ {
+  "n": 32,
+  "ar": "الْخَبِيرُ",
+  "okunus": "el-Habîr",
+  "anlam": "Her şeyin iç yüzünden haberdar olan",
+  "aciklama": "Olup biten her şeyin gizli yönünü bilir."
+ },
+ {
+  "n": 33,
+  "ar": "الْحَلِيمُ",
+  "okunus": "el-Halîm",
+  "anlam": "Yumuşak davranan, cezada acele etmeyen",
+  "aciklama": "Kullarına mühlet verir, hemen cezalandırmaz."
+ },
+ {
+  "n": 34,
+  "ar": "الْعَظِيمُ",
+  "okunus": "el-Azîm",
+  "anlam": "Pek büyük, yüce",
+  "aciklama": "Azametinin sınırı yoktur."
+ },
+ {
+  "n": 35,
+  "ar": "الْغَفُورُ",
+  "okunus": "el-Gafûr",
+  "anlam": "Mağfireti bol olan",
+  "aciklama": "Günahları bağışlar ve cezayı kaldırır."
+ },
+ {
+  "n": 36,
+  "ar": "الشَّكُورُ",
+  "okunus": "eş-Şekûr",
+  "anlam": "Az amele çok sevap veren",
+  "aciklama": "Kulun küçük iyiliğini büyük mükâfatla karşılar."
+ },
+ {
+  "n": 37,
+  "ar": "الْعَلِيُّ",
+  "okunus": "el-Aliyy",
+  "anlam": "Yüceler yücesi",
+  "aciklama": "Zâtı ve sıfatlarıyla her şeyin üstündedir."
+ },
+ {
+  "n": 38,
+  "ar": "الْكَبِيرُ",
+  "okunus": "el-Kebîr",
+  "anlam": "Pek büyük",
+  "aciklama": "Her şeyden büyüktür."
+ },
+ {
+  "n": 39,
+  "ar": "الْحَفِيظُ",
+  "okunus": "el-Hafîz",
+  "anlam": "Her şeyi koruyan",
+  "aciklama": "Kullarını ve amellerini korur, muhafaza eder."
+ },
+ {
+  "n": 40,
+  "ar": "الْمُقِيتُ",
+  "okunus": "el-Mukît",
+  "anlam": "Her canlının gıdasını veren",
+  "aciklama": "Bedenlerin ve ruhların gıdasını yaratır."
+ },
+ {
+  "n": 41,
+  "ar": "الْحَسِيبُ",
+  "okunus": "el-Hasîb",
+  "anlam": "Herkesin hesabını gören, kâfi gelen",
+  "aciklama": "Kullarına yeter ve hesaplarını görür."
+ },
+ {
+  "n": 42,
+  "ar": "الْجَلِيلُ",
+  "okunus": "el-Celîl",
+  "anlam": "Celâl ve azamet sahibi",
+  "aciklama": "Büyüklük ve heybet sıfatlarının sahibidir."
+ },
+ {
+  "n": 43,
+  "ar": "الْكَرِيمُ",
+  "okunus": "el-Kerîm",
+  "anlam": "Cömertliği sınırsız",
+  "aciklama": "İkramı bol, istenmeden de verir."
+ },
+ {
+  "n": 44,
+  "ar": "الرَّقِيبُ",
+  "okunus": "er-Rakîb",
+  "anlam": "Her şeyi gözetleyen",
+  "aciklama": "Kullarının her hâlini an be an gözetir."
+ },
+ {
+  "n": 45,
+  "ar": "الْمُجِيبُ",
+  "okunus": "el-Mücîb",
+  "anlam": "Dualara icabet eden",
+  "aciklama": "Kendisine yönelenlerin dualarına karşılık verir."
+ },
+ {
+  "n": 46,
+  "ar": "الْوَاسِعُ",
+  "okunus": "el-Vâsi'",
+  "anlam": "Rahmeti, ilmi ve kudreti geniş olan",
+  "aciklama": "Lütfu her şeyi kuşatır."
+ },
+ {
+  "n": 47,
+  "ar": "الْحَكِيمُ",
+  "okunus": "el-Hakîm",
+  "anlam": "Her işi hikmetli olan",
+  "aciklama": "Yaptığı ve emrettiği her şeyde hikmet vardır."
+ },
+ {
+  "n": 48,
+  "ar": "الْوَدُودُ",
+  "okunus": "el-Vedûd",
+  "anlam": "Kullarını seven ve sevilmeye lâyık olan",
+  "aciklama": "İyi kullarını sever ve onları sevdirir."
+ },
+ {
+  "n": 49,
+  "ar": "الْمَجِيدُ",
+  "okunus": "el-Mecîd",
+  "anlam": "Şanı yüce ve şerefli",
+  "aciklama": "Şerefi ve ihsanı pek büyüktür."
+ },
+ {
+  "n": 50,
+  "ar": "الْبَاعِثُ",
+  "okunus": "el-Bâis",
+  "anlam": "Ölüleri dirilten, peygamber gönderen",
+  "aciklama": "Kıyamette herkesi diriltecektir."
+ },
+ {
+  "n": 51,
+  "ar": "الشَّهِيدُ",
+  "okunus": "eş-Şehîd",
+  "anlam": "Her yerde hazır ve nâzır",
+  "aciklama": "Her şeye şahittir, hiçbir şey O'ndan gizli değildir."
+ },
+ {
+  "n": 52,
+  "ar": "الْحَقُّ",
+  "okunus": "el-Hak",
+  "anlam": "Varlığı hiç değişmeden duran, gerçek",
+  "aciklama": "Varlığı ve sözü haktır."
+ },
+ {
+  "n": 53,
+  "ar": "الْوَكِيلُ",
+  "okunus": "el-Vekîl",
+  "anlam": "Kendisine güvenilen, işleri düzene koyan",
+  "aciklama": "Tevekkül edenlerin işlerini en güzel şekilde görür."
+ },
+ {
+  "n": 54,
+  "ar": "الْقَوِيُّ",
+  "okunus": "el-Kaviyy",
+  "anlam": "Pek güçlü",
+  "aciklama": "Kudretinde zaaf olmaz."
+ },
+ {
+  "n": 55,
+  "ar": "الْمَتِينُ",
+  "okunus": "el-Metîn",
+  "anlam": "Pek sağlam, sarsılmaz",
+  "aciklama": "Kuvvetinde azalma ve yorgunluk olmaz."
+ },
+ {
+  "n": 56,
+  "ar": "الْوَلِيُّ",
+  "okunus": "el-Veliyy",
+  "anlam": "Müminlerin dostu ve yardımcısı",
+  "aciklama": "İnananları karanlıklardan aydınlığa çıkarır."
+ },
+ {
+  "n": 57,
+  "ar": "الْحَمِيدُ",
+  "okunus": "el-Hamîd",
+  "anlam": "Övülmeye lâyık olan",
+  "aciklama": "Bütün övgüler O'na mahsustur."
+ },
+ {
+  "n": 58,
+  "ar": "الْمُحْصِي",
+  "okunus": "el-Muhsî",
+  "anlam": "Her şeyin sayısını bilen",
+  "aciklama": "Yaratıklarının sayısını ve amellerini tek tek bilir."
+ },
+ {
+  "n": 59,
+  "ar": "الْمُبْدِئُ",
+  "okunus": "el-Mübdî",
+  "anlam": "Örneksiz olarak ilk defa yaratan",
+  "aciklama": "Varlıkları ilk defa yoktan var eder."
+ },
+ {
+  "n": 60,
+  "ar": "الْمُعِيدُ",
+  "okunus": "el-Muîd",
+  "anlam": "Yok ettiğini tekrar yaratan",
+  "aciklama": "Ölümden sonra tekrar diriltir."
+ },
+ {
+  "n": 61,
+  "ar": "الْمُحْيِي",
+  "okunus": "el-Muhyî",
+  "anlam": "Can veren, dirilten",
+  "aciklama": "Hayatı yaratan ve bahşedendir."
+ },
+ {
+  "n": 62,
+  "ar": "الْمُمِيتُ",
+  "okunus": "el-Mümît",
+  "anlam": "Ölümü yaratan",
+  "aciklama": "Her canlının ecelini belirler."
+ },
+ {
+  "n": 63,
+  "ar": "الْحَيُّ",
+  "okunus": "el-Hayy",
+  "anlam": "Ezelî ve ebedî diri",
+  "aciklama": "Hayatının başı ve sonu yoktur."
+ },
+ {
+  "n": 64,
+  "ar": "الْقَيُّومُ",
+  "okunus": "el-Kayyûm",
+  "anlam": "Her şeyi ayakta tutan, kendi zâtıyla kaim",
+  "aciklama": "Kâinat O'nunla ayakta durur."
+ },
+ {
+  "n": 65,
+  "ar": "الْوَاجِدُ",
+  "okunus": "el-Vâcid",
+  "anlam": "Dilediğini dilediği anda bulan",
+  "aciklama": "Hiçbir şeye muhtaç değildir, istediğini bulur."
+ },
+ {
+  "n": 66,
+  "ar": "الْمَاجِدُ",
+  "okunus": "el-Mâcid",
+  "anlam": "Kerem ve şeref sahibi",
+  "aciklama": "Cömertliği ve şanı yücedir."
+ },
+ {
+  "n": 67,
+  "ar": "الْوَاحِدُ",
+  "okunus": "el-Vâhid",
+  "anlam": "Zâtında, sıfatlarında ve fiillerinde tek",
+  "aciklama": "Hiçbir ortağı ve benzeri yoktur."
+ },
+ {
+  "n": 68,
+  "ar": "الصَّمَدُ",
+  "okunus": "es-Samed",
+  "anlam": "Hiçbir şeye muhtaç olmayan, her şeyin O'na muhtaç olduğu",
+  "aciklama": "Bütün ihtiyaçlarda kendisine yönelinendir."
+ },
+ {
+  "n": 69,
+  "ar": "الْقَادِرُ",
+  "okunus": "el-Kâdir",
+  "anlam": "Dilediğini yapmaya gücü yeten",
+  "aciklama": "Kudreti her şeye yeter."
+ },
+ {
+  "n": 70,
+  "ar": "الْمُقْتَدِرُ",
+  "okunus": "el-Muktedir",
+  "anlam": "Kudret sahiplerini de yaratan, mutlak güç sahibi",
+  "aciklama": "Her şey O'nun kudretine boyun eğer."
+ },
+ {
+  "n": 71,
+  "ar": "الْمُقَدِّمُ",
+  "okunus": "el-Mukaddim",
+  "anlam": "Dilediğini öne alan",
+  "aciklama": "İstediğini öne geçirir."
+ },
+ {
+  "n": 72,
+  "ar": "الْمُؤَخِّرُ",
+  "okunus": "el-Muahhir",
+  "anlam": "Dilediğini geri bırakan",
+  "aciklama": "İstediğini sona bırakır."
+ },
+ {
+  "n": 73,
+  "ar": "الْأَوَّلُ",
+  "okunus": "el-Evvel",
+  "anlam": "Varlığının başlangıcı olmayan",
+  "aciklama": "Her şeyden öncedir."
+ },
+ {
+  "n": 74,
+  "ar": "الْآخِرُ",
+  "okunus": "el-Âhir",
+  "anlam": "Varlığının sonu olmayan",
+  "aciklama": "Her şey yok olduktan sonra da bâkîdir."
+ },
+ {
+  "n": 75,
+  "ar": "الظَّاهِرُ",
+  "okunus": "ez-Zâhir",
+  "anlam": "Varlığı her şeyde apaçık görünen",
+  "aciklama": "Eserleriyle varlığı apaçıktır."
+ },
+ {
+  "n": 76,
+  "ar": "الْبَاطِنُ",
+  "okunus": "el-Bâtın",
+  "anlam": "Zâtının hakikati gizli olan",
+  "aciklama": "Akılların kavrayamayacağı kadar yücedir."
+ },
+ {
+  "n": 77,
+  "ar": "الْوَالِي",
+  "okunus": "el-Vâlî",
+  "anlam": "Kâinatı idare eden",
+  "aciklama": "Bütün işlerin yöneticisidir."
+ },
+ {
+  "n": 78,
+  "ar": "الْمُتَعَالِي",
+  "okunus": "el-Müteâlî",
+  "anlam": "Yaratılmışların sıfatlarından yüce",
+  "aciklama": "Akla gelebilecek her şeyden yücedir."
+ },
+ {
+  "n": 79,
+  "ar": "الْبَرُّ",
+  "okunus": "el-Berr",
+  "anlam": "İyiliği bol olan",
+  "aciklama": "Kullarına iyilik ve ihsanda bulunur."
+ },
+ {
+  "n": 80,
+  "ar": "التَّوَّابُ",
+  "okunus": "et-Tevvâb",
+  "anlam": "Tövbeleri çokça kabul eden",
+  "aciklama": "Kullarını tövbeye muvaffak kılar ve tövbelerini kabul eder."
+ },
+ {
+  "n": 81,
+  "ar": "الْمُنْتَقِمُ",
+  "okunus": "el-Müntekım",
+  "anlam": "Zalimleri cezalandıran",
+  "aciklama": "Haksızlık edenlere adaletiyle karşılık verir."
+ },
+ {
+  "n": 82,
+  "ar": "الْعَفُوُّ",
+  "okunus": "el-Afüvv",
+  "anlam": "Affı çok olan",
+  "aciklama": "Günahları tamamen siler."
+ },
+ {
+  "n": 83,
+  "ar": "الرَّؤُوفُ",
+  "okunus": "er-Raûf",
+  "anlam": "Çok şefkatli",
+  "aciklama": "Kullarına karşı çok merhametlidir."
+ },
+ {
+  "n": 84,
+  "ar": "مَالِكُ الْمُلْكِ",
+  "okunus": "Mâlikü'l-mülk",
+  "anlam": "Mülkün ebedî sahibi",
+  "aciklama": "Mülkü dilediğine verir, dilediğinden alır."
+ },
+ {
+  "n": 85,
+  "ar": "ذُو الْجَلَالِ وَالْإِكْرَامِ",
+  "okunus": "Zü'l-celâli ve'l-ikrâm",
+  "anlam": "Celâl ve ikram sahibi",
+  "aciklama": "Hem azamet hem de lütuf sahibidir."
+ },
+ {
+  "n": 86,
+  "ar": "الْمُقْسِطُ",
+  "okunus": "el-Muksit",
+  "anlam": "Adaletle hükmeden",
+  "aciklama": "Her işi yerli yerinde ve adaletle yapar."
+ },
+ {
+  "n": 87,
+  "ar": "الْجَامِعُ",
+  "okunus": "el-Câmi'",
+  "anlam": "İstediğini istediği yerde toplayan",
+  "aciklama": "Kıyamette bütün insanları bir araya getirecektir."
+ },
+ {
+  "n": 88,
+  "ar": "الْغَنِيُّ",
+  "okunus": "el-Ganiyy",
+  "anlam": "Hiçbir şeye muhtaç olmayan",
+  "aciklama": "Zenginliği mutlaktır."
+ },
+ {
+  "n": 89,
+  "ar": "الْمُغْنِي",
+  "okunus": "el-Muğnî",
+  "anlam": "Dilediğini zengin kılan",
+  "aciklama": "Kullarını ihtiyaçtan kurtarır."
+ },
+ {
+  "n": 90,
+  "ar": "الْمَانِعُ",
+  "okunus": "el-Mâni'",
+  "anlam": "Dilemediği şeye engel olan",
+  "aciklama": "Zarar verecek şeyleri engeller."
+ },
+ {
+  "n": 91,
+  "ar": "الضَّارُّ",
+  "okunus": "ed-Dârr",
+  "anlam": "Elem ve zarar verecek şeyleri yaratan",
+  "aciklama": "Hayır da şer de O'nun takdiriyledir."
+ },
+ {
+  "n": 92,
+  "ar": "النَّافِعُ",
+  "okunus": "en-Nâfi'",
+  "anlam": "Hayır ve fayda veren",
+  "aciklama": "Her türlü faydayı yaratan O'dur."
+ },
+ {
+  "n": 93,
+  "ar": "النُّورُ",
+  "okunus": "en-Nûr",
+  "anlam": "Âlemi nurlandıran",
+  "aciklama": "Gökleri, yeri ve kalpleri aydınlatır."
+ },
+ {
+  "n": 94,
+  "ar": "الْهَادِي",
+  "okunus": "el-Hâdî",
+  "anlam": "Hidayet veren",
+  "aciklama": "Dilediğini doğru yola iletir."
+ },
+ {
+  "n": 95,
+  "ar": "الْبَدِيعُ",
+  "okunus": "el-Bedî'",
+  "anlam": "Eşi benzeri olmayan güzellikte yaratan",
+  "aciklama": "Örneksiz ve eşsiz yaratır."
+ },
+ {
+  "n": 96,
+  "ar": "الْبَاقِي",
+  "okunus": "el-Bâkî",
+  "anlam": "Varlığının sonu olmayan",
+  "aciklama": "Ebedîdir, fâni değildir."
+ },
+ {
+  "n": 97,
+  "ar": "الْوَارِثُ",
+  "okunus": "el-Vâris",
+  "anlam": "Her şeyin asıl sahibi olan",
+  "aciklama": "Her şey yok olduktan sonra kalan O'dur."
+ },
+ {
+  "n": 98,
+  "ar": "الرَّشِيدُ",
+  "okunus": "er-Reşîd",
+  "anlam": "İrşada muhtaç olmayan, doğru yolu gösteren",
+  "aciklama": "Bütün işleri en doğru şekilde yönetir."
+ },
+ {
+  "n": 99,
+  "ar": "الصَّبُورُ",
+  "okunus": "es-Sabûr",
+  "anlam": "Çok sabırlı",
+  "aciklama": "Cezayı acele ettirmez."
+ }
+]

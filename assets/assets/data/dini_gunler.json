@@ -1,0 +1,79 @@
+[
+ {
+  "ad": "Hicrî Yılbaşı",
+  "ay": 1,
+  "gun": 1,
+  "aciklama": "Hicretin yıl dönümü; hicrî yılın ilk günü."
+ },
+ {
+  "ad": "Âşûre Günü",
+  "ay": 1,
+  "gun": 10,
+  "aciklama": "Hz. Mûsâ'nın Firavun'dan kurtuluşu gibi önemli olayların hatırlandığı gün; oruç tutulması sünnettir (Müslim, Sıyâm 127)."
+ },
+ {
+  "ad": "Mevlid Kandili",
+  "ay": 3,
+  "gun": 12,
+  "gece": true,
+  "aciklama": "Peygamber Efendimizin (s.a.v.) dünyaya teşrifinin yıl dönümü."
+ },
+ {
+  "ad": "Üç Ayların Başlangıcı",
+  "ay": 7,
+  "gun": 1,
+  "aciklama": "Recep, Şâban ve Ramazan aylarından oluşan mübarek üç aylar başlar."
+ },
+ {
+  "ad": "Regaib Kandili",
+  "ay": 7,
+  "gun": 0,
+  "gece": true,
+  "aciklama": "Recep ayının ilk Cuma gecesi; Peygamberimizin ana rahmine düşüşü olarak kabul edilir."
+ },
+ {
+  "ad": "Mi'rac Kandili",
+  "ay": 7,
+  "gun": 27,
+  "gece": true,
+  "aciklama": "İsrâ ve Mi'rac mucizesinin yıl dönümü; beş vakit namaz bu gecede farz kılınmıştır."
+ },
+ {
+  "ad": "Berat Kandili",
+  "ay": 8,
+  "gun": 15,
+  "gece": true,
+  "aciklama": "Şâban ayının 15. gecesi; af ve mağfiret gecesi."
+ },
+ {
+  "ad": "Ramazan Başlangıcı",
+  "ay": 9,
+  "gun": 1,
+  "aciklama": "Oruç ayı Ramazan başlar; ilk teravih bir önceki akşam kılınır."
+ },
+ {
+  "ad": "Kadir Gecesi",
+  "ay": 9,
+  "gun": 27,
+  "gece": true,
+  "aciklama": "Kur'an'ın indirilmeye başladığı, bin aydan hayırlı gece (yaygın kabule göre 27. gece)."
+ },
+ {
+  "ad": "Ramazan Bayramı",
+  "ay": 10,
+  "gun": 1,
+  "aciklama": "Ramazan Bayramı'nın birinci günü."
+ },
+ {
+  "ad": "Kurban Bayramı Arefesi",
+  "ay": 12,
+  "gun": 9,
+  "aciklama": "Hacıların Arafat'ta vakfeye durduğu gün; arefe orucu sünnettir."
+ },
+ {
+  "ad": "Kurban Bayramı",
+  "ay": 12,
+  "gun": 10,
+  "aciklama": "Kurban Bayramı'nın birinci günü."
+ }
+]

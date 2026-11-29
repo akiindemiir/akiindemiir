@@ -1,0 +1,473 @@
+[
+ {
+  "id": "tesbih",
+  "ad": "Tesbih",
+  "arapca": "سُبْحَانَ اللّٰهِ",
+  "okunus": "Sübhânallâh",
+  "anlam": "Allah her türlü eksiklikten uzaktır.",
+  "adet": 33,
+  "kaynak": "Müslim, Mesâcid 146",
+  "fazilet": "Namazdan sonra 33 tesbih, 33 tahmid, 33 tekbir getirip yüzü \"Lâ ilâhe illallâhü vahdehû...\" ile tamamlayanın günahları deniz köpüğü kadar da olsa bağışlanır."
+ },
+ {
+  "id": "tahmid",
+  "ad": "Tahmid",
+  "arapca": "اَلْحَمْدُ لِلّٰهِ",
+  "okunus": "Elhamdülillâh",
+  "anlam": "Hamd Allah'a mahsustur.",
+  "adet": 33,
+  "kaynak": "Müslim, Mesâcid 146; Tahâret 1",
+  "fazilet": "\"Elhamdülillah mizanı doldurur\" (Müslim, Tahâret 1)."
+ },
+ {
+  "id": "tekbir",
+  "ad": "Tekbir",
+  "arapca": "اَللّٰهُ أَكْبَرُ",
+  "okunus": "Allâhü ekber",
+  "anlam": "Allah en büyüktür.",
+  "adet": 33,
+  "kaynak": "Müslim, Mesâcid 146"
+ },
+ {
+  "id": "tevhid",
+  "ad": "Kelime-i Tevhid",
+  "arapca": "لَا إِلٰهَ إِلَّا اللّٰهُ",
+  "okunus": "Lâ ilâhe illallâh",
+  "anlam": "Allah'tan başka ilâh yoktur.",
+  "adet": 100,
+  "kaynak": "Tirmizî, Daavât 9; İbn Mâce, Edeb 55",
+  "fazilet": "\"Zikrin en faziletlisi Lâ ilâhe illallah'tır.\""
+ },
+ {
+  "id": "tevhid_tam",
+  "ad": "Tevhid (Tam)",
+  "arapca": "لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+  "okunus": "Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr.",
+  "anlam": "Allah'tan başka ilâh yoktur. O tektir, ortağı yoktur. Mülk O'nundur, hamd O'na mahsustur. O her şeye kâdirdir.",
+  "adet": 100,
+  "kaynak": "Buhârî, Daavât 64; Müslim, Zikir 28",
+  "fazilet": "Günde yüz kez söyleyene on köle azat etmiş sevabı verilir, yüz iyilik yazılır, yüz günahı silinir ve o gün akşama kadar şeytandan korunur."
+ },
+ {
+  "id": "istigfar",
+  "ad": "İstiğfar",
+  "arapca": "أَسْتَغْفِرُ اللّٰهَ",
+  "okunus": "Estağfirullâh",
+  "anlam": "Allah'tan bağışlanma dilerim.",
+  "adet": 100,
+  "kaynak": "Müslim, Zikir 41-42 (\"Ben günde yüz defa tövbe ederim\")",
+  "fazilet": "Nûh sûresine göre istiğfar; yağmurun, malın, evladın ve bereketin vesilesidir (Nûh 71:10-12)."
+ },
+ {
+  "id": "istigfar_tam",
+  "ad": "Büyük İstiğfar",
+  "arapca": "أَسْتَغْفِرُ اللّٰهَ الْعَظِيمَ الَّذِي لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",
+  "okunus": "Estağfirullâhe'l-azîm ellezî lâ ilâhe illâ hüve'l-hayyü'l-kayyûmü ve etûbü ileyh.",
+  "anlam": "Kendisinden başka ilâh olmayan, Hayy ve Kayyûm olan yüce Allah'tan bağışlanma diler, O'na tövbe ederim.",
+  "adet": 100,
+  "kaynak": "Ebû Dâvûd, Vitr 26; Tirmizî, Daavât 117",
+  "fazilet": "Bunu söyleyen kimse savaştan kaçmış olsa bile bağışlanır."
+ },
+ {
+  "id": "subhanallahi_ve_bihamdihi",
+  "ad": "Sübhânallâhi ve bihamdihî",
+  "arapca": "سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ",
+  "okunus": "Sübhânallâhi ve bihamdihî",
+  "anlam": "Allah'ı hamd ile tesbih ederim.",
+  "adet": 100,
+  "kaynak": "Buhârî, Daavât 65; Müslim, Zikir 28",
+  "fazilet": "Günde yüz kez söyleyenin günahları deniz köpüğü kadar olsa da bağışlanır."
+ },
+ {
+  "id": "subhanallahil_azim",
+  "ad": "Mizanda ağır iki kelime",
+  "arapca": "سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ سُبْحَانَ اللّٰهِ الْعَظِيمِ",
+  "okunus": "Sübhânallâhi ve bihamdihî, sübhânallâhi'l-azîm",
+  "anlam": "Allah'ı hamd ile tesbih ederim; yüce Allah'ı tesbih ederim.",
+  "adet": 100,
+  "kaynak": "Buhârî, Daavât 65; Müslim, Zikir 31",
+  "fazilet": "\"Dile hafif, mizanda ağır, Rahmân'a sevimli iki kelime.\""
+ },
+ {
+  "id": "salavat",
+  "ad": "Salavat-ı Şerîfe",
+  "arapca": "اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ",
+  "okunus": "Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed.",
+  "anlam": "Allah'ım! Efendimiz Muhammed'e ve âline rahmet eyle.",
+  "adet": 100,
+  "kaynak": "Müslim, Salât 70; Ahzâb 33:56",
+  "fazilet": "\"Kim bana bir salavat getirirse Allah ona on rahmet eder.\""
+ },
+ {
+  "id": "la_havle",
+  "ad": "Havkale",
+  "arapca": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ",
+  "okunus": "Lâ havle ve lâ kuvvete illâ billâh",
+  "anlam": "Güç ve kuvvet ancak Allah'tandır.",
+  "adet": 100,
+  "kaynak": "Buhârî, Daavât 50; Müslim, Zikir 44",
+  "fazilet": "Cennet hazinelerinden bir hazinedir.",
+  "not": "Sünnette belirli bir sayı bildirilmemiştir; 100 kez okumak tavsiye niteliğindedir."
+ },
+ {
+  "id": "hasbunallah",
+  "ad": "Hasbünallâh",
+  "arapca": "حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ",
+  "okunus": "Hasbünallâhü ve ni'me'l-vekîl",
+  "anlam": "Allah bize yeter; O ne güzel vekildir.",
+  "adet": 100,
+  "kaynak": "Âl-i İmrân 3:173; Buhârî, Tefsîr (3) 13",
+  "fazilet": "Hz. İbrâhim ateşe atılırken ve Peygamberimiz (s.a.v.) tehdit edildiğinde bu sözü söylemiştir.",
+  "not": "Sünnette belirli bir sayı bildirilmemiştir."
+ },
+ {
+  "id": "hasbiyallah",
+  "ad": "Hasbiyallâh (Tevbe 129)",
+  "arapca": "حَسْبِيَ اللّٰهُ لَا إِلٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+  "okunus": "Hasbiyallâhü lâ ilâhe illâ hû, aleyhi tevekkeltü ve hüve rabbü'l-arşi'l-azîm",
+  "anlam": "Allah bana yeter. O'ndan başka ilâh yoktur. Yalnız O'na tevekkül ettim. O, büyük Arş'ın Rabbidir.",
+  "adet": 7,
+  "kaynak": "Tevbe 9:129; Ebû Dâvûd, Edeb 101",
+  "fazilet": "Sabah ve akşam yedişer kez söyleyene Allah dünya ve ahiret işlerinde kâfi gelir."
+ },
+ {
+  "id": "yunus",
+  "ad": "Hz. Yûnus'un Zikri",
+  "arapca": "لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+  "okunus": "Lâ ilâhe illâ ente sübhâneke innî küntü mine'z-zâlimîn",
+  "anlam": "Senden başka ilâh yoktur. Seni tenzih ederim. Ben gerçekten kendine yazık edenlerden oldum.",
+  "adet": 100,
+  "kaynak": "Enbiyâ 21:87; Tirmizî, Daavât 81",
+  "fazilet": "\"Hiçbir Müslüman bununla dua etmez ki Allah ona icabet etmesin.\"",
+  "not": "Sünnette belirli bir sayı bildirilmemiştir; sıkıntı anında çokça okunur."
+ },
+ {
+  "id": "ya_hayyu",
+  "ad": "Yâ Hayyü yâ Kayyûm",
+  "arapca": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ",
+  "okunus": "Yâ Hayyü yâ Kayyûm, bi-rahmetike esteğîs",
+  "anlam": "Ey Hayy, ey Kayyûm! Rahmetinle yardım dilerim.",
+  "adet": 33,
+  "kaynak": "Tirmizî, Daavât 91",
+  "fazilet": "Enes'ten: Peygamberimizi (s.a.v.) bir iş üzdüğünde böyle derdi.",
+  "not": "Sünnette belirli bir sayı bildirilmemiştir."
+ },
+ {
+  "id": "ihlas",
+  "ad": "İhlâs Sûresi",
+  "arapca": "قُلْ هُوَ اللّٰهُ أَحَدٌ ۞ اَللّٰهُ الصَّمَدُ ۞ لَمْ يَلِدْ وَلَمْ يُولَدْ ۞ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+  "okunus": "Kul hüvallâhü ehad. Allâhü's-samed. Lem yelid ve lem yûled. Ve lem yekün lehû küfüven ehad.",
+  "anlam": "De ki: O Allah birdir. Allah Samed'dir. Doğurmamış ve doğmamıştır. Hiçbir şey O'na denk değildir.",
+  "adet": 3,
+  "kaynak": "Buhârî, Fezâilü'l-Kur'ân 13; Müslim, Müsâfirîn 259",
+  "fazilet": "İhlâs sûresi Kur'an'ın üçte birine denktir."
+ },
+ {
+  "id": "rabbi_zidni",
+  "ad": "Rabbi zidnî ilmâ",
+  "arapca": "رَبِّ زِدْنِي عِلْمًا",
+  "okunus": "Rabbi zidnî ilmâ",
+  "anlam": "Rabbim! İlmimi artır.",
+  "adet": 100,
+  "kaynak": "Tâhâ 20:114",
+  "not": "Sünnette belirli bir sayı bildirilmemiştir."
+ },
+ {
+  "id": "rabbi_esrah",
+  "ad": "Rabbi'şrah lî sadrî",
+  "arapca": "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+  "okunus": "Rabbi'şrah lî sadrî ve yessir lî emrî",
+  "anlam": "Rabbim! Göğsümü genişlet, işimi kolaylaştır.",
+  "adet": 33,
+  "kaynak": "Tâhâ 20:25-26",
+  "not": "Sünnette belirli bir sayı bildirilmemiştir."
+ },
+ {
+  "id": "borc_duasi",
+  "ad": "Borç Duası",
+  "arapca": "اَللّٰهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+  "okunus": "Allâhümme'kfinî bi-halâlike an harâmik, ve ağninî bi-fadlike ammen sivâk",
+  "anlam": "Allah'ım! Helalinle beni haramından müstağni kıl; lütfunla beni senden başkasına muhtaç etme.",
+  "adet": 33,
+  "kaynak": "Tirmizî, Daavât 110",
+  "not": "Sünnette belirli bir sayı bildirilmemiştir."
+ },
+ {
+  "id": "eyyub",
+  "ad": "Hz. Eyyûb'un Duası",
+  "arapca": "رَبِّ أَنِّي مَسَّنِيَ الضُّرُّ وَأَنْتَ أَرْحَمُ الرَّاحِمِينَ",
+  "okunus": "Rabbi ennî messeniye'd-durru ve ente erhamu'r-râhimîn",
+  "anlam": "Rabbim! Başıma bu dert geldi. Sen merhametlilerin en merhametlisisin.",
+  "adet": 33,
+  "kaynak": "Enbiyâ 21:83",
+  "not": "Sünnette belirli bir sayı bildirilmemiştir."
+ },
+ {
+  "id": "zekeriya",
+  "ad": "Hz. Zekeriyyâ'nın Duası",
+  "arapca": "رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنْتَ خَيْرُ الْوَارِثِينَ",
+  "okunus": "Rabbi lâ tezernî ferden ve ente hayru'l-vârisîn",
+  "anlam": "Rabbim! Beni yalnız bırakma. Sen varislerin en hayırlısısın.",
+  "adet": 33,
+  "kaynak": "Enbiyâ 21:89",
+  "not": "Sünnette belirli bir sayı bildirilmemiştir."
+ },
+ {
+  "id": "musa_hayr",
+  "ad": "Hz. Mûsâ'nın Duası",
+  "arapca": "رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",
+  "okunus": "Rabbi innî limâ enzelte ileyye min hayrin fakîr",
+  "anlam": "Rabbim! Bana indireceğin her hayra muhtacım.",
+  "adet": 33,
+  "kaynak": "Kasas 28:24",
+  "not": "Sünnette belirli bir sayı bildirilmemiştir."
+ },
+ {
+  "id": "euzu_kelimat",
+  "ad": "Korunma Zikri",
+  "arapca": "أَعُوذُ بِكَلِمَاتِ اللّٰهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+  "okunus": "Eûzü bi-kelimâtillâhi't-tâmmâti min şerri mâ halak",
+  "anlam": "Allah'ın eksiksiz kelimelerine, yarattıklarının şerrinden sığınırım.",
+  "adet": 3,
+  "kaynak": "Müslim, Zikir 54-55"
+ },
+ {
+  "id": "bismillahillezi",
+  "ad": "Bismillâhillezî",
+  "arapca": "بِسْمِ اللّٰهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+  "okunus": "Bismillâhi'llezî lâ yedurru mea'smihî şey'ün fi'l-ardı ve lâ fi's-semâi ve hüve's-semîu'l-alîm",
+  "anlam": "İsmi anıldığında yerde ve gökte hiçbir şeyin zarar veremediği Allah'ın adıyla. O hakkıyla işiten, hakkıyla bilendir.",
+  "adet": 3,
+  "kaynak": "Ebû Dâvûd, Edeb 101; Tirmizî, Daavât 13"
+ },
+ {
+  "id": "euzu",
+  "ad": "İstiâze",
+  "arapca": "أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+  "okunus": "Eûzü billâhi mine'ş-şeytâni'r-racîm",
+  "anlam": "Kovulmuş şeytandan Allah'a sığınırım.",
+  "adet": 7,
+  "kaynak": "Buhârî, Edeb 76; Müslim, Birr 109",
+  "fazilet": "Öfkelenen kişi bunu söylerse öfkesi geçer."
+ },
+ {
+  "id": "elhamdulillah_kulli_hal",
+  "ad": "Her hâl için hamd",
+  "arapca": "اَلْحَمْدُ لِلّٰهِ عَلَى كُلِّ حَالٍ",
+  "okunus": "Elhamdülillâhi alâ külli hâl",
+  "anlam": "Her hâlükârda hamd Allah'a mahsustur.",
+  "adet": 33,
+  "kaynak": "İbn Mâce, Edeb 55",
+  "fazilet": "Peygamberimiz hoşuna gitmeyen bir durumla karşılaşınca böyle derdi."
+ },
+ {
+  "id": "ya_allah",
+  "ad": "Yâ Allah",
+  "arapca": "يَا اَللّٰهُ",
+  "okunus": "Yâ Allah",
+  "anlam": "Bütün güzel isimlerin sahibi, ibadete lâyık tek ilâh.",
+  "adet": 66,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 66 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Allah lafzı, Zât'ın özel ismidir; zikirlerin en yücesidir."
+ },
+ {
+  "id": "ya_rezzak",
+  "ad": "Yâ Rezzâk",
+  "arapca": "يَا رَزَّاقُ",
+  "okunus": "Yâ Rezzâk",
+  "anlam": "Bütün yaratılmışların rızkını veren.",
+  "adet": 308,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 308 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Rızık ve bereket niyetiyle okunur."
+ },
+ {
+  "id": "ya_fettah",
+  "ad": "Yâ Fettâh",
+  "arapca": "يَا فَتَّاحُ",
+  "okunus": "Yâ Fettâh",
+  "anlam": "Hayır kapılarını açan, darlıkları gideren.",
+  "adet": 489,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 489 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Kapalı işlerin açılması, iş ve kısmet niyetiyle okunur."
+ },
+ {
+  "id": "ya_safi",
+  "ad": "Yâ Şâfî",
+  "arapca": "يَا شَافِي",
+  "okunus": "Yâ Şâfî",
+  "anlam": "Şifa veren. (Hadiste 'Ente'ş-Şâfî' şeklinde geçer: Buhârî, Merdâ 20.)",
+  "adet": 391,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 391 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Şifa niyetiyle okunur."
+ },
+ {
+  "id": "ya_latif",
+  "ad": "Yâ Latîf",
+  "arapca": "يَا لَطِيفُ",
+  "okunus": "Yâ Latîf",
+  "anlam": "Lütfu bol, en ince işleri bilen ve kullarına yumuşaklıkla muamele eden.",
+  "adet": 129,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 129 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Sıkıntıların hafiflemesi ve kolaylık niyetiyle okunur."
+ },
+ {
+  "id": "ya_vedud",
+  "ad": "Yâ Vedûd",
+  "arapca": "يَا وَدُودُ",
+  "okunus": "Yâ Vedûd",
+  "anlam": "Kullarını seven ve sevilmeye lâyık olan.",
+  "adet": 20,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 20 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Muhabbet, gönül birliği ve hayırlı eş niyetiyle okunur."
+ },
+ {
+  "id": "ya_sabur",
+  "ad": "Yâ Sabûr",
+  "arapca": "يَا صَبُورُ",
+  "okunus": "Yâ Sabûr",
+  "anlam": "Çok sabırlı, cezayı aceleye getirmeyen.",
+  "adet": 298,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 298 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Sabır ve dayanma gücü niyetiyle okunur."
+ },
+ {
+  "id": "ya_hafiz",
+  "ad": "Yâ Hafîz",
+  "arapca": "يَا حَفِيظُ",
+  "okunus": "Yâ Hafîz",
+  "anlam": "Her şeyi koruyan ve muhafaza eden.",
+  "adet": 998,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 998 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Korunma niyetiyle okunur."
+ },
+ {
+  "id": "ya_mucib",
+  "ad": "Yâ Mücîb",
+  "arapca": "يَا مُجِيبُ",
+  "okunus": "Yâ Mücîb",
+  "anlam": "Dualara icabet eden.",
+  "adet": 55,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 55 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Duaların kabulü niyetiyle okunur."
+ },
+ {
+  "id": "ya_ganiyy",
+  "ad": "Yâ Ganiyy",
+  "arapca": "يَا غَنِيُّ",
+  "okunus": "Yâ Ganiyy",
+  "anlam": "Hiçbir şeye muhtaç olmayan, zengin kılan.",
+  "adet": 1060,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 1060 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Borçtan kurtulma ve gönül zenginliği niyetiyle okunur."
+ },
+ {
+  "id": "ya_kerim",
+  "ad": "Yâ Kerîm",
+  "arapca": "يَا كَرِيمُ",
+  "okunus": "Yâ Kerîm",
+  "anlam": "Cömertliği sınırsız, ikramı bol.",
+  "adet": 270,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 270 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Şükür ve ikram niyetiyle okunur."
+ },
+ {
+  "id": "ya_gaffar",
+  "ad": "Yâ Gaffâr",
+  "arapca": "يَا غَفَّارُ",
+  "okunus": "Yâ Gaffâr",
+  "anlam": "Günahları tekrar tekrar örten ve bağışlayan.",
+  "adet": 1281,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 1281 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Bağışlanma niyetiyle okunur."
+ },
+ {
+  "id": "ya_tevvab",
+  "ad": "Yâ Tevvâb",
+  "arapca": "يَا تَوَّابُ",
+  "okunus": "Yâ Tevvâb",
+  "anlam": "Tövbeleri çokça kabul eden.",
+  "adet": 409,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 409 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Tövbe niyetiyle okunur."
+ },
+ {
+  "id": "ya_selam",
+  "ad": "Yâ Selâm",
+  "arapca": "يَا سَلَامُ",
+  "okunus": "Yâ Selâm",
+  "anlam": "Her türlü eksiklikten uzak, esenlik veren.",
+  "adet": 131,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 131 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Huzur ve esenlik niyetiyle okunur."
+ },
+ {
+  "id": "ya_nur",
+  "ad": "Yâ Nûr",
+  "arapca": "يَا نُورُ",
+  "okunus": "Yâ Nûr",
+  "anlam": "Gökleri ve yeri aydınlatan, kalplere nur veren.",
+  "adet": 256,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 256 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Gönül aydınlığı ve hidayet niyetiyle okunur."
+ },
+ {
+  "id": "ya_hakim",
+  "ad": "Yâ Hakîm",
+  "arapca": "يَا حَكِيمُ",
+  "okunus": "Yâ Hakîm",
+  "anlam": "Her işi hikmetli olan.",
+  "adet": 78,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 78 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Doğru karar ve hikmet niyetiyle okunur."
+ },
+ {
+  "id": "ya_alim",
+  "ad": "Yâ Alîm",
+  "arapca": "يَا عَلِيمُ",
+  "okunus": "Yâ Alîm",
+  "anlam": "Her şeyi hakkıyla bilen.",
+  "adet": 150,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 150 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "İlim, anlayış ve sınav niyetiyle okunur."
+ },
+ {
+  "id": "ya_vehhab",
+  "ad": "Yâ Vehhâb",
+  "arapca": "يَا وَهَّابُ",
+  "okunus": "Yâ Vehhâb",
+  "anlam": "Karşılıksız bol bol veren.",
+  "adet": 14,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 14 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Evlat ve hayırlı nimetler niyetiyle okunur."
+ },
+ {
+  "id": "ya_halim",
+  "ad": "Yâ Halîm",
+  "arapca": "يَا حَلِيمُ",
+  "okunus": "Yâ Halîm",
+  "anlam": "Yumuşak davranan, cezada acele etmeyen.",
+  "adet": 88,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 88 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Öfkenin yatışması ve yumuşak huyluluk niyetiyle okunur."
+ },
+ {
+  "id": "ya_hadi",
+  "ad": "Yâ Hâdî",
+  "arapca": "يَا هَادِي",
+  "okunus": "Yâ Hâdî",
+  "anlam": "Hidayet veren, doğru yolu gösteren.",
+  "adet": 20,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 20 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Kendisi ve sevdikleri için hidayet niyetiyle okunur."
+ },
+ {
+  "id": "ya_rahim",
+  "ad": "Yâ Rahîm",
+  "arapca": "يَا رَحِيمُ",
+  "okunus": "Yâ Rahîm",
+  "anlam": "Müminlere ahirette sonsuz merhamet eden.",
+  "adet": 258,
+  "kaynak": "Esmâü'l-Hüsnâ'dan (Tirmizî, Daavât 82). 258 sayısı ismin ebced değeridir; sünnette belirli bir sayı bildirilmemiştir.",
+  "fazilet": "Rahmet niyetiyle okunur."
+ }
+]

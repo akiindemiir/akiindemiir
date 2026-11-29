@@ -1,0 +1,457 @@
+[
+{
+"k": "Dinî",
+"s": "Peygamber Efendimizi (s.a.v.) görmek",
+"t": "Peygamberimiz \"Beni rüyada gören gerçekten beni görmüştür; şeytan benim suretime giremez\" buyurmuştur (Buhârî, İlim 38; Müslim, Rü'yâ 10). Büyük bir müjde, hidayet ve sünnete bağlılığa işaret sayılır."
+},
+{
+"k": "Dinî",
+"s": "Kur'an okumak",
+"t": "Hayır, ilim, hidayet ve sıkıntıdan kurtuluşa yorumlanır. Okunan ayetin anlamı rüyanın tabirinde esas alınır."
+},
+{
+"k": "Dinî",
+"s": "Namaz kılmak",
+"t": "Dinî ve dünyevî işlerin düzelmesine, borçların ödenmesine ve verilen sözlerin yerine gelmesine işaret eder."
+},
+{
+"k": "Dinî",
+"s": "Ezan okumak veya duymak",
+"t": "Hac, hayırlı bir davet ve müjdeli bir habere yorumlanır (Hac 22:27 ile ilişkilendirilmiştir)."
+},
+{
+"k": "Dinî",
+"s": "Kâbe",
+"t": "Hacca gitmeye, dileklerin kabulüne, emniyete ve büyük bir zatla görüşmeye işarettir."
+},
+{
+"k": "Dinî",
+"s": "Cami / Mescid",
+"t": "Hayır meclisine, ilim ve ibadete yönelişe, cemaatle birliğe yorumlanır."
+},
+{
+"k": "Dinî",
+"s": "Abdest almak",
+"t": "Tövbeye, sıkıntıdan kurtuluşa, borcun ödenmesine ve emanetin yerine ulaşmasına işaret eder."
+},
+{
+"k": "Dinî",
+"s": "Hac veya umre",
+"t": "Borcun ödenmesi, şifa, maksada ermek ve hayırlı bir yolculuk olarak tabir edilir."
+},
+{
+"k": "Dinî",
+"s": "Oruç tutmak",
+"t": "Tövbe, sağlık ve bir kötülükten uzak durmaya yorumlanır."
+},
+{
+"k": "Dinî",
+"s": "Sadaka / zekât vermek",
+"t": "Malın bereketlenmesine ve belanın def olmasına işarettir."
+},
+{
+"k": "Dinî",
+"s": "Tesbih çekmek",
+"t": "Zikre, ibadete yönelişe ve kalp huzuruna yorumlanır."
+},
+{
+"k": "Dinî",
+"s": "Melek görmek",
+"t": "Müjde, izzet ve hayırlı haberlere işarettir; ancak meleğin hâline göre uyarı da olabilir."
+},
+{
+"k": "Dinî",
+"s": "Şeytan görmek",
+"t": "Düşmana, vesveseye veya yanlış bir yola işarettir. Uyanınca eûzü besmele çekmek sünnettir."
+},
+{
+"k": "Dinî",
+"s": "Zemzem içmek",
+"t": "Şifa, ilim ve niyet edilen maksadın hâsıl olmasına yorumlanır."
+},
+{
+"k": "Dinî",
+"s": "Seccade",
+"t": "İbadet, huzur ve ailede düzene işaret eder."
+},
+{
+"k": "Doğa",
+"s": "Berrak su",
+"t": "Hayat, ilim, temizlik ve helal rızık olarak yorumlanır. Bulanık su ise sıkıntı ve şüpheli işlere işarettir."
+},
+{
+"k": "Doğa",
+"s": "Deniz",
+"t": "Büyük bir devlet, güçlü bir yönetici veya derin ilim olarak tabir edilir. Denizde rahatça yüzmek işlerde başarıya işarettir."
+},
+{
+"k": "Doğa",
+"s": "Nehir",
+"t": "Büyük ve faydalı bir zata, nimete ve bereketli rızka yorumlanır."
+},
+{
+"k": "Doğa",
+"s": "Yağmur",
+"t": "Zarar vermiyorsa rahmet, bereket ve ferahlığa işarettir. Kur'an'da yağmur rahmet olarak anılır (Furkân 25:48)."
+},
+{
+"k": "Doğa",
+"s": "Kar",
+"t": "Mevsiminde ise bereket ve rızık; mevsimi dışında ise sıkıntı olarak tabir edilmiştir."
+},
+{
+"k": "Doğa",
+"s": "Sel",
+"t": "Zarar veriyorsa düşman veya bela; zararsız ise bolluk olarak yorumlanır."
+},
+{
+"k": "Doğa",
+"s": "Güneş",
+"t": "Devlet büyüğü, baba veya ilim olarak yorumlanır. Güneşin doğması işlerin açılmasına işarettir."
+},
+{
+"k": "Doğa",
+"s": "Ay",
+"t": "Âlim, vezir veya eş olarak tabir edilir. Dolunay görmek güzel bir habere işarettir."
+},
+{
+"k": "Doğa",
+"s": "Yıldızlar",
+"t": "Âlimlere, ileri gelenlere ve aile fertlerine yorumlanır (Hz. Yûsuf'un rüyası: Yûsuf 12:4)."
+},
+{
+"k": "Doğa",
+"s": "Gökyüzü",
+"t": "Yükselişe, duaya ve yüce maksatlara işarettir."
+},
+{
+"k": "Doğa",
+"s": "Dağ",
+"t": "Büyük bir makam veya güçlü bir kişidir. Dağa çıkmak hedefe ulaşmaya yorumlanır."
+},
+{
+"k": "Doğa",
+"s": "Bahçe / yeşillik",
+"t": "İslâm, ferahlık ve cennete işarettir. Yeşil, ibadet ve huzurun rengidir."
+},
+{
+"k": "Doğa",
+"s": "Ağaç",
+"t": "İnsana ve ömre yorumlanır. Meyveli ağaç hayırlı ve faydalı bir kişiye işarettir."
+},
+{
+"k": "Doğa",
+"s": "Çiçek / gül",
+"t": "Sevinç ve güzel söze; koparılan çiçek ise kısa süren bir mutluluğa yorumlanır."
+},
+{
+"k": "Doğa",
+"s": "Rüzgâr",
+"t": "Haber ve değişime işarettir. Şiddetli fırtına fitne ve sıkıntı olarak tabir edilir."
+},
+{
+"k": "Doğa",
+"s": "Deprem",
+"t": "Sarsıntı, kriz veya fitneye işarettir; bazen bir işin kökten değişmesi demektir."
+},
+{
+"k": "Doğa",
+"s": "Ateş",
+"t": "Fitne, öfke ve savaş olarak yorumlanır. Ancak etrafı aydınlatan ateş ilim ve hidayete işarettir (Hz. Mûsâ'nın gördüğü ateş)."
+},
+{
+"k": "Doğa",
+"s": "Yangın",
+"t": "Fitne, kargaşa veya ani bir sıkıntıya işarettir."
+},
+{
+"k": "Doğa",
+"s": "Kuyu",
+"t": "Tuzak ve zorluk olabileceği gibi, suyu tatlıysa ilim ve rızık olarak da yorumlanır (Hz. Yûsuf'un kuyusu)."
+},
+{
+"k": "Hayvanlar",
+"s": "Yılan",
+"t": "Gizli düşmana işarettir. Yılanı öldürmek düşmana galip gelmek olarak yorumlanır."
+},
+{
+"k": "Hayvanlar",
+"s": "Akrep",
+"t": "Söz taşıyan veya zarar veren yakın birine işarettir."
+},
+{
+"k": "Hayvanlar",
+"s": "Köpek",
+"t": "Değersiz bir düşmana yorumlanır. Havlayan köpek, hakkında kötü konuşan kişiye işarettir."
+},
+{
+"k": "Hayvanlar",
+"s": "Kedi",
+"t": "Ev içinden biri veya küçük bir hırsızlık olarak tabir edilir; sevimli kedi huzura işaret edebilir."
+},
+{
+"k": "Hayvanlar",
+"s": "Aslan",
+"t": "Güçlü bir yönetici veya zalim bir güce işarettir."
+},
+{
+"k": "Hayvanlar",
+"s": "At",
+"t": "İzzet, şeref ve makama yorumlanır. Ata binmek yükselmeye işarettir."
+},
+{
+"k": "Hayvanlar",
+"s": "Deve",
+"t": "Yolculuk, hac ve sabra işarettir."
+},
+{
+"k": "Hayvanlar",
+"s": "Kuş",
+"t": "İnsanın ameline ve habere yorumlanır. Uçan kuş yolculuğa işaret edebilir."
+},
+{
+"k": "Hayvanlar",
+"s": "Güvercin",
+"t": "Sadık bir eşe ve güzel bir habere işarettir."
+},
+{
+"k": "Hayvanlar",
+"s": "Balık",
+"t": "Helal rızka yorumlanır; çok balık bol rızık demektir."
+},
+{
+"k": "Hayvanlar",
+"s": "Arı / bal",
+"t": "Bal yapan arı faydalı ve çalışkan insanlara; bal ise helal kazanç, şifa ve Kur'an'a işarettir."
+},
+{
+"k": "Hayvanlar",
+"s": "Koyun",
+"t": "Mal, bereket ve itaatkâr insanlara yorumlanır; kurbanlık koyun ise sıkıntıdan kurtuluştur."
+},
+{
+"k": "Hayvanlar",
+"s": "Kurt",
+"t": "Zalim veya hilekâr bir düşmana işarettir (Hz. Yûsuf'un kardeşlerinin iftirası)."
+},
+{
+"k": "İnsan ve Beden",
+"s": "Ölmek (kendini ölmüş görmek)",
+"t": "Klasik tabircilere göre tövbeye, uzun ömre veya hayatta bir dönemin kapanıp yenisinin başlamasına işarettir; korkulacak bir rüya sayılmaz."
+},
+{
+"k": "İnsan ve Beden",
+"s": "Vefat etmiş birini görmek",
+"t": "Güzel bir hâlde görülmesi onun iyi durumda olduğuna; bir şey istemesi dua ve sadakaya ihtiyacına yorumlanır."
+},
+{
+"k": "İnsan ve Beden",
+"s": "Bebek / çocuk",
+"t": "Yeni bir başlangıç ve müjdeye işarettir. Klasik tabirciler kız çocuğunu ferahlık, erkek çocuğunu sorumluluk olarak yorumlamıştır."
+},
+{
+"k": "İnsan ve Beden",
+"s": "Hamilelik",
+"t": "Dünya malına, sorumluluğa veya bir işin olgunlaşmasına işarettir."
+},
+{
+"k": "İnsan ve Beden",
+"s": "Düğün",
+"t": "Sevince yorumlanır; ancak çalgılı ve gürültülü düğün bazı tabircilere göre sıkıntıya işaret eder."
+},
+{
+"k": "İnsan ve Beden",
+"s": "Diş düşmesi",
+"t": "Akrabalarla ilgili bir habere işarettir; tabircilere göre ayrılık veya uzun ömür olarak da yorumlanabilir."
+},
+{
+"k": "İnsan ve Beden",
+"s": "Saç",
+"t": "Mal, ziynet ve ömre yorumlanır; saçın uzaması malın artmasına işarettir."
+},
+{
+"k": "İnsan ve Beden",
+"s": "Kan",
+"t": "Haram mal veya günaha işaret edebilir; bazı durumlarda sağlık ve sıkıntının çıkıp gitmesi olarak yorumlanır."
+},
+{
+"k": "İnsan ve Beden",
+"s": "Ağlamak",
+"t": "Sessizce ağlamak ferahlık ve sevince; feryat ederek ağlamak üzüntüye işarettir."
+},
+{
+"k": "İnsan ve Beden",
+"s": "Gülmek",
+"t": "Tebessüm sevince, kahkaha ise hüzne yorumlanmıştır."
+},
+{
+"k": "İnsan ve Beden",
+"s": "Hastalık",
+"t": "Bazen ibadete ve günahlardan arınmaya, bazen de zayıflığa işaret eder."
+},
+{
+"k": "İnsan ve Beden",
+"s": "Yıkanmak / banyo",
+"t": "Tövbe, temizlenme ve sıkıntılardan kurtuluşa yorumlanır."
+},
+{
+"k": "İnsan ve Beden",
+"s": "Çıplak olmak",
+"t": "Sırların ortaya çıkmasına veya bağlama göre günahlardan sıyrılmaya işarettir."
+},
+{
+"k": "Olaylar",
+"s": "Uçmak",
+"t": "Yükselmeye, yolculuğa ve hedefe ulaşmaya yorumlanır."
+},
+{
+"k": "Olaylar",
+"s": "Düşmek",
+"t": "Makam kaybı veya bir sıkıntıya işarettir; düştükten sonra kalkmak ise toparlanmaktır."
+},
+{
+"k": "Olaylar",
+"s": "Yolunu kaybetmek",
+"t": "Kararsızlığa ve rehber arayışına işarettir; istihare ve istişare tavsiye edilir."
+},
+{
+"k": "Olaylar",
+"s": "Sınava girmek",
+"t": "Hayattaki imtihanlara ve sorumluluklara yorumlanır."
+},
+{
+"k": "Olaylar",
+"s": "Hapis / zindan",
+"t": "Darlık ve sıkıntıya işarettir; Hz. Yûsuf'ta olduğu gibi ardından gelecek kurtuluşa da yorumlanabilir."
+},
+{
+"k": "Olaylar",
+"s": "Kabir / mezarlık",
+"t": "Ahireti hatırlamaya, nasihate ve bir dönemin sona ermesine işarettir."
+},
+{
+"k": "Olaylar",
+"s": "Yolculuk",
+"t": "Hâlden hâle geçmeye, değişime ve yeni fırsatlara yorumlanır."
+},
+{
+"k": "Olaylar",
+"s": "Kavga etmek",
+"t": "İç sıkıntıya veya bir çekişmeye işarettir; galip gelmek sorunun çözülmesidir."
+},
+{
+"k": "Eşyalar",
+"s": "Ev",
+"t": "Kişinin kendisine ve ailesine işarettir. Yeni ev yeni bir hayata veya evliliğe yorumlanır."
+},
+{
+"k": "Eşyalar",
+"s": "Kapı",
+"t": "Bir işin girişi veya aile reisidir. Açık kapı rızık kapılarının açılmasına işarettir."
+},
+{
+"k": "Eşyalar",
+"s": "Merdiven",
+"t": "Yükselmeye ve dereceye; inmek ise azalmaya yorumlanır."
+},
+{
+"k": "Eşyalar",
+"s": "Köprü",
+"t": "Bir hâlden diğerine geçişe ve bir işe vesile olan kişiye işarettir."
+},
+{
+"k": "Eşyalar",
+"s": "Kitap",
+"t": "İlim, emir ve haberdir. Sağ elden verilen kitap müjdeye yorumlanır (Hâkka 69:19)."
+},
+{
+"k": "Eşyalar",
+"s": "Kalem",
+"t": "İlim, söz ve yetkiye işarettir."
+},
+{
+"k": "Eşyalar",
+"s": "Yüzük",
+"t": "Mülk, makam ve bazen evliliğe yorumlanır."
+},
+{
+"k": "Eşyalar",
+"s": "Altın",
+"t": "İbn Sîrîn'e göre erkek için kayıp ve sıkıntı (\"zeheb\" kelimesi \"gitmek\" anlamına gelir), kadın için ise ziynet ve sevinçtir."
+},
+{
+"k": "Eşyalar",
+"s": "Gümüş",
+"t": "Helal mal, güzel söz ve salih bir eşe işarettir."
+},
+{
+"k": "Eşyalar",
+"s": "Para",
+"t": "Bağlamına göre konuşmalar, dertler veya rızık olarak yorumlanır."
+},
+{
+"k": "Eşyalar",
+"s": "Beyaz elbise",
+"t": "Din, güzel hâl ve iffete işarettir. Peygamberimiz rüyada gördüğü gömlekleri \"din\" olarak tabir etmiştir (Buhârî, Îmân 15)."
+},
+{
+"k": "Eşyalar",
+"s": "Ayakkabı",
+"t": "Eşe ve yolculuğa işarettir; ayakkabıyı kaybetmek ayrılığa yorumlanır."
+},
+{
+"k": "Eşyalar",
+"s": "Ayna",
+"t": "Kişinin kendine bakışına, nefis muhasebesine veya eşe işarettir."
+},
+{
+"k": "Eşyalar",
+"s": "Araba",
+"t": "Makam, imkân ve yolculuğa yorumlanır."
+},
+{
+"k": "Eşyalar",
+"s": "Saat",
+"t": "Ömür ve vakit; durmuş saat ise ertelenen işlere işarettir."
+},
+{
+"k": "Yiyecekler",
+"s": "Süt içmek",
+"t": "Fıtrat ve ilme yorumlanır. Peygamberimiz rüyada süt içip artanını Hz. Ömer'e verdiğini anlatmış ve bunu \"ilim\" diye tabir etmiştir (Buhârî, İlim 22)."
+},
+{
+"k": "Yiyecekler",
+"s": "Hurma",
+"t": "Helal rızık, iman ve ilme işarettir."
+},
+{
+"k": "Yiyecekler",
+"s": "Ekmek",
+"t": "Rızık ve ilme yorumlanır; taze ekmek hayırlı rızıktır."
+},
+{
+"k": "Yiyecekler",
+"s": "Et",
+"t": "Pişmiş et mal ve rızık; çiğ et ise gıybete işaret eder (Hucurât 49:12'deki benzetme)."
+},
+{
+"k": "Yiyecekler",
+"s": "Üzüm",
+"t": "Rızık ve hayra işarettir."
+},
+{
+"k": "Yiyecekler",
+"s": "Elma",
+"t": "Maksat, ticaret veya evlat olarak yorumlanır."
+},
+{
+"k": "Yiyecekler",
+"s": "Zeytin / zeytinyağı",
+"t": "Bereket, ilim ve nura işarettir (Nûr 24:35)."
+},
+{
+"k": "Yiyecekler",
+"s": "İncir",
+"t": "Mal ve berekete yorumlanır (Tîn 95:1)."
+}
+]

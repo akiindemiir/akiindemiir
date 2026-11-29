@@ -1,0 +1,1897 @@
+[
+ {
+  "n": 1,
+  "isim": "Kitabı açan anlamındaki \"Fâtiha\", Kur'an'ın ilk sûresi olduğu için bu adı almıştır. Ümmü'l-Kitâb (Kitabın anası), es-Seb'u'l-mesânî (tekrarlanan yedi ayet), el-Hamd, es-Salât ve eş-Şifâ gibi isimleri de vardır.",
+  "ozet": "Kur'an'ın özü ve önsözüdür. Allah'a hamd, O'nun Rab, Rahmân ve Rahîm oluşu, din gününün sahibi olması, ibadet ve yardım dileğinin yalnız O'na yöneltilmesi ve doğru yola iletilme duasını içerir. Her namazın her rekâtında okunur.",
+  "nuzul": "Mekke döneminin ilk yıllarında inmiştir. İnen ilk tam sûrelerden olduğu ve namazın farz kılınmasıyla birlikte namazın ayrılmaz parçası hâline geldiği kabul edilir. Nüzul sırasına göre beşincidir.",
+  "konular": [
+   "Allah'a hamd ve övgü",
+   "Rablik, rahmet ve din günü",
+   "İbadet ve yardım dileğinin yalnız Allah'a yapılması",
+   "Sırât-ı müstakîm (doğru yol) duası",
+   "Nimet verilenlerin yolu; gazaba uğrayanlar ve sapanlar"
+  ],
+  "fazilet": "Peygamber Efendimiz (s.a.v.) Fâtiha'yı \"Kur'an'ın en büyük sûresi\" olarak nitelemiştir (Buhârî, Tefsîr 1). \"Fâtiha'yı okumayanın namazı olmaz\" (Buhârî, Ezân 95; Müslim, Salât 34). Kudsî hadiste Allah, namazı (Fâtiha'yı) kendisiyle kulu arasında ikiye böldüğünü bildirir (Müslim, Salât 38). Sahâbîler Fâtiha ile rukye yapmış, Peygamberimiz bunu onaylamıştır (Buhârî, İcâre 16)."
+ },
+ {
+  "n": 2,
+  "isim": "Adını, 67-73. ayetlerde anlatılan ve İsrailoğullarına kesmeleri emredilen \"inek\" (bakara) kıssasından alır.",
+  "ozet": "Kur'an'ın en uzun sûresidir. İnsanları mümin, kâfir ve münafık olarak tanıtarak başlar; Hz. Âdem'in yaratılışı, İsrailoğullarının tarihi, Hz. İbrâhim ve Kâbe'nin inşası, kıblenin değişmesi gibi konulardan sonra oruç, hac, aile hukuku, infak, faiz ve borç gibi Medine toplumunu kuran hükümleri bildirir. Âyetü'l-Kürsî ve Âmenerrasûlü bu sûrededir.",
+  "nuzul": "Hicretten sonra Medine'de inen ilk sûrelerdendir; ayetleri yaklaşık on yıllık bir sürede inmiştir. Yeni kurulan Müslüman toplumun ibadet, hukuk ve ahlâk esaslarını belirler. Faiz yasağını içeren 275-281. ayetler en son inen ayetler arasındadır; İbn Abbâs'a göre 281. ayet Kur'an'ın en son inen ayetidir.",
+  "konular": [
+   "Müminler, kâfirler ve münafıkların vasıfları",
+   "Hz. Âdem'in halife olarak yaratılışı",
+   "İsrailoğullarına verilen nimetler ve onların tutumları",
+   "Hz. İbrâhim ve Hz. İsmâil'in Kâbe'yi inşası",
+   "Kıblenin Kudüs'ten Kâbe'ye çevrilmesi",
+   "Oruç, hac, cihad, evlilik, boşanma ve emzirme hükümleri",
+   "İnfak, faiz yasağı ve borcun yazılması"
+  ],
+  "fazilet": "\"Evlerinizi kabirlere çevirmeyin; içinde Bakara sûresi okunan evden şeytan kaçar\" (Müslim, Müsâfirîn 212). Bakara ve Âl-i İmrân'a \"iki parlak sûre\" (zehrâvân) denilmiş, kıyamette okuyanlarını savunacakları bildirilmiştir (Müslim, Müsâfirîn 252). Son iki ayetini geceleyin okuyana bu ayetler yeter (Buhârî, Fezâilü'l-Kur'ân 10).",
+  "onemli": [
+   {
+    "ayet": "142-150",
+    "not": "Kıblenin Kudüs'teki Mescid-i Aksâ'dan Mekke'deki Kâbe'ye çevrilmesini bildirir. Hicretin 16-17. ayında, Peygamberimizin Kâbe'ye yönelme arzusu üzerine indi (Buhârî, Salât 31)."
+   },
+   {
+    "ayet": "183-187",
+    "not": "Ramazan orucunu farz kılar. 187. ayet, başlangıçta yatsıdan sonra yemek ve eşlerle beraberliğin yasak olduğu dönemde sahâbîlerin yaşadığı zorluk üzerine ruhsat olarak indi (Buhârî, Savm 15)."
+   },
+   {
+    "ayet": "255",
+    "not": "Âyetü'l-Kürsî: Peygamberimizin Kur'an'ın en büyük ayeti olarak nitelediği tevhid ayeti (Müslim, Müsâfirîn 258)."
+   },
+   {
+    "ayet": "256",
+    "not": "\"Dinde zorlama yoktur.\" Ensardan bazı ailelerin, Yahudi olarak yetişen çocuklarını İslâm'a zorlamak istemesi üzerine indiği rivayet edilir (Ebû Dâvûd, Cihâd 116)."
+   },
+   {
+    "ayet": "275-281",
+    "not": "Faizin kesin olarak yasaklandığı ayetlerdir; Veda Haccı döneminde inmiştir."
+   },
+   {
+    "ayet": "285-286",
+    "not": "Âmenerrasûlü: Mi'rac gecesinde Peygamberimize verildiği bildirilen ayetlerdir (Müslim, Îmân 279)."
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "isim": "Adını 33. ayette geçen ve Hz. Meryem'in babası olan İmrân'ın ailesinden alır.",
+  "ozet": "Tevhid inancını Ehl-i kitapla yapılan tartışmalar üzerinden açıklar; Hz. Meryem'in doğumu ve yetişmesi, Hz. Yahyâ ve Hz. Îsâ'nın doğumlarını anlatır. Uhud Savaşı'nın derslerini, sabır, şehitlik ve istişareyi işler. Müminleri Allah'ın ipine sımsıkı sarılmaya ve tefekküre çağırır.",
+  "nuzul": "Medine'de, Bedir'den (h.2) sonra ve özellikle Uhud Savaşı'nı (h.3) izleyen yıllarda inmiştir. Sûrenin ilk seksen kadar ayetinin, Necran'dan Medine'ye gelen Hristiyan heyetiyle Hz. Îsâ'nın mahiyeti hakkında yapılan görüşmeler vesilesiyle indiği kabul edilir. 121-175. ayetler Uhud Savaşı'nı ve sonrasını anlatır.",
+  "konular": [
+   "Tevhid ve Allah katında dinin İslâm olması",
+   "Hz. Meryem, Hz. Zekeriyyâ, Hz. Yahyâ ve Hz. Îsâ",
+   "Ehl-i kitapla ortak kelimeye davet (64)",
+   "Allah'ın ipine sarılmak ve tefrikadan sakınmak (103)",
+   "Uhud Savaşı'nın dersleri ve şehitlik",
+   "İstişare ve yumuşak kalplilik (159)",
+   "Göklerin ve yerin yaratılışında tefekkür (190-194)"
+  ],
+  "fazilet": "Bakara ile birlikte \"zehrâvân\" (iki parlak sûre) olarak anılır; kıyamet gününde okuyanlarını savunacakları bildirilmiştir (Müslim, Müsâfirîn 252).",
+  "onemli": [
+   {
+    "ayet": "61",
+    "not": "Mübâhele ayeti: Necran heyeti Hz. Îsâ hakkında tartışmayı sürdürünce, karşılıklı lanetleşmeye davet edildiler; heyet bundan kaçınıp anlaşma yaptı (Müslim, Fezâilü's-sahâbe 32)."
+   },
+   {
+    "ayet": "121-129",
+    "not": "Uhud Savaşı'nın başlangıcı ve Bedir'deki ilâhî yardımın hatırlatılması."
+   },
+   {
+    "ayet": "144",
+    "not": "Uhud'da \"Peygamber öldürüldü\" söylentisi üzerine indi. Peygamberimizin vefatında Hz. Ebû Bekir bu ayeti okuyarak sahâbîleri teskin etti (Buhârî, Cenâiz 3)."
+   },
+   {
+    "ayet": "169-171",
+    "not": "Allah yolunda öldürülenlerin ölü olmadığını bildirir; Uhud şehitleri hakkında inmiştir (Ebû Dâvûd, Cihâd 25)."
+   },
+   {
+    "ayet": "190-194",
+    "not": "Peygamberimizin gece namazına kalkınca okuduğu, tefekkür ve dua ayetleri (Buhârî, Tefsîr (3) 18)."
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "isim": "Kadınların hakları ve aile hukukuyla ilgili pek çok hüküm içerdiği için \"Nisâ\" (kadınlar) adını almıştır.",
+  "ozet": "Yetimlerin, kadınların ve toplumun zayıf kesimlerinin haklarını koruyan hükümlerle başlar. Miras paylarını, evlilik ve aile hukukunu, adaleti, emanete riayeti, savaş ve hicret meselelerini, münafıkların tutumunu ve Ehl-i kitabın bazı inançlarını ele alır.",
+  "nuzul": "Medine'de, ağırlıklı olarak Uhud Savaşı'ndan (h.3) sonraki yıllarda inmiştir. Uhud'da şehid düşenlerin geride bıraktığı yetimler ve dul kadınlarla ilgili toplumsal ihtiyaçlar, yetim ve miras hükümlerinin inişine zemin hazırlamıştır. Kelâle mirasını düzenleyen son ayet (176), en son inen hüküm ayetlerindendir.",
+  "konular": [
+   "Yetim haklarının korunması",
+   "Miras payları (11-12, 176)",
+   "Evlilik, mehir ve aile içi huzur",
+   "Adalet ve emanetleri ehline verme (58, 135)",
+   "Münafıkların özellikleri",
+   "Hicret ve savaş hükümleri",
+   "Teyemmüm ruhsatı (43)"
+  ],
+  "onemli": [
+   {
+    "ayet": "11-12",
+    "not": "Miras ayetleri: Uhud'da şehid düşen Sa'd b. Rebî'in hanımının, kızlarının miras hakkını Peygamberimize sorması üzerine indiği rivayet edilir (Ebû Dâvûd, Ferâiz 4; Tirmizî, Ferâiz 3)."
+   },
+   {
+    "ayet": "43",
+    "not": "İçki yasağının aşamalarından biridir: sarhoşken namaza yaklaşmayı yasaklar."
+   },
+   {
+    "ayet": "58",
+    "not": "Emanetlerin ehline verilmesi emri; Mekke'nin fethinde Kâbe'nin anahtarının Osman b. Talha'ya iadesiyle ilişkilendirilir."
+   },
+   {
+    "ayet": "176",
+    "not": "Kelâle (çocuğu ve babası olmayan kişi) mirasıyla ilgili son ayet (Buhârî, Tefsîr (4) 27)."
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "isim": "Adını 112-115. ayetlerde Havârilerin Hz. Îsâ'dan gökten indirilmesini istedikleri \"sofra\"dan (mâide) alır. Ukûd (ahitler) adıyla da anılır.",
+  "ozet": "\"Ey iman edenler! Akitlerinizi yerine getirin\" emriyle başlar. Helal ve haram yiyecekler, abdest ve teyemmüm, hırsızlık ve yol kesme cezaları, içki ve kumarın kesin yasağı gibi hükümlerin yanında Ehl-i kitapla ilişkileri, Hâbil ile Kâbil kıssasını ve Hz. Îsâ'nın kıyamet günü sorgulanışını anlatır. Dinin kemale erdiğini bildiren ayet bu sûrededir.",
+  "nuzul": "Medine döneminin sonlarında, büyük kısmı Hudeybiye'den (h.6) sonra, bir kısmı da Veda Haccı (h.10) sırasında inmiştir. \"Bugün dininizi kemale erdirdim\" ayeti Veda Haccı'nda Arefe günü inmiştir (Buhârî, Îmân 33). En son inen sûrelerden sayılır.",
+  "konular": [
+   "Akitlere ve sözlere bağlılık",
+   "Helal ve haram yiyecekler, av hükümleri",
+   "Abdest, gusül ve teyemmüm (6)",
+   "Hâbil ile Kâbil; bir cana kıymanın ağırlığı (27-32)",
+   "İçki ve kumarın kesin yasağı (90-91)",
+   "Ehl-i kitapla ilişkiler",
+   "Havârilerin sofra isteği ve Hz. Îsâ"
+  ],
+  "onemli": [
+   {
+    "ayet": "3",
+    "not": "\"Bugün sizin için dininizi kemale erdirdim...\" Veda Haccı'nda Arefe günü, Arafat'ta inmiştir (Buhârî, Îmân 33; Müslim, Tefsîr 3)."
+   },
+   {
+    "ayet": "6",
+    "not": "Abdest ve teyemmüm ayeti; Hz. Âişe'nin gerdanlığının kaybolduğu bir yolculukta su bulunamaması üzerine teyemmüm ruhsatı geldi (Buhârî, Tefsîr (5) 3)."
+   },
+   {
+    "ayet": "67",
+    "not": "\"Allah seni insanlardan korur\" ayeti inince Peygamberimiz kendisini koruyan nöbetçileri geri göndermiştir (Tirmizî, Tefsîr (5) 17)."
+   },
+   {
+    "ayet": "90-91",
+    "not": "İçki ve kumarın kesin yasağı; Hz. Ömer'in içki hakkında açık bir hüküm istemesi üzerine aşamalı yasağın son halkası olarak indi (Ebû Dâvûd, Eşribe 1)."
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "isim": "Adını, 136-146. ayetlerde müşriklerin hayvanlar (en'âm) hakkındaki bâtıl hüküm ve âdetlerinin eleştirilmesinden alır.",
+  "ozet": "Tevhid, nübüvvet ve ahiret delillerini kâinattaki ayetlerden yola çıkarak işler. Hz. İbrâhim'in yıldız, ay ve güneşe bakarak putperestliğin yanlışlığını kavmine göstermesini anlatır. Sûrenin sonunda Allah'ın haram kıldıkları ve ahlâkî öğütler (151-153) sıralanır.",
+  "nuzul": "Mekke döneminin sonlarına doğru inmiştir. Birkaç ayeti dışında bir defada indiği rivayet edilir. Müşriklerin putperestliği, hayvanları putlara adamaları ve kız çocuklarını öldürmeleri gibi uygulamaların yaygın olduğu bir ortamda tevhidi savunur.",
+  "konular": [
+   "Allah'ın birliğinin kâinattaki delilleri",
+   "Gaybın anahtarlarının Allah katında olması (59)",
+   "Hz. İbrâhim'in tevhid mücadelesi (74-83)",
+   "Peygamberlere karşı çıkanların akıbeti",
+   "Müşriklerin bâtıl helal-haram anlayışlarının eleştirisi",
+   "On öğüt: Anne babaya iyilik, adam öldürmemek, yetim malı, ölçü ve tartıda doğruluk (151-153)",
+   "\"Namazım, ibadetim, hayatım ve ölümüm Allah içindir\" (162)"
+  ],
+  "fazilet": "Sûrenin bir defada, yetmiş bin meleğin tesbihleri eşliğinde indiği rivayet edilmiştir (Taberânî, el-Mu'cemü's-sağîr); rivayetin senedi tartışmalıdır."
+ },
+ {
+  "n": 7,
+  "isim": "Adını, 46-49. ayetlerde sözü edilen ve cennetle cehennem arasında bulunan yüksek yerden (A'râf) alır.",
+  "ozet": "İnsanlığın yaratılışından kıyamete uzanan bir tarih perspektifi sunar: Hz. Âdem ve İblis kıssası, ardından Nûh, Hûd, Sâlih, Lût ve Şuayb peygamberlerin kavimleriyle mücadelesi ve Hz. Mûsâ'nın Firavun ve İsrailoğullarıyla yaşadıkları ayrıntılı biçimde anlatılır. \"Elest bezmi\" denilen ezelî ahit (172) bu sûrededir.",
+  "nuzul": "Mekke döneminin son yıllarında inmiştir. Müşriklerin peygamberi yalanlamalarının ve Müslümanlara baskılarının yoğunlaştığı bir dönemde, önceki kavimlerin akıbetini ibret olarak hatırlatır ve Peygamberimizi teselli eder.",
+  "konular": [
+   "Hz. Âdem'in yaratılışı ve şeytanın düşmanlığı",
+   "Kıyamet sahneleri ve A'râf ehli",
+   "Nûh, Hûd, Sâlih, Lût ve Şuayb kıssaları",
+   "Hz. Mûsâ'nın Firavun'la mücadelesi ve İsrailoğulları",
+   "Elest bezmi: insanın Rabbine verdiği söz (172)",
+   "Esmâü'l-Hüsnâ ile dua (180)",
+   "Affı tutmak ve iyiliği emretmek (199)"
+  ],
+  "onemli": [
+   {
+    "ayet": "31",
+    "not": "\"Her mescide güzel elbiselerinizle gidin; yiyin için, israf etmeyin\" ayeti, cahiliye döneminde Kâbe'nin çıplak tavaf edilmesi âdeti üzerine inmiştir (Müslim, Tefsîr 25)."
+   },
+   {
+    "ayet": "206",
+    "not": "Secde ayetidir."
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "isim": "Adını, ilk ayette geçen ve savaşta elde edilen ganimetler anlamına gelen \"enfâl\" kelimesinden alır.",
+  "ozet": "Bedir Savaşı'nı, zaferin gerçek sahibinin Allah olduğunu ve meleklerle yardımı anlatır. Ganimetlerin paylaşımı, savaş ve barış ahlâkı, esirlere muamele, ahde vefa ve müminlerin vasıfları gibi konuları işler.",
+  "nuzul": "Medine'de, hicretin 2. yılında yapılan Bedir Savaşı'ndan hemen sonra inmiştir. Savaş sonrasında ganimetlerin nasıl paylaşılacağı konusunda ortaya çıkan görüş ayrılığı sûrenin inişine vesile olmuştur.",
+  "konular": [
+   "Bedir Savaşı ve ilâhî yardım",
+   "Müminlerin özellikleri (2-4)",
+   "Ganimet ve paylaşımı (41)",
+   "Savaşta sebat ve itaat",
+   "Barışa yanaşanlarla barışmak (61)",
+   "Esirler ve fidye",
+   "Hicret eden ve yardım eden müminlerin kardeşliği"
+  ],
+  "onemli": [
+   {
+    "ayet": "1",
+    "not": "Bedir'den sonra ganimetlerin kime ait olacağı sorulunca indi; hükmün Allah ve Resûlü'ne ait olduğunu bildirdi (Ebû Dâvûd, Cihâd 146)."
+   },
+   {
+    "ayet": "9-12",
+    "not": "Peygamberimizin Bedir'de kıbleye dönüp yaptığı dua ve ardından meleklerle gelen yardım (Müslim, Cihâd 58)."
+   },
+   {
+    "ayet": "67-69",
+    "not": "Bedir esirleri hakkında fidye alınması kararıyla ilgili ayetler (Müslim, Cihâd 58)."
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "isim": "\"Tevbe\" adını, Tebük seferine katılmayan sahâbîlerin tövbelerinin kabul edilmesini anlatan ayetlerden (117-118) alır. Müşriklerden uzaklaşmayı ilan ettiği için \"Berâe\" diye de anılır.",
+  "ozet": "Besmelesiz başlayan tek sûredir. Antlaşmalarını bozan müşriklere verilen süreyi ve onlarla ilişkilerin yeniden düzenlenmesini ilan eder. Tebük seferi, münafıkların tavırları, zekâtın verileceği yerler, Mescid-i Dırâr olayı ve samimi müminlerin tövbesi anlatılır.",
+  "nuzul": "Medine döneminin sonlarında, hicretin 9. yılında, Tebük seferi öncesi ve sonrasında inmiştir. İlk ayetler, aynı yıl Hz. Ebû Bekir'in emirliğindeki hac sırasında Hz. Ali tarafından Mina'da ilan edilmiştir (Buhârî, Tefsîr (9) 2). En son inen sûrelerdendir.",
+  "konular": [
+   "Antlaşmayı bozan müşriklere ültimatom",
+   "Hicret mağarasında \"Üzülme, Allah bizimle beraber\" (40)",
+   "Tebük seferi ve münafıkların mazeretleri",
+   "Zekâtın verileceği sekiz sınıf (60)",
+   "Mescid-i Dırâr ve Kubâ Mescidi (107-108)",
+   "Tebük'e katılmayan üç sahâbînin tövbesi (117-118)",
+   "Peygamberimizin ümmetine düşkünlüğü (128-129)"
+  ],
+  "fazilet": "Son iki ayeti (128-129) Peygamber Efendimizin şefkatini anlatır; Hz. Ebû Bekir döneminde Kur'an toplanırken bu ayetlerin yalnız Huzeyme el-Ensârî'de yazılı olarak bulunduğu nakledilir (Buhârî, Tefsîr (9) 20).",
+  "onemli": [
+   {
+    "ayet": "1-5",
+    "not": "Ahitlerini bozan müşriklere dört aylık süre tanınması; hicretin 9. yılındaki hacda ilan edildi."
+   },
+   {
+    "ayet": "40",
+    "not": "Hicret sırasında Sevr mağarasında Peygamberimizin Hz. Ebû Bekir'e \"Üzülme, Allah bizimle beraberdir\" demesi."
+   },
+   {
+    "ayet": "107-110",
+    "not": "Münafıkların Kubâ'daki Müslümanları bölmek için yaptığı Mescid-i Dırâr hakkında indi."
+   },
+   {
+    "ayet": "117-118",
+    "not": "Tebük'e mazeretsiz katılmayan Kâ'b b. Mâlik, Mürâre b. Rebî' ve Hilâl b. Ümeyye'nin elli günlük sıkıntıdan sonra tövbelerinin kabulü (Buhârî, Meğâzî 79)."
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "isim": "Adını 98. ayette, azap gelmeden önce iman ederek kurtulan tek kavim olarak anılan Hz. Yûnus'un kavminden alır.",
+  "ozet": "Vahyin gerçekliğini, Kur'an'ın Allah kelamı oluşunu (meydan okuma, 38), tevhid ve ahireti işler. Hz. Nûh ve Hz. Mûsâ kıssalarını, Firavun'un boğulurken ettiği kabul edilmeyen imanı anlatır. Allah dostlarına korku ve hüzün olmadığını müjdeler (62-64).",
+  "nuzul": "Mekke döneminin ortalarında, müşriklerin Kur'an'ı ve vahyi inkâr ettiği, Peygamberimizden mucize istediği bir dönemde inmiştir. Bazı ayetlerinin Medine'de indiğine dair görüşler de vardır.",
+  "konular": [
+   "Vahiy ve Kur'an'ın mucizeliği",
+   "Kâinattaki tevhid delilleri",
+   "Dünya hayatının geçiciliği (24)",
+   "Allah'ın dostları (62-64)",
+   "Hz. Nûh ve Hz. Mûsâ kıssaları",
+   "Firavun'un son nefesteki imanı (90-92)",
+   "Hz. Yûnus'un kavminin tövbesi (98)"
+  ]
+ },
+ {
+  "n": 11,
+  "isim": "Adını, 50-60. ayetlerde anlatılan ve Âd kavmine gönderilen Hz. Hûd'dan alır.",
+  "ozet": "Peygamberlerin kavimleriyle mücadelesini ayrıntılı biçimde anlatır: Nûh ve tufan, Hûd, Sâlih, Hz. İbrâhim'e gelen melekler, Lût ve Şuayb kıssaları ve Mûsâ'nın Firavun'a gönderilişi. Peygamberimize ve müminlere \"emrolunduğun gibi dosdoğru ol\" (112) buyrulur.",
+  "nuzul": "Mekke'de, Yûnus sûresinden sonra, Peygamberimizin ve müminlerin ağır baskılar altında olduğu son dönemde inmiştir. Geçmiş peygamberlerin sabrını anlatarak müminleri teselli eder.",
+  "konular": [
+   "Kur'an'ın muhkem ayetleri ve tevhid",
+   "Her canlının rızkının Allah'a ait olması (6)",
+   "Nûh tufanı ve oğlunun boğulması",
+   "Hûd, Sâlih, Lût ve Şuayb kıssaları",
+   "Ölçü ve tartıda doğruluk",
+   "İstikamet emri (112)",
+   "İyiliklerin kötülükleri gidermesi (114)"
+  ],
+  "fazilet": "Hz. Ebû Bekir \"Saçların ağardı ey Allah'ın Resûlü\" deyince Peygamberimiz \"Beni Hûd ve kardeşleri (benzeri sûreler) ihtiyarlattı\" buyurmuştur (Tirmizî, Tefsîr (56) 6).",
+  "onemli": [
+   {
+    "ayet": "114",
+    "not": "Bir kadını öpen ve pişman olup Peygamberimize gelen bir sahâbî hakkında indi; namazın ve iyiliklerin kötülükleri sildiği bildirildi (Buhârî, Mevâkît 4; Müslim, Tevbe 39)."
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "isim": "Adını, sûrenin baştan sona anlattığı Hz. Yûsuf'un kıssasından alır.",
+  "ozet": "Kur'an'da tek bir kıssayı baştan sona anlatan tek sûredir ve \"kıssaların en güzeli\" (3) olarak nitelenmiştir. Hz. Yûsuf'un rüyası, kardeşlerinin kıskançlığı, kuyuya atılışı, Mısır'da köle olarak satılması, iffet imtihanı, zindan yılları, rüya tabiri, yönetici oluşu ve ailesine kavuşması anlatılır.",
+  "nuzul": "Mekke'de, \"hüzün yılı\"ndan (Hz. Hatice ile Ebû Tâlib'in vefatı) sonra, hicretten kısa süre önce inmiştir. Ağır sıkıntılar yaşayan Peygamberimizi ve müminleri, sabrın ve tevekkülün sonunda gelecek zaferle teselli eder. Kardeşleri tarafından dışlanan Yûsuf'un sonunda onları affetmesi, Mekke'nin fethinde Peygamberimizin Kureyş'i affetmesine işaret olarak görülmüştür.",
+  "konular": [
+   "Rüya ve tabir",
+   "Kıskançlığın doğurduğu kötülük",
+   "İffet ve nefis imtihanı",
+   "Zindanda tevhid daveti",
+   "Sabr-ı cemîl (güzel sabır)",
+   "Allah'ın rahmetinden ümit kesmemek (87)",
+   "Affetmek ve kavuşma"
+  ],
+  "onemli": [
+   {
+    "ayet": "4-6",
+    "not": "Hz. Yûsuf'un on bir yıldız, güneş ve ayın kendisine secde ettiğini gördüğü rüya."
+   },
+   {
+    "ayet": "23-34",
+    "not": "Azîz'in hanımının Yûsuf'u günaha çağırması ve Yûsuf'un iffeti."
+   },
+   {
+    "ayet": "86-87",
+    "not": "Hz. Yâkub: \"Derdimi ve hüznümü yalnız Allah'a arz ediyorum... Allah'ın rahmetinden ümit kesmeyin.\""
+   },
+   {
+    "ayet": "92",
+    "not": "\"Bugün size kınama yok\": Peygamberimiz Mekke'nin fethinde bu sözü Kureyşlilere tekrarlamıştır."
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "isim": "Adını 13. ayette, gök gürültüsünün (ra'd) Allah'ı hamd ile tesbih ettiğinin bildirilmesinden alır.",
+  "ozet": "Allah'ın varlık ve birliğini göklerde, yerde, bitkilerde ve insanın içinde bulunan delillerle anlatır. Vahyin hak olduğunu, kalplerin ancak Allah'ı anmakla huzur bulacağını ve bir topluluğun durumunun, kendini değiştirmedikçe değiştirilmeyeceğini bildirir.",
+  "nuzul": "Mushaflarımızın esas aldığı sıralamada Medenî sayılır; ancak üslubu ve konuları Mekkî sûrelere benzediğinden birçok âlim onun Mekke döneminin sonlarında indiğini söylemiştir. Müşriklerin mucize istekleri ve ahireti inkârları karşısında tevhidi temellendirir.",
+  "konular": [
+   "Kâinattaki tevhid delilleri",
+   "Vahyin hak oluşu",
+   "Değişimin insanın kendisinden başlaması (11)",
+   "Kalplerin Allah'ı anmakla huzur bulması (28)",
+   "Hak ile bâtılın misali (17)",
+   "Müminlerin vasıfları (19-24)"
+  ],
+  "onemli": [
+   {
+    "ayet": "15",
+    "not": "Secde ayetidir."
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "isim": "Adını, 35-41. ayetlerde yer alan Hz. İbrâhim'in Mekke ve nesli için yaptığı dualardan alır.",
+  "ozet": "Kur'an'ın insanları karanlıklardan aydınlığa çıkarmak için indirildiğini bildirir. Peygamberlerin kavimleriyle mücadelesini, şükrün nimeti artırdığını (7), güzel ve kötü sözün ağaç misalini (24-26) ve Hz. İbrâhim'in duasını anlatır.",
+  "nuzul": "Mekke döneminin son yıllarında, müşriklerin inkârının ve Müslümanlara baskının arttığı dönemde inmiştir. Mekkelilere, şehirlerini kuran Hz. İbrâhim'in tevhid mirasını hatırlatır.",
+  "konular": [
+   "Kur'an ile karanlıklardan aydınlığa çıkış",
+   "Şükür ve nankörlük (7)",
+   "Güzel söz ve kötü söz misali (24-26)",
+   "Şeytanın ahirette taraftarlarını reddetmesi (22)",
+   "Hz. İbrâhim'in Mekke için duası (35-41)",
+   "Zalimlerin akıbeti (42-52)"
+  ]
+ },
+ {
+  "n": 15,
+  "isim": "Adını 80. ayette geçen, Semûd kavminin yurdu olan Hicr bölgesinden (bugünkü Medâin-i Sâlih) alır.",
+  "ozet": "Kur'an'ın Allah tarafından korunduğunu (9) bildirir. İnsanın yaratılışı ve İblis'in secdeden kaçınması, Hz. İbrâhim'e gelen müjdeci melekler, Lût kavmi, Eyke ve Hicr halkının akıbeti anlatılır. Peygamberimize, tebliği açıkça yapması emredilir (94).",
+  "nuzul": "Mekke döneminin ortalarında inmiştir. 94. ayetteki \"Sana emredileni açıkça ortaya koy\" emri, gizli davet döneminden açık davete geçişle ilişkilendirilir. Müşriklerin alayı karşısında Peygamberimizin gönlünün daraldığı belirtilerek teselli edilir (97-99).",
+  "konular": [
+   "Kur'an'ın korunması (9)",
+   "İnsanın ve cinlerin yaratılışı, İblis'in isyanı",
+   "Hz. İbrâhim'e gelen melekler",
+   "Lût kavmi ve Semûd'un akıbeti",
+   "es-Seb'u'l-mesânî: Fâtiha (87)",
+   "Açık tebliğ emri ve gönül darlığına teselli (94-99)"
+  ]
+ },
+ {
+  "n": 16,
+  "isim": "Adını 68-69. ayetlerde anlatılan ve Allah'ın ilhamıyla bal yapan arıdan (nahl) alır. Pek çok nimeti saydığı için \"Nimetler sûresi\" de denir.",
+  "ozet": "Allah'ın yarattığı sayısız nimeti (hayvanlar, bitkiler, su, bal, deniz, yıldızlar) hatırlatarak tevhide ve şükre çağırır. Adalet, ihsan ve akrabaya yardımı emreden ayet (90) ile hikmet ve güzel öğütle davet ilkesi (125) bu sûrededir.",
+  "nuzul": "Nüzul sırasına göre 70. sûredir; Kehf'ten sonra, Mekke döneminin son yıllarında inmiştir. Müşrik baskısının arttığı, bazı müminlerin Habeşistan'a hicret ettiği bir dönemi yansıtır; 41 ve 110. ayetler zulme uğradıktan sonra hicret edenleri müjdeler. 106. ayetin, işkence altında inkâr sözü söylemeye zorlanan Ammâr b. Yâsir hakkında indiği rivayet edilir. Sûre bal arısı, evcil hayvanlar, yağmur ve denizler gibi sayısız nimeti hatırlatarak şükre çağırır. Son üç ayetin (126-128) Medine'de, Uhud Savaşı'ndan sonra indiği rivayet edilir.",
+  "konular": [
+   "Nimetler ve şükür",
+   "Bal arısına vahiy (68-69)",
+   "İçki yasağına ilk işaret (67)",
+   "Adalet ve ihsan emri (90)",
+   "Ahde vefa",
+   "Hikmet ve güzel öğütle davet (125)",
+   "Sabır ve affetme (126-128)"
+  ],
+  "onemli": [
+   {
+    "ayet": "50",
+    "not": "Secde ayetidir."
+   },
+   {
+    "ayet": "90",
+    "not": "Ömer b. Abdülazîz'den beri Cuma hutbelerinin sonunda okunan ayettir."
+   },
+   {
+    "ayet": "126-128",
+    "not": "Uhud'da Hz. Hamza'nın şehid edilip naaşına müsle (organ kesme) yapılması üzerine, karşılığın misliyle olması ve sabrın daha hayırlı olduğu bildirildi (Tirmizî, Tefsîr (16))."
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "isim": "Adını, ilk ayette anlatılan Peygamberimizin geceleyin Mescid-i Harâm'dan Mescid-i Aksâ'ya yolculuğu (İsrâ) mucizesinden alır. \"Benî İsrâîl\" adıyla da anılır.",
+  "ozet": "İsrâ mucizesiyle başlar; İsrailoğullarının yeryüzünde iki kez bozgunculuk yapacağını bildirir. Anne babaya iyilik, israf, zinaya yaklaşmama, haksız yere can almama, yetim malı, ölçü-tartıda dürüstlük, bilmediğin şeyin ardına düşmeme ve kibirden sakınma gibi temel ahlâk ilkelerini (23-39) sıralar.",
+  "nuzul": "Mekke döneminin sonlarında, hicretten yaklaşık bir yıl önce inmiştir. İsrâ ve Mi'rac olayı, Peygamberimizin hüzün yılından sonra teselli edildiği ve beş vakit namazın farz kılındığı mucizedir. Müşrikler bu olayı alaya almış, Hz. Ebû Bekir ise hemen tasdik ederek \"Sıddîk\" unvanını almıştır.",
+  "konular": [
+   "İsrâ mucizesi (1)",
+   "İsrailoğullarının tarihi",
+   "Anne babaya iyilik (23-24)",
+   "Temel ahlâk ilkeleri (26-39)",
+   "İnsanın şerefli kılınması (70)",
+   "Ruh hakkındaki soru (85)",
+   "Kur'an'ın şifa ve rahmet oluşu (82)"
+  ],
+  "fazilet": "Peygamberimizin İsrâ ve Zümer sûrelerini okumadan uyumadığı rivayet edilmiştir (Tirmizî, Fezâilü'l-Kur'ân 21).",
+  "onemli": [
+   {
+    "ayet": "1",
+    "not": "İsrâ mucizesi: Peygamberimizin bir gece Mescid-i Harâm'dan Mescid-i Aksâ'ya götürülmesi."
+   },
+   {
+    "ayet": "85",
+    "not": "Ruhun ne olduğu sorusu üzerine indi: \"Ruh Rabbimin emrindendir; size ancak az bir ilim verilmiştir\" (Buhârî, İlim 47)."
+   },
+   {
+    "ayet": "109",
+    "not": "Secde ayetidir."
+   }
+  ]
+ },
+ {
+  "n": 18,
+  "isim": "Adını 9-26. ayetlerde anlatılan ve inançlarını korumak için bir mağaraya (kehf) sığınan gençlerden (Ashâb-ı Kehf) alır.",
+  "ozet": "Dört önemli kıssa üzerinden dört imtihanı işler: Ashâb-ı Kehf (inanç), iki bahçe sahibi (mal), Hz. Mûsâ ile Hızır (ilim) ve Zülkarneyn (güç ve iktidar). Dünya hayatının geçiciliği, \"inşallah\" demenin gereği ve kalıcı iyilikler anlatılır.",
+  "nuzul": "Mekke döneminin ortalarında inmiştir. Rivayete göre Kureyşliler, Medine'deki Yahudi âlimlerinin tavsiyesiyle Peygamberimize mağara gençlerini, Zülkarneyn'i ve ruhu sormuşlardı. Peygamberimiz \"inşallah\" demeden \"yarın cevap veririm\" deyince vahiy bir süre gecikmiş; ardından bu sûre ve \"Hiçbir şey için 'Bunu yarın yapacağım' deme, ancak 'Allah dilerse' de\" (23-24) ayetleri inmiştir.",
+  "konular": [
+   "Ashâb-ı Kehf kıssası",
+   "\"İnşallah\" demenin önemi (23-24)",
+   "İki bahçe sahibinin misali",
+   "Dünya hayatının geçiciliği ve kalıcı iyilikler (46)",
+   "Hz. Mûsâ ile Hızır'ın yolculuğu",
+   "Zülkarneyn ve Ye'cüc-Me'cüc"
+  ],
+  "fazilet": "\"Kim Kehf sûresinin ilk on ayetini ezberlerse Deccâl'den korunur\" (Müslim, Müsâfirîn 257). Cuma günü Kehf sûresini okuyana iki Cuma arası nur verileceği de rivayet edilmiştir (Hâkim, Müstedrek; Beyhakî).",
+  "onemli": [
+   {
+    "ayet": "10",
+    "not": "Mağaraya sığınan gençlerin duası: \"Rabbimiz! Bize katından rahmet ver ve işimizde doğruyu kolaylaştır.\""
+   },
+   {
+    "ayet": "60-82",
+    "not": "Hz. Mûsâ'nın ilim yolculuğu ve Hızır ile yaşadığı üç olay (Buhârî, İlim 44)."
+   }
+  ]
+ },
+ {
+  "n": 19,
+  "isim": "Adını, 16-36. ayetlerde anlatılan Hz. Meryem'den alır. Kur'an'da bir kadının adını taşıyan tek sûredir.",
+  "ozet": "Hz. Zekeriyyâ'nın duası ve Hz. Yahyâ'nın doğumu, Hz. Meryem'in Hz. Îsâ'yı babasız dünyaya getirmesi, Hz. Îsâ'nın beşikte konuşması, Hz. İbrâhim'in babasını şefkatle tevhide davet etmesi ve diğer peygamberler anlatılır. \"Rahmân\" ismi bu sûrede on altı kez geçer.",
+  "nuzul": "Mekke döneminde, Müslümanların ilk Habeşistan hicretinden (nübüvvetin 5. yılı) önce inmiştir. Habeşistan'da Ca'fer b. Ebû Tâlib, Necâşî'nin huzurunda bu sûrenin baş kısmını okumuş; Necâşî ve din adamları ağlamış, Necâşî Müslümanları koruması altına almıştır (İbn Hişâm, es-Sîre; Ahmed b. Hanbel, Müsned I, 202).",
+  "konular": [
+   "Hz. Zekeriyyâ ve Hz. Yahyâ",
+   "Hz. Meryem ve Hz. Îsâ'nın doğumu",
+   "Hz. Îsâ'nın beşikteki sözleri (30-33)",
+   "Hz. İbrâhim'in babasını nezaketle daveti",
+   "İdrîs, İsmâil, Mûsâ ve diğer peygamberler",
+   "Allah'ın evlat edinmekten münezzeh oluşu"
+  ],
+  "onemli": [
+   {
+    "ayet": "58",
+    "not": "Secde ayetidir."
+   }
+  ]
+ },
+ {
+  "n": 20,
+  "isim": "Adını, başındaki \"Tâ-Hâ\" hurûf-ı mukattaasından alır. Bu harflerin Peygamberimizin isimlerinden biri olduğu da söylenmiştir.",
+  "ozet": "Kur'an'ın insanları sıkıntıya sokmak için değil, bir öğüt olarak indirildiğini bildirir. Hz. Mûsâ'nın kıssasını ayrıntılı anlatır: Tûr'da vahyin gelişi, Firavun'a gönderilişi, sihirbazların iman edişi, İsrailoğullarının kurtuluşu ve Sâmirî'nin buzağısı. Hz. Âdem'in kıssası ve \"Rabbi zidnî ilmâ\" duası da bu sûrededir.",
+  "nuzul": "Mekke döneminin ilk yıllarında, Meryem sûresinden sonra inmiştir. Hz. Ömer'in Müslüman olmasına vesile olan sûredir: Kız kardeşi Fâtıma ve eniştesi Saîd'in evinde okunan Tâhâ sûresinin başını dinleyen Hz. Ömer, Peygamberimizin huzuruna giderek Müslüman olmuştur (İbn Hişâm, es-Sîre).",
+  "konular": [
+   "Kur'an'ın teselli için indirilişi",
+   "Hz. Mûsâ'ya ilk vahiy",
+   "Hz. Mûsâ'nın duası (25-28)",
+   "Firavun ve sihirbazlar",
+   "Sâmirî ve buzağı",
+   "Hz. Âdem'in imtihanı",
+   "\"Rabbim, ilmimi artır\" (114)"
+  ]
+ },
+ {
+  "n": 21,
+  "isim": "Adını, sûrede on altı peygamberin anılmasından dolayı \"Peygamberler\" anlamına gelen Enbiyâ kelimesinden alır.",
+  "ozet": "Kıyametin yaklaştığı uyarısıyla başlar; tevhid, nübüvvet ve ahiret konularını peygamber kıssalarıyla işler. Hz. İbrâhim'in putları kırması ve ateşe atılması, Dâvûd, Süleymân, Eyyûb, Yûnus, Zekeriyyâ ve Meryem anlatılır. Peygamberimizin âlemlere rahmet olarak gönderildiği (107) bu sûrede bildirilir.",
+  "nuzul": "Mekke döneminin ortalarında inmiştir. Abdullah b. Mes'ûd, Kehf, Meryem, Tâhâ ve Enbiyâ sûrelerini \"ilk ezberlediğim ve en kıymetli bildiğim sûreler\" olarak anmıştır (Buhârî, Tefsîr (17) 1).",
+  "konular": [
+   "Kıyametin yakınlığı ve insanların gafleti",
+   "Kâinattaki düzenin tevhide delil oluşu (22, 30)",
+   "Hz. İbrâhim'in putları kırması ve ateşin serinlemesi",
+   "Hz. Eyyûb, Hz. Yûnus ve Hz. Zekeriyyâ'nın duaları",
+   "Her nefsin ölümü tadacağı (35)",
+   "Peygamberimizin âlemlere rahmet oluşu (107)"
+  ],
+  "onemli": [
+   {
+    "ayet": "87-88",
+    "not": "Hz. Yûnus'un balığın karnındaki duası ve Allah'ın onu kurtarması."
+   }
+  ]
+ },
+ {
+  "n": 22,
+  "isim": "Adını, 25-37. ayetlerde Hz. İbrâhim'in insanları hacca çağırması ve hac ibadetinin anlatılmasından alır.",
+  "ozet": "Kıyamet sarsıntısının dehşetiyle başlar; insanın yaratılış evrelerini (5) öldükten sonra dirilişin delili olarak sunar. Hac ve kurban ibadetlerinin esaslarını, Kâbe'nin Hz. İbrâhim tarafından tevhid için inşasını anlatır. Müslümanlara savaş için ilk iznin verildiği ayetler (39-40) bu sûrededir.",
+  "nuzul": "Hem Mekke hem Medine döneminde inen ayetleri içerir; mushaflarımızda Medenî olarak kabul edilir. Savaş iznini veren 39-40. ayetlerin hicretten sonra, Mekkelilerin zulmü karşısında indiği bildirilir.",
+  "konular": [
+   "Kıyamet sarsıntısı",
+   "İnsanın yaratılış evreleri (5)",
+   "Hac ibadeti ve Hz. İbrâhim'in daveti (27)",
+   "Kurbanın özü: Allah'a ulaşan takvadır (37)",
+   "Müslümanlara savaş izni (39-40)",
+   "Kalp gözünün körlüğü (46)"
+  ],
+  "onemli": [
+   {
+    "ayet": "18",
+    "not": "Secde ayetidir."
+   },
+   {
+    "ayet": "39-40",
+    "not": "Yurtlarından haksız yere çıkarılan Müslümanlara ilk defa savunma savaşı izni verilmesi."
+   },
+   {
+    "ayet": "77",
+    "not": "Şâfiî mezhebine göre secde ayetidir; Hanefîlere göre değildir."
+   }
+  ]
+ },
+ {
+  "n": 23,
+  "isim": "Adını, \"Müminler gerçekten kurtuluşa ermiştir\" diye başlayan ilk ayetten alır.",
+  "ozet": "Kurtuluşa eren müminlerin vasıflarını sayar: namazda huşû, boş şeylerden yüz çevirmek, zekât vermek, iffeti korumak, emanete ve söze riayet. İnsanın anne karnındaki yaratılış evreleri (12-14), peygamberlerin kavimleriyle mücadelesi ve ahiret anlatılır.",
+  "nuzul": "Mekke döneminin sonlarında inmiştir. Müşriklerin ahireti inkâr ettiği ve Peygamberimizi yalanladığı bir ortamda müminlerin ahlâkını ve kurtuluş yolunu tarif eder.",
+  "konular": [
+   "Müminlerin vasıfları (1-11)",
+   "İnsanın yaratılış evreleri (12-14)",
+   "Nûh, Hûd, Mûsâ ve Îsâ'ya işaret",
+   "Kötülüğü en güzel şekilde savmak (96)",
+   "Ölüm anında pişmanlık (99-100)",
+   "\"Rabbim, bağışla ve merhamet et\" duası (118)"
+  ]
+ },
+ {
+  "n": 24,
+  "isim": "Adını 35. ayette Allah'ın göklerin ve yerin nuru olarak anılmasından (Nûr ayeti) alır.",
+  "ozet": "Toplumun ahlâkını ve aile mahremiyetini koruyan hükümler içerir: zina ve iftira cezaları, lian, İfk hadisesi, eve izin alarak girme, göz ve iffetin korunması, tesettür ve evlenmenin teşviki. Allah'ın nurunu anlatan Nûr ayeti bu sûrededir.",
+  "nuzul": "Medine'de, hicretin 5-6. yıllarında, Benî Mustalik gazvesinden sonra inmiştir. Bu sefer dönüşünde münafıkların Hz. Âişe'ye attığı iftira (İfk hadisesi) ve onun Allah tarafından aklanması sûrenin önemli bir bölümünü oluşturur.",
+  "konular": [
+   "Zina ve iftira (kazf) cezası",
+   "Lian (eşler arası yemin)",
+   "İfk hadisesi ve Hz. Âişe'nin beraati (11-20)",
+   "Eve izinle girme adabı (27-29)",
+   "Göz ve iffetin korunması, tesettür (30-31)",
+   "Bekârları evlendirmek (32)",
+   "Nûr ayeti (35)"
+  ],
+  "onemli": [
+   {
+    "ayet": "6-9",
+    "not": "Lian ayetleri: Hilâl b. Ümeyye'nin eşini zina ile itham etmesi üzerine indi (Buhârî, Tefsîr (24) 3)."
+   },
+   {
+    "ayet": "11-20",
+    "not": "İfk hadisesi: Hz. Âişe'ye atılan iftira ve onu aklayan ayetler (Buhârî, Meğâzî 34)."
+   },
+   {
+    "ayet": "22",
+    "not": "Hz. Ebû Bekir, iftiraya katılan akrabası Mistah'a yardımı kesmeye yemin edince \"Affetsinler, bağışlasınlar; Allah'ın sizi bağışlamasını istemez misiniz?\" ayeti indi; o da yardıma devam etti (Buhârî, Tefsîr (24) 6)."
+   }
+  ]
+ },
+ {
+  "n": 25,
+  "isim": "Adını ilk ayette Kur'an'ın vasfı olarak geçen, hak ile bâtılı ayıran \"Furkân\" kelimesinden alır.",
+  "ozet": "Müşriklerin Kur'an ve Peygamber hakkındaki iddialarını cevaplar; peygamberlerin de yiyip içen ve çarşılarda dolaşan insanlar olduğunu hatırlatır. Sûrenin sonunda \"Rahmân'ın kulları\"nın vasıfları (63-77) sayılır: tevazu, gece ibadeti, israf ve cimrilikten uzak durma, şirk, adam öldürme ve zinadan kaçınma, yalan yere şahitlik etmeme.",
+  "nuzul": "Mekke döneminin ortalarında, müşriklerin Peygamberimizi \"büyülenmiş\" ve Kur'an'ı \"eskilerin masalları\" diye nitelediği dönemde inmiştir.",
+  "konular": [
+   "Kur'an'ın Furkân oluşu",
+   "Müşriklerin itirazları ve cevapları",
+   "Kıyamette zalimin pişmanlığı (27-29)",
+   "Kâinattaki deliller",
+   "Rahmân'ın kullarının vasıfları (63-77)"
+  ],
+  "onemli": [
+   {
+    "ayet": "60",
+    "not": "Secde ayetidir."
+   },
+   {
+    "ayet": "68-70",
+    "not": "Tövbe edip salih amel işleyenlerin kötülüklerinin iyiliklere çevrileceği müjdesi."
+   }
+  ]
+ },
+ {
+  "n": 26,
+  "isim": "Adını, son ayetlerde (224-227) anılan şairlerden alır.",
+  "ozet": "Kur'an'ın en uzun Mekkî sûrelerindendir. Mûsâ, İbrâhim, Nûh, Hûd, Sâlih, Lût ve Şuayb kıssalarını anlatır; her kıssa \"Şüphesiz Rabbin azîzdir, rahîmdir\" nakaratıyla biter. Peygamberimize yakın akrabalarını uyarması emredilir (214).",
+  "nuzul": "Mekke döneminin ortalarında inmiştir. Müşriklerin Peygamberimizi şair ve kâhin olarak nitelediği bir dönemde, vahyin şiirden farklı olduğunu ortaya koyar. \"En yakın akrabanı uyar\" ayeti inince Peygamberimiz Safâ tepesine çıkıp Kureyş kabilelerini çağırarak onları uyarmıştır (Buhârî, Tefsîr (26) 2).",
+  "konular": [
+   "Peygamber kıssaları ve kavimlerin akıbeti",
+   "Hz. Mûsâ ile Firavun'un tartışması",
+   "Hz. İbrâhim'in tevhid daveti ve duası (78-89)",
+   "Yakın akrabaya tebliğ (214)",
+   "Kur'an'ın şiirden ve kehanetten farkı (224-227)"
+  ]
+ },
+ {
+  "n": 27,
+  "isim": "Adını, 18. ayette Hz. Süleymân'ın ordusu karşısında arkadaşlarını uyaran karıncadan (neml) alır.",
+  "ozet": "Hz. Süleymân'ın karınca ile kıssası, hüdhüd kuşunun getirdiği haber ve Sebe' melikesinin İslâm'a gelişi ayrıntılı anlatılır. Hz. Mûsâ, Hz. Sâlih ve Hz. Lût'un kıssalarına da yer verilir. Besmele bu sûrede ikinci kez, Süleymân'ın mektubunda (30) geçer.",
+  "nuzul": "Nüzul sırasına göre 48. sûredir; Mekke döneminin ortalarında, Şuarâ sûresinden hemen sonra ve Kasas'tan önce inmiştir. \"Tâ Sîn\" harfleriyle başlayan bu üç sûre, peygamber kıssalarıyla Peygamberimizi teselli eder. Müşriklerin Kur'an'ı \"eskilerin masalları\" diye küçümsediği ve ahireti inkâr ettiği (67-68) bir ortamda iner; Hz. Mûsâ, Hz. Süleymân ile Sebe' melikesi, Hz. Sâlih ve Hz. Lût kıssalarıyla güç ve saltanatın ancak Allah'a teslimiyetle anlam kazandığını anlatır.",
+  "konular": [
+   "Hz. Süleymân ve karınca (18-19)",
+   "Hüdhüd ve Sebe' melikesi (20-44)",
+   "Besmeleyle başlayan mektup (30)",
+   "Hz. Sâlih ve Semûd",
+   "Darda kalanın duasına icabet eden Allah (62)",
+   "Kıyamet alametleri"
+  ],
+  "onemli": [
+   {
+    "ayet": "19",
+    "not": "Hz. Süleymân'ın şükür duası."
+   },
+   {
+    "ayet": "25-26",
+    "not": "Secde ayetidir."
+   }
+  ]
+ },
+ {
+  "n": 28,
+  "isim": "Adını 25. ayette Hz. Mûsâ'nın başından geçenleri (kasas) Hz. Şuayb'a anlatmasından alır.",
+  "ozet": "Hz. Mûsâ'nın hayatını doğumundan peygamberliğine kadar ayrıntılı anlatır: Nil'e bırakılması, Firavun'un sarayında büyümesi, Medyen'e hicreti, evliliği ve Tûr'da vahye mazhar oluşu. Servetiyle şımaran Kârûn'un kıssası (76-82) ve hidayetin Allah'tan olduğu bildirilir.",
+  "nuzul": "Mekke döneminin sonlarında inmiştir. 85. ayetin (\"Kur'an'ı sana farz kılan seni elbette dönülecek yere döndürecektir\") hicret yolculuğunda Cuhfe'de, Peygamberimiz Mekke'yi özlerken indiği rivayet edilir; bu ayet Mekke'ye dönüşün müjdesi olarak yorumlanmıştır.",
+  "konular": [
+   "Hz. Mûsâ'nın doğumu ve korunması",
+   "Hz. Mûsâ'nın Medyen'e hicreti ve duası (24)",
+   "Firavun ve Hâmân'ın akıbeti",
+   "Hidayetin Allah'tan oluşu (56)",
+   "Kârûn ve servetin imtihanı (76-82)",
+   "Dünyadan nasibini unutmamak (77)"
+  ],
+  "onemli": [
+   {
+    "ayet": "56",
+    "not": "\"Sen sevdiğini hidayete erdiremezsin\": Amcası Ebû Tâlib'in vefatı sırasında, onun iman etmesini çok isteyen Peygamberimiz hakkında indi (Müslim, Îmân 41-42)."
+   },
+   {
+    "ayet": "85",
+    "not": "Hicret yolunda inen ve Mekke'ye dönüşü müjdeleyen ayet."
+   }
+  ]
+ },
+ {
+  "n": 29,
+  "isim": "Adını 41. ayetteki, Allah'tan başka dostlar edinenlerin durumunun örümcek (ankebût) ağına benzetilmesinden alır.",
+  "ozet": "İmanın mutlaka imtihan edileceğini bildirerek başlar (2-3). Anne babaya iyiliği emreder ama şirke zorlamalarında onlara itaat edilmemesini ister. Nûh, İbrâhim, Lût ve Şuayb kıssalarına yer verir; namazın kötülükten alıkoyduğunu (45) ve Allah yolunda gayret edenlere yolların gösterileceğini (69) müjdeler.",
+  "nuzul": "Mekke döneminin sonlarında, Müslümanların ağır işkence ve baskılarla sınandığı yıllarda inmiştir; bazı ayetlerin Medine'de indiği de söylenir.",
+  "konular": [
+   "İmanın imtihanı (2-3)",
+   "Anne babaya iyilik ve şirkte itaatsizlik (8)",
+   "Nûh, İbrâhim, Lût ve Şuayb",
+   "Örümcek ağı misali (41)",
+   "Namazın kötülükten alıkoyması (45)",
+   "Allah yolunda gayret edenlere hidayet (69)"
+  ],
+  "onemli": [
+   {
+    "ayet": "8",
+    "not": "Sa'd b. Ebû Vakkâs Müslüman olunca annesi dinini bırakmadıkça yemek yemeyeceğine yemin etmişti; ayet bunun üzerine indi (Müslim, Fezâilü's-sahâbe 43)."
+   }
+  ]
+ },
+ {
+  "n": 30,
+  "isim": "Adını 2-5. ayetlerde geçen Rumlardan (Bizans) alır.",
+  "ozet": "Bizans'ın İranlılara yenildiğini ve birkaç yıl içinde yeniden galip geleceğini haber vererek başlar; bu gaybî haber Kur'an'ın mucizelerinden sayılır. Ardından eşler arasındaki sevgi, dillerin ve renklerin farklılığı, uyku, şimşek ve yağmur gibi \"O'nun ayetlerinden\" olan delilleri sıralar; insanın yaratılıştaki fıtratını (30) anlatır.",
+  "nuzul": "Mekke'de, nübüvvetin 5-6. yıllarında (615-616), Bizans'ın Sâsânîlere ağır yenilgiler aldığı dönemde inmiştir. Müşrikler, ateşperest İranlıların Ehl-i kitap olan Rumları yenmesine sevinmiş, Müslümanlar ise üzülmüştü. Sûre, Rumların \"birkaç yıl içinde\" galip geleceğini bildirdi; Hz. Ebû Bekir bu konuda müşriklerle bahse girdi (Tirmizî, Tefsîr (30) 1). Nitekim 622-627 yıllarında Bizans, Sâsânîleri yenmiştir.",
+  "konular": [
+   "Rumların zaferinin önceden haber verilmesi (2-5)",
+   "\"O'nun ayetlerinden\": eşler, diller, renkler, uyku ve yağmur",
+   "Eşler arasındaki sevgi ve rahmet (21)",
+   "Fıtrat dini (30)",
+   "İnsanların elleriyle yaptıkları yüzünden fesat (41)",
+   "İnsan hayatının evreleri (54)"
+  ]
+ },
+ {
+  "n": 31,
+  "isim": "Adını 12-19. ayetlerde oğluna öğütleri anlatılan hikmet sahibi Lokmân'dan alır.",
+  "ozet": "Kur'an'ın hidayet ve rahmet olduğunu bildirir; insanları boş sözlerle Allah yolundan saptıranları kınar. Lokmân'ın oğluna öğütleri bu sûrededir: şirk koşmamak, anne babaya iyilik, Allah'ın her şeyi bildiğini unutmamak, namaz, iyiliği emretmek, sabır, kibirden sakınmak ve ölçülü konuşmak. Sûre, gaybın beş anahtarını bildiren ayetle (34) sona erer.",
+  "nuzul": "Mekke döneminin ortalarında inmiştir. 6. ayetin, insanları Kur'an dinlemekten alıkoymak için İran masalları anlatan ve şarkıcı câriyeler tutan Nadr b. Hâris hakkında indiği rivayet edilir.",
+  "konular": [
+   "Kur'an'ın hidayet oluşu",
+   "Boş sözle saptıranlar (6)",
+   "Lokmân'ın öğütleri (12-19)",
+   "Anne babaya şükür ve iyilik (14-15)",
+   "Allah'ın sözlerinin tükenmezliği (27)",
+   "Gaybın beş anahtarı (34)"
+  ],
+  "fazilet": "Peygamberimiz 34. ayette sayılan beş şeyi (kıyametin vakti, yağmurun ineceği an, rahimlerdekinin tamamı, yarın ne kazanılacağı ve nerede ölüneceği) \"gaybın anahtarları\" olarak açıklamıştır (Buhârî, Tefsîr (31) 2)."
+ },
+ {
+  "n": 32,
+  "isim": "Adını, müminlerin ayetler hatırlatıldığında secdeye kapandığını bildiren 15. ayetten alır.",
+  "ozet": "Kur'an'ın şüphesiz Âlemlerin Rabbinden indiğini bildirir. Göklerin ve yerin yaratılışı, insanın topraktan yaratılıp ruh üflenmesi (7-9), ölüm, diriliş ve ahiret anlatılır. Müminlerin geceleri yataklarından kalkıp Rablerine dua etmeleri ve onlar için gizlenen göz aydınlığı (16-17) müjdelenir.",
+  "nuzul": "Nüzul sırasına göre 75. sûredir; Mü'minûn'dan sonra, Mekke döneminin ortalarında inmiştir. Müşriklerin \"Kur'an'ı Muhammed uydurdu\" (3) ve \"Toprağa karışıp kaybolduktan sonra mı yeniden yaratılacağız?\" (10) itirazlarına cevap verir. 16. ayetin, geceleri yataklarından kalkıp namaz kılan sahâbîler hakkında indiği nakledilir. Bazı rivayetlere göre mümin ile fâsıkın bir olmadığını bildiren 18-20. ayetler Medine'de inmiştir.",
+  "konular": [
+   "Kur'an'ın ilâhî kaynağı",
+   "Yaratılış ve insanın yaratılışı (7-9)",
+   "Ölüm meleği (11)",
+   "Müminlerin gece ibadeti (16-17)",
+   "Mümin ile fâsıkın bir olmaması (18)"
+  ],
+  "fazilet": "Peygamberimiz Secde (Elif Lâm Mîm Tenzîl) ve Mülk sûrelerini okumadan uyumazdı (Tirmizî, Fezâilü'l-Kur'ân 9). Cuma günü sabah namazında Secde ve İnsân sûrelerini okurdu (Buhârî, Cuma 10; Müslim, Cuma 64).",
+  "onemli": [
+   {
+    "ayet": "15",
+    "not": "Secde ayetidir."
+   }
+  ]
+ },
+ {
+  "n": 33,
+  "isim": "Adını, Hendek Savaşı'nda Medine'yi kuşatan müşrik kabilelerin birleşik ordularından (ahzâb) alır.",
+  "ozet": "Evlatlığın öz evlat hükmünde olmadığını bildiren hükümler, Hendek Savaşı ve Benî Kurayza olayı, Peygamberimizin hanımlarına yönelik özel hükümler, Hz. Zeyneb ile evlilik, Peygamberimizin son peygamber oluşu (40), salavat emri (56) ve tesettür (59) bu sûrededir. Peygamberimiz müminler için en güzel örnek (21) olarak tanıtılır.",
+  "nuzul": "Medine'de, hicretin 5. yılı civarında, Hendek (Ahzâb) Savaşı ve sonrasında inmiştir. Müslümanların on bin kişilik birleşik müşrik ordusu tarafından kuşatıldığı bu zor günlerde müminlerin sebatı ve münafıkların bozgunculuğu anlatılır.",
+  "konular": [
+   "Evlatlık meselesi (4-5)",
+   "Hendek Savaşı ve ilâhî yardım (9-27)",
+   "Peygamberimizin en güzel örnek oluşu (21)",
+   "Peygamber hanımları (28-34)",
+   "Hz. Zeyneb'in nikâhı (37)",
+   "Son peygamber (Hâtemü'n-nebiyyîn) (40)",
+   "Salavat (56) ve tesettür (59)",
+   "Emanetin insana yüklenmesi (72)"
+  ],
+  "onemli": [
+   {
+    "ayet": "37",
+    "not": "Peygamberimizin evlatlığı Zeyd b. Hârise'nin boşadığı Zeyneb binti Cahş ile evlenmesi; evlatlığın eşinin öz gelin hükmünde olmadığını gösterir. Kur'an'da adı geçen tek sahâbî Zeyd'dir."
+   },
+   {
+    "ayet": "40",
+    "not": "\"Muhammed sizin erkeklerinizden hiçbirinin babası değildir; fakat o Allah'ın elçisi ve peygamberlerin sonuncusudur.\""
+   },
+   {
+    "ayet": "56",
+    "not": "Allah ve meleklerinin Peygamber'e salât ettiği ve müminlere salât ve selam getirmelerinin emredildiği ayet."
+   }
+  ]
+ },
+ {
+  "n": 34,
+  "isim": "Adını 15-21. ayetlerde anlatılan, Yemen'de yaşamış Sebe' halkından alır.",
+  "ozet": "Hz. Dâvûd'a verilen demiri yumuşatma, Hz. Süleymân'a verilen rüzgâr ve cinler üzerindeki hâkimiyet ve onun ölümünün değneğini kurt yiyene kadar fark edilmemesi anlatılır. Nimetlere nankörlük eden Sebe' halkının Arim seliyle cezalandırılması ve ahiret delilleri işlenir.",
+  "nuzul": "Nüzul sırasına göre 58. sûredir; Lokmân'dan sonra, Mekke döneminin ortalarında inmiştir. Müşriklerin \"Kıyamet bize gelmeyecek\" (3) diyerek ahireti inkâr ettiği, Peygamberimizi delilik ve iftira ile suçladığı (8, 46) bir ortamda iner. Hz. Dâvûd ve Hz. Süleymân'a verilen nimetlere karşı gösterilen şükür ile Sebe' halkının nankörlük yüzünden \"Arim seli\"yle (16) helak edilmesini karşılaştırarak, nimetin ancak şükürle korunacağını öğretir.",
+  "konular": [
+   "Hz. Dâvûd ve Hz. Süleymân'a verilen nimetler",
+   "Cinlerin gaybı bilmediği (14)",
+   "Sebe' halkı ve Arim seli",
+   "Peygamberimizin bütün insanlığa gönderilişi (28)",
+   "Ahiret ve hesap"
+  ]
+ },
+ {
+  "n": 35,
+  "isim": "Adını ilk ayette Allah'ın gökleri ve yeri yoktan yaratan (Fâtır) olarak anılmasından alır. \"Melâike\" adıyla da bilinir.",
+  "ozet": "Allah'ın kudretini, melekleri kanatlı elçiler kılmasını, yağmurla ölü toprağı diriltmesini ve insanın topraktan yaratılışını anlatır. İnsanların Allah'a muhtaç, Allah'ın ise müstağnî olduğu (15), kimsenin başkasının günahını yüklenmeyeceği (18) ve kulları arasında Allah'tan ancak âlimlerin hakkıyla korkacağı (28) bildirilir.",
+  "nuzul": "Nüzul sırasına göre 43. sûredir; Furkân'dan sonra, Meryem'den önce, Mekke döneminin ortalarında inmiştir. \"Melâike\" adıyla da anılır. Müşriklerin putlara taptığı ve Peygamberimizi yalanladığı bir dönemde; göklerin, yerin, yağmurun, denizlerin ve insanın topraktan yaratılışını delil getirerek Allah'ın birliğini anlatır ve \"Senden önceki peygamberler de yalanlanmıştı\" (4, 25) diyerek Peygamberimizi teselli eder. 42. ayet, Kureyş'in \"Bize bir uyarıcı gelse diğer ümmetlerden daha doğru yolda oluruz\" diye yemin ettiğini, uyarıcı gelince ise ondan uzaklaştığını anlatır.",
+  "konular": [
+   "Melekler ve yaratılış",
+   "İnsanın Allah'a muhtaçlığı (15)",
+   "Herkesin kendi yükünü taşıması (18)",
+   "Âlimlerin haşyeti (28)",
+   "Kur'an'a mirasçı kılınanların üç grubu (32)"
+  ]
+ },
+ {
+  "n": 36,
+  "isim": "Adını, başındaki \"Yâ-Sîn\" hurûf-ı mukattaasından alır.",
+  "ozet": "Peygamberimizin hak elçi olduğunu yeminle bildirerek başlar. Bir kasabaya gönderilen elçiler ve onları destekleyen mümin adamın (Habîb-i Neccâr) kıssası, güneşin, ayın, gece ve gündüzün düzeni, öldükten sonra dirilişin delilleri ve kıyamet sahneleri anlatılır. \"O bir şeyi dilediğinde ona 'Ol' der, o da oluverir\" (82).",
+  "nuzul": "Mekke döneminin ortalarında inmiştir. Sonundaki ayetlerin (77-83), müşriklerden birinin çürümüş bir kemiği ufalayarak \"Bunu kim diriltecek?\" diye sorması üzerine indiği rivayet edilir.",
+  "konular": [
+   "Peygamberimizin risaleti",
+   "Kasabaya gönderilen elçiler ve mümin adam (13-27)",
+   "Kâinattaki düzen: güneş, ay, gece ve gündüz (37-40)",
+   "Kıyamette ellerin ve ayakların şahitliği (65)",
+   "Öldükten sonra diriliş (77-83)"
+  ],
+  "fazilet": "Yâsîn hakkında \"Kur'an'ın kalbi\" ve \"Ölülerinize Yâsîn okuyun\" şeklinde rivayetler vardır (Tirmizî, Fezâilü'l-Kur'ân 7; Ebû Dâvûd, Cenâiz 24); senetleri tartışmalı olsa da Yâsîn okumak ümmetin köklü bir geleneğidir."
+ },
+ {
+  "n": 37,
+  "isim": "Adını, ilk ayette Allah'ın huzurunda saf saf duran meleklerden (sâffât) alır.",
+  "ozet": "Meleklerin Allah'ın kızları olduğu iddiasını reddeder; cennet ve cehennem ehlinin hâllerini anlatır. Hz. Nûh, Hz. İbrâhim'in putlarla mücadelesi ve oğlunu kurban etme imtihanı, Mûsâ ve Hârûn, İlyâs, Lût ve Yûnus kıssalarına yer verir.",
+  "nuzul": "Nüzul sırasına göre 56. sûredir; En'âm'dan sonra, Mekke döneminin ortalarında inmiştir. Müşriklerin melekleri \"Allah'ın kızları\" saydığı (149-153), Allah ile cinler arasında soy bağı kurduğu (158) ve ölümden sonra dirilişi alaya aldığı (16-17) bir ortamda iner. Hz. Nûh, Hz. İbrâhim, Hz. Mûsâ ile Hz. Hârûn, Hz. İlyâs, Hz. Lût ve Hz. Yûnus kıssalarıyla, Allah'ın elçilerine verdiği zafer sözünün mutlaka gerçekleşeceğini (171-173) bildirir.",
+  "konular": [
+   "Meleklerin kulluğu",
+   "Cennet ve cehennem tasvirleri",
+   "Hz. İbrâhim'in oğlunu kurban etme imtihanı (100-111)",
+   "İlyâs ve Yûnus kıssaları",
+   "Peygamberlere verilen zafer vaadi (171-173)"
+  ],
+  "onemli": [
+   {
+    "ayet": "102-107",
+    "not": "Hz. İbrâhim'in rüyada oğlunu kurban ettiğini görmesi, teslimiyetleri ve \"büyük bir kurbanlık\" ile fidye verilmesi; Kurban ibadetinin aslıdır."
+   }
+  ]
+ },
+ {
+  "n": 38,
+  "isim": "Adını, başındaki \"Sâd\" harfinden alır.",
+  "ozet": "Müşriklerin büyüklenmesini ve tevhide şaşırmalarını anlatır. Hz. Dâvûd'un huzuruna gelen iki davacı, Hz. Süleymân'ın atları ve mülkü, Hz. Eyyûb'un sabrı, İblis'in Âdem'e secde etmeyişi kıssalarına yer verir.",
+  "nuzul": "Mekke döneminde inmiştir. Ebû Tâlib hastalandığında Kureyş ileri gelenlerinin onun yanına gelip Peygamberimizi davasından vazgeçirmesini istedikleri; Peygamberimizin de onları tek bir kelimeye, \"Lâ ilâhe illallah\"a çağırdığı ve sûrenin baş tarafının bu olay üzerine indiği rivayet edilir (Tirmizî, Tefsîr (38) 1).",
+  "konular": [
+   "Müşriklerin tevhide şaşırması",
+   "Hz. Dâvûd ve iki davacı (21-26)",
+   "Hz. Süleymân'ın mülkü ve duası (35)",
+   "Hz. Eyyûb'un sabrı (41-44)",
+   "İblis'in kibri (71-85)"
+  ],
+  "onemli": [
+   {
+    "ayet": "24",
+    "not": "Secde ayetidir."
+   }
+  ]
+ },
+ {
+  "n": 39,
+  "isim": "Adını, kıyamette kâfirlerin cehenneme, müminlerin cennete \"zümre zümre\" sevk edilmesini anlatan son ayetlerden (71-73) alır.",
+  "ozet": "Dini yalnız Allah'a halis kılarak ibadet etmeye çağırır (2, 11). Bilenlerle bilmeyenlerin bir olmadığını (9), sabredenlere mükâfatın hesapsız verileceğini (10) bildirir. Günahları çok olanlara bile \"Allah'ın rahmetinden ümit kesmeyin\" (53) müjdesini verir.",
+  "nuzul": "Mekke döneminin ortalarında, Habeşistan hicretinden önce inmiştir. 53. ayetin, ağır günahlar işlemiş müşriklerden Müslüman olmak isteyenlerin \"Bizim için tövbe var mı?\" diye sorması üzerine indiği bildirilir (Buhârî, Tefsîr (39) 1).",
+  "konular": [
+   "İhlas ile ibadet",
+   "Bilenlerle bilmeyenlerin farkı (9)",
+   "Sabredenlere hesapsız mükâfat (10)",
+   "Kur'an'ın kalplere etkisi (23)",
+   "Rahmetten ümit kesmemek (53)",
+   "Kıyamet ve zümre zümre sevk (68-75)"
+  ],
+  "fazilet": "Peygamberimizin İsrâ ve Zümer sûrelerini okumadan uyumadığı rivayet edilmiştir (Tirmizî, Fezâilü'l-Kur'ân 21)."
+ },
+ {
+  "n": 40,
+  "isim": "Adını, 28-45. ayetlerde anlatılan ve Firavun ailesinden olup imanını gizleyen \"mümin\" adamdan alır. 3. ayetteki \"günahı bağışlayan\" ifadesinden dolayı \"Gâfir\" diye de anılır.",
+  "ozet": "\"Hâ-Mîm\" ile başlayan yedi sûrenin ilkidir. Allah'ın günahları bağışlayan, tövbeleri kabul eden, cezası çetin ve lütfu bol olduğunu bildirerek başlar. Firavun ailesinden mümin bir adamın, Hz. Mûsâ'yı öldürmek isteyen kavmine yaptığı etkili konuşma anlatılır. \"Bana dua edin, size icabet edeyim\" (60) ayeti bu sûrededir.",
+  "nuzul": "Mekke döneminin ortalarında, müşriklerin Peygamberimize suikast girişimlerinde bulunduğu bir ortamda inmiştir. Bir gün müşrikler Peygamberimizi boğmaya kalkıştığında Hz. Ebû Bekir araya girip bu sûredeki mümin adamın sözünü (28) tekrarlamıştır: \"Rabbim Allah'tır dediği için bir adamı mı öldüreceksiniz?\" (Buhârî, Fezâilü'l-ashâb 5).",
+  "konular": [
+   "Allah'ın bağışlayıcılığı ve Arş'ı taşıyan meleklerin müminler için duası (7-9)",
+   "Firavun ailesinden mümin adam (28-45)",
+   "Dua ve icabet (60)",
+   "İnsanın yaratılış evreleri (67)",
+   "Son nefeste fayda vermeyen iman (84-85)"
+  ]
+ },
+ {
+  "n": 41,
+  "isim": "Adını, 3. ayette Kur'an'ın ayetlerinin \"açık açık beyan edilmiş\" (fussılet) olarak nitelenmesinden alır. \"Hâ-Mîm Secde\" adıyla da anılır.",
+  "ozet": "Kur'an'ın rahmet olarak indirildiğini, müşriklerin ise kalplerini kapattığını anlatır. Göklerin ve yerin yaratılışı, Âd ve Semûd'un akıbeti, kıyamette kişinin kulak, göz ve derisinin aleyhine şahitlik etmesi (20-22) anlatılır. \"Rabbimiz Allah'tır\" deyip dosdoğru olanlara meleklerin inmesi (30) ve kötülüğü en güzel şekilde savmak (34) bu sûrededir.",
+  "nuzul": "Mekke döneminin ortalarında inmiştir. Kureyş'in temsilcisi Utbe b. Rebîa, Peygamberimize mal, makam ve hükümdarlık teklif etmeye geldiğinde Peygamberimizin bu sûrenin başından okuduğu; Utbe'nin etkilenerek kavmine \"Onu kendi hâline bırakın\" dediği rivayet edilir (İbn Hişâm, es-Sîre).",
+  "konular": [
+   "Kur'an'ın açıklığı ve Arapça oluşu",
+   "Göklerin ve yerin yaratılışı",
+   "Âd ve Semûd",
+   "Uzuvların şahitliği (20-22)",
+   "İstikamet sahiplerine melek inmesi (30-32)",
+   "Kötülüğü iyilikle savmak (34-35)"
+  ],
+  "onemli": [
+   {
+    "ayet": "37-38",
+    "not": "Secde ayetidir."
+   }
+  ]
+ },
+ {
+  "n": 42,
+  "isim": "Adını, müminlerin işlerini aralarında danışarak (şûrâ) yürüttüklerini bildiren 38. ayetten alır.",
+  "ozet": "Bütün peygamberlere aynı dinin özünün vahyedildiğini (13), vahyin geliş şekillerini (51) ve müminlerin vasıflarını anlatır: Rablerine güvenmek, büyük günahlardan kaçınmak, öfkelendiklerinde bağışlamak, namazı kılmak, işlerini istişareyle yürütmek ve infak etmek. Başa gelen musibetlerin insanın kendi elleriyle kazandıklarından olduğu (30) bildirilir.",
+  "nuzul": "Nüzul sırasına göre 62. sûredir; Fussılet'ten sonra, Zuhruf'tan önce, Mekke döneminin sonlarına doğru inmiştir. \"Hâ Mîm\" ile başlayan yedi sûrenin (Havâmîm) üçüncüsüdür. Müslümanların baskı altında bulunduğu ve kendi aralarında dayanışmaya en çok ihtiyaç duydukları bir dönemde, işlerini aralarında danışma (şûrâ) ile yürütmeyi müminlerin vasıfları arasında sayar (38). Bütün peygamberlere aynı dinin bildirildiğini (13) ve vahyin hangi yollarla geldiğini (51) açıklar. 23-26. ayetler gibi bazı ayetlerin Medine'de indiği de nakledilmiştir.",
+  "konular": [
+   "Dinin birliği (13)",
+   "Rızkın Allah'ın elinde olması (12, 27)",
+   "Musibetlerin sebepleri (30)",
+   "Müminlerin vasıfları ve istişare (36-43)",
+   "Affetmek ve barışmak (40)",
+   "Vahyin üç yolu (51)"
+  ]
+ },
+ {
+  "n": 43,
+  "isim": "Adını, 35. ayette geçen ve dünyalık süsü ifade eden \"zuhruf\" (altın süs) kelimesinden alır.",
+  "ozet": "Kur'an'ın Arapça indirildiğini ve Levh-i Mahfûz'da korunduğunu bildirir. Müşriklerin atalarını körü körüne taklit etmesi, Hz. İbrâhim'in babasına karşı tevhid duruşu, Hz. Mûsâ ile Firavun ve Hz. Îsâ'nın kulluğu anlatılır. Dünya süslerinin Allah katında değersizliği vurgulanır; binek duası (13-14) bu sûrededir.",
+  "nuzul": "Nüzul sırasına göre 63. sûredir; Şûrâ'dan sonra, Duhân'dan önce, Mekke döneminin ortalarında inmiştir; Havâmîm'in dördüncüsüdür. Müşriklerin \"Biz babalarımızı bir din üzere bulduk\" (22-23) diyerek atalarını körü körüne taklit ettiği ve \"Bu Kur'an iki şehirden (Mekke ve Tâif) büyük bir adama indirilseydi ya!\" (31) diyerek vahyi servet ve makam ölçüsüyle değerlendirdiği bir ortamda iner. Dünya süsünün (zuhruf) Allah katında değersizliğini (33-35) anlatır. 57. ayetin, müşriklerin Hz. Îsâ örneğini ileri sürerek tartışma çıkarması üzerine indiği rivayet edilir.",
+  "konular": [
+   "Kur'an'ın Arapça indirilişi",
+   "Binek ve yolculuk duası (13-14)",
+   "Ataları körü körüne taklit",
+   "Hz. İbrâhim'in tevhid mirası (26-28)",
+   "Dünya süsünün değersizliği (33-35)",
+   "Hz. Îsâ'nın kulluğu"
+  ]
+ },
+ {
+  "n": 44,
+  "isim": "Adını 10. ayette geçen ve göğü kaplayacak olan apaçık dumandan (duhân) alır.",
+  "ozet": "Kur'an'ın mübarek bir gecede indirildiğini (3) bildirerek başlar. Mekkelilere yönelik uyarılar, Firavun ve kavminin boğulması, zakkum ağacı ve cehennem azabı ile takva sahiplerine hazırlanan cennet nimetleri anlatılır.",
+  "nuzul": "Mekke döneminde inmiştir. Abdullah b. Mes'ûd'a göre Kureyş'in inadı üzerine Peygamberimizin bedduasıyla başlayan kıtlıkta, açlıktan gökyüzüne bakan müşriklerin gözüne gökyüzünün duman gibi görünmesi bu sûrede işaret edilen olaydır (Buhârî, Tefsîr (44) 2). Bazı âlimler ise dumanı kıyamet alametlerinden saymıştır.",
+  "konular": [
+   "Kur'an'ın mübarek gecede inişi (3)",
+   "Duman alameti (10-16)",
+   "Firavun'un akıbeti",
+   "Zakkum ağacı",
+   "Takva sahiplerinin nimetleri"
+  ]
+ },
+ {
+  "n": 45,
+  "isim": "Adını 28. ayette, kıyamet gününde her ümmetin \"diz çökmüş\" (câsiye) olarak görüleceğinin bildirilmesinden alır.",
+  "ozet": "Göklerde, yerde, insanın yaratılışında, gece ve gündüzün değişmesinde ve rüzgârlarda düşünenler için ayetler olduğunu anlatır. Hevâsını ilâh edinenleri (23), \"Bizi ancak zaman helak eder\" diyen inkârcıları (24) ve amel defterlerinin okunacağı günü tasvir eder.",
+  "nuzul": "Nüzul sırasına göre 65. sûredir; Duhân'dan sonra, Ahkâf'tan önce, Mekke döneminin ortalarında inmiştir; Havâmîm'in altıncısıdır. Müşriklerin \"Hayat ancak dünya hayatımızdır; bizi ancak zaman (dehr) helak eder\" (24) diyerek ahireti inkâr ettiği bir ortamda iner. 14. ayetin, müminlere eziyet eden müşrikler karşısında müminlere affedici olmalarını öğütlemek üzere indiği rivayet edilir. Kıyamet günü her ümmetin diz çökmüş (câsiye) hâlde hesabını bekleyeceğini (28) haber verir.",
+  "konular": [
+   "Kâinattaki ayetler",
+   "Kibirli inkârcının hâli",
+   "Hevâsını ilâh edinmek (23)",
+   "Ahireti inkâr edenlerin sözleri (24)",
+   "Kıyamette diz çöken ümmetler ve amel defterleri"
+  ]
+ },
+ {
+  "n": 46,
+  "isim": "Adını 21. ayette geçen ve Âd kavminin yaşadığı kum tepeleri bölgesinden (Ahkâf) alır.",
+  "ozet": "Anne babaya iyilik ve kırk yaşına gelen insanın şükür duası (15) bu sûrededir. Âd kavminin rüzgârla helaki, bir grup cinin Kur'an'ı dinleyip iman etmesi (29-32) ve azim sahibi peygamberler gibi sabretme emri (35) anlatılır.",
+  "nuzul": "Mekke döneminin sonlarında inmiştir. 29-32. ayetler, Peygamberimizin Taif dönüşü Nahle denilen yerde sabah namazında Kur'an okurken bir grup cinin onu dinleyip iman etmesini anlatır (Buhârî, Ezân 105; Müslim, Salât 149).",
+  "konular": [
+   "Kur'an'ın Allah katından oluşu",
+   "Anne babaya iyilik ve kırk yaş duası (15)",
+   "Âd kavmi ve Hz. Hûd",
+   "Cinlerin Kur'an'ı dinlemesi (29-32)",
+   "Ülü'l-azm peygamberler gibi sabır (35)"
+  ]
+ },
+ {
+  "n": 47,
+  "isim": "Adını 2. ayette geçen Peygamberimizin adından alır. Savaş hükümlerini içerdiği için \"Kıtâl\" diye de anılır.",
+  "ozet": "İman edip salih amel işleyenlerle inkâr edenlerin akıbetini karşılaştırır. Savaş ve esirlerle ilgili hükümler (4), Allah'a yardım edene Allah'ın yardım edeceği (7), münafıkların kalplerindeki hastalık ve Kur'an'ın üzerinde düşünülmesi gerektiği (24) anlatılır.",
+  "nuzul": "Nüzul sırasına göre 95. sûredir; Hadîd'den sonra, Medine'de, hicretin ilk yıllarında, Bedir Savaşı'ndan önce veya hemen sonra inmiştir. \"Kıtâl\" (savaş) sûresi diye de anılır. Müslümanların Mekke müşrikleriyle silahlı mücadeleye girdiği, savaş ve esirlerle ilgili hükümlere ihtiyaç duyulduğu bir dönemde iner (4). Savaştan kaçınan, kalplerinde hastalık bulunan münafıkların tutumunu teşhir eder (20-30). 13. ayetin, hicret yolculuğunda Peygamberimizin Mekke'ye dönüp \"Sen Allah'ın en sevdiğim beldesisin; halkın beni çıkarmasaydı çıkmazdım\" demesi üzerine indiği rivayet edilir.",
+  "konular": [
+   "İman edenler ile inkâr edenlerin karşılaştırılması",
+   "Savaş ve esir hükümleri (4)",
+   "Allah'a yardım edene yardım (7)",
+   "Cennet nehirleri (15)",
+   "Kur'an üzerinde tefekkür (24)",
+   "Münafıkların hâli"
+  ]
+ },
+ {
+  "n": 48,
+  "isim": "Adını, ilk ayette Peygamberimize müjdelenen \"apaçık fetih\"ten alır.",
+  "ozet": "Hudeybiye Antlaşması'nı \"apaçık bir fetih\" olarak niteler. Ağaç altında yapılan Rıdvan Biatı'nı (18), müminlerin kalbine sekînet inmesini, Mescid-i Harâm'a güven içinde girme müjdesini (27) ve Peygamberimiz ile ashabının vasıflarını (29) anlatır.",
+  "nuzul": "Medine'de, hicretin 6. yılında Hudeybiye Antlaşması'ndan dönerken yolda inmiştir. Müslümanlar o yıl umre yapamadan dönmek zorunda kaldıkları için üzgündü; sûre, bu antlaşmanın büyük bir zafer olduğunu bildirdi. Nitekim iki yıl sonra Mekke fethedildi.",
+  "konular": [
+   "Hudeybiye barışının fetih oluşu",
+   "Kalplere sekînet inmesi (4)",
+   "Rıdvan Biatı (18)",
+   "Mescid-i Harâm'a girme müjdesi (27)",
+   "Peygamberimiz ve ashabının vasıfları (29)"
+  ],
+  "fazilet": "Peygamberimiz bu sûre indiğinde \"Bu gece bana, üzerine güneşin doğduğu her şeyden daha sevimli bir sûre indirildi\" buyurmuştur (Buhârî, Tefsîr (48) 1).",
+  "onemli": [
+   {
+    "ayet": "18",
+    "not": "Rıdvan Biatı: Hz. Osman'ın öldürüldüğü haberi üzerine sahâbîlerin ağaç altında Peygamberimize ölümüne biat etmesi ve Allah'ın onlardan razı olduğunun bildirilmesi."
+   }
+  ]
+ },
+ {
+  "n": 49,
+  "isim": "Adını 4. ayette geçen ve Peygamberimizin hanımlarının odaları anlamına gelen \"hucurât\" kelimesinden alır.",
+  "ozet": "Toplum ahlâkının temel ilkelerini veren kısa ama son derece kapsamlı bir sûredir: Peygamber huzurunda edep, haberlerin doğruluğunu araştırmak, müminler arasını düzeltmek, alay etmemek, kötü lakap takmamak, kötü zandan, tecessüsten ve gıybetten sakınmak. İnsanların kavimler ve kabileler hâlinde yaratılmasının tanışmak için olduğu ve üstünlüğün takvada olduğu (13) bildirilir.",
+  "nuzul": "Nüzul sırasına göre 106. sûredir; Mücâdele'den sonra, Medine'de, hicretin 9. yılı civarında inmiştir. \"Heyetler yılı\" (Senetü'l-vüfûd) diye anılan bu dönemde Arap kabilelerinden heyetler Medine'ye akın ediyor, İslâm'a yeni girenler Peygamber huzurundaki edebi ve toplum ahlâkını öğrenmeye ihtiyaç duyuyordu. Sûre; Peygamber huzurunda edebi, haberlerin doğruluğunu araştırmayı, müminler arasında barışı, alay, sû-i zan, tecessüs ve gıybetten kaçınmayı öğretir. 13. ayet insanların tek bir erkek ve kadından yaratıldığını ve üstünlüğün yalnızca takvada olduğunu bildirir; 14. ayet \"iman ettik\" diyen bedevîlere \"Henüz iman etmediniz; 'İslâm'a girdik' deyin\" cevabını verir.",
+  "konular": [
+   "Allah ve Resûlü'nün önüne geçmemek (1-5)",
+   "Haberi araştırmak (6)",
+   "Müminlerin kardeşliği ve barış (9-10)",
+   "Alay, lakap, zan, tecessüs ve gıybet (11-12)",
+   "Üstünlüğün takvada oluşu (13)",
+   "İman ile İslâm arasındaki fark (14)"
+  ],
+  "onemli": [
+   {
+    "ayet": "2-5",
+    "not": "Benî Temîm heyetinin Peygamberimize odalarının dışından yüksek sesle seslenmesi ve huzurda sesin yükseltilmesi üzerine indi (Buhârî, Tefsîr (49) 1-2)."
+   },
+   {
+    "ayet": "6",
+    "not": "Zekât toplamaya gönderilen Velîd b. Ukbe'nin Benî Mustalik hakkında yanlış haber getirmesi üzerine, haberin araştırılması emredildi."
+   }
+  ]
+ },
+ {
+  "n": 50,
+  "isim": "Adını, başındaki \"Kâf\" harfinden alır.",
+  "ozet": "Öldükten sonra dirilmeyi inkâr edenlere, gökyüzünün yapısı, yağmurla dirilen toprak ve önceki kavimlerin akıbeti üzerinden cevap verir. Allah'ın insana şah damarından daha yakın olduğu (16), sağında ve solunda yazıcı meleklerin bulunduğu (17-18), ölüm sarhoşluğu ve cehennemin \"Daha yok mu?\" demesi anlatılır.",
+  "nuzul": "Nüzul sırasına göre 34. sûredir; Mürselât'tan sonra, Beled'den önce, Mekke döneminin ilk yıllarında inmiştir. Müşriklerin içlerinden bir uyarıcı çıkmasına şaşırdığı ve \"Ölüp toprak olduktan sonra mı? Bu, akla uzak bir dönüş!\" (2-3) diyerek dirilişi inkâr ettiği bir ortamda iner. Göklerin, yerin, yağmurun ve bitkilerin yaratılışını dirilişin delili olarak gösterir (6-11); Allah'ın insana şah damarından daha yakın olduğunu (16) ve söylenen her sözün yazıldığını (18) bildirir.",
+  "konular": [
+   "Öldükten sonra diriliş",
+   "Şah damarından yakın olan Allah (16)",
+   "Amelleri yazan melekler (17-18)",
+   "Ölüm sarhoşluğu (19)",
+   "Cennet ve cehennem sahneleri"
+  ],
+  "fazilet": "Peygamberimiz Cuma hutbelerinde minberde sıkça Kâf sûresini okurdu (Müslim, Cuma 50-52). Bayram namazlarında da Kâf ve Kamer sûrelerini okuduğu rivayet edilmiştir (Müslim, Salâtü'l-îdeyn 14)."
+ },
+ {
+  "n": 51,
+  "isim": "Adını, ilk ayette üzerine yemin edilen ve tozu toprağı savuran rüzgârlardan (zâriyât) alır.",
+  "ozet": "Ahiret vaadinin mutlaka gerçekleşeceğini yeminlerle bildirir. Hz. İbrâhim'e misafir olarak gelen meleklerin müjdesi, Lût, Firavun, Âd, Semûd ve Nûh kavimlerinin akıbetine kısaca değinilir. İnsanın ve cinlerin yaratılış gayesinin Allah'a kulluk olduğu (56) ve rızkın gökte olduğu (22) bildirilir.",
+  "nuzul": "Nüzul sırasına göre 67. sûredir; Ahkâf'tan sonra, Gâşiye'den önce Mekke'de inmiştir; üslubu ve konularıyla ilk dönem sûrelerine benzer. Müşriklerin ahireti ve hesabı inkâr ettiği, Peygamberimiz hakkında \"sihirbaz\" ve \"deli\" gibi çelişkili sözler söylediği (8-9, 52) bir ortamda iner. Rüzgârlara yemin ederek verilen sözün mutlaka gerçekleşeceğini bildirir; Hz. İbrâhim'e gelen melek misafirler, Lût, Mûsâ, Âd, Semûd ve Nûh kavimleriyle örnek verir. 56. ayet, cin ve insanların yalnızca Allah'a kulluk etsinler diye yaratıldığını bildirir.",
+  "konular": [
+   "Ahiretin kesinliği",
+   "Takva sahiplerinin seher vakti istiğfarı (17-18)",
+   "Rızkın gökte olması (22)",
+   "Hz. İbrâhim'in misafirleri",
+   "Yaratılış gayesi: kulluk (56)"
+  ]
+ },
+ {
+  "n": 52,
+  "isim": "Adını, ilk ayette üzerine yemin edilen ve Hz. Mûsâ'ya vahyin geldiği Tûr dağından alır.",
+  "ozet": "Rabbin azabının mutlaka gerçekleşeceğini bildirir; cennet nimetlerini ve iman eden ailelerin cennette bir araya getirilmesini (21) anlatır. Müşriklerin Peygamberimiz hakkındaki \"kâhin, mecnun, şair\" iddialarını sorularla çürütür.",
+  "nuzul": "Nüzul sırasına göre 76. sûredir; Secde'den sonra, Mülk'ten önce, Mekke döneminin ortalarında inmiştir. Müşriklerin Peygamberimize \"kâhin\", \"deli\" ve \"şair\" dediği ve başına bir felaket gelmesini beklediği (29-30) bir ortamda; onların iddialarını art arda gelen \"yoksa...\" sorularıyla (30-43) çürütür. Cübeyr b. Mut'im, Bedir esirleri için Medine'ye geldiğinde Peygamberimizin akşam namazında bu sûreyi okuduğunu duymuş, 35-37. ayetlere gelince \"kalbim neredeyse yerinden uçacaktı\" demiş; bu, onun gönlüne imanın ilk girişi olmuştur (Buhârî, Tefsîr (52) 1).",
+  "konular": [
+   "Azabın kesinliği",
+   "Cennet ehlinin nimetleri",
+   "İman eden neslin atalarına katılması (21)",
+   "Müşriklerin iddialarının çürütülmesi",
+   "Sabır ve tesbih emri (48-49)"
+  ],
+  "fazilet": "Bedir esirleri hakkında görüşmek için Medine'ye gelen Cübeyr b. Mut'im, Peygamberimizin akşam namazında Tûr sûresini okuduğunu işitmiş ve \"Kalbim neredeyse yerinden uçacaktı\" diyerek imanın kalbine o an yerleştiğini anlatmıştır (Buhârî, Tefsîr (52) 1)."
+ },
+ {
+  "n": 53,
+  "isim": "Adını, ilk ayette üzerine yemin edilen yıldızdan (necm) alır.",
+  "ozet": "Peygamberimizin hevâsından konuşmadığını, söylediklerinin vahiy olduğunu bildirir (3-4). Cebrâil'in aslî suretinde görülmesi ve Mi'rac'da Sidretü'l-müntehâ'ya varış anlatılır. Lât, Uzzâ ve Menât putlarının hiçbir hakikati olmadığı; insan için ancak çalıştığının karşılığı olduğu (39) bildirilir.",
+  "nuzul": "Mekke'de, nübüvvetin 5. yılı civarında inmiştir. Peygamberimizin Kâbe'de açıktan okuduğu ilk sûrelerdendir. Sûrenin sonundaki secde ayetini okuyup secde ettiğinde, orada bulunan Müslümanlar ve müşriklerin hepsi secdeye kapanmıştır (Buhârî, Tefsîr (53) 4).",
+  "konular": [
+   "Vahyin hakikati (1-18)",
+   "Mi'rac ve Sidretü'l-müntehâ",
+   "Putların gerçek dışılığı",
+   "Kimsenin başkasının günahını yüklenmemesi (38)",
+   "İnsana ancak emeğinin karşılığı (39-41)"
+  ],
+  "onemli": [
+   {
+    "ayet": "62",
+    "not": "Secde ayetidir."
+   }
+  ]
+ },
+ {
+  "n": 54,
+  "isim": "Adını, ilk ayette bildirilen Ay'ın (kamer) yarılması mucizesinden alır.",
+  "ozet": "\"Kıyamet yaklaştı ve ay yarıldı\" ayetiyle başlar. Nûh, Âd, Semûd, Lût ve Firavun kavimlerinin yalanlamaları ve akıbetleri kısa ve çarpıcı sahnelerle anlatılır. \"Andolsun ki Kur'an'ı öğüt için kolaylaştırdık; öğüt alan yok mu?\" ayeti dört kez tekrarlanır.",
+  "nuzul": "Mekke döneminde, müşriklerin Peygamberimizden mucize istemesi üzerine Ay'ın ikiye yarıldığını gördükleri hâlde \"Bu bir büyüdür\" demelerinin ardından inmiştir. Ay'ın yarılması (inşikâk-ı kamer) sahih hadislerle nakledilmiştir (Buhârî, Menâkıb 27; Müslim, Sıfatü'l-münâfıkîn 43-47).",
+  "konular": [
+   "Ay'ın yarılması mucizesi",
+   "Kur'an'ın öğüt için kolaylaştırılması",
+   "Nûh tufanı",
+   "Âd, Semûd, Lût ve Firavun'un akıbeti",
+   "Her şeyin bir kader (ölçü) ile yaratılması (49)"
+  ],
+  "fazilet": "Peygamberimiz bayram namazlarında Kâf ve Kamer sûrelerini okurdu (Müslim, Salâtü'l-îdeyn 14)."
+ },
+ {
+  "n": 55,
+  "isim": "Adını, ilk ayette geçen ve Allah'ın sonsuz merhametini ifade eden \"er-Rahmân\" isminden alır.",
+  "ozet": "Kur'an'ı öğreten, insanı yaratıp ona beyanı öğreten Rahmân'ın sayısız nimetini sıralar. \"Rabbinizin hangi nimetlerini yalanlarsınız?\" ayeti insanlara ve cinlere hitaben 31 kez tekrarlanır. Yeryüzündeki her şeyin fâni, yalnız Allah'ın bâkî olduğu (26-27) bildirilir; ardından cennet tasvirleri gelir.",
+  "nuzul": "Mushaflarımızın esas aldığı sıralamada Medenî sayılsa da âlimlerin çoğuna göre Mekke'de inmiştir. Müşriklerin \"Rahmân da nedir?\" (Furkân 25:60) sorusuna cevap niteliğindedir.",
+  "konular": [
+   "Kur'an'ı öğreten Rahmân",
+   "Kâinattaki denge ve ölçü (7-9)",
+   "Nimetlerin yalanlanamazlığı",
+   "Her şeyin fâniliği (26-27)",
+   "Cennetlerin tasviri",
+   "İhsanın karşılığı ihsandır (60)"
+  ],
+  "fazilet": "Peygamberimiz bu sûreyi sahâbîlere okuyup sessiz kalmaları üzerine, cinlere okuduğunda onların her \"Fe bi-eyyi âlâi...\" ayetinde \"Rabbimiz! Nimetlerinden hiçbirini yalanlamayız, hamd sanadır\" dediklerini haber vermiştir (Tirmizî, Tefsîr (55) 1)."
+ },
+ {
+  "n": 56,
+  "isim": "Adını, ilk ayette kıyamet için kullanılan ve \"mutlaka gerçekleşecek olay\" anlamına gelen \"vâkıa\" kelimesinden alır.",
+  "ozet": "Kıyamette insanların üç gruba ayrılacağını anlatır: öne geçenler (sâbikûn), sağdakiler (ashâbü'l-yemîn) ve soldakiler (ashâbü'ş-şimâl). Ekin, su ve ateş gibi nimetler üzerinden diriliş delilleri sunulur. Kur'an'a ancak temizlenmiş olanların dokunabileceği (79) bildirilir.",
+  "nuzul": "Nüzul sırasına göre 46. sûredir; Tâhâ'dan sonra, Şuarâ'dan önce, Mekke döneminin ortalarında inmiştir. Tâhâ sûresinin Hz. Ömer'in Müslüman olmasına vesile olduğu dönemin hemen ardından iner. Müşriklerin \"Biz ve atalarımız ölüp toprak ve kemik olduktan sonra mı diriltileceğiz?\" (47-48) itirazına karşı kıyametin mutlaka kopacağını bildirir ve insanları üç sınıfa ayırır: öne geçenler (sâbikûn), sağdakiler (ashâbü'l-yemîn) ve soldakiler (ashâbü'ş-şimâl). 75-82. ayetlerin, yağmuru Allah'tan değil yıldızların doğuşundan bilenler hakkında indiği İbn Abbâs'tan rivayet edilir (Müslim, Îmân).",
+  "konular": [
+   "Kıyamet ve üç grup insan",
+   "Sâbikûnun nimetleri",
+   "Ekin, su ve ateş üzerinden tefekkür (63-73)",
+   "Kur'an'ın değeri (77-80)",
+   "Ölüm anı (83-96)"
+  ],
+  "fazilet": "\"Her gece Vâkıa sûresini okuyan fakirlik görmez\" şeklinde bir rivayet vardır (Beyhakî, Şuabü'l-îmân); senedi zayıftır."
+ },
+ {
+  "n": 57,
+  "isim": "Adını, 25. ayette insanlar için büyük bir güç ve faydalar barındırdığı bildirilen demirden (hadîd) alır.",
+  "ozet": "Göklerde ve yerde olanların Allah'ı tesbih ettiğini bildirir. Allah'ın Evvel, Âhir, Zâhir ve Bâtın olduğu (3), nerede olursanız olun sizinle beraber olduğu (4) anlatılır. İnfaka teşvik, kalplerin Allah'ı anmakla yumuşaması (16), dünya hayatının oyun ve eğlenceden ibaret oluşu (20) ve kadere iman (22-23) işlenir.",
+  "nuzul": "Medine'de, muhtemelen Uhud ile Hudeybiye arasındaki dönemde inmiştir. Fetihten önce infak edip savaşanların daha üstün derecede olduğu (10) belirtilir.",
+  "konular": [
+   "Allah'ın isim ve sıfatları (1-6)",
+   "Allah yolunda infak ve güzel borç (7-11)",
+   "Müminlerin ve münafıkların kıyametteki nuru (12-15)",
+   "Kalplerin huşû ile yumuşaması (16)",
+   "Dünya hayatının gerçek mahiyeti (20)",
+   "Demir ve adalet (25)"
+  ]
+ },
+ {
+  "n": 58,
+  "isim": "Adını, ilk ayette kocası hakkında Peygamberimizle konuşan ve Allah'a şikâyette bulunan kadının \"tartışması\"ndan (mücâdele) alır.",
+  "ozet": "Cahiliye döneminden kalan ve eşini annesine benzeterek boşama sayılan \"zıhar\" âdetini kaldırır ve kefaretini belirler. Gizli konuşmanın (fısıltı) âdâbı, meclislerde yer açma ve iman edenlerle ilim verilenlerin derecelerinin yükseltilmesi (11) anlatılır.",
+  "nuzul": "Medine'de inmiştir. Havle binti Sa'lebe, kocası Evs b. Sâmit'in kendisine zıhar yaptığını Peygamberimize şikâyet etmiş ve çocuklarının perişan olacağını söyleyerek Allah'a yakarmıştı. Hz. Âişe: \"İşitmesi her sesi kuşatan Allah'a hamdolsun; o kadın odanın bir köşesinde konuşuyordu, sözlerinin bir kısmını ben duymuyordum; Allah ise işitti\" demiştir (Nesâî, Talâk 33; İbn Mâce, Mukaddime 13).",
+  "konular": [
+   "Zıhar ve kefareti (1-4)",
+   "Allah'ın her konuşmayı işitmesi (7)",
+   "Gizli konuşma adabı (8-10)",
+   "Meclis adabı ve ilim ehlinin derecesi (11)",
+   "Allah'ın düşmanlarıyla dostluk kurmamak (22)"
+  ]
+ },
+ {
+  "n": 59,
+  "isim": "Adını, 2. ayette geçen ve Benî Nadîr Yahudilerinin Medine'den topluca sürgün edilmesini ifade eden \"haşr\" kelimesinden alır.",
+  "ozet": "Ahdini bozan Benî Nadîr'in sürgününü, savaşsız elde edilen malların (fey) paylaşımını anlatır. Ensarın, kendileri ihtiyaç içinde olsa bile muhacirleri kendilerine tercih etmesi (îsâr) övülür (9). \"Herkes yarın için ne hazırladığına baksın\" (18) uyarısı ve Allah'ın güzel isimlerinin sayıldığı ayetler (22-24) bu sûrededir.",
+  "nuzul": "Medine'de, hicretin 4. yılında inmiştir. Benî Nadîr Yahudileri Peygamberimizle yaptıkları antlaşmayı bozup ona suikast girişiminde bulununca kuşatılmış ve Medine'den çıkarılmışlardır.",
+  "konular": [
+   "Benî Nadîr'in sürgünü",
+   "Fey mallarının paylaşımı (6-10)",
+   "Ensarın îsârı (9)",
+   "Sonra gelenlerin duası (10)",
+   "Münafıkların vaatleri",
+   "Yarın için hazırlık (18)",
+   "Esmâü'l-Hüsnâ (22-24)"
+  ],
+  "onemli": [
+   {
+    "ayet": "9",
+    "not": "Bir Ensarî, yeterli yemeği olmadığı hâlde Peygamberimizin misafirini evine götürüp çocuklarını uyutmuş ve lambayı söndürerek kendisi yemeyip misafirine yedirmişti; ayet bu îsârı övmektedir (Buhârî, Tefsîr (59) 6)."
+   }
+  ]
+ },
+ {
+  "n": 60,
+  "isim": "Adını, 10. ayette Mekke'den hicret ederek gelen mümin kadınların \"imtihan edilmesi\"ni emreden hükümden alır.",
+  "ozet": "Allah'ın ve müminlerin düşmanlarını dost edinmeyi yasaklar; Hz. İbrâhim'i bu konuda örnek gösterir. Müslümanlarla din konusunda savaşmayan ve onları yurtlarından çıkarmayanlara iyilik ve adalet yapmanın yasaklanmadığını (8) bildirir. Hicret eden kadınlar ve onların biatı (12) hakkında hükümler içerir.",
+  "nuzul": "Medine'de, Hudeybiye ile Mekke'nin fethi arasında (h.6-8) inmiştir. Sahâbî Hâtıb b. Ebû Beltea'nın, Mekke'deki ailesini korumak amacıyla fetih hazırlığını Kureyş'e bildiren gizli mektubu ele geçirilince sûrenin ilk ayetleri inmiştir (Buhârî, Tefsîr (60) 1).",
+  "konular": [
+   "Düşmanları dost edinmemek (1-3)",
+   "Hz. İbrâhim'in örnekliği (4-6)",
+   "Barış içindeki gayrimüslimlere iyilik ve adalet (8-9)",
+   "Hicret eden kadınlar (10-11)",
+   "Kadınların biatı (12)"
+  ]
+ },
+ {
+  "n": 61,
+  "isim": "Adını, 4. ayette Allah'ın, kendi yolunda kenetlenmiş bir bina gibi saf bağlayarak mücadele edenleri sevdiğinin bildirilmesinden alır.",
+  "ozet": "\"Ey iman edenler! Yapmayacağınız şeyi niçin söylüyorsunuz?\" (2) uyarısıyla başlar. Hz. Îsâ'nın kendisinden sonra \"Ahmed\" adında bir peygamberin geleceğini müjdelemesi (6), müminleri elem verici azaptan kurtaracak ticaret (10-13) ve Havârilerin Allah'ın yardımcıları olması (14) anlatılır.",
+  "nuzul": "Medine'de inmiştir. Bir grup sahâbî \"Allah'a en sevimli ameli bilseydik onu yapardık\" demişti; bunun üzerine bu sûre inmiş ve Peygamberimiz onu başından sonuna kadar onlara okumuştur (Tirmizî, Tefsîr (61) 1).",
+  "konular": [
+   "Söz ile eylemin uyumu (2-3)",
+   "Kenetlenmiş saflar (4)",
+   "Hz. Îsâ'nın \"Ahmed\" müjdesi (6)",
+   "Allah'ın nurunu söndürmek isteyenler (8)",
+   "Kurtuluş ticareti (10-13)"
+  ]
+ },
+ {
+  "n": 62,
+  "isim": "Adını, 9. ayette Cuma günü namaza çağrıldığında Allah'ı anmaya koşulmasını emreden hükümden alır.",
+  "ozet": "Allah'ın ümmîler arasından onlara ayetlerini okuyan, onları arındıran ve Kitap ile hikmeti öğreten bir peygamber gönderdiğini bildirir. Tevrat'ı yüklenip gereğini yapmayanları kitap taşıyan merkebe benzetir (5). Cuma namazına koşmayı, alışverişi bırakmayı ve namazdan sonra Allah'ın lütfundan rızık aramayı emreder.",
+  "nuzul": "Medine'de inmiştir. Son ayet, Peygamberimiz Cuma hutbesi okurken Şam'dan gelen bir ticaret kervanının sesini duyan cemaatin çoğunun kervana koşması üzerine inmiştir (Buhârî, Cuma 38; Müslim, Cuma 36).",
+  "konular": [
+   "Peygamberimizin görevleri (2)",
+   "Bilip uygulamayanların misali (5)",
+   "Cuma namazı (9-10)",
+   "Ticaret ve eğlencenin ibadete tercih edilmemesi (11)"
+  ],
+  "fazilet": "Peygamberimiz Cuma namazında Cuma ve Münâfikûn sûrelerini okurdu (Müslim, Cuma 61)."
+ },
+ {
+  "n": 63,
+  "isim": "Adını münafıkların özelliklerini anlatan ilk ayetlerden alır.",
+  "ozet": "Münafıkların yalan yeminlerini, dış görünüşleriyle insanları aldatmalarını ve Müslümanlara karşı kin beslemelerini anlatır. Müminlere, mallarının ve çocuklarının kendilerini Allah'ı anmaktan alıkoymaması ve ölüm gelmeden infak etmeleri öğütlenir (9-11).",
+  "nuzul": "Medine'de, hicretin 5. veya 6. yılında Benî Mustalik gazvesi dönüşünde inmiştir. Münafıkların başı Abdullah b. Übey'in \"Medine'ye dönersek şerefli olan, zelil olanı oradan çıkaracak\" sözünü genç sahâbî Zeyd b. Erkam Peygamberimize bildirmiş, İbn Übey ise inkâr edip yemin etmişti; ardından bu sûre Zeyd'i doğrulayarak inmiştir (Buhârî, Tefsîr (63) 1-5).",
+  "konular": [
+   "Münafıkların vasıfları",
+   "Yalan yemin",
+   "İzzetin Allah'a, Resûlü'ne ve müminlere ait oluşu (8)",
+   "Mal ve evladın Allah'ı unutturmaması (9)",
+   "Ölüm gelmeden infak (10-11)"
+  ]
+ },
+ {
+  "n": 64,
+  "isim": "Adını, 9. ayette kıyamet gününün \"aldanış\" (teğâbün) günü olarak nitelenmesinden alır.",
+  "ozet": "Tevhid, peygamberlik ve ahireti kısaca hatırlatır. Hiçbir musibetin Allah'ın izni olmadan gelmeyeceği ve Allah'a iman edenin kalbine hidayet verileceği (11) bildirilir. Eşlerin ve çocukların bir imtihan olabileceği, gücü yettiğince Allah'tan sakınmak (16) öğütlenir.",
+  "nuzul": "Medine döneminin başlarında inmiştir; bazı âlimler Mekkî olduğunu söylemiştir. 14. ayetin, Mekke'de Müslüman olup hicret etmek isteyen bazı kimseleri eşleri ve çocuklarının engellemesi üzerine indiği rivayet edilir (Tirmizî, Tefsîr (64) 1).",
+  "konular": [
+   "Allah'ın kudreti ve ilmi",
+   "Kıyamet: aldanış günü",
+   "Musibet ve hidayet (11)",
+   "Eş ve çocukların imtihanı (14-15)",
+   "Gücü yettiğince takva (16)",
+   "Allah'a güzel borç vermek (17)"
+  ]
+ },
+ {
+  "n": 65,
+  "isim": "Adını, boşanma (talâk) hükümlerini içermesinden alır.",
+  "ozet": "Boşanmanın iddet süresine uygun yapılmasını, iddet sürelerini, boşanan kadının barınma ve nafaka hakkını, çocuğun emzirilmesini düzenler. Hükümlerin arasında takva ve tevekkülün bereketi vurgulanır: \"Kim Allah'tan sakınırsa Allah ona bir çıkış yolu açar ve onu ummadığı yerden rızıklandırır\" (2-3).",
+  "nuzul": "Medine'de inmiştir. Abdullah b. Ömer'in hanımını hayız hâlinde boşaması üzerine Peygamberimizin ona dönüş yapmasını emretmesi bu hükümlerle ilgilidir (Buhârî, Talâk 1).",
+  "konular": [
+   "İddete uygun boşama",
+   "İddet süreleri (4)",
+   "Nafaka ve emzirme (6-7)",
+   "Takva ve çıkış yolu (2-3)",
+   "Zorluktan sonra kolaylık (7)"
+  ]
+ },
+ {
+  "n": 66,
+  "isim": "Adını, ilk ayette Peygamberimizin Allah'ın kendisine helal kıldığı bir şeyi kendine \"haram kılması\"ndan (tahrîm) alır.",
+  "ozet": "Peygamber ailesinde yaşanan bir olay üzerinden aile içi sadakat ve sır saklamayı öğretir. Müminlere kendilerini ve ailelerini ateşten korumaları (6) ve samimi bir tövbeyle Allah'a dönmeleri (8) emredilir. Hz. Nûh ve Hz. Lût'un inkârcı hanımları ile Firavun'un mümin hanımı Âsiye ve Hz. Meryem örnek olarak sunulur.",
+  "nuzul": "Medine'de inmiştir. Peygamberimiz Zeyneb validemizin evinde bal şerbeti içmiş, Hz. Âişe ile Hz. Hafsa'nın tavrı üzerine bir daha bal içmeyeceğine yemin etmişti; sûrenin ilk ayetleri bunun üzerine inmiştir (Buhârî, Tefsîr (66) 1).",
+  "konular": [
+   "Helali haram kılmamak ve yemin kefareti (1-2)",
+   "Aile içinde sır ve sadakat",
+   "Aileyi ateşten korumak (6)",
+   "Samimi tövbe (tevbe-i nasûh) (8)",
+   "İnkârcı ve mümin kadın örnekleri (10-12)"
+  ]
+ },
+ {
+  "n": 67,
+  "isim": "Adını, ilk ayette mülkün (hükümranlığın) elinde olduğu Allah'ın yüceltilmesinden alır. \"Tebâreke\" diye de anılır.",
+  "ozet": "Ölümü ve hayatı, hanginizin daha güzel amel yapacağını sınamak için yaratan Allah'ı tanıtır (2). Yedi kat göğün kusursuz yaratılışı, yıldızlar, cehennem bekçilerinin kâfirlere soruları, yeryüzünün insana boyun eğdirilmesi, kuşların havada tutulması gibi deliller sunulur.",
+  "nuzul": "Nüzul sırasına göre 77. sûredir; Tûr'dan sonra, Hâkka'dan önce, Mekke döneminde inmiştir. Müşriklerin tevhidi ve dirilişi reddettiği, putlarının kendilerini koruyacağını sandığı bir ortamda; göklerin kusursuz düzeni, yeryüzünün insana boyun eğdirilmesi ve havada süzülen kuşlar gibi gözle görülen delillerle Allah'ın mutlak hükümranlığını anlatır. 13. ayetin, müşriklerin birbirine \"Sesinizi alçaltın ki Muhammed'in ilâhı duymasın\" demeleri üzerine indiği rivayet edilir. Son ayetler (28-30), müşriklerin Peygamberimizin ve ashabının ölümünü beklemesine cevaptır.",
+  "konular": [
+   "Hayat ve ölümün imtihan için yaratılışı (2)",
+   "Kusursuz yaratılış (3-4)",
+   "Cehennem ehlinin itirafları",
+   "Gizliyi ve açığı bilen Allah (13-14)",
+   "Yeryüzünün boyun eğdirilmesi (15)",
+   "Kuşların uçuşu (19)"
+  ],
+  "fazilet": "\"Kur'an'da otuz ayetlik bir sûre vardır ki sahibine şefaat eder ve onu bağışlatır: Tebârekellezî bi-yedihi'l-mülk\" (Tirmizî, Fezâilü'l-Kur'ân 9; Ebû Dâvûd, Salât 327). Peygamberimiz Mülk ve Secde sûrelerini okumadan uyumazdı (Tirmizî)."
+ },
+ {
+  "n": 68,
+  "isim": "Adını, ilk ayette üzerine yemin edilen kalemden alır. \"Nûn\" diye de anılır.",
+  "ozet": "Peygamberimizin müşriklerin iddia ettiği gibi mecnun olmadığını, aksine yüce bir ahlâk üzere bulunduğunu (4) bildirir. Fakirlere pay vermemek için sabah erkenden bahçelerine giden ve bahçeleri yanan kardeşlerin kıssası (17-33) ve Hz. Yûnus'un sabırsızlığına işaret edilir.",
+  "nuzul": "Nüzul sırasına göre ikinci sûredir; Alak sûresinin ilk ayetlerinden sonra, vahyin ilk günlerinde inmiştir (bazı âlimlere göre sûrenin bir kısmı biraz daha sonra inmiştir). Peygamberimiz tebliğe başlayınca müşrikler onu \"mecnun\" diye itham etmişti; sûre \"Sen Rabbinin nimeti sayesinde deli değilsin\" (2) ve \"Sen elbette yüce bir ahlâk üzeresin\" (4) diyerek bu iftiraya cevap verir. 10-16. ayetlerde vasıfları sayılan, çok yemin eden, koğuculuk yapan, malı ve oğulları çok olan kişinin Velîd b. Muğîre olduğu rivayet edilir. Bahçe sahipleri kıssası (17-33) nimete nankörlüğün sonunu, Hz. Yûnus'un kıssası (48-50) sabrı öğretir.",
+  "konular": [
+   "Kalem ve yazının değeri",
+   "Peygamberimizin yüce ahlâkı (4)",
+   "Bahçe sahiplerinin kıssası (17-33)",
+   "Hz. Yûnus ve sabır (48-50)",
+   "Kıskanç bakışlar (nazar) (51)"
+  ],
+  "onemli": [
+   {
+    "ayet": "4",
+    "not": "\"Sen elbette yüce bir ahlâk üzeresin.\" Hz. Âişe'ye Peygamberimizin ahlâkı sorulduğunda \"Onun ahlâkı Kur'an idi\" demiştir (Müslim, Müsâfirîn 139)."
+   }
+  ]
+ },
+ {
+  "n": 69,
+  "isim": "Adını, kıyameti ifade eden ve \"mutlaka gerçekleşecek olan\" anlamına gelen \"el-Hâkka\" kelimesinden alır.",
+  "ozet": "Semûd, Âd, Firavun ve Lût kavimlerinin akıbetini hatırlatarak kıyameti tasvir eder. Amel defteri sağından verilen müminin sevinci ve solundan verilen kâfirin pişmanlığı anlatılır. Kur'an'ın şair veya kâhin sözü değil, Âlemlerin Rabbinden indirilmiş olduğu vurgulanır (40-43).",
+  "nuzul": "Mekke döneminin ilk yıllarında inmiştir. Hz. Ömer, Müslüman olmadan önce Peygamberimizi Kâbe'de bu sûreyi okurken dinlediğini ve Kur'an'ın şiir olmadığını o zaman anladığını anlatmıştır (Ahmed b. Hanbel, Müsned, I, 17).",
+  "konular": [
+   "Kıyametin dehşeti",
+   "Önceki kavimlerin helaki",
+   "Amel defterinin sağdan ve soldan verilmesi",
+   "Kur'an'ın ilâhî kaynağı (40-47)"
+  ]
+ },
+ {
+  "n": 70,
+  "isim": "Adını, 3. ayette Allah'ın \"yükseliş yollarının sahibi\" (zi'l-meâric) olarak nitelenmesinden alır.",
+  "ozet": "Azabı alaya alarak isteyenlere, kıyametin elli bin yıl gibi uzun bir gün olduğunu bildirir. İnsanın aceleci ve hırslı yaratıldığını; ancak namazlarına devam eden, mallarında muhtaç için bir hak bulunan, iffetini koruyan ve emanete riayet edenlerin bundan müstesna olduğunu anlatır (19-35).",
+  "nuzul": "Mekke döneminde inmiştir. Müşriklerden birinin alaycı bir şekilde \"Eğer bu gerçekse üzerimize gökten taş yağdır\" diyerek azap istemesi üzerine indiği rivayet edilir.",
+  "konular": [
+   "Azap isteyenlere cevap",
+   "Kıyamet gününün uzunluğu",
+   "İnsanın sabırsızlığı (19-21)",
+   "Namaz kılanların vasıfları (22-35)"
+  ]
+ },
+ {
+  "n": 71,
+  "isim": "Adını, sûrenin baştan sona anlattığı Hz. Nûh'tan alır.",
+  "ozet": "Hz. Nûh'un kavmini gece gündüz, gizli ve açık olarak dokuz yüz elli yıl boyunca tevhide çağırmasını ve onların inadını anlatır. İstiğfarın bol yağmur, mal, evlat, bahçe ve ırmaklara vesile olacağı (10-12) bildirilir. Kavminin putları (Vedd, Suvâ', Yeğûs, Yeûk ve Nesr) ve Nûh'un duası yer alır.",
+  "nuzul": "Nüzul sırasına göre 71. sûredir; Nahl'den sonra, İbrâhîm'den önce, Mekke döneminin ortalarında inmiştir. Peygamberimizin yıllardır süren tebliğine rağmen Mekkelilerin inadının sürdüğü ve müminlerin baskı altında olduğu bir dönemde; Hz. Nûh'un gece gündüz, gizli ve açık davetini ve kavminin parmaklarını kulaklarına tıkayıp elbiselerine bürünmesini (5-9) anlatarak Peygamberimizi teselli eder. İstiğfarın yağmur, mal, evlat ve bahçelerle bereket getirdiği (10-12) bu sûrede bildirilir. 23. ayette adı geçen Vedd, Süvâ', Yegûs, Ye'ûk ve Nesr'in, Nûh kavminin salih insanları olup ölümlerinden sonra heykelleri yapılarak zamanla putlaştırıldığı İbn Abbâs'tan nakledilir (Buhârî, Tefsîr (71) 1).",
+  "konular": [
+   "Hz. Nûh'un davet yöntemleri",
+   "İstiğfarın bereketi (10-12)",
+   "Yaratılıştaki deliller",
+   "Nûh kavminin putları (23)",
+   "Nûh'un mağfiret duası (28)"
+  ]
+ },
+ {
+  "n": 72,
+  "isim": "Adını, Kur'an'ı dinleyip iman eden cinlerden alır.",
+  "ozet": "Bir grup cinin Kur'an'ı dinleyip hayran kaldığını ve kavimlerine dönüp onları tevhide çağırdığını anlatır. Cinlerin de mükellef olduğu, aralarında mümin ve kâfir bulunduğu, mescidlerin yalnız Allah'a ait olduğu (18) ve gaybı Allah'tan başka kimsenin bilmediği (26-27) bildirilir.",
+  "nuzul": "Mekke döneminde inmiştir. Peygamberimiz Ukâz panayırına giderken Nahle'de ashabına sabah namazı kıldırırken okuduğu Kur'an'ı bir grup cin dinlemiş, sûre bunun üzerine inmiştir (Buhârî, Ezân 105; Müslim, Salât 149).",
+  "konular": [
+   "Cinlerin Kur'an'ı dinlemesi",
+   "Cinlerin inançları ve sözleri",
+   "Mescidlerin Allah'a ait oluşu (18)",
+   "Gaybın yalnız Allah'a ait oluşu (26-27)"
+  ]
+ },
+ {
+  "n": 73,
+  "isim": "Adını, ilk ayette Peygamberimize \"ey örtüsüne bürünen\" (müzzemmil) diye seslenilmesinden alır.",
+  "ozet": "Peygamberimize gecenin bir kısmında kalkıp namaz kılması ve Kur'an'ı tertil ile (ağır ağır, tane tane) okuması emredilir; çünkü kendisine \"ağır bir söz\" (vahiy) yüklenecektir. Sabır ve tevekkül öğütlenir. Son ayette gece namazındaki yükümlülük hafifletilir.",
+  "nuzul": "Mekke'de, nüzul sırasına göre üçüncü sûre olarak, nübüvvetin ilk yıllarında inmiştir. Son ayetin (20), gece namazının ağırlığı üzerine yaklaşık bir yıl sonra veya Medine'de indiği bildirilir.",
+  "konular": [
+   "Gece namazı emri",
+   "Kur'an'ı tertil ile okumak (4)",
+   "Vahyin ağırlığı (5)",
+   "Sabır ve güzel bir şekilde uzaklaşma (10)",
+   "Gece namazının hafifletilmesi (20)"
+  ]
+ },
+ {
+  "n": 74,
+  "isim": "Adını, ilk ayette Peygamberimize \"ey bürünüp sarınan\" (müddessir) diye seslenilmesinden alır.",
+  "ozet": "\"Kalk ve uyar! Rabbini yücelt, elbiseni temiz tut\" emirleriyle peygamberliğin tebliğ dönemini başlatır. Kur'an'ı \"büyü\" diye nitelemeye karar veren Velîd b. Muğîre'nin hâli (11-25) ve cehennemin on dokuz bekçisi anlatılır.",
+  "nuzul": "Mekke'de, ilk vahiyden sonra vahyin bir süre kesildiği \"fetret\" döneminin ardından inen ilk ayetlerdir. Peygamberimiz, Hira'da gördüğü meleği gök ile yer arasında bir kürsüde tekrar görünce korkarak evine dönmüş ve \"Beni örtün\" demiş; bunun üzerine bu sûrenin ilk ayetleri inmiştir (Buhârî, Bed'ü'l-vahy 3; Tefsîr (74) 1).",
+  "konular": [
+   "Tebliğe başlama emri (1-7)",
+   "Temizlik ve sabır",
+   "Velîd b. Muğîre'nin Kur'an'ı değerlendirmesi (11-25)",
+   "Cehennemin bekçileri (30-31)",
+   "Herkesin kazandığına rehin oluşu (38)"
+  ]
+ },
+ {
+  "n": 75,
+  "isim": "Adını kıyamet gününden (kıyâme) alır.",
+  "ozet": "Kıyamet günü ve öldükten sonra dirilişi, insanın parmak uçlarına varıncaya kadar yeniden yaratılacağını (4) anlatır. Kendini kınayan nefis (nefs-i levvâme), insanın kendisine şahit oluşu ve ölüm anı tasvir edilir. Peygamberimize vahyi ezberlemek için acele etmemesi öğretilir.",
+  "nuzul": "Mekke döneminin ilk yıllarında inmiştir. Peygamberimiz vahiy inerken unutmamak için Cebrâil ile birlikte dilini hareket ettirerek tekrar ederdi; 16-19. ayetler bu durumla ilgilidir ve Kur'an'ı toplayıp okutmanın Allah'a ait olduğunu bildirir (Buhârî, Bed'ü'l-vahy 4).",
+  "konular": [
+   "Kıyamet ve diriliş",
+   "Nefs-i levvâme (2)",
+   "Parmak uçlarının yeniden yaratılması (4)",
+   "Vahyin ezberletilmesi (16-19)",
+   "Ölüm anı (26-30)"
+  ]
+ },
+ {
+  "n": 76,
+  "isim": "Adını, ilk ayette insanın yaratılışından söz edilmesinden alır. \"Dehr\" (zaman) adıyla da anılır.",
+  "ozet": "İnsanın karışık bir damladan yaratılıp imtihan edildiğini, ona doğru yolun gösterildiğini anlatır. İyilerin (ebrâr) vasıfları sayılır: Adaklarını yerine getirirler, kıyamet gününden korkarlar ve kendileri istediği hâlde yemeği yoksula, yetime ve esire yalnızca Allah rızası için yedirirler (7-10). Ardından cennet nimetleri tasvir edilir.",
+  "nuzul": "Mushaflarımızda Medenî kabul edilir; bazı âlimler Mekkî olduğunu söylemiştir. 8-9. ayetlerin Hz. Ali ve Hz. Fâtıma ailesinin iftar yemeklerini yoksul, yetim ve esire vermeleri hakkında indiğine dair bir rivayet de nakledilmiştir; ancak bu rivayetin senedi zayıftır.",
+  "konular": [
+   "İnsanın yaratılışı ve imtihanı",
+   "Ebrârın vasıfları (5-10)",
+   "Karşılık beklemeden iyilik (9)",
+   "Cennet nimetleri",
+   "Sabır ve zikir emri (24-26)"
+  ],
+  "fazilet": "Peygamberimiz Cuma günü sabah namazında Secde ve İnsân sûrelerini okurdu (Buhârî, Cuma 10; Müslim, Cuma 64)."
+ },
+ {
+  "n": 77,
+  "isim": "Adını, ilk ayette üzerine yemin edilen ve art arda gönderilen rüzgârlardan veya meleklerden (mürselât) alır.",
+  "ozet": "Kıyametin mutlaka gerçekleşeceğini yeminlerle bildirir. \"O gün yalanlayanların vay hâline!\" ayeti on kez tekrarlanarak kıyamet sahneleri, insanın yaratılışı ve yeryüzündeki nimetler hatırlatılır.",
+  "nuzul": "Mekke döneminin ilk yıllarında inmiştir. Abdullah b. Mes'ûd, bu sûrenin Mina'da bir mağarada Peygamberimizle birlikteyken indiğini anlatmıştır (Buhârî, Tefsîr (77) 1).",
+  "konular": [
+   "Kıyametin kesinliği",
+   "Yalanlayanlara uyarı",
+   "İnsanın yaratılışı",
+   "Takva sahiplerinin nimetleri"
+  ]
+ },
+ {
+  "n": 78,
+  "isim": "Adını, ilk ayetlerde müşriklerin birbirine sorduğu \"büyük haber\"den (nebe'), yani kıyamet ve dirilişten alır.",
+  "ozet": "Yeryüzünün döşek, dağların kazık, uykunun dinlenme, gecenin örtü kılınması gibi nimetleri hatırlatarak öldükten sonra dirilişin delillerini sunar. Kıyamet, cehennem ve cennet tasvir edilir; inkârcının \"Keşke toprak olsaydım\" diyeceği bildirilir (40).",
+  "nuzul": "Nüzul sırasına göre 80. sûredir; Meâric'ten sonra, Nâziât'tan önce, Mekke'de inmiştir. Amme cüzünün ilk sûresidir. Peygamberimiz öldükten sonra dirilişi haber verince müşrikler kendi aralarında bunu tartışmaya başlamış, kimi inkâr etmiş, kimi şüpheye düşmüştü; sûre \"Neyi soruşturuyorlar? O büyük haberi (nebe') mi?\" (1-2) diye başlar. Yeryüzünün döşek, dağların kazık, gecenin örtü kılınması gibi yaratılış delilleriyle (6-16) dirilişin kesinliğini, ardından cehennem ve cennet tasvirleriyle hesabı anlatır.",
+  "konular": [
+   "Büyük haber: kıyamet",
+   "Kâinattaki nimetler (6-16)",
+   "Hüküm günü",
+   "Cehennem ve cennet",
+   "İnkârcının pişmanlığı (40)"
+  ]
+ },
+ {
+  "n": 79,
+  "isim": "Adını, ilk ayette üzerine yemin edilen ve canları söküp alan meleklerden (nâziât) alır.",
+  "ozet": "Kıyametin dehşetini, Hz. Mûsâ'nın Firavun'a gönderilişini ve Firavun'un \"Ben sizin en yüce rabbinizim\" diyerek helak oluşunu anlatır. Rabbinin makamından korkup nefsini kötü arzulardan alıkoyanın varacağı yerin cennet olduğu (40-41) bildirilir.",
+  "nuzul": "Nüzul sırasına göre 81. sûredir; Nebe'den sonra, İnfitâr'dan önce, Mekke'de inmiştir. Müşriklerin \"Çürümüş kemikler olduktan sonra mı geri döndürüleceğiz?\" (10-12) diyerek dirilişle alay ettiği ve \"Kıyamet ne zaman?\" diye ısrarla sorduğu bir ortamda iner. Hz. Mûsâ ile Firavun kıssasını (15-26) azgınlığın sonuna örnek gösterir. 42-44. ayetler, kıyametin vaktini soranlara bu bilginin yalnızca Allah katında olduğunu, Peygamberin görevinin ise uyarmak olduğunu bildirir.",
+  "konular": [
+   "Ölüm melekleri",
+   "Hz. Mûsâ ve Firavun",
+   "Göklerin ve yerin yaratılışı",
+   "Nefsini hevâdan alıkoymak (40-41)",
+   "Kıyametin vaktini yalnız Allah'ın bilmesi"
+  ]
+ },
+ {
+  "n": 80,
+  "isim": "Adını, ilk ayette geçen \"yüzünü ekşitti\" (abese) ifadesinden alır.",
+  "ozet": "Tebliğde insanlar arasında ayrım yapılmaması gerektiğini, hakikati samimiyetle arayan kişinin ileri gelenlerden daha değerli olduğunu öğretir. İnsanın yaratılışı, yiyeceklerin yeryüzünden çıkarılması ve kıyamette kişinin kardeşinden, annesinden, babasından, eşinden ve çocuklarından kaçacağı (34-37) anlatılır.",
+  "nuzul": "Mekke döneminin ilk yıllarında inmiştir. Peygamberimiz Kureyş'in ileri gelenlerine İslâm'ı anlatırken âmâ sahâbî Abdullah b. Ümmü Mektûm gelip bir şey sormuş, Peygamberimiz yüzünü ekşiterek onunla ilgilenmemişti; sûre bunun üzerine indi. Peygamberimiz bundan sonra onu \"Rabbimin, kendisi hakkında beni uyardığı kişiye merhaba!\" diyerek karşılar ve ona değer verirdi (Tirmizî, Tefsîr (80) 1; Muvatta', Kur'ân 8).",
+  "konular": [
+   "Tebliğde eşitlik",
+   "Kur'an'ın değeri",
+   "İnsanın yaratılışı ve nankörlüğü",
+   "Nimetler üzerinde düşünmek (24-32)",
+   "Kıyamette herkesin kendi derdine düşmesi"
+  ]
+ },
+ {
+  "n": 81,
+  "isim": "Adını, ilk ayette güneşin \"dürülmesi\" (tekvîr) ile başlayan kıyamet tasvirinden alır.",
+  "ozet": "Güneşin dürülmesi, yıldızların dökülmesi, dağların yürütülmesi, denizlerin kaynatılması gibi kıyamet alametlerini sıralar. Diri diri toprağa gömülen kız çocuğuna \"Hangi günahtan dolayı öldürüldün?\" diye sorulacağı (8-9) bildirilir. Vahyi getiren Cebrâil'in vasıfları ve Kur'an'ın kovulmuş şeytanın sözü olmadığı anlatılır.",
+  "nuzul": "Nüzul sırasına göre 7. sûredir; Tebbet'ten sonra, A'lâ'dan önce, vahyin ilk yıllarında inmiştir. Müşriklerin Peygamberimizi \"mecnun\" sayıp vahyin kaynağını sorguladığı bir ortamda; güneşin dürülmesi, yıldızların dökülmesi, diri diri gömülen kız çocuğuna hangi suçla öldürüldüğünün sorulması (8-9) gibi kıyamet sahnelerini canlı bir üslupla anlatır. Kur'an'ı getiren elçinin güvenilir ve güçlü Cebrâil olduğunu, Peygamberimizin onu apaçık ufukta gördüğünü (19-24) bildirir.",
+  "konular": [
+   "Kıyamet alametleri",
+   "Diri gömülen kız çocuğunun sorgulanması (8-9)",
+   "Amel defterlerinin açılması",
+   "Cebrâil ve vahyin güvenilirliği",
+   "Kur'an'ın âlemlere öğüt oluşu"
+  ],
+  "fazilet": "\"Kıyamet gününe gözüyle görür gibi bakmak isteyen Tekvîr, İnfitâr ve İnşikâk sûrelerini okusun\" (Tirmizî, Tefsîr (81) 1)."
+ },
+ {
+  "n": 82,
+  "isim": "Adını, ilk ayette göğün \"yarılması\"ndan (infitâr) alır.",
+  "ozet": "Kıyamet günü göğün yarılması, yıldızların saçılması ve kabirlerin açılmasını anlatır. \"Ey insan! Seni, kerîm olan Rabbine karşı aldatan nedir?\" (6) sorusuyla insanı uyarır; amelleri yazan değerli meleklerden (10-12) bahseder ve iyilerle kötülerin akıbetini bildirir.",
+  "nuzul": "Nüzul sırasına göre 82. sûredir; Nâziât'tan sonra, İnşikâk'tan önce, Mekke'de inmiştir. Dirilişi ve hesabı inkâr eden, Allah'ın lütfuna rağmen gaflete dalan insana \"Ey insan! Seni, keremi bol Rabbine karşı aldatan nedir?\" (6) diye seslenir. Her insanın üzerinde amellerini yazan değerli yazıcı meleklerin (kirâmen kâtibîn, 10-12) bulunduğunu ve hesap gününde kimsenin kimseye fayda veremeyeceğini (19) bildirir.",
+  "konular": [
+   "Kıyamet sahneleri",
+   "İnsanı Rabbine karşı aldatan şey (6-8)",
+   "Yazıcı melekler (10-12)",
+   "İyilerin ve kötülerin akıbeti"
+  ]
+ },
+ {
+  "n": 83,
+  "isim": "Adını, ilk ayette ölçü ve tartıda hile yapanlardan (mutaffifîn) alır.",
+  "ozet": "Alırken tam ölçüp verirken eksik ölçenleri şiddetle uyarır. Kötülerin amel defteri Siccîn'de, iyilerinki İlliyyîn'de yazılıdır. Günahların kalpleri pas gibi kaplaması (14) ve dünyada müminlerle alay edenlerin ahirette durumunun tersine döneceği anlatılır.",
+  "nuzul": "Mushaflarımızın sıralamasında Mekke döneminin son sûresi olarak kabul edilir; bazı âlimler hicretin hemen ardından Medine'de indiğini söylemiştir. İbn Abbâs'a göre Peygamberimiz Medine'ye geldiğinde Medineliler ölçüde en çok hile yapan insanlardı; bu sûre inince ölçülerini düzelttiler (İbn Mâce, Ticârât 35).",
+  "konular": [
+   "Ölçü ve tartıda hile",
+   "Siccîn ve İlliyyîn",
+   "Günahların kalbi paslandırması (14)",
+   "Ebrârın nimetleri",
+   "Müminlerle alay edenler"
+  ]
+ },
+ {
+  "n": 84,
+  "isim": "Adını, ilk ayette göğün \"yarılıp çatlaması\"ndan (inşikâk) alır.",
+  "ozet": "Kıyamet günü göğün yarılıp yerin düzleştirileceğini bildirir. Amel defteri sağından verilenin kolay bir hesapla sevinçle ailesine döneceği, arkasından verilenin ise helak diye bağıracağı anlatılır. İnsanın hâlden hâle geçeceği (19) belirtilir.",
+  "nuzul": "Nüzul sırasına göre 83. sûredir; İnfitâr'dan sonra, Rûm'dan önce, Mekke'de inmiştir. Kıyamette göğün yarılıp Rabbine boyun eğeceğini anlatarak, insanın Rabbine doğru zahmetle çabalayıp sonunda O'na kavuşacağını (6) bildirir. Kitabı sağından verilenlerle arkasından verilenlerin hâlini karşılaştırır. Kur'an okunduğunda secde etmeyen müşrikleri kınayan 21. ayet secde ayetidir.",
+  "konular": [
+   "Kıyamet sahneleri",
+   "Amel defterinin verilişi",
+   "İnsanın aşamalı hayatı (19)",
+   "Kur'an okunduğunda secde etmek (21)"
+  ],
+  "fazilet": "Ebû Hüreyre bu sûreyi okuyup secde etmiş ve Peygamberimizin de bu sûrede secde ettiğini söylemiştir (Buhârî, Ezân 100; Müslim, Mesâcid 107).",
+  "onemli": [
+   {
+    "ayet": "21",
+    "not": "Secde ayetidir."
+   }
+  ]
+ },
+ {
+  "n": 85,
+  "isim": "Adını, ilk ayette üzerine yemin edilen \"burçlarla dolu\" gökten alır.",
+  "ozet": "İnananları ateş dolu hendeklere atarak işkence eden \"Ashâb-ı Uhdûd\"un (hendek sahipleri) kıssasını anlatır. Müminlere yapılan zulmün Allah katında karşılıksız kalmayacağı, Allah'ın Gafûr ve Vedûd olduğu (14) ve Kur'an'ın Levh-i Mahfûz'da korunduğu (21-22) bildirilir.",
+  "nuzul": "Mekke döneminde, müşriklerin Müslümanlara işkencelerinin arttığı yıllarda inmiştir. İşkence altındaki müminlere sabır ve sebat örneği olarak geçmişteki inananların direnişini hatırlatır. Ashâb-ı Uhdûd'a dair genç, sihirbaz, rahip ve kral kıssası sahih hadiste ayrıntılı olarak anlatılmıştır (Müslim, Zühd 73).",
+  "konular": [
+   "Ashâb-ı Uhdûd'un kıssası (4-10)",
+   "Zalimlere uyarı",
+   "Allah'ın Vedûd ve Gafûr oluşu (14)",
+   "Firavun ve Semûd",
+   "Kur'an'ın Levh-i Mahfûz'da korunması (21-22)"
+  ]
+ },
+ {
+  "n": 86,
+  "isim": "Adını, ilk ayette üzerine yemin edilen ve geceleyin parlayarak gelen yıldızdan (târık) alır.",
+  "ozet": "Her nefsin üzerinde bir gözetleyici bulunduğunu (4) bildirir. İnsanın atılan bir sudan yaratılışı ve onu yaratanın tekrar diriltmeye kadir olduğu, sırların ortaya döküleceği gün ve Kur'an'ın hak ile bâtılı ayıran ciddi bir söz olduğu anlatılır.",
+  "nuzul": "Nüzul sırasına göre 36. sûredir; Beled'den sonra, Kamer'den önce, Mekke döneminin ilk yıllarında inmiştir. Müşriklerin dirilişi imkânsız gördüğü ve Kur'an'a karşı tuzak kurduğu (15-16) bir ortamda; her nefsin üzerinde bir koruyucu bulunduğunu (4), insanın atılan bir sudan yaratıldığını ve onu yaratan Allah'ın tekrar diriltmeye de kadir olduğunu (5-8) bildirir. Kur'an'ın hak ile bâtılı ayıran kesin bir söz olduğunu, şaka olmadığını (13-14) vurgular.",
+  "konular": [
+   "Her nefsin gözetlenmesi (4)",
+   "İnsanın yaratılışı ve dirilişi (5-8)",
+   "Sırların ortaya çıkacağı gün (9)",
+   "Kur'an'ın kesin söz oluşu (13-14)"
+  ]
+ },
+ {
+  "n": 87,
+  "isim": "Adını, ilk ayetteki \"Yüce (A'lâ) Rabbinin adını tesbih et\" emrinden alır.",
+  "ozet": "Yaratıp düzene koyan, ölçüp yol gösteren Allah'ı tesbihe çağırır. Peygamberimize Kur'an'ın unutturulmayacağı (6) vaat edilir. Arınanın ve Rabbinin adını anıp namaz kılanın kurtuluşa erdiği, ahiretin daha hayırlı ve kalıcı olduğu (17) ve bu hakikatin İbrâhim ile Mûsâ'nın sahifelerinde de bulunduğu bildirilir.",
+  "nuzul": "Mekke'de, nüzul sırasına göre sekizinci sûre olarak inmiştir. Secdede okunan \"Sübhâne rabbiye'l-a'lâ\" tesbihi bu sûrenin ilk ayetine dayanır (Ebû Dâvûd, Salât 151).",
+  "konular": [
+   "Allah'ı tesbih",
+   "Yaratma, düzenleme ve hidayet (2-3)",
+   "Kur'an'ın korunması (6-7)",
+   "Arınanın kurtuluşu (14-15)",
+   "Ahiretin üstünlüğü (16-17)"
+  ],
+  "fazilet": "Peygamberimiz bayram ve Cuma namazlarında A'lâ ile Gâşiye sûrelerini okurdu (Müslim, Cuma 62). Vitir namazında da A'lâ, Kâfirûn ve İhlâs sûrelerini okuduğu bildirilmiştir (Ebû Dâvûd, Vitr 4)."
+ },
+ {
+  "n": 88,
+  "isim": "Adını, kıyameti ifade eden ve \"her şeyi kuşatan\" anlamındaki \"Gâşiye\" kelimesinden alır.",
+  "ozet": "Kıyamet günü bitkin ve yorgun düşen yüzlerle mutlu ve hoşnut yüzleri karşılaştırır. İnsanları devenin nasıl yaratıldığına, göğün nasıl yükseltildiğine, dağların nasıl dikildiğine ve yerin nasıl yayıldığına bakarak tefekküre çağırır (17-20). Peygamberin görevinin zorlamak değil, hatırlatmak olduğu (21-22) bildirilir.",
+  "nuzul": "Nüzul sırasına göre 68. sûredir; Zâriyât'tan sonra, Kehf'ten önce, Mekke'de inmiştir. Kıyameti \"her şeyi kuşatan olay\" (gâşiye) olarak anar; o gün yüzlerin bir kısmının zillet, bir kısmının mutluluk içinde olacağını karşılaştırır. Ahireti inkâr eden Mekkelilere, gözlerinin önündeki deveye, göğe, dağlara ve yeryüzüne bakıp düşünmeyi (17-20) öğütler. Peygamberimize \"Sen ancak bir hatırlatıcısın; onların üzerinde bir zorba değilsin\" (21-22) buyurularak tebliğin sınırı belirlenir.",
+  "konular": [
+   "Kıyamette iki grup yüz",
+   "Cehennem ve cennet tasvirleri",
+   "Yaratılış üzerinde tefekkür (17-20)",
+   "Peygamberin hatırlatıcılığı (21-22)"
+  ],
+  "fazilet": "Peygamberimiz bayram ve Cuma namazlarında A'lâ ile Gâşiye'yi okurdu (Müslim, Cuma 62)."
+ },
+ {
+  "n": 89,
+  "isim": "Adını, ilk ayette üzerine yemin edilen \"fecr\"den (tan yeri ağarması) alır.",
+  "ozet": "Fecre, on geceye, çifte ve teke yemin ederek başlar. Âd (İrem), Semûd ve Firavun'un akıbetini hatırlatır. İnsanın bolluk ve darlıkla imtihan edildiğini, yetime ikram etmemenin, yoksulu doyurmaya teşvik etmemenin ve mal sevgisinin kınandığını anlatır. Sûre, \"Ey huzura ermiş nefis! Rabbine dön\" (27-30) müjdesiyle sona erer.",
+  "nuzul": "Nüzul sırasına göre 10. sûredir; Leyl'den sonra, Duhâ'dan önce, Mekke döneminin ilk yıllarında inmiştir. Mekke'nin zengin ileri gelenlerinin servet ve gücü Allah'ın sevgisinin işareti saydığı, yetime ikram etmediği, yoksulu doyurmaya teşvik etmediği, mirası haksızca yiyip malı aşırı sevdiği (15-20) bir ortamda iner. Âd, İrem, Semûd ve Firavun'un helakini hatırlatarak bolluğun da darlığın da imtihan olduğunu öğretir. Son ayetler (27-30) \"Ey huzura kavuşmuş nefis!\" (nefs-i mutmainne) hitabıyla müminin Rabbine kavuşmasını müjdeler. Yemin edilen \"on gece\"nin, Zilhicce ayının ilk on gecesi olduğu yorumu yaygındır.",
+  "konular": [
+   "Fecir ve on gece",
+   "Âd, Semûd ve Firavun",
+   "Bolluk ve darlık imtihanı (15-16)",
+   "Yetim ve yoksul hakkı (17-20)",
+   "Mutmain nefis (27-30)"
+  ]
+ },
+ {
+  "n": 90,
+  "isim": "Adını, ilk ayette üzerine yemin edilen \"şehir\"den (beled), yani Mekke'den alır.",
+  "ozet": "İnsanın zorluk ve meşakkat içinde yaratıldığını (4), kendisine iki yolun gösterildiğini (10) bildirir. Ahirette kurtuluş için aşılması gereken \"sarp yokuş\"u (akabe) açıklar: Köle azat etmek, açlık gününde yakın yetimi ve yoksulu doyurmak, iman edip sabrı ve merhameti tavsiye etmek (11-17).",
+  "nuzul": "Mekke döneminin ilk yıllarında inmiştir. \"Sen bu şehirde bulunmaktayken\" (2) ifadesi, Peygamberimizin Mekke'de karşılaştığı zorluklara işaret eder.",
+  "konular": [
+   "Mekke'ye yemin",
+   "İnsanın zorlukla yaratılışı (4)",
+   "İki yol (10)",
+   "Sarp yokuş: köle azadı ve yoksulu doyurmak (11-16)",
+   "Sabrı ve merhameti tavsiye (17)"
+  ]
+ },
+ {
+  "n": 91,
+  "isim": "Adını, ilk ayette üzerine yemin edilen güneşten (şems) alır.",
+  "ozet": "Güneş, ay, gündüz, gece, gök, yer ve insan nefsi üzerine yemin edilir. Nefse kötülüğü ve takvayı ilham edenin Allah olduğu, nefsini arındıranın kurtulduğu, onu kirletenin ise ziyana uğradığı (9-10) bildirilir. Semûd kavminin dişi deveyi kesmesi ve helaki ibret olarak anlatılır.",
+  "nuzul": "Nüzul sırasına göre 26. sûredir; Kadir'den sonra, Bürûc'tan önce, Mekke döneminin ilk yıllarında inmiştir. Güneş, ay, gündüz, gece, gök ve yer üzerine art arda yeminlerle başlayan sûre, nefsin yaratılışını ve ona kötülüğün de iyiliğin de ilham edildiğini (7-8) bildirir; nefsini arındıranın kurtulacağını, onu kötülüğe gömenin ziyana uğrayacağını (9-10) vurgular. Peygamberlerini yalanlayıp Allah'ın devesini kesen Semûd kavminin helaki (11-15), Peygamberimizi yalanlayan Mekkelilere bir uyarıdır.",
+  "konular": [
+   "Kâinat ve nefis üzerine yeminler",
+   "Nefsin takva ve fücur ilhamı (8)",
+   "Nefsi arındırmanın kurtuluşu (9-10)",
+   "Semûd ve dişi deve"
+  ]
+ },
+ {
+  "n": 92,
+  "isim": "Adını, ilk ayette üzerine yemin edilen geceden (leyl) alır.",
+  "ozet": "İnsanların çabalarının farklı olduğunu bildirir: Verip Allah'tan sakınan ve en güzeli tasdik edene kolaylık yolu, cimrilik edip kendini müstağnî görene ise zorluk yolu kolaylaştırılır. Malını arınmak için veren ve bunu karşılık beklemeden yalnız Allah rızası için yapanın ateşten uzak tutulacağı müjdelenir (17-21).",
+  "nuzul": "Mekke döneminin ilk yıllarında inmiştir. Son ayetlerin, işkence gören Bilâl-i Habeşî gibi Müslüman köleleri satın alıp azat eden Hz. Ebû Bekir hakkında indiği rivayet edilir (Hâkim, Müstedrek).",
+  "konular": [
+   "İnsan çabalarının farklılığı",
+   "Cömertlik ve kolaylık yolu (5-7)",
+   "Cimrilik ve zorluk yolu (8-10)",
+   "Karşılık beklemeden infak (17-21)"
+  ]
+ },
+ {
+  "n": 93,
+  "isim": "Adını, ilk ayette üzerine yemin edilen kuşluk vaktinden (duhâ) alır.",
+  "ozet": "Peygamberimize Rabbinin onu terk etmediği ve ona darılmadığı müjdelenir; ahiretin dünyadan daha hayırlı olacağı ve Rabbinin ona razı olacağı şeyler vereceği bildirilir. Yetimken barındırılması, yol bilmezken yol gösterilmesi ve fakirken zengin kılınması hatırlatılır. Yetime kahretmemek, isteyeni azarlamamak ve nimeti anlatmak emredilir.",
+  "nuzul": "Mekke'de, ilk vahiylerden sonra vahyin bir süre kesildiği dönemde inmiştir. Bu arada müşriklerden bir kadının \"Rabbi onu terk etti\" demesi üzerine sûre inmiş ve Peygamberimizi teselli etmiştir (Buhârî, Tefsîr (93) 1; Müslim, Cihâd 114-115).",
+  "konular": [
+   "Allah'ın Peygamberini terk etmediği (3)",
+   "Ahiretin daha hayırlı oluşu (4)",
+   "Geçmiş nimetlerin hatırlatılması (6-8)",
+   "Yetim ve isteyene karşı tavır (9-10)",
+   "Nimeti anlatmak (11)"
+  ]
+ },
+ {
+  "n": 94,
+  "isim": "Adını ilk ayetteki \"göğsün açılması\"ndan (inşirâh) alır. \"Şerh\" ve \"Elem neşrah\" diye de anılır.",
+  "ozet": "Peygamberimizin göğsünün açıldığını, belini büken yükün kaldırıldığını ve şanının yüceltildiğini bildirir. \"Şüphesiz zorlukla beraber bir kolaylık vardır\" müjdesi iki kez tekrarlanır. Bir işi bitirince diğerine koyulmak ve yalnız Rabbine yönelmek emredilir.",
+  "nuzul": "Mekke'de, Duhâ sûresinden hemen sonra, Peygamberimizin tebliğde zorluklarla karşılaştığı ilk yıllarda inmiştir. Duhâ sûresinin devamı gibidir.",
+  "konular": [
+   "Göğsün açılması (1)",
+   "Yükün kaldırılması (2-3)",
+   "Peygamberimizin şanının yüceltilmesi (4)",
+   "Zorlukla beraber kolaylık (5-6)",
+   "Gayret ve Rabbe yöneliş (7-8)"
+  ]
+ },
+ {
+  "n": 95,
+  "isim": "Adını, ilk ayette üzerine yemin edilen incirden (tîn) alır.",
+  "ozet": "İncir, zeytin, Tûr-i Sînâ ve emin belde Mekke üzerine yemin edilerek insanın en güzel biçimde yaratıldığı (4) bildirilir. İnsanın, iman edip salih amel işlemedikçe aşağıların aşağısına indirileceği ve Allah'ın hâkimlerin en hâkimi olduğu vurgulanır.",
+  "nuzul": "Nüzul sırasına göre 28. sûredir; Bürûc'tan sonra, Kureyş'ten önce, Mekke döneminin ilk yıllarında inmiştir. İncir ve zeytin (bu meyvelerin yetiştiği, Hz. Îsâ'nın tebliğ yeri Kudüs bölgesine işaret ettiği de söylenir), Hz. Mûsâ'ya vahyin geldiği Sînâ dağı ve Peygamberimizin şehri olan \"bu güvenli belde\" Mekke üzerine yemin ederek vahyin merkezlerini anar. İnsanın en güzel biçimde yaratıldığını (4), iman edip salih amel işleyenler dışında aşağıların aşağısına indirileceğini (5-6) bildirerek dirilişi ve hesabı inkâr edenlere seslenir.",
+  "konular": [
+   "Mübarek yerlere yemin",
+   "İnsanın en güzel biçimde yaratılışı (4)",
+   "İman ve salih amelin önemi (6)",
+   "Allah'ın en adil hâkim oluşu (8)"
+  ],
+  "fazilet": "Berâ b. Âzib, Peygamberimizi bir yolculukta yatsı namazında Tîn sûresini okurken dinlediğini ve ondan daha güzel sesli kimse işitmediğini söylemiştir (Buhârî, Ezân 102)."
+ },
+ {
+  "n": 96,
+  "isim": "Adını, 2. ayette insanın yaratıldığı \"alak\"tan (rahim duvarına tutunan embriyo) alır. \"İkra'\" (Oku) diye de anılır.",
+  "ozet": "\"Yaratan Rabbinin adıyla oku!\" emriyle başlayan ilk beş ayet, Kur'an'ın ilk inen ayetleridir; okumanın, kalemin ve ilmin değerini vurgular. Devamında kendini müstağnî görüp azan insan ve namaz kılan kulu engelleyen kişi anlatılır. Sûre, \"Secde et ve (Rabbine) yaklaş\" (19) emriyle biter.",
+  "nuzul": "İlk beş ayet, Mekke'de Hira mağarasında Ramazan ayında Peygamberimize ilk vahiy olarak inmiştir. Cebrâil \"Oku!\" demiş, Peygamberimiz \"Ben okuma bilmem\" deyince melek onu üç kez sıkıca kucaklayıp bırakmış ve bu ayetleri okumuştur (Buhârî, Bed'ü'l-vahy 3). Sonraki ayetler, Ebû Cehil'in Peygamberimizi Kâbe'de namaz kılmaktan alıkoymaya çalışması üzerine inmiştir (Müslim, Sıfatü'l-münâfıkîn 38).",
+  "konular": [
+   "İlk vahiy: Oku! (1-5)",
+   "Kalem ve ilim",
+   "İnsanın kendini yeterli görmesi (6-7)",
+   "Namaza engel olmaya çalışan",
+   "Secde ve yakınlık (19)"
+  ],
+  "onemli": [
+   {
+    "ayet": "1-5",
+    "not": "Kur'an'ın ilk inen ayetleri."
+   },
+   {
+    "ayet": "19",
+    "not": "Secde ayetidir."
+   }
+  ]
+ },
+ {
+  "n": 97,
+  "isim": "Adını, Kur'an'ın indirildiği \"Kadir\" (değer, şeref, takdir) gecesinden alır.",
+  "ozet": "Kur'an'ın Kadir gecesinde indirilmeye başlandığını, bu gecenin bin aydan daha hayırlı olduğunu, o gece meleklerin ve Ruh'un (Cebrâil) Rablerinin izniyle her iş için indiğini ve gecenin tan yeri ağarıncaya kadar bir esenlik olduğunu bildirir.",
+  "nuzul": "Nüzul sırasına göre 25. sûredir; Abese'den sonra, Şems'ten önce yer alır. Âlimlerin çoğuna göre Mekke'de, bazılarına göre Medine'de inmiştir. Kur'an'ın Ramazan ayında, bin aydan daha hayırlı olan Kadir gecesinde indirilmeye başlandığını (1-3; krş. Bakara 185, Duhân 3) bildirir. O gece meleklerin ve Ruh'un (Cebrâil) Rablerinin izniyle indiğini ve gecenin tan yeri ağarıncaya kadar esenlik olduğunu müjdeler. Peygamberimiz Kadir gecesini Ramazan'ın son on gününün tek gecelerinde aramayı tavsiye etmiştir (Buhârî, Fazlü Leyleti'l-Kadr 3).",
+  "konular": [
+   "Kur'an'ın Kadir gecesinde indirilişi",
+   "Bin aydan hayırlı gece",
+   "Meleklerin ve Cebrâil'in inişi",
+   "Sabaha kadar esenlik"
+  ],
+  "fazilet": "\"Kim inanarak ve sevabını Allah'tan umarak Kadir gecesini ihya ederse geçmiş günahları bağışlanır\" (Buhârî, Savm 6). Peygamberimiz Hz. Âişe'ye Kadir gecesinde \"Allâhümme inneke afüvvün tuhibbü'l-afve fa'fü annî\" duasını okumasını öğretmiştir (Tirmizî, Daavât 84)."
+ },
+ {
+  "n": 98,
+  "isim": "Adını, ilk ayette geçen \"apaçık delil\" anlamındaki \"beyyine\" kelimesinden alır.",
+  "ozet": "Ehl-i kitabın ve müşriklerin kendilerine apaçık delil olan Peygamber gelinceye kadar inkârlarından ayrılmadıklarını bildirir. Dinin özü özetlenir: Allah'a, dini yalnız O'na halis kılarak kulluk etmek, namazı kılmak ve zekâtı vermek (5). İman edip salih amel işleyenlerin yaratılmışların en hayırlısı olduğu müjdelenir.",
+  "nuzul": "Nüzul sırasına göre 100. sûredir; Talâk'tan sonra, Haşr'den önce, Medine'de inmiştir (bazı âlimler Mekkî olduğunu söylemiştir). Medine'de Müslümanların Yahudi ve Hristiyanlarla yakın temas içinde olduğu bir dönemde iner. Ehl-i kitap ve müşriklerin, kendilerine apaçık delil (beyyine) olan Peygamber ve Kur'an gelinceye kadar inkârlarından vazgeçmediklerini, delil geldikten sonra ise ehl-i kitabın ayrılığa düştüğünü (1-4) anlatır. Bütün peygamberlerin getirdiği dinin özünü tek ayette özetler: Allah'a dini yalnız O'na has kılarak kulluk etmek, namazı kılmak ve zekâtı vermek (5).",
+  "konular": [
+   "Apaçık delil: Peygamber ve Kur'an",
+   "Dinin özü (5)",
+   "Yaratılmışların en hayırlısı ve en kötüsü",
+   "Allah'ın razı olduğu kullar (8)"
+  ],
+  "fazilet": "Peygamberimiz Übey b. Kâ'b'a \"Allah bana, sana 'Lem yekünillezîne keferû' sûresini okumamı emretti\" buyurunca Übey \"Allah benim adımı mı andı?\" diye sorup sevincinden ağlamıştır (Buhârî, Tefsîr (98) 1; Müslim, Müsâfirîn 245)."
+ },
+ {
+  "n": 99,
+  "isim": "Adını, ilk ayette geçen ve kıyametteki büyük depremi ifade eden \"zilzâl\" kelimesinden alır.",
+  "ozet": "Kıyamet günü yerin şiddetle sarsılacağını, ağırlıklarını dışarı çıkaracağını ve üzerinde yapılanları haber vereceğini anlatır. \"Kim zerre kadar iyilik yaparsa onu görür; kim zerre kadar kötülük yaparsa onu görür\" (7-8) ayetleriyle sona erer.",
+  "nuzul": "Nüzul sırasına göre 93. sûredir; Nisâ'dan sonra, Hadîd'den önce yer alır. Mushaflarımızın esas aldığı sıralamada Medenî kabul edilir; bazı sahâbe ve tâbiîn âlimleri ise üslubu ve konusu sebebiyle Mekkî olduğunu söylemiştir. Kıyamet günü yerin şiddetle sarsılıp içindeki ağırlıkları dışarı atacağını ve üzerinde işlenen her şeyi Rabbinin bildirmesiyle haber vereceğini (1-5) anlatır. Son iki ayet, zerre kadar iyiliğin de kötülüğün de karşılıksız kalmayacağını bildirir.",
+  "konular": [
+   "Kıyamet depremi",
+   "Yerin şahitliği (4-5)",
+   "Zerre kadar iyilik ve kötülüğün karşılığı (7-8)"
+  ],
+  "fazilet": "Peygamberimiz son iki ayeti \"tek başına her şeyi kapsayan eşsiz ayet\" (el-âyetü'l-fâzzetü'l-câmia) olarak nitelemiştir (Buhârî, Müsâkât 12)."
+ },
+ {
+  "n": 100,
+  "isim": "Adını, ilk ayette üzerine yemin edilen ve soluk soluğa koşan atlardan (âdiyât) alır.",
+  "ozet": "Soluk soluğa koşan, kıvılcım saçan ve sabah baskını yapan atlar üzerine yemin edilerek insanın Rabbine karşı çok nankör olduğu ve mal sevgisinin şiddetli olduğu bildirilir. Kabirlerdekilerin diriltileceği ve göğüslerdekinin ortaya çıkacağı gün hatırlatılır.",
+  "nuzul": "Nüzul sırasına göre 14. sûredir; Asr'dan sonra, Kevser'den önce, Mekke döneminin ilk yıllarında inmiştir (Medine'de bir seriyye hakkında indiğine dair zayıf bir rivayet de vardır). Soluk soluğa koşan, nallarından kıvılcımlar saçan ve şafak vakti baskın yapan atlara yemin ederek insanın Rabbine karşı nankör olduğunu ve mal sevgisinde aşırı gittiğini (6-8) bildirir. Kabirlerdekilerin diriltilip göğüslerde saklananların ortaya çıkarılacağını (9-10) hatırlatarak servet düşkünü Mekke ileri gelenlerini uyarır.",
+  "konular": [
+   "Koşan atlara yemin",
+   "İnsanın nankörlüğü (6)",
+   "Mal sevgisi (8)",
+   "Kabirlerden diriliş"
+  ]
+ },
+ {
+  "n": 101,
+  "isim": "Adını, kıyameti ifade eden ve \"kapıyı çalan, çarpan\" anlamındaki \"el-Kâria\" kelimesinden alır.",
+  "ozet": "Kıyamet gününde insanların yayılmış pervaneler gibi, dağların atılmış renkli yün gibi olacağını anlatır. Tartıları ağır gelenin hoşnut bir hayatta, hafif gelenin ise kızgın ateşte (hâviye) olacağı bildirilir.",
+  "nuzul": "Nüzul sırasına göre 30. sûredir; Kureyş'ten sonra, Kıyâme'den önce, Mekke döneminin ilk yıllarında inmiştir. Ahireti inkâr eden Mekkelilere kıyameti kalplere çarpan büyük bir felaket (kâria) olarak tasvir eder: İnsanlar yayılmış pervaneler gibi, dağlar atılmış renkli yün gibi olacaktır (4-5). O gün amellerin tartılacağını; tartısı ağır gelenin hoşnut bir hayatta, hafif gelenin ise \"Hâviye\" denilen kızgın ateşte olacağını (6-11) bildirir.",
+  "konular": [
+   "Kıyametin dehşeti",
+   "İnsanların pervaneler gibi olması",
+   "Dağların yün gibi atılması",
+   "Amellerin tartılması (6-11)"
+  ]
+ },
+ {
+  "n": 102,
+  "isim": "Adını, ilk ayetteki \"çoklukla övünme\" (tekâsür) ifadesinden alır.",
+  "ozet": "Mal, evlat ve sayı çokluğuyla övünmenin insanı kabirlere varıncaya kadar oyaladığını bildirir. İnsanların cehennemi \"yakîn bilgisiyle\" göreceğini ve o gün verilen nimetlerden sorguya çekileceğini (8) hatırlatır.",
+  "nuzul": "Mekke döneminin ilk yıllarında inmiştir. Kabileler arasında nüfus ve servetle övünme yarışının yaygın olduğu bir ortamda inmiştir.",
+  "konular": [
+   "Çoklukla övünmenin gafleti",
+   "Kabir ziyaretiyle yüzleşme",
+   "İlme'l-yakîn ve ayne'l-yakîn",
+   "Nimetlerden hesap (8)"
+  ],
+  "fazilet": "Peygamberimiz Tekâsür sûresini okuyarak \"Âdemoğlu 'Malım, malım' der. Ey Âdemoğlu! Yiyip tükettiğin, giyip eskittiğin ya da sadaka olarak verip ahirete gönderdiğinden başka malın mı var?\" buyurmuştur (Müslim, Zühd 3)."
+ },
+ {
+  "n": 103,
+  "isim": "Adını, ilk ayette üzerine yemin edilen \"asr\"dan (zaman, çağ veya ikindi vakti) alır.",
+  "ozet": "Üç ayette kurtuluşun formülünü verir: Zamana yemin olsun ki insan ziyandadır; ancak iman edenler, salih amel işleyenler, birbirlerine hakkı ve sabrı tavsiye edenler müstesnadır.",
+  "nuzul": "Nüzul sırasına göre 13. sûredir; İnşirâh'tan sonra, Âdiyât'tan önce, Mekke döneminin ilk yıllarında inmiştir. İslâm daveti henüz küçük bir topluluk içinde yayılırken, üç ayette kurtuluşun dört şartını özetler: iman, salih amel, birbirine hakkı tavsiye ve sabrı tavsiye. Zamana (asr) yemin ederek, bu dört vasfı taşımayan her insanın ziyanda olduğunu bildirir.",
+  "konular": [
+   "Zamanın değeri",
+   "İnsanın ziyanı",
+   "Kurtuluşun dört şartı: iman, salih amel, hakkı ve sabrı tavsiye"
+  ],
+  "fazilet": "İmam Şâfiî'nin \"İnsanlar yalnızca bu sûre üzerinde düşünselerdi, bu onlara yeterdi\" dediği nakledilir. Sahâbîlerin birbirinden ayrılırken Asr sûresini okudukları rivayet edilmiştir (Taberânî, el-Mu'cemü'l-evsat)."
+ },
+ {
+  "n": 104,
+  "isim": "Adını, ilk ayette geçen ve insanları arkadan çekiştiren anlamındaki \"hümeze\" kelimesinden alır.",
+  "ozet": "İnsanları arkalarından çekiştiren, yüzlerine karşı alay eden, mal toplayıp onu sayan ve malının kendisini ebedî kılacağını sananların, her şeyi kırıp geçiren Hutame ateşine atılacağı bildirilir.",
+  "nuzul": "Mekke döneminin ilk yıllarında inmiştir. Peygamberimizi ve Müslümanları alaya alan Ahnes b. Şerîk, Velîd b. Muğîre veya Ümeyye b. Halef gibi müşrikler hakkında indiği rivayet edilir.",
+  "konular": [
+   "Gıybet ve alay",
+   "Mal hırsı",
+   "Hutame ateşi"
+  ]
+ },
+ {
+  "n": 105,
+  "isim": "Adını, Kâbe'yi yıkmak için gelen ordunun kullandığı fil (fîl) olayından alır.",
+  "ozet": "Yemen valisi Ebrehe'nin Kâbe'yi yıkmak için fillerle Mekke'ye yürümesini, Allah'ın onların tuzağını boşa çıkarıp üzerlerine Ebâbîl kuşlarıyla pişmiş çamurdan taşlar göndermesini ve onları yenmiş ekin yaprağı gibi yapmasını anlatır.",
+  "nuzul": "Mekke döneminin ilk yıllarında inmiştir. Anlatılan olay, Peygamberimizin doğduğu yıl (571) yaşanmış ve Araplar arasında \"Fil Yılı\" olarak tarih başlangıcı kabul edilmiştir. Kureyşliler bu olayı bizzat görmüş veya yakın tanıklarından dinlemişti.",
+  "konular": [
+   "Ebrehe ve fil ordusu",
+   "Kâbe'nin ilâhî korunması",
+   "Ebâbîl kuşları"
+  ]
+ },
+ {
+  "n": 106,
+  "isim": "Adını, Peygamberimizin mensup olduğu Kureyş kabilesinden alır.",
+  "ozet": "Kureyş'in kış ve yaz ticaret yolculuklarına (kışın Yemen, yazın Şam) alıştırılmasını hatırlatır. Onları açlıktan doyuran ve korkudan emin kılan Kâbe'nin Rabbine kulluk etmeye çağırır.",
+  "nuzul": "Mekke döneminin ilk yıllarında inmiştir. Fîl sûresiyle anlam bakımından bağlantılıdır: Kâbe'yi koruyan Allah, Kureyş'e de güven ve bolluk vermiştir.",
+  "konular": [
+   "Kureyş'in ticaret yolculukları",
+   "Güven ve bolluk nimeti",
+   "Kâbe'nin Rabbine kulluk"
+  ]
+ },
+ {
+  "n": 107,
+  "isim": "Adını, son ayette geçen ve en küçük yardımı ifade eden \"mâûn\" kelimesinden alır.",
+  "ozet": "Dini yalanlayanın vasıflarını sayar: Yetimi itip kakar, yoksulu doyurmaya teşvik etmez. Namazlarından gafil olan, gösteriş yapan ve en küçük yardımı bile esirgeyen namaz kılanlar uyarılır. İbadet ile sosyal sorumluluk arasındaki bağı vurgular.",
+  "nuzul": "Nüzul sırasına göre 17. sûredir; Tekâsür'den sonra, Kâfirûn'dan önce yer alır. İlk üç ayetinin Mekke'de, yetimi itip kakan ve yoksulu doyurmaya teşvik etmeyen bir müşrik lider (Ebû Cehil, Âs b. Vâil veya Velîd b. Muğîre olduğu rivayet edilir) hakkında; son dört ayetinin ise Medine'de, namazı gösteriş için kılıp ondan gafil olan ve en küçük yardımı (mâûn) bile esirgeyen münafıklar hakkında indiği görüşü vardır. Mushaflarımızda Mekkî kabul edilir. Sûre, ibadet ile sosyal sorumluluğun birbirinden ayrılamayacağını öğretir.",
+  "konular": [
+   "Dini yalanlayanın vasıfları",
+   "Yetim ve yoksul hakkı",
+   "Namazda gaflet ve riya",
+   "Yardımlaşmayı engellemek"
+  ]
+ },
+ {
+  "n": 108,
+  "isim": "Adını, Peygamberimize verilen ve \"çok hayır, bol nimet\" anlamına gelen Kevser'den alır.",
+  "ozet": "Kur'an'ın en kısa sûresidir. Peygamberimize Kevser'in verildiğini müjdeler; Rabbi için namaz kılmasını ve kurban kesmesini emreder. Asıl soyu kesik olanın, ona buğzeden düşmanı olduğunu bildirir.",
+  "nuzul": "Mekke'de inmiştir. Peygamberimizin erkek çocuğu vefat edince müşriklerden Âs b. Vâil'in onun için \"ebter\" (soyu kesik) demesi üzerine indiği rivayet edilir.",
+  "konular": [
+   "Kevser nimeti",
+   "Namaz ve kurban",
+   "Peygamber düşmanının akıbeti"
+  ],
+  "fazilet": "Peygamberimiz Kevser'in, Rabbinin kendisine vaat ettiği cennette bir nehir ve kıyamette ümmetinin geleceği bir havuz olduğunu bildirmiştir (Müslim, Salât 53)."
+ },
+ {
+  "n": 109,
+  "isim": "Adını, ilk ayette hitap edilen \"kâfirler\"den (inkâr edenler) alır.",
+  "ozet": "Tevhid konusunda hiçbir taviz verilmeyeceğini ilan eder: \"Ben sizin taptıklarınıza tapmam; siz de benim taptığıma tapmazsınız... Sizin dininiz size, benim dinim bana.\"",
+  "nuzul": "Mekke döneminde inmiştir. Kureyş'in ileri gelenleri Peygamberimize \"Bir yıl sen bizim ilâhlarımıza tap, bir yıl da biz senin ilâhına tapalım\" şeklinde bir uzlaşma teklif etmiş; sûre bu teklifin kesin reddi olarak inmiştir.",
+  "konular": [
+   "Tevhidde taviz verilmemesi",
+   "İnanç özgürlüğü ve ayrışma",
+   "\"Sizin dininiz size, benim dinim bana\""
+  ],
+  "fazilet": "Kâfirûn sûresinin Kur'an'ın dörtte birine denk olduğu bildirilmiştir (Tirmizî, Fezâilü'l-Kur'ân 10). Yatmadan önce okunması tavsiye edilmiş ve şirkten beraat olduğu bildirilmiştir (Ebû Dâvûd, Edeb 98)."
+ },
+ {
+  "n": 110,
+  "isim": "Adını, ilk ayette geçen \"Allah'ın yardımı\"ndan (nasr) alır.",
+  "ozet": "Allah'ın yardımı ve fetih geldiğinde, insanların akın akın Allah'ın dinine girdiği görüldüğünde Rabbini hamd ile tesbih etmeyi ve O'ndan bağışlanma dilemeyi emreder.",
+  "nuzul": "Medine'de inmiştir ve İbn Abbâs'a göre en son inen tam sûredir (Müslim, Tefsîr 22). Veda Haccı sırasında Mina'da indiği rivayet edilir. Hz. Ömer ve İbn Abbâs, sûrenin Peygamberimizin vefatının yaklaştığına işaret ettiğini anlamışlardır (Buhârî, Tefsîr (110) 3).",
+  "konular": [
+   "Fetih ve ilâhî yardım",
+   "İnsanların İslâm'a akın etmesi",
+   "Zafer anında tesbih, hamd ve istiğfar"
+  ],
+  "fazilet": "Hz. Âişe, bu sûre indikten sonra Peygamberimizin rükû ve secdelerinde sıkça \"Sübhâneke'llâhümme rabbenâ ve bi-hamdik, Allâhümmağfir lî\" dediğini bildirmiştir (Buhârî, Ezân 123)."
+ },
+ {
+  "n": 111,
+  "isim": "Adını ilk ayetteki \"Tebbet\" (kurusun) ifadesinden alır. Son ayette geçen \"mesed\" (hurma lifinden ip) kelimesinden dolayı \"Mesed\" diye de anılır.",
+  "ozet": "Peygamberimizin amcası olduğu hâlde ona en çok düşmanlık edenlerden Ebû Leheb ile Peygamberimizin yoluna diken serpen hanımı Ümmü Cemîl'in akıbetini bildirir. Malının ve kazandıklarının ona fayda vermeyeceği anlatılır.",
+  "nuzul": "Mekke döneminin ilk yıllarında inmiştir. \"En yakın akrabanı uyar\" ayeti inince Peygamberimiz Safâ tepesine çıkıp Kureyş'i toplamış ve onları uyarmıştı. Ebû Leheb \"Elin kurusun! Bizi bunun için mi topladın?\" deyince bu sûre inmiştir (Buhârî, Tefsîr (111) 1).",
+  "konular": [
+   "Ebû Leheb'in düşmanlığı",
+   "Mal ve kazancın fayda vermemesi",
+   "Ebû Leheb'in hanımının akıbeti"
+  ]
+ },
+ {
+  "n": 112,
+  "isim": "Adını, Allah'ın birliğini en saf ve halis şekilde ifade ettiği için \"ihlâs\" (samimiyet, arınmışlık) kelimesinden alır. \"Tevhid sûresi\" diye de anılır.",
+  "ozet": "Tevhid inancını dört ayette özetler: Allah birdir (ehad); her şey O'na muhtaçtır, O hiçbir şeye muhtaç değildir (samed); doğurmamış ve doğmamıştır; hiçbir şey O'na denk değildir.",
+  "nuzul": "Mekke döneminde inmiştir. Müşriklerin Peygamberimize \"Bize Rabbinin soyunu anlat\" demeleri üzerine indiği rivayet edilir (Tirmizî, Tefsîr (112) 1).",
+  "konular": [
+   "Allah'ın birliği (ehad)",
+   "Samed oluşu",
+   "Doğurmaması ve doğmaması",
+   "Hiçbir dengi olmaması"
+  ],
+  "fazilet": "Peygamberimiz İhlâs sûresinin Kur'an'ın üçte birine denk olduğunu bildirmiştir (Buhârî, Fezâilü'l-Kur'ân 13; Müslim, Müsâfirîn 259). Her rekâtta bu sûreyi okuyan bir sahâbîye \"Onu sevmen seni cennete sokar\" buyurmuştur (Tirmizî, Fezâilü'l-Kur'ân 11)."
+ },
+ {
+  "n": 113,
+  "isim": "Adını, ilk ayette geçen ve sabah aydınlığı anlamına gelen \"felak\" kelimesinden alır.",
+  "ozet": "Yarattığı şeylerin şerrinden, çöktüğü zaman karanlığın şerrinden, düğümlere üfleyenlerin şerrinden ve haset ettiği zaman hasetçinin şerrinden sabahın Rabbine sığınmayı öğretir.",
+  "nuzul": "Nâs sûresiyle birlikte \"Muavvizeteyn\" (sığınma sûreleri) diye anılır. Mekke'de indiği görüşü yaygın olmakla birlikte, Medine'de Peygamberimize yapılan sihir olayıyla ilişkilendiren rivayetler de bulunmaktadır.",
+  "konular": [
+   "Yaratılanların şerrinden sığınma",
+   "Karanlığın şerri",
+   "Büyü ve üfürükçülüğün şerri",
+   "Hasedin şerri"
+  ],
+  "fazilet": "\"Bu gece bana benzeri hiç görülmemiş ayetler indirildi: Kul eûzü bi-rabbi'l-felak ve Kul eûzü bi-rabbi'n-nâs\" (Müslim, Müsâfirîn 264). Peygamberimiz her gece yatağına girince İhlâs, Felak ve Nâs'ı okuyup avuçlarına üfler ve bedenini meshederdi (Buhârî, Fezâilü'l-Kur'ân 14)."
+ },
+ {
+  "n": 114,
+  "isim": "Adını, sûrede beş kez geçen \"insanlar\" (nâs) kelimesinden alır.",
+  "ozet": "Kur'an'ın son sûresidir. İnsanların Rabbi, insanların Meliki ve insanların İlâhı olan Allah'a; sinsi vesvesecinin, insanların göğüslerine vesvese veren cin ve insan şeytanlarının şerrinden sığınmayı öğretir.",
+  "nuzul": "Felak sûresiyle birlikte inmiştir ve \"Muavvizeteyn\"in ikincisidir. Peygamberimiz, nazara ve kötülüklere karşı korunmak için bu iki sûreyi okumayı tavsiye etmiş ve onlar inince diğer sığınma dualarını bırakıp bunları okumaya başlamıştır (Tirmizî, Tıb 16).",
+  "konular": [
+   "Allah'ın Rab, Melik ve İlâh oluşu",
+   "Vesvesenin şerri",
+   "Cin ve insan şeytanları"
+  ],
+  "fazilet": "Sabah ve akşam İhlâs, Felak ve Nâs sûrelerini üçer kez okumak, Peygamberimizin tavsiyesiyle kişiyi her şeye karşı korur (Ebû Dâvûd, Edeb 101; Tirmizî, Daavât 117)."
+ }
+]
