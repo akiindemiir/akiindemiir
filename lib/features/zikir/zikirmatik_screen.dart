@@ -318,7 +318,10 @@ class _ZikirmatikScreenState extends State<ZikirmatikScreen> with SingleTickerPr
     final cs = context.cs;
     final user = context.watch<UserData>();
     final progress = (_count / _t.count).clamp(0.0, 1.0);
-    final total = user.zikirTotal(_t.id);
+    // Hedefe ulaşılınca sayım kaydedilir; o ana kadar ekrandaki sayım da
+    // toplama dahil gösterilir.
+    final pending = (!_completedAll && _count < _t.count) ? _count : 0;
+    final total = user.zikirTotal(_t.id) + pending;
 
     return Scaffold(
       appBar: AppBar(
@@ -483,7 +486,7 @@ class _ZikirmatikScreenState extends State<ZikirmatikScreen> with SingleTickerPr
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Bu zikirde toplam: $total · Tüm zikirler: ${user.zikirGrandTotal}',
+                        'Bu zikirde toplam: $total · Tüm zikirler: ${user.zikirGrandTotal + pending}',
                         style: TextStyle(fontSize: 12.5, color: cs.onSurface.withValues(alpha: 0.6)),
                       ),
                       if (_t.source != null && _t.source!.isNotEmpty)

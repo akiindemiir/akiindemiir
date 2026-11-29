@@ -171,6 +171,24 @@ def group_duplicates(texts: list[str]) -> list[str]:
     return out
 
 
+_ENDS_OPEN = re.compile(r"[\w)\]]$")
+_STARTS_LOWER = re.compile(r"^[a-zçğıöşüâîû]")
+
+
+def punctuate(texts: list[str]) -> list[str]:
+    """Kaynak meallerde ayet sonundaki noktalar silinmiştir; ayetler art arda
+    okunduğunda cümleler birbirine karışmasın diye nokta ekler. Bir sonraki
+    ayetin meali küçük harfle başlıyorsa (cümle devam ediyorsa) dokunmaz."""
+    out = list(texts)
+    for i, t in enumerate(out):
+        if not t or t.startswith("^") or not _ENDS_OPEN.search(t):
+            continue
+        nxt = next((x for x in out[i + 1:] if not x.startswith("^")), "")
+        if not _STARTS_LOWER.match(nxt):
+            out[i] = t + "."
+    return out
+
+
 def dump(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -235,7 +253,7 @@ def main() -> int:
         dump(OUT / "okunus" / f"{s}.json", ok)
         for mid in MEALS:
             texts = [clean_tr(meal_data[mid][(s, i)]) for i in range(1, n + 1)]
-            dump(OUT / "meal" / mid / f"{s}.json", group_duplicates(texts))
+            dump(OUT / "meal" / mid / f"{s}.json", punctuate(group_duplicates(texts)))
         tf = [clean_tr(tafsirs[s].get(i, "")) for i in range(1, n + 1)]
         dump(OUT / "tefsir" / f"{s}.json", group_duplicates(tf))
         global_index += n

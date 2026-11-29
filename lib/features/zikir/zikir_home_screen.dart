@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show MaxLengthEnforcement;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -99,7 +100,10 @@ class _ZikirHomeScreenState extends State<ZikirHomeScreen> {
                             onSubmitted: (_) => _search(),
                             minLines: 1,
                             maxLines: 3,
+                            maxLength: 400,
+                            maxLengthEnforcement: MaxLengthEnforcement.enforced,
                             decoration: InputDecoration(
+                              counterText: '',
                               hintText: 'Örn: Rızkım artsın, sınavım var, içim daralıyor, şifa…',
                               fillColor: context.cs.surface,
                               suffixIcon: IconButton(icon: const Icon(Icons.send), onPressed: _search),
@@ -171,9 +175,11 @@ class _ZikirHomeScreenState extends State<ZikirHomeScreen> {
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
             sliver: SliverGrid.builder(
-              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                 maxCrossAxisExtent: 220,
-                mainAxisExtent: 120,
+                // İsim iki satıra, açıklama iki satıra sığacak yükseklik
+                // (yazı boyutu ayarı büyüdükçe kart da büyür).
+                mainAxisExtent: 142 * MediaQuery.textScalerOf(context).scale(14) / 14,
                 crossAxisSpacing: 10,
                 mainAxisSpacing: 10,
               ),
@@ -296,7 +302,12 @@ class _IntentGridCard extends StatelessWidget {
             children: [
               Icon(iconFor(intent.icon), color: context.kc.gold),
               const SizedBox(height: 6),
-              Text(intent.name, style: TextStyle(fontWeight: FontWeight.w700, color: cs.primary)),
+              Text(
+                intent.name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontWeight: FontWeight.w700, color: cs.primary, height: 1.25),
+              ),
               const SizedBox(height: 2),
               Expanded(
                 child: Text(

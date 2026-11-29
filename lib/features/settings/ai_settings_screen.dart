@@ -94,8 +94,11 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
                   subtitle: Text(switch (m) {
                     AiMode.server => 'API anahtarı sunucuda güvenle saklanır. "server" klasöründeki ara sunucuyu '
                         'kurup adresini girin.',
-                    AiMode.ownKey => 'Kişisel kullanım içindir. Anahtar cihazın güvenli deposunda saklanır ve istekler '
-                        'doğrudan api.anthropic.com adresine gider.',
+                    AiMode.ownKey => AppSettings.secureStorageAvailable
+                        ? 'Kişisel kullanım içindir. Anahtar cihazın güvenli deposunda saklanır ve istekler '
+                            'doğrudan api.anthropic.com adresine gider.'
+                        : 'Kişisel kullanım içindir. Linux\'ta anahtar uygulama ayarlarında (kullanıcı klasörünüzde) '
+                            'saklanır ve istekler doğrudan api.anthropic.com adresine gider.',
                     AiMode.off => 'Yalnızca çevrimdışı içerikler (sembol sözlüğü, hazır zikirler, hâl ayetleri) kullanılır.',
                   }),
                   onTap: () => s.aiMode = m,

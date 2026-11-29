@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.thekuran" "\0"
-            VALUE "FileDescription", "the_kuran" "\0"
+            VALUE "FileDescription", "The Kur'an" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "the_kuran" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.thekuran. All rights reserved." "\0"
             VALUE "OriginalFilename", "the_kuran.exe" "\0"
-            VALUE "ProductName", "the_kuran" "\0"
+            VALUE "ProductName", "The Kur'an" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

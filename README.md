@@ -1,17 +1,185 @@
-# the_kuran
+# The Kur'an
 
-The Kur'an - Kur'an-ı Kerim, meal, tefsir, dualar, zikir ve rüya tabiri
+Kur'an-ı Kerîm'i baştan sona **Arapça metin, Türkçe okunuş, meal ve tefsir** ile
+sunan; rüya tabiri, hâle göre ayet önerisi, zikir rehberi ve zikirmatik, dualar,
+hadisler, namaz vakitleri ve bilgi yarışması içeren, Türk-İslâm sanatından ilham
+alan temalara sahip, **Android, iOS, Web, Windows, macOS ve Linux** üzerinde
+çalışan bir Flutter uygulaması.
 
-## Getting Started
+## Özellikler
 
-This project is a starting point for a Flutter application.
+### Kur'an-ı Kerîm
+- **114 sûre, 6236 ayet**, mushaf sırasıyla: Medine Mushafı (KFGQPC Hafs) Arapça
+  metni, Türkçe okunuş (transliterasyon), meal ve tefsir.
+- **6 meal**: Diyanet İşleri Başkanlığı, Diyanet Vakfı, Elmalılı Hamdi Yazır,
+  Hasan Basri Çantay, Süleyman Ateş, Ali Fikri Yavuz. İsteğe bağlı olarak
+  Diyanet Açık Kaynak Kur'an API'sinden güncel resmî meal.
+- **Tefsir**: el-Muhtasar fi't-Tefsîr (Türkçe).
+- **Her sûrenin başında nüzul bilgisi**: nerede, ne zaman, hangi ortamda ve niçin
+  indiği; adını nereden aldığı, konuları, sahih kaynaklardaki faziletleri ve
+  iniş sebebi bilinen ayetler (ayet aralıklarıyla).
+- **Ayet bazında "Nüzul & Açıklama"**: Claude Opus 5.5 ile o ayetin iniş ortamı
+  ve anlamı.
+- Mushaf veya **iniş (nüzul) sırası** ile sûre listesi, cüzler, yer imleri
+  (notlu), hatim takibi, Arapça/okunuş/meal içinde arama, secde ayeti işaretleri.
+- Üç Arapça yazı tipi (Hafs, Amiri Quran, Scheherazade) ve ayarlanabilir boyutlar.
 
-A few resources to get you started if this is your first Flutter project:
+### Sesli dinleme
+- **Diyanet kaynaklı tilavet**: Osman Şahin ve Davut Kaya (Diyanet'in resmî ses
+  dosyaları), Diyanet'in Türkçe meal seslendirmesi (Seyfullah Kartal).
+- 17 ünlü kâri daha (Husarî, Minşâvî, Abdülbâsıt, Alafasy, Sudeys vb.).
+- Sûreyi baştan sona çalma, ayet takibi ve otomatik kaydırma, Arapça + meal
+  art arda okuma, tekrar ve hız ayarı, arka planda çalma.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### Yapay zekâ (Claude Opus 5.5)
+- **Rüya Tabiri**: Rüya, Kur'an ve sahih hadislerdeki ilkelere, İbn Sîrîn ve
+  Nablusî gibi klasik tabircilerin yaklaşımına göre yorumlanır. Sünnete uygun
+  rüya adabı, 90+ sembollük çevrimdışı sözlük ve rüya geçmişi de vardır.
+- **Hâlim**: Sıkıntı, üzüntü, korku, sevinç ya da şükür anlatıldığında okunacak
+  ayetler, Peygamber Efendimizin duaları ve zikirler. Yapay zekâ kapalıyken de
+  23 hâl için hazır içerik ve anahtar kelime eşleştirmesi çalışır.
+- **Zikir rehberi**: "Ne için zikir çekmek istiyorsun?" sorusuna göre hangi
+  zikrin kaç kez çekileceği kaynaklarıyla gösterilir, ardından doğrudan
+  **zikirmatik** ekranına geçilir.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Zikir ve dualar
+- 18 niyete göre hazır zikir programları (namaz tesbihatı, rızık, şifa, tövbe,
+  sıkıntı, ilim vb.), 47 zikir ve sıralı zikirmatik.
+- Zikirmatik: hedef sayı, titreşim, geri alma, yarıda kalan sayacı sürdürme,
+  zikir geçmişi ve toplamlar.
+- **80 dua, 11 kategoride**: İsm-i Âzam duaları (Büreyde ve Enes rivayetleri,
+  ilgili ayetler), Kenzü'l-Arş, Tefriciye, Münciye, ilim sahibi olmak için
+  dualar, sabah-akşam, sıkıntı, şifa, rızık, aile ve diğerleri.
+- **28 peygamber duası** (Hz. Âdem, İbrâhim, Yûnus, Mûsâ, Zekeriyyâ...).
+
+### Ana sayfa
+- Besmele, miladi ve hicrî tarih, namaz vakti geri sayımı.
+- **Günün ayeti**, **günün sahih hadisi**, **peygamberlerin duaları**,
+  günün Esmâsı ve yaklaşan mübarek gün ve geceler (kandiller, bayramlar).
+
+### Diğer bölümler
+- **Hadisler**: 122 sahih hadis (konu filtresi, favoriler) ve Nevevî'nin
+  Kırk Hadis'i.
+- **Esmâü'l-Hüsnâ**: 99 isim, anlamları, ebced değerleri ve zikirmatik.
+- **Namaz vakitleri ve kıble**: Türkiye'nin 81 ili ve dünya şehirleri; Diyanet'in
+  esas aldığı parametrelerle hesaplama (fecr 18°, işâ 17°, temkin süreleri),
+  kıble açısı ve Kâbe'ye uzaklık, haftalık tablo.
+- **Bilgi yarışması**: 8 kategoride 294 soru; klasik, seviye seviye (jokerli)
+  ve zamana karşı modları, her sorudan sonra açıklama, rekorlar.
+- **Türk-İslâm mirası**: âlimler, mutasavvıflar, devletler, mimari ve sanatlar.
+
+### Türk-İslâm sentezi temaları
+Dokuz tema; her biri kendi süsleme motifiyle (Selçuklu yıldızı, lâle, İznik
+çinisi, girih, çintemani): **Osmanlı Sarayı**, **Selçuklu Yıldızı**, **İznik
+Çinisi**, **Yeşil Kubbe**, **Yesevî Türkistan**, **Lâle Devri**, **Ahlat
+Taşı**, **Seher Vakti** (koyu), **Kâbe Örtüsü** (koyu). Gündüz/gece modu
+desteklenir.
+
+## Mimari
+
+```
+lib/
+  core/        ayarlar, kullanıcı verisi, temalar, Türkçe metin, ebced
+  data/        Kur'an deposu, içerik deposu, modeller
+  services/    ses, yapay zekâ, namaz vakti, dinî takvim, Diyanet API, sesli okuma
+  features/    ekranlar (home, quran, dream, feelings, zikir, dualar, hadis,
+               esma, prayer, quiz, heritage, settings)
+  widgets/     süslemeler, dua kartı, ortak bileşenler
+assets/
+  quran/       Arapça metin, okunuş, 6 meal, tefsir, meta (araçla üretilir)
+  data/        sûre tanıtımları, dualar, hadisler, zikirler, sorular vb.
+  ai/          yapay zekâ talimatları ve JSON şemaları (uygulama + sunucu ortak)
+  fonts/       Hafs, Amiri, Scheherazade, Noto Sans, Playfair Display
+server/        Claude ara sunucusu (Node.js, TypeScript)
+tool/          Kur'an verisini üreten Python betiği
+test/          birim ve veri bütünlüğü testleri
+```
+
+Kur'an metni, mealler ve tefsir **uygulamanın içinde** gelir; internet olmadan
+okunabilir. Ses dosyaları ve yapay zekâ için internet gerekir.
+
+## Derleme
+
+Gereksinim: Flutter 3.50+ (Dart 3.14+).
+
+```bash
+flutter pub get
+flutter test                 # birim ve veri bütünlüğü testleri
+flutter run                  # bağlı cihazda / emülatörde çalıştır
+```
+
+| Platform | Komut | Not |
+|---|---|---|
+| Android | `flutter build appbundle` veya `flutter build apk` | Android SDK gerekir |
+| iOS | `flutter build ipa` | macOS + Xcode gerekir |
+| Web | `flutter build web --release --no-web-resources-cdn` | `build/web` herhangi bir statik sunucuda yayınlanabilir |
+| Windows | `flutter build windows` | Visual Studio (C++ masaüstü) gerekir |
+| macOS | `flutter build macos` | Xcode gerekir |
+| Linux | `flutter build linux` | Derleme: `libgtk-3-dev libsecret-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev`; ses için çalışma zamanında `gstreamer1.0-plugins-base gstreamer1.0-plugins-good` gerekir |
+
+Yapay zekâ sunucusunun adresi derleme sırasında verilebilir:
+
+```bash
+flutter build apk --dart-define=AI_SERVER_URL=https://ai.alanadiniz.com
+```
+
+## Yapay zekâ kurulumu
+
+Uygulamada **Ayarlar › Yapay Zekâ** bölümünden iki yol seçilebilir:
+
+1. **Sunucu (önerilen)**: [`server/`](server/README.md) klasöründeki ara sunucu
+   Anthropic API anahtarını güvenle saklar, girdileri doğrular ve hız sınırı
+   uygular. Docker ile tek komutla çalışır.
+2. **Kendi anahtarım**: Kişisel kullanım için Anthropic API anahtarı girilir;
+   anahtar cihazın güvenli deposunda (Keychain/Keystore) saklanır. Linux'ta
+   sistem anahtar zinciri her kurulumda bulunmadığından uygulama ayarlarında tutulur.
+
+Model: **Claude Opus 5.5** (`claude-opus-5-5`). Talimatlar ve çıktı şemaları
+[`assets/ai/prompts.json`](assets/ai/prompts.json) dosyasında tek kaynaktan
+yönetilir; hem uygulama hem sunucu bu dosyayı kullanır.
+
+## Diyanet Açık Kaynak Kur'an API'si (isteğe bağlı)
+
+[acikkaynakkuran.diyanet.gov.tr](https://acikkaynakkuran.diyanet.gov.tr/developers)
+adresinden alınan erişim anahtarı **Ayarlar › Diyanet Açık Kaynak Kur'an API** alanına girilirse
+okuyucuda "Diyanet (resmî, çevrimiçi)" meali ve sûre bilgileri kullanılabilir.
+
+## Veriyi yeniden üretmek
+
+```bash
+python3 tool/build_quran_data.py
+```
+
+Betik kaynak verileri `tool/.cache/` klasörüne indirir, Arapça metindeki
+tenvin-elif kaymalarını düzeltir, birlikte verilmiş mealleri gruplar, ayet
+sonlarındaki noktalamayı tamamlar ve `assets/quran/` altına yazar.
+
+## Kaynaklar
+
+- **Arapça metin, okunuş, mealler**: [fawazahmed0/quran-api](https://github.com/fawazahmed0/quran-api)
+  (KFGQPC Hafs, Diyanet İşleri, Diyanet Vakfı, Elmalılı, Çantay, Ateş, Yavuz).
+- **Tefsir**: el-Muhtasar fi't-Tefsîr Türkçe tercümesi
+  ([spa5k/tafsir_api](https://github.com/spa5k/tafsir_api), quranenc.com).
+- **Ses**: Diyanet İşleri Başkanlığı (webdosya.diyanet.gov.tr) ve
+  [EveryAyah](https://everyayah.com).
+- **Hadis doğrulaması**: [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api)
+  (Buhârî, Müslim ve Nevevî'nin Kırk Hadis'i).
+- **Diyanet Açık Kaynak Kur'an API'si**: [acikkaynakkuran.diyanet.gov.tr](https://acikkaynakkuran.diyanet.gov.tr/developers).
+- Sûre tanıtımları, dualar, zikirler, sorular ve diğer içerikler; Kur'an,
+  Kütüb-i Sitte ve Diyanet yayınları (Kur'an Yolu Tefsiri, İlmihal, DİA)
+  esas alınarak hazırlanmıştır. Hadislerin kaynak numaraları yukarıdaki
+  veri setleriyle karşılaştırılmıştır.
+- **Yazı tipleri**: KFGQPC Uthmanic Hafs, Amiri ve Amiri Quran (SIL OFL),
+  Scheherazade New (SIL OFL), Noto Sans (SIL OFL), Playfair Display (SIL OFL).
+
+## Önemli notlar
+
+- Yapay zekâ yorumları bilgilendirme amaçlıdır; fetva yerine geçmez. Rüya
+  tabirleri kesinlik ifade etmez.
+- Namaz vakitleri astronomik olarak hesaplanır; Diyanet'in yayımladığı takvimle
+  birkaç dakikalık farklar olabilir. Kesin vakitler için Diyanet'in resmî
+  takvimine bakınız.
+- Kenzü'l-Arş duasının yaygın uzun metni sahih bir kaynağa dayanmadığından
+  uygulamada yalnızca doğrulanabilen tevhid bölümü, Diyanet İşleri Başkanlığı
+  Din İşleri Yüksek Kurulu'nun değerlendirmesine dair notla birlikte verilmiştir.
+- Kriz durumlarında **112 Acil Çağrı Merkezi**'ni arayın.

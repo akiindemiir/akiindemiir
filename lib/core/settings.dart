@@ -60,7 +60,32 @@ class AppSettings extends ChangeNotifier {
     _kTheme, _kDark, _kArabicFont, _kArabicSize, _kTextSize, _kShowArabic,
     _kShowOkunus, _kShowMeal, _kMeal, _kReciter, _kAutoScroll, _kPlayMeal,
     _kAiMode, _kServerUrl, _kCity, _kKeepAwake, _kHaptics, _kOnboarded,
+    '$_kSecretPrefix$_kApiKeySecure', '$_kSecretPrefix$_kDiyanetTokenSecure',
   };
+
+  static const _kSecretPrefix = 'secret_';
+
+  /// Linux'ta sistem anahtar zinciri (Secret Service) her kurulumda bulunmaz
+  /// ve güvenli depo eklentisi bu durumda uygulamayı yerel bir hatayla
+  /// kapatır; bu yüzden Linux'ta anahtarlar uygulama ayarlarında tutulur.
+  /// Diğer platformlarda Keychain / Keystore / DPAPI kullanılır.
+  static bool get secureStorageAvailable =>
+      kIsWeb || defaultTargetPlatform != TargetPlatform.linux;
+
+  Future<String?> _readSecret(String key) async =>
+      secureStorageAvailable ? _secure.read(key: key) : _prefs.getString('$_kSecretPrefix$key');
+
+  Future<void> _writeSecret(String key, String? value) async {
+    if (!secureStorageAvailable) {
+      value == null
+          ? await _prefs.remove('$_kSecretPrefix$key')
+          : await _prefs.setString('$_kSecretPrefix$key', value);
+    } else if (value == null) {
+      await _secure.delete(key: key);
+    } else {
+      await _secure.write(key: key, value: value);
+    }
+  }
 
   String? _apiKey;
   String? _diyanetToken;
@@ -68,8 +93,8 @@ class AppSettings extends ChangeNotifier {
   /// Güvenli depodaki anahtarları belleğe alır.
   Future<void> loadSecrets() async {
     try {
-      _apiKey = await _secure.read(key: _kApiKeySecure);
-      _diyanetToken = await _secure.read(key: _kDiyanetTokenSecure);
+      _apiKey = await _readSecret(_kApiKeySecure);
+      _diyanetToken = await _readSecret(_kDiyanetTokenSecure);
     } catch (e) {
       debugPrint('Güvenli depo okunamadı: $e');
     }
@@ -174,11 +199,7 @@ class AppSettings extends ChangeNotifier {
   Future<void> setApiKey(String? v) async {
     _apiKey = (v == null || v.trim().isEmpty) ? null : v.trim();
     try {
-      if (_apiKey == null) {
-        await _secure.delete(key: _kApiKeySecure);
-      } else {
-        await _secure.write(key: _kApiKeySecure, value: _apiKey);
-      }
+      await _writeSecret(_kApiKeySecure, _apiKey);
     } catch (e) {
       debugPrint('Anahtar kaydedilemedi: $e');
     }
@@ -190,11 +211,7 @@ class AppSettings extends ChangeNotifier {
   Future<void> setDiyanetToken(String? v) async {
     _diyanetToken = (v == null || v.trim().isEmpty) ? null : v.trim();
     try {
-      if (_diyanetToken == null) {
-        await _secure.delete(key: _kDiyanetTokenSecure);
-      } else {
-        await _secure.write(key: _kDiyanetTokenSecure, value: _diyanetToken);
-      }
+      await _writeSecret(_kDiyanetTokenSecure, _diyanetToken);
     } catch (e) {
       debugPrint('Diyanet anahtarı kaydedilemedi: $e');
     }
