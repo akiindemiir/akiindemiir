@@ -201,15 +201,16 @@ class _AyahTileState extends State<AyahTile> {
                 audio.playAyah(a.ref);
               },
             ),
-            ListTile(
-              leading: const Icon(Icons.record_voice_over_outlined),
-              title: const Text('Türkçe mealini sesli dinle'),
-              subtitle: const Text('Diyanet sesli meal kaydı'),
-              onTap: () {
-                Navigator.pop(ctx);
-                context.read<AudioController>().playMealOnce(a.ref);
-              },
-            ),
+            if (context.read<AudioController>().mealAudioAvailable)
+              ListTile(
+                leading: const Icon(Icons.record_voice_over_outlined),
+                title: const Text('Türkçe mealini sesli dinle'),
+                subtitle: const Text('Diyanet sesli meal kaydı'),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  context.read<AudioController>().playMealOnce(a.ref);
+                },
+              ),
             ListTile(
               leading: const Icon(Icons.speaker_notes_outlined),
               title: const Text('Mealini cihaz sesiyle oku'),

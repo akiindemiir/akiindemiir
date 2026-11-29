@@ -1,10 +1,14 @@
 import 'dart:async';
 
+import 'dart:collection';
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 
 import '../data/models.dart';
 import '../data/quran_repository.dart';
+import 'audio_pack.dart';
 
 enum ReciterSource { diyanet, everyAyah }
 
@@ -220,6 +224,12 @@ class _QueueItem {
 class AudioController extends ChangeNotifier {
   AudioController(this._quran) {
     _completeSub = _player.onPlayerComplete.listen((_) => _advance());
+    _posSub = _player.onPositionChanged.listen(_onPosition);
+    if (kIsWeb) {
+      AudioPack.tryLoad().then((p) {
+        if (p != null) usePack(p);
+      });
+    }
     _stateSub = _player.onPlayerStateChanged.listen((s) {
       final playing = s == PlayerState.playing;
       if (playing != _isPlaying) {
@@ -234,6 +244,53 @@ class AudioController extends ChangeNotifier {
   final AudioPlayer _player = AudioPlayer(playerId: 'the_kuran_recitation');
   StreamSubscription<void>? _completeSub;
   StreamSubscription<PlayerState>? _stateSub;
+  StreamSubscription<Duration>? _posSub;
+
+  // Paket (sayfayla gelen birleştirilmiş tilavet) durumu
+  AudioPack? _pack;
+  String? _loadedUrl;
+  int? _segEnd;
+  int _segStart = 0;
+  bool _armed = false;
+  int _lastPosMs = 0;
+
+  /// İndirilmiş parçalar (en fazla 3). Parça bellekten çalındığı için
+  /// sunucu aralık isteği desteklemese de her ayete atlanabilir.
+  final LinkedHashMap<String, Future<Uint8List>> _parts = LinkedHashMap();
+
+  Future<Uint8List> _part(String url) {
+    final existing = _parts.remove(url);
+    final future = existing ?? http.get(Uri.parse(url)).then((r) {
+      if (r.statusCode != 200) throw StateError('HTTP ${r.statusCode}');
+      return r.bodyBytes;
+    });
+    _parts[url] = future;
+    future.catchError((Object _) {
+      _parts.remove(url);
+      return Uint8List(0);
+    });
+    while (_parts.length > 3) {
+      _parts.remove(_parts.keys.first);
+    }
+    return future;
+  }
+
+  /// Tilavet sayfanın kendi dosyalarından mı çalınıyor?
+  bool get usesPack => _pack != null;
+
+  /// Diyanet'in sesli Türkçe meal kaydı çalınabilir mi? (Pakette yalnızca tilavet var.)
+  bool get mealAudioAvailable => _pack == null;
+
+  /// Seçilebilecek kâriler.
+  List<Reciter> get availableReciters => _pack == null ? reciters : [reciterById(_pack!.reciterId)];
+
+  /// Paketi etkinleştirir: kâri paketinkine, okuma şekli yalnızca tilavete ayarlanır.
+  void usePack(AudioPack p) {
+    _pack = p;
+    _reciter = reciterById(p.reciterId);
+    _mode = PlayMode.arabic;
+    notifyListeners();
+  }
 
   Reciter _reciter = reciters.first;
   PlayMode _mode = PlayMode.arabic;
@@ -270,6 +327,7 @@ class AudioController extends ChangeNotifier {
 
   void setReciter(Reciter r) {
     if (r.id == _reciter.id) return;
+    if (_pack != null && r.id != _pack!.reciterId) return;
     _reciter = r;
     notifyListeners();
     if (isActive && _surah != null && _ayah != null) {
@@ -278,7 +336,7 @@ class AudioController extends ChangeNotifier {
   }
 
   void setMode(PlayMode m) {
-    _mode = m;
+    _mode = _pack != null ? PlayMode.arabic : m;
     notifyListeners();
   }
 
@@ -319,6 +377,11 @@ class AudioController extends ChangeNotifier {
 
   /// Tek bir ayetin yalnızca Türkçe sesli mealini çalar (mod değiştirmeden).
   Future<void> playMealOnce(AyahRef r) async {
+    if (_pack != null) {
+      _error = 'Türkçe sesli meal kaydı bu sayfada yok; meali cihaz sesiyle dinleyebilirsiniz.';
+      notifyListeners();
+      return;
+    }
     _endAyah = r.ayah;
     _repeatDone = 0;
     _oneShot = true;
@@ -338,6 +401,10 @@ class AudioController extends ChangeNotifier {
     _error = null;
     _loading = true;
     notifyListeners();
+    if (_pack != null && item.kind != _Kind.meal) {
+      await _playPacked(item, token);
+      return;
+    }
     final voice = item.kind == _Kind.meal ? turkishMealVoice : _reciter;
     final url = voice.url(item.surah, item.ayah);
     try {
@@ -352,6 +419,74 @@ class AudioController extends ChangeNotifier {
       _error = 'Ses dosyasına ulaşılamadı. İnternet bağlantınızı kontrol edin '
           'veya başka bir kâri seçin.';
       notifyListeners();
+    }
+  }
+
+  /// Paketteki ayeti çalar. Bir sonraki ayet aynı dosyada hemen ardından
+  /// geliyorsa arama yapmadan kesintisiz devam eder.
+  Future<void> _playPacked(_QueueItem item, int token) async {
+    final seg = _pack!.segment(item.surah, item.ayah);
+    if (seg == null) {
+      _loading = false;
+      _error = 'Bu ayetin ses kaydı bulunamadı.';
+      notifyListeners();
+      return;
+    }
+    final url = Uri.base.resolve(seg.file).toString();
+    _segStart = seg.startMs;
+    _segEnd = seg.endMs;
+    final sameFile = _loadedUrl == url && _isPlaying;
+    if (sameFile && (_lastPosMs - seg.startMs).abs() < 400) {
+      _armed = true;
+      _loading = false;
+      notifyListeners();
+      return;
+    }
+    _armed = false;
+    try {
+      if (sameFile) {
+        await _player.seek(Duration(milliseconds: seg.startMs));
+        if (token == _token) {
+          _loading = false;
+          notifyListeners();
+        }
+      } else {
+        _loadedUrl = null;
+        await _player.stop();
+        final bytes = await _part(url);
+        if (token != _token) return;
+        await _player.setPlaybackRate(_speed);
+        await _player.play(
+          BytesSource(bytes, mimeType: _pack!.mimeType),
+          position: Duration(milliseconds: seg.startMs),
+        );
+        if (token == _token) _loadedUrl = url;
+        // Sıradaki parçayı önceden indir: geçişte bekleme olmasın.
+        final next = _pack!.fileAfter(seg.file);
+        if (next != null) _part(Uri.base.resolve(next).toString());
+      }
+    } catch (e) {
+      if (token != _token) return;
+      debugPrint('Ses çalınamadı ($url): $e');
+      _loading = false;
+      _isPlaying = false;
+      _error = 'Ses dosyası yüklenemedi. Sayfayı yenileyip tekrar deneyin.';
+      notifyListeners();
+    }
+  }
+
+  void _onPosition(Duration p) {
+    _lastPosMs = p.inMilliseconds;
+    final end = _segEnd;
+    if (_pack == null || end == null || _kind == null || _kind == _Kind.meal) return;
+    if (!_armed) {
+      // Arama tamamlanana kadar eski konumdan gelen olayları yok say.
+      if (_lastPosMs >= _segStart - 600 && _lastPosMs < end - 30) _armed = true;
+      return;
+    }
+    if (_lastPosMs >= end) {
+      _segEnd = null;
+      _advance();
     }
   }
 
@@ -393,6 +528,12 @@ class AudioController extends ChangeNotifier {
   }
 
   void _finish() {
+    if (_pack != null) {
+      // Birleştirilmiş dosya sonraki ayetlerle devam ettiği için durdurulur.
+      _segEnd = null;
+      _loadedUrl = null;
+      _player.stop();
+    }
     _isPlaying = false;
     _loading = false;
     _kind = null;
@@ -430,6 +571,8 @@ class AudioController extends ChangeNotifier {
 
   Future<void> stop() async {
     _token++;
+    _segEnd = null;
+    _loadedUrl = null;
     await _player.stop();
     _finish();
   }
@@ -438,6 +581,7 @@ class AudioController extends ChangeNotifier {
   void dispose() {
     _completeSub?.cancel();
     _stateSub?.cancel();
+    _posSub?.cancel();
     _player.dispose();
     super.dispose();
   }

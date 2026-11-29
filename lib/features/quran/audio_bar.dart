@@ -121,7 +121,7 @@ class _AudioSettingsBody extends StatelessWidget {
     final settings = context.watch<AppSettings>();
     final cs = context.cs;
     final groups = <String, List<Reciter>>{};
-    for (final r in reciters) {
+    for (final r in audio.availableReciters) {
       groups.putIfAbsent(r.group, () => []).add(r);
     }
     return ListView(
@@ -130,21 +130,37 @@ class _AudioSettingsBody extends StatelessWidget {
       children: [
         Text('Dinleme Ayarları', style: context.tt.titleLarge?.copyWith(color: cs.primary)),
         const SizedBox(height: 12),
-        Text('Okuma şekli', style: context.tt.titleSmall),
-        const SizedBox(height: 6),
-        SegmentedButton<PlayMode>(
-          segments: [
-            for (final m in PlayMode.values) ButtonSegment(value: m, label: Text(m.label, textAlign: TextAlign.center)),
-          ],
-          selected: {audio.mode},
-          showSelectedIcon: false,
-          onSelectionChanged: (v) => audio.setMode(v.first),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          'Türkçe sesli meal, Diyanet İşleri Başkanlığı\'nın ayet ayet kaydıdır (Seyfullah Kartal).',
-          style: TextStyle(fontSize: 12, color: cs.onSurface.withValues(alpha: 0.6)),
-        ),
+        if (audio.usesPack)
+          Card(
+            margin: EdgeInsets.zero,
+            color: cs.primary.withValues(alpha: 0.07),
+            child: const Padding(
+              padding: EdgeInsets.all(12),
+              child: Text(
+                'Bu sayfada Diyanet İşleri Başkanlığı\'nın Osman Şahin tilaveti sayfayla birlikte gelir. '
+                'Diğer kâriler ve Diyanet\'in sesli Türkçe meali telefon ve masaüstü uygulamasında dinlenebilir; '
+                'burada her ayetin meali "Diğer › Mealini cihaz sesiyle oku" ile dinlenebilir.',
+                style: TextStyle(height: 1.45),
+              ),
+            ),
+          )
+        else ...[
+          Text('Okuma şekli', style: context.tt.titleSmall),
+          const SizedBox(height: 6),
+          SegmentedButton<PlayMode>(
+            segments: [
+              for (final m in PlayMode.values) ButtonSegment(value: m, label: Text(m.label, textAlign: TextAlign.center)),
+            ],
+            selected: {audio.mode},
+            showSelectedIcon: false,
+            onSelectionChanged: (v) => audio.setMode(v.first),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Türkçe sesli meal, Diyanet İşleri Başkanlığı\'nın ayet ayet kaydıdır (Seyfullah Kartal).',
+            style: TextStyle(fontSize: 12, color: cs.onSurface.withValues(alpha: 0.6)),
+          ),
+        ],
         const SizedBox(height: 16),
         Row(
           children: [
