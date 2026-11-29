@@ -7,6 +7,7 @@ import 'core/settings.dart';
 import 'core/user_data.dart';
 import 'data/content_repository.dart';
 import 'data/quran_repository.dart';
+import 'services/host_claude.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,6 +19,8 @@ Future<void> main() async {
   );
   final settings = AppSettings(prefs);
   await settings.loadSecrets();
+  // claude.ai'de yayınlanmış sayfada açıldıysa sayfanın Claude'unu kullan.
+  HostClaude.instance.ready.then((_) => settings.hostAiAvailable = HostClaude.instance.available);
   final userData = UserData(prefs);
 
   final quran = QuranRepository();

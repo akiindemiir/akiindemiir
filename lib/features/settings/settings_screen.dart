@@ -144,6 +144,7 @@ class SettingsScreen extends StatelessWidget {
                 leading: Icon(Icons.auto_awesome, color: context.kc.gold),
                 title: const Text('Rüya tabiri, hâl ayetleri, zikir önerisi, ayet açıklaması'),
                 subtitle: Text(switch (s.aiMode) {
+                  AiMode.server || AiMode.ownKey when s.hostAiAvailable => 'Bu sayfada Claude hesabınızla',
                   AiMode.server => s.serverUrl.isEmpty ? 'Sunucu adresi girilmedi' : 'Sunucu: ${s.serverUrl}',
                   AiMode.ownKey => (s.apiKey ?? '').isEmpty ? 'API anahtarı girilmedi' : 'Kendi API anahtarım',
                   AiMode.off => 'Kapalı',

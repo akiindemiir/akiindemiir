@@ -218,10 +218,22 @@ class AppSettings extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool _hostAi = false;
+
+  /// Uygulama claude.ai'de yayınlanmış bir sayfa içinde açıldıysa ve sayfanın
+  /// Claude'u kullanılabiliyorsa true olur (bkz. `HostClaude`).
+  bool get hostAiAvailable => _hostAi;
+  set hostAiAvailable(bool v) {
+    if (_hostAi == v) return;
+    _hostAi = v;
+    notifyListeners();
+  }
+
   bool get aiConfigured => switch (aiMode) {
+        AiMode.off => false,
+        _ when _hostAi => true,
         AiMode.server => serverUrl.isNotEmpty,
         AiMode.ownKey => (_apiKey ?? '').isNotEmpty,
-        AiMode.off => false,
       };
 
   bool get onboarded => _prefs.getBool(_kOnboarded) ?? false;

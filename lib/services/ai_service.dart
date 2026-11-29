@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 
 import '../core/settings.dart';
 import 'ai_prompts.dart';
+import 'host_claude.dart';
 
 class AiException implements Exception {
   AiException(this.message);
@@ -36,17 +37,23 @@ enum AiTask {
 /// * **Kendi anahtarım**: Kişisel kullanım için Anthropic API'sine doğrudan
 ///   bağlanır (Dart için resmî SDK bulunmadığından REST API kullanılır).
 class AiService {
-  AiService(this._settings, {http.Client? client}) : _client = client ?? http.Client();
+  AiService(this._settings, {http.Client? client, HostClaude? host})
+      : _client = client ?? http.Client(),
+        _host = host ?? HostClaude.instance;
 
   final AppSettings _settings;
   final http.Client _client;
+  final HostClaude _host;
+
+  /// claude.ai'de yayınlanmış sayfada, sayfanın Claude'u kullanılır.
+  bool get _useHost => _settings.aiMode != AiMode.off && _host.available;
 
   static const _anthropicUrl = 'https://api.anthropic.com/v1/messages';
   static const _apiVersion = '2026-10-21';
   static const _fallbackBeta = 'server-side-fallback-2026-07-01';
   static const _timeout = Duration(minutes: 4);
 
-  bool get isConfigured => _settings.aiConfigured;
+  bool get isConfigured => _useHost || _settings.aiConfigured;
 
   // ---------------- Görevler ----------------
 
@@ -89,6 +96,7 @@ class AiService {
       };
 
   void _ensureConfigured() {
+    if (_useHost) return;
     switch (_settings.aiMode) {
       case AiMode.off:
         throw AiException('Yapay zekâ özellikleri ayarlardan kapatılmış.');
@@ -107,6 +115,13 @@ class AiService {
 
   Stream<String> _stream(AiTask task, Map<String, dynamic> input) async* {
     _ensureConfigured();
+    if (_useHost) {
+      final prompts = await AiPrompts.load();
+      yield* _host
+          .stream(await _hostPrompt(task, input), model: prompts.model, effort: prompts.effort)
+          .handleError((Object e) => throw _hostError(e));
+      return;
+    }
     final request = _settings.aiMode == AiMode.server
         ? _serverRequest(task, input)
         : await _anthropicRequest(task, input, stream: true);
@@ -165,6 +180,17 @@ class AiService {
 
   Future<Map<String, dynamic>> _json(AiTask task, Map<String, dynamic> input) async {
     _ensureConfigured();
+    if (_useHost) {
+      final prompts = await AiPrompts.load();
+      final Object? value;
+      try {
+        value = await _host.json(await _hostPrompt(task, input), model: prompts.model, effort: prompts.effort);
+      } catch (e) {
+        throw _hostError(e);
+      }
+      if (value is! Map) throw AiException('Yanıt okunamadı. Lütfen tekrar deneyin.');
+      return value.cast<String, dynamic>();
+    }
     final request = _settings.aiMode == AiMode.server
         ? _serverRequest(task, input)
         : await _anthropicRequest(task, input, stream: false);
@@ -198,6 +224,49 @@ class AiService {
     } catch (_) {
       throw AiException('Yanıt okunamadı. Lütfen tekrar deneyin.');
     }
+  }
+
+  // ---------------- Sayfanın Claude'u (claude.ai Artifact) ----------------
+
+  /// Sayfanın Claude çağrısında sistem talimatı ayrı verilemez; talimat,
+  /// kullanıcı mesajı ve (varsa) JSON şeması tek metinde gönderilir.
+  static Future<String> _hostPrompt(AiTask task, Map<String, dynamic> input) async {
+    final prompts = await AiPrompts.load();
+    final b = StringBuffer()
+      ..writeln('Aşağıdaki talimatlara harfiyen uyarak yanıt ver.')
+      ..writeln('<talimatlar>')
+      ..writeln(prompts.system[task.path])
+      ..writeln('</talimatlar>')
+      ..writeln()
+      ..writeln(userMessage(task, input));
+    final schema = prompts.schemas[task.path];
+    if (schema != null) {
+      b
+        ..writeln()
+        ..writeln('Yanıtını yalnızca aşağıdaki JSON şemasına uyan tek bir JSON nesnesi olarak ver; '
+            'başka hiçbir metin yazma. Şemadaki bütün alanlar zorunludur.')
+        ..writeln(jsonEncode(schema));
+    }
+    return b.toString();
+  }
+
+  static AiException _hostError(Object e) {
+    if (e is AiException) return e;
+    if (e is! HostClaudeError) return AiException('Claude\'a ulaşılamadı. Lütfen tekrar deneyin.');
+    return AiException(switch (e.code) {
+      'not_granted' => 'Bu sayfanın Claude\'u kullanmasına izin verilmedi. İzin vermek için sayfayı yenileyip tekrar deneyin.',
+      'sampling_disabled' || 'capability_disabled' || 'capability_removed' || 'not_declared' =>
+        'Claude bu hesapta veya bu görüntüleyicide kullanılamıyor.',
+      'rate_limited' => e.reason == 'usage_limit'
+          ? 'Claude kullanım sınırınıza ulaştınız. Bir süre sonra tekrar deneyin.'
+          : 'Çok fazla istek gönderildi. Lütfen biraz bekleyip tekrar deneyin.',
+      'session_expired' => 'Oturumunuzun süresi dolmuş. claude.ai\'de yeniden giriş yapıp tekrar deneyin.',
+      'refused' => 'Bu istek güvenlik nedeniyle yanıtlanamadı. Lütfen farklı ifadelerle tekrar deneyin.',
+      'prompt_too_large' => 'Metin çok uzun. Lütfen daha kısa yazıp tekrar deneyin.',
+      'cancelled' => 'İstek iptal edildi.',
+      'empty_completion' || 'invalid_json' => 'Yanıt okunamadı. Lütfen tekrar deneyin.',
+      _ => 'Claude\'a ulaşılamadı. Lütfen tekrar deneyin.',
+    });
   }
 
   // ---------------- İstek oluşturucular ----------------

@@ -79,6 +79,23 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
               style: const TextStyle(height: 1.5),
             ),
             const SizedBox(height: 14),
+            if (s.hostAiAvailable && s.aiMode != AiMode.off) ...[
+              Card(
+                color: cs.primary.withValues(alpha: 0.08),
+                child: ListTile(
+                  leading: Icon(Icons.verified_outlined, color: context.kc.gold),
+                  title: const Text('Bu sayfada Claude hesabınızla çalışıyor'),
+                  subtitle: const Text(
+                    'Uygulamayı claude.ai üzerinde açtığınız için istekler Claude hesabınız üzerinden gider; '
+                    'API anahtarı veya sunucu gerekmez. İlk kullanımda izin sorulur ve kullanımınızdan düşer. '
+                    'Aşağıdaki sunucu ve anahtar ayarları telefon, masaüstü ve kendi sunucunuzdaki web sürümü içindir.',
+                    style: TextStyle(height: 1.45),
+                  ),
+                  isThreeLine: true,
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
             for (final m in AiMode.values)
               Card(
                 margin: const EdgeInsets.only(bottom: 8),
