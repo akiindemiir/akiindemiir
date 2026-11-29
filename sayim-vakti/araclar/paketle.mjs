@@ -12,7 +12,7 @@ const cikti = argv.find((a) => !a.startsWith('--')) || join(kok, 'sayim-vakti-te
 
 const html = readFileSync(join(kok, 'index.html'), 'utf8');
 const css = readFileSync(join(kok, 'style.css'), 'utf8');
-const js = ['veri', 'motor', 'yasam', 'olaylar', 'olaylar2', 'arayuz'].map((f) => readFileSync(join(kok, 'js', f + '.js'), 'utf8')).join('\n');
+const js = ['veri', 'motor', 'yasam', 'olaylar', 'olaylar2', 'gundem', 'arayuz'].map((f) => readFileSync(join(kok, 'js', f + '.js'), 'utf8')).join('\n');
 if (/<\/script/i.test(js)) throw new Error('Betik içinde </script> geçiyor; paketleme güvenli değil.');
 
 let bas = html.match(/<head>([\s\S]*)<\/head>/)[1].replace('<link rel="stylesheet" href="style.css">', '<style>\n' + css + '\n</style>');

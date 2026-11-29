@@ -134,6 +134,7 @@ function baslikCiz() {
     '<button class="btn ' + (k ? '' : 'ana ') + 'tam" data-a="yeni">Yeni görev</button>' +
     '<button class="btn hayalet tam" data-a="nasil">Nasıl oynanır</button>' +
     '<button class="btn hayalet tam" data-a="mevzuat">Mevzuat rehberi</button>' +
+    '<button class="btn hayalet tam" data-a="gundem">Gündem · Kasım 2026</button>' +
     '</div>' +
     '<div class="bolum"><div class="etiket-k">Kariyer rozetleri</div><div class="rozetler">' + rozet + '</div></div>' +
     '<p class="yasal">Bu oyun eğitim ve eğlence amaçlı bir simülasyondur. Kurum, kişi ve örgüt adları kurgusaldır. Kurgu; 5275 sayılı Kanun, ilgili yönetmelikler ve Adalet Bakanlığı Ceza ve Tevkifevleri Genel Müdürlüğü uygulamaları esas alınarak sadeleştirilmiştir ve hukuki görüş yerine geçmez.</p>' +
@@ -241,6 +242,7 @@ function kurumCiz(s) {
   var li = [];
   li.push(['telsiz', gor.length ? (SV.haftaGunu(s.gun) === 6 ? 'Bugün açık görüş: tüm bloklar. Kaçak eşya için riskli gün.' : 'Bugün görüş günü: ' + gor.map(function (id) { return s.bloklar[id].ad; }).join(', ') + '.') : 'Bugün görüş yok.']);
   li.push(['kisi', 'Kurum mevcudu ' + SV.toplamMevcut() + ' · kapasite ' + SV.kapasite() + ' (%' + Math.round(dol * 100) + ' doluluk)']);
+  li.push(['belge', 'Türkiye geneli: ' + SV.ULKE.nufus.toLocaleString('tr-TR') + ' kişi, ' + SV.ULKE.kurum + ' kurum, doluluk %' + SV.ULKE.doluluk + ' (' + SV.ULKE.kaynak + ')']);
   s.programlar.forEach(function (p) { li.push(['kitap', p.ad + ' · ' + s.bloklar[p.blok].ad + ' · ' + Math.max(0, p.bitis - s.gun) + ' gün kaldı']); });
   if (s.kriz && s.kriz.tur === 'aclik') li.push(['saglik', 'Açlık grevi sürüyor: ' + s.kriz.katilim + ' kişi, ' + s.kriz.gun + '. gün']);
   s.talepler.forEach(function (t) { var m = t.mId && SV.mahkum(t.mId); li.push(['belge', t.tur === 'kadro' ? 'CTE kadro talebi değerlendirmede' : 'Nakil talebi: ' + (m ? m.ad : '') + ' (değerlendirmede)']); });
@@ -440,6 +442,7 @@ function panoCiz(s) {
   var lg = s.log.slice(0, 50).map(function (l) { return '<div class="' + l.t + '"><time>G' + l.g + ' ' + l.s + '</time><p><b>' + esc(l.k) + ':</b> ' + esc(l.m) + '</p></div>'; }).join('');
   return '<section class="bolum"><div class="bolum-bas"><h3>Görev Dönemi</h3><small>Gün ' + Math.min(s.oyuncu.donemGun, lim) + '/' + lim + '</small></div><div class="ilerleme"><i style="width:' + Math.min(100, (s.oyuncu.donemGun - 1) / lim * 100) + '%"></i></div>' +
     '<div class="panel">' + hed + '<p class="satir-alt" style="white-space:normal;margin:8px 0 0">Terfi için dönem sonunda en az 2 hedef ve en az 55 sicil gerekir. Üç hedef ve 70 sicil “üstün başarı” rozeti getirir.</p></div></section>' +
+    '<section class="bolum"><div class="bolum-bas"><h3>Gündem</h3><small>' + SV.GUNDEM_TARIH + ' derlemesi</small></div>' + SV.GUNDEM.filter(function (g) { return g.gun <= s.gun; }).slice(0, 3).map(function (g) { return gundemKart(g, s.gun); }).join('') + '<button class="btn kucuk" data-a="gundem">Tüm gündem ve ülke verileri</button></section>' +
     '<section class="bolum"><div class="bolum-bas"><h3>Tehdit Panosu</h3><small>' + bilinen.length + ' bilinen</small></div>' + (bilinen.map(tehditKart).join('') || '<div class="bos">Henüz tespit edilmiş bir tehdit yok. Bu, tehdit olmadığı anlamına gelmez: istihbaratı düşük bloklarda planlar sessizce ilerler.</div>') + '</section>' +
     (s.kriz && s.kriz.tur === 'aclik' ? '<section class="bolum"><div class="bolum-bas"><h3>Açlık Grevi</h3><small>' + s.kriz.gun + '. gün</small></div><div class="panel"><div class="cubuklar"><span>Grevci sağlığı</span>' + tekCubuk(s.kriz.saglik) + '<span class="deger">' + Math.round(s.kriz.saglik) + '</span></div><p class="satir-alt" style="white-space:normal;margin:8px 0 0">' + s.kriz.katilim + ' katılımcı · ' + (s.kriz.tibbi ? 'tıbbi takip var' : 'tıbbi takip yok') + '</p></div></section>' : '') +
     (den ? '<section class="bolum"><div class="bolum-bas"><h3>Son Denetim</h3><small>Gün ' + den.gun + '</small></div><div class="panel"><b>' + den.tur + '</b><br>Not: ' + den.not + ' (' + Math.round(den.puan) + ') · Sicil ' + (den.sicil >= 0 ? '+' : '') + den.sicil + '</div></section>' : '') +
@@ -484,7 +487,9 @@ function olayGoster(v) {
     if (v.amire && !v.kriz) { var am = SV.amir(); sec += '<button class="secenek amire" data-a="amire"><span class="harf-no">' + ikon('telsiz', 'k') + '</span><span>Amirine bildir: ' + am.unvan + ' ' + am.ad + '<br><small style="color:var(--soluk)">' + am.tarz + ' Doğru kanal küçük sicil puanı getirir.</small></span></button>'; }
   }
   var serit = '<div class="olay-serit gut' + (v.kriz || v.kat === 'Kriz' ? ' kriz' : '') + '">' + ikon(v.ikon, 'k') + '<span>' + v.kat + '</span><span class="yer">' + SV.saat() + ' · ' + v.yer + '</span></div>';
-  var govde = '<h2 class="olay-bas">' + v.bas + '</h2>' + kisiler + '<div class="olay-metin">' + v.metin + '</div><div class="secenekler">' + sec + '</div>';
+  var gnd = v.gundem && SV.GUNDEM_MAP[v.gundem];
+  var gNot = gnd ? '<div class="gundem-not"><span class="cip sari">Gündemden</span><span>Bu olay gerçek bir haberden esinlenen kurgudur: <a href="' + gnd.url + '" target="_blank" rel="noopener">' + esc(gnd.kaynak) + ' · ' + gnd.etiket + ' ↗</a></span></div>' : '';
+  var govde = '<h2 class="olay-bas">' + v.bas + '</h2>' + kisiler + '<div class="olay-metin">' + v.metin + '</div>' + gNot + '<div class="secenekler">' + sec + '</div>';
   modalTemizle();
   modalAc('<div class="sayfa-modal" role="dialog" aria-modal="true" aria-label="' + esc(duz(v.bas)) + '">' + serit + '<div class="modal-ic gut">' + govde + '</div></div>', { olay: true });
 }
@@ -505,10 +510,29 @@ function sabah() {
   var satir = veri.sayim.map(function (x, i) { return '<div><span>' + x.ad + '</span><span class="say" data-hedef="' + x.mevcut + '" style="--i:' + i + '">' + x.mevcut + '</span><span class="kap ' + (x.eksik ? 'eksik' : '') + '">' + (x.eksik ? 'EKSİK ' + x.eksik : '/ ' + x.kap) + '</span></div>'; }).join('');
   var html = '<div class="sayim" role="dialog" aria-modal="true" aria-label="Sabah sayımı"><div class="sayim-ic gut"><div class="alt">' + SV.tarihYazi(S().gun) + ' · 07:30</div><h2>SABAH<br>SAYIMI</h2>' +
     '<div class="sayim-tablo">' + satir + '</div><div class="sayim-toplam"><span class="alt">Kurum mevcudu</span><b data-hedef="' + veri.toplam + '">' + veri.toplam + '</b><span class="sayim-damga' + (eksik ? ' kotu' : '') + '">' + (eksik ? 'EKSİK VAR' : 'SAYIM TAMAM') + '</span></div>' +
-    '<button class="btn ana tam" data-a="sayimTamam" data-odak>Güne başla</button></div></div>';
+    mansetHtml(S().gun) + '<button class="btn ana tam" data-a="sayimTamam" data-odak>Güne başla</button></div></div>';
   modalTemizle();
   modalAc(html, { tam: true });
   sayac();
+}
+function mansetHtml(gun) {
+  var g = SV.gundemBugun(gun); if (!g) return '';
+  return '<div class="manset"><span class="etiket-k">' + (g.gun === gun ? 'Bugünün manşeti' : 'Gündemden') + ' · ' + esc(g.kaynak) + ' · ' + g.etiket + '</span><b>' + g.bas + '</b></div>';
+}
+function gundemKart(g, gun) {
+  var yeni = g.gun === gun, gelecek = g.gun > gun;
+  return '<article class="gundem-kart' + (yeni ? ' yeni' : '') + '"><div class="gundem-ust"><span class="cip">' + g.konu + '</span><span class="gundem-tarih">' + g.etiket + (yeni ? ' · bugün' : gelecek ? ' · ileri tarihli' : '') + '</span></div>' +
+    '<h4>' + g.bas + '</h4><p>' + g.ozet + '</p><p class="gundem-oyun"><b>Oyundaki karşılığı:</b> ' + g.oyun + '</p>' +
+    '<a class="gundem-link" href="' + g.url + '" target="_blank" rel="noopener">Kaynak: ' + esc(g.kaynak) + ' ↗</a>' + (g.url2 ? ' <a class="gundem-link" href="' + g.url2 + '" target="_blank" rel="noopener">İkinci kaynak ↗</a>' : '') + '</article>';
+}
+function gundemModal() {
+  var s = S(), oyunda = s && U.ekran === 'oyun';
+  var gun = oyunda ? s.gun : Math.round((new Date().setHours(0, 0, 0, 0) - new Date(2026, 10, 23)) / 86400000) + 1;
+  var u2 = SV.ULKE;
+  var govde = '<div class="ulke"><div><b>' + u2.nufus.toLocaleString('tr-TR') + '</b><span>kişi cezaevinde</span></div><div><b>%' + u2.doluluk + '</b><span>doluluk (' + u2.kurum + ' kurum)</span></div><div><b>' + u2.tutuklu.toLocaleString('tr-TR') + '</b><span>tutuklu</span></div><div><b>' + u2.ds.toLocaleString('tr-TR') + '</b><span>denetimli serbestlikte</span></div></div>' +
+    '<p class="satir-alt" style="white-space:normal;margin:0">Sayılar: ' + u2.kaynak + '; denetimli serbestlik 30 Nisan 2026 Bakanlık verisi. Haberler ' + SV.GUNDEM_TARIH + ' itibarıyla derlendi ve kısaltılarak aktarıldı; resmî metinler için Resmî Gazete ve CTE esas alınmalıdır.</p>' +
+    SV.GUNDEM.map(function (g) { return gundemKart(g, gun); }).join('');
+  modalAc(sheet('Gündem · Kasım 2026', govde));
 }
 function sayac() {
   var hareket = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -750,10 +774,11 @@ function kabulCiz() {
   } else {
     var k = s.kabul.filter(function (x) { return x.id === K.acik; })[0], m = k.m, kr = K.karar;
     var onay = function (id, et) { return '<label class="onay"><input type="checkbox" data-kabul="' + id + '"' + (kr[id] ? ' checked' : '') + '><span>' + et + '</span></label>'; };
-    govde = '<div class="kagit" style="padding:14px"><div class="ust-yazi">KABUL BİRİMİ · GİRİŞ DOSYASI</div><p><b>Ad soyad:</b> ' + m.ad + ' (' + m.yas + ')<br><b>Statü:</b> ' + m.statu + '<br><b>Suç:</b> ' + m.suc + ' · ' + m.tck + '<br><b>Ceza:</b> ' + m.ceza + (m.statu === 'Tutuklu' ? '' : ' · kalan ' + m.kalan) + '</p>' +
+    govde = '<div class="kagit" style="padding:14px"><div class="ust-yazi">KABUL BİRİMİ · GİRİŞ DOSYASI</div><p><b>Ad soyad:</b> ' + m.ad + ' (' + (k.beyanYas || m.yas) + ')<br><b>Statü:</b> ' + m.statu + '<br><b>Suç:</b> ' + m.suc + ' · ' + m.tck + '<br><b>Ceza:</b> ' + m.ceza + (m.statu === 'Tutuklu' ? '' : ' · kalan ' + m.kalan) + '</p>' +
       (k.notlar.length ? '<h4>Notlar</h4><ul>' + k.notlar.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>' : '') + '</div>' +
       '<div class="etiket-k">Kabul işlemleri</div>' + onay('arama', 'Üst araması ve emanet eşya kaydı') + onay('muayene', 'Kurum tabibi muayenesi (darp ve sağlık durumu raporu)') + onay('bilgi', 'Hak ve yükümlülükler hakkında yazılı bilgilendirme') + onay('gozlem', 'Önce birkaç gün gözlem odasında tut') +
-      '<div class="etiket-k">Yerleştirme</div><div class="segment">' + SV.BLOKLAR.map(function (b) { return '<button data-a="kabulBlok" data-x="' + b.id + '" aria-pressed="' + (kr.blok === b.id) + '">' + b.id + ' · ' + b.alt + '</button>'; }).join('') + '</div>';
+      '<div class="etiket-k">Yerleştirme</div><div class="segment">' + SV.BLOKLAR.map(function (b) { return '<button data-a="kabulBlok" data-x="' + b.id + '" aria-pressed="' + (kr.blok === b.id) + '">' + b.id + ' · ' + b.alt + '</button>'; }).join('') +
+      '<button data-a="kabulBlok" data-x="COCUK" aria-pressed="' + (kr.blok === 'COCUK') + '">18 yaş altı: çocuk kapalı kurumuna sevk</button></div>';
     alt = '<button class="btn" data-a="kabulGeri">Listeye dön</button><button class="btn ana" data-a="kabulKarar"' + (kr.blok ? '' : ' disabled') + '>Kaydet ve yerleştir</button>';
   }
   masaAc('Kabul ve Sınıflandırma', govde, alt, 'kabul');
@@ -822,6 +847,7 @@ var A = {
   devamEt: function () { if (!SV.kayitYukle()) { tost('Kayıt okunamadı.'); return; } oyunaGir(); },
   nasil: function () { rehberModal('nasil'); },
   mevzuat: function () { rehberModal('mevzuat'); },
+  gundem: function () { gundemModal(); },
   geriBaslik: function () { U.ekran = 'baslik'; ciz(); },
   rolSec: function (x) { U.secRol = x; ciz(); },
   blokSecYeni: function (x) { U.secBlok = x; ciz(); },
@@ -915,7 +941,7 @@ var A = {
   kabulKarar: function () {
     var K = U.kabulMasa, k = S().kabul.filter(function (q) { return q.id === K.acik; })[0]; if (!k || !K.karar.blok) return;
     var ad = k.m.ad, r = SV.kabulKarar(K.acik, K.karar); if (!r) return;
-    K.kalan--; K.sonuclar.unshift({ ad: ad + ' → ' + S().bloklar[K.karar.blok].ad, puan: r.puan, notlar: r.notlar }); K.acik = null; SV.kaydet(); oyunCizArka(); kabulCiz();
+    K.kalan--; K.sonuclar.unshift({ ad: ad + ' → ' + (K.karar.blok === 'COCUK' ? 'Çocuk kapalı CİK' : S().bloklar[K.karar.blok].ad), puan: r.puan, notlar: r.notlar }); K.acik = null; SV.kaydet(); oyunCizArka(); kabulCiz();
   },
   odulVer: function (x, y) { var r = SV.odulVer(x, y); if (!r) { tost('EP yetersiz.'); return; } if (r.hata) { tost(r.hata); return; } sonucGoster(r.baslik, r, 'Tamam', 'devam'); },
   disiplinAc: function (x) { U.disiplin.acik = x; U.disiplin.karar = { ceza: 'kinama', sure: 1, teblig: false }; disiplinCiz(); },

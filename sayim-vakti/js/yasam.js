@@ -462,7 +462,7 @@ SV.KANCA.gunSonu.push(function (s, rapor) {
   var eskiKabul = s.kabul.filter(function (k) { return s.gun - k.gun > 4; }).length;
   if (eskiKabul) s.k.hukuk = kis(s.k.hukuk - 0.25 * eskiKabul);
   var dol = SV.toplamMevcut() / SV.kapasite();
-  s.altyapi = kis(s.altyapi - 0.35 - Math.max(0, dol - 1) * 3);
+  s.altyapi = kis(s.altyapi - 0.35 - Math.max(0, dol - 1) * 1.5);
   if (SV.rutbe() < 5 && s.altyapi < 45 && Math.random() < 0.2) { s.altyapi = kis(s.altyapi + 16); s.k.butce -= 60000; rapor.notlar.push('Müdürlük bakım ve onarım başlattı: bina ve tesis +16.'); log('Müdürlük', 'Bakım ve onarım çalışması başladı.', 'idari'); }
   if (s.altyapi < 50) SV.BLOK_ID.forEach(function (id) { s.bloklar[id].ger = kis(s.bloklar[id].ger + (50 - s.altyapi) / 100); });
   if (s.altyapi < 35 && Math.random() < 0.25) { var arz = sec(['elektrik', 'tahtakurusu', 'kalorifer']); if (SV.OLAY_MAP[arz]) s.planli.push({ id: arz, gun: s.gun + 1 }); }

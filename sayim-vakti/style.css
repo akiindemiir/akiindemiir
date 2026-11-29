@@ -505,6 +505,26 @@ button { cursor: pointer; }
 .revir-karar .btn { text-transform: none; letter-spacing: 0; font-family: var(--f-metin); font-weight: 500; font-size: 13px; }
 .revir-karar small { font-family: var(--f-mono); font-size: 10px; opacity: .7; }
 button.cip { cursor: pointer; background: none; }
+/* gündem */
+.gundem-kart { border: 1px solid var(--cizgi); border-radius: 10px; background: var(--panel); padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.gundem-kart.yeni { border-color: var(--sari-koyu); box-shadow: inset 3px 0 0 var(--sari); }
+.gundem-ust { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.gundem-tarih { font-family: var(--f-mono); font-size: 11px; color: var(--soluk); }
+.gundem-kart h4 { margin: 0; font-family: var(--f-baslik); font-size: 19px; line-height: 1.15; text-wrap: balance; }
+.gundem-kart p { margin: 0; font-size: 13.5px; color: #cfd8d2; line-height: 1.5; }
+.gundem-kart .gundem-oyun { color: var(--soluk); font-size: 13px; }
+.gundem-kart .gundem-oyun b { color: var(--sari); font-weight: 600; }
+.gundem-link { font-family: var(--f-mono); font-size: 12px; color: var(--mavi); text-decoration: none; overflow-wrap: anywhere; }
+.gundem-link:hover { text-decoration: underline; }
+.gundem-not { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; font-size: 12.5px; color: var(--soluk); padding: 8px 10px; border-radius: 8px; background: var(--panel); border: 1px dashed var(--sari-koyu); }
+.gundem-not a { color: var(--mavi); }
+.manset { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 6px; background: var(--kagit); color: var(--kagit-metin); border-top: 4px double var(--kagit-metin); }
+.manset .etiket-k { color: #5a5446; }
+.manset b { font-family: var(--f-baslik); font-size: 21px; line-height: 1.15; text-wrap: balance; }
+.ulke { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ulke div { padding: 10px; border-radius: 10px; border: 1px solid var(--cizgi); background: var(--panel); display: flex; flex-direction: column; gap: 2px; }
+.ulke b { font-family: var(--f-stensil); font-weight: 400; font-size: 24px; color: var(--sari); font-variant-numeric: tabular-nums; }
+.ulke span { font-size: 12px; color: var(--soluk); }
 
 @media (min-width: 600px) {
   .app { box-shadow: 0 0 60px rgba(0,0,0,.5); }

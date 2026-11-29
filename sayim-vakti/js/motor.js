@@ -635,7 +635,7 @@ SV.olayHazirla = function (k) {
     id: ev.id, bas: sablon(ev.bas, c), kat: ev.kat, ikon: ev.ikon || 'alarm',
     metin: sablon(typeof ev.metin === 'function' ? ev.metin(S, c) : ev.metin, c),
     sec: secenekler, amire: r < 5 && secenekler.some(function (s) { return s.kilit; }),
-    c: c, yer: c.b ? c.b.ad : SV.KURUM.kisa, kisiler: [c.m, c.m2].filter(Boolean), p: c.p
+    c: c, yer: c.b ? c.b.ad : SV.KURUM.kisa, kisiler: [c.m, c.m2].filter(Boolean), p: c.p, gundem: ev.gundem || null
   };
 };
 
@@ -1180,13 +1180,13 @@ SV.gunuBitir = function () {
   // bloklar
   var aramaCarpan = { gevsek: 1.4, rutin: 1, siki: 0.7, cokSiki: 0.45 }[S.pol.arama];
   var aramaGer = { gevsek: -0.8, rutin: 0, siki: 0.8, cokSiki: 2 }[S.pol.arama];
-  var polGer = ({ kapali: 1.5, '5': 0, '10': -1.2 })[S.pol.sohbet] + ({ az: 1, normal: 0, yogun: -1.2 })[S.pol.etkinlik] + ({ ucuz: -0.8, standart: 0, yuksek: 1 })[S.pol.kantin] + (S.pol.telefon === 'odul' ? -0.4 : 0) + aramaGer;
+  var polGer = ({ kapali: 1.5, '5': 0, '10': -1.2 })[S.pol.sohbet] + ({ az: 1, normal: 0, yogun: -1.2 })[S.pol.etkinlik] + ({ ucuz: -0.8, standart: 0, yuksek: 1 })[S.pol.kantin] + (S.pol.telefon === 'odul' ? -0.4 : S.pol.telefon === 'goruntulu' ? -0.7 : 0) + aramaGer;
   var bazGer = { adli: 0.35, tutuklu: 0.55, organize: 0.35, teror: 0.25, tehlikeli: 0.45, koruma: 0.1 };
   var grupKac = { adli: 1.1, tutuklu: 1, organize: 1.5, teror: 0.6, tehlikeli: 0.8, koruma: 0.3 };
   var giris = kapsama('giris'), gorusK = kapsama('gorus'), yz = yozlasmis();
   SV.BLOK_ID.forEach(function (id) {
     var b = S.bloklar[id], cov = kapsama(id), r = b.mevcut / b.kap;
-    var d = bazGer[b.grup] + (r > 1 ? (r - 1) * 10 : 0) + (1 - Math.min(cov, 1)) * 4 + polGer + b.kac / 60 - (S.don.spor ? 0.6 : 0) - (S.don.kutuphane ? 0.3 : 0) + R(-1.8, 1.8) - (b.ger - 35) * 0.12;
+    var d = bazGer[b.grup] + (r > 1 ? (r - 1) * 4.5 : 0) + (1 - Math.min(cov, 1)) * 4 + polGer + b.kac / 60 - (S.don.spor ? 0.6 : 0) - (S.don.kutuphane ? 0.3 : 0) + R(-1.8, 1.8) - (b.ger - 35) * 0.12;
     blokKomplolari(id).forEach(function (p) { d += p.ilerleme / 90; });
     if (S.pol.havalandirma === 'ayri' && id === 'C') d -= 0.8;
     if (gorus.indexOf(id) >= 0 && programAktif('aile', id)) d -= 1;
@@ -1200,6 +1200,7 @@ SV.gunuBitir = function () {
     if (yz && (yz.gorev === id || (id === 'C' && ['giris', 'gorus'].indexOf(yz.gorev) >= 0)) && S.komplo.rusvet.aktif) giren += 3;
     if (programAktif('samba', id)) giren *= 0.8;
     if (S.pol.telefon === 'odul') giren *= 0.9;
+    if (S.pol.telefon === 'goruntulu' && b.grup !== 'teror') giren *= 0.85;
     b.kac = kis(b.kac * 0.95 + giren * grupKac[b.grup]);
     b.ist = kis(b.ist - 4 + (S.don.cctv ? 3 : 0) + (kapsama('kontrol') >= 1 ? 1 : 0) + (S.oyuncu.rol === 'memur' && S.oyuncu.blok === id ? 3 : 0));
   });
@@ -1275,7 +1276,8 @@ SV.gunuBitir = function () {
   // nüfus
   [['A', 0, 3, 0, 2], ['B', 0, 4, 0, 3], ['C', 0, 1, 0, 1], ['D', 0, 1, 0, 1]].forEach(function (x) {
     var b = S.bloklar[x[0]]; var gel = RI(x[1], x[2]), git = RI(x[3], x[4]);
-    b.mevcut = Math.max(Math.round(b.kap * 0.75), Math.min(Math.round(b.kap * 1.3), b.mevcut + gel - git));
+    if (b.mevcut > b.kap * 1.22) git += RI(0, 2);
+    b.mevcut = Math.max(Math.round(b.kap * 0.8), Math.min(Math.round(b.kap * 1.38), b.mevcut + gel - git));
   });
 
   // personel
@@ -1337,7 +1339,7 @@ SV.gunuBitir = function () {
   S.k.pm = kis(S.k.pm + (pmH - S.k.pm) * 0.12 + (S.oyuncu.rol === 'basmemur' ? 1 : 0));
   S.k.hukuk = kis(S.k.hukuk + (62 - S.k.hukuk) * 0.03 - eski * 0.3 - eskiDis * 0.3 - (S.pol.arama === 'cokSiki' ? 0.8 : 0) - (S.pol.sohbet === 'kapali' ? 0.5 : 0) + (S.don.tarayici ? 0.3 : 0) + (S.oyuncu.rol === 'idare' && S.dilekceler.length <= 3 ? 0.4 : 0));
   var ortIyi = 0, nIyi = 0; S.mahkumlar.forEach(function (m) { if (m.aktif) { ortIyi += m.iyiHal; nIyi++; } });
-  var islahH = 22 + S.programlar.length * 7 + (S.don.kutuphane ? 6 : 0) + (S.don.atolye ? 8 : 0) + ({ az: -4, normal: 0, yogun: 5 })[S.pol.etkinlik] + ({ kapali: -4, '5': 0, '10': 5 })[S.pol.sohbet] + (S.pol.telefon === 'odul' ? 3 : 0) + (nIyi ? ortIyi / nIyi / 8 : 0) + (SV.calisanSayisi ? SV.calisanSayisi() * 1.2 : 0);
+  var islahH = 22 + S.programlar.length * 7 + (S.don.kutuphane ? 6 : 0) + (S.don.atolye ? 8 : 0) + ({ az: -4, normal: 0, yogun: 5 })[S.pol.etkinlik] + ({ kapali: -4, '5': 0, '10': 5 })[S.pol.sohbet] + (S.pol.telefon === 'odul' ? 3 : S.pol.telefon === 'goruntulu' ? 4 : 0) + (nIyi ? ortIyi / nIyi / 8 : 0) + (SV.calisanSayisi ? SV.calisanSayisi() * 1.2 : 0);
   S.k.islah = kis(S.k.islah + (islahH - S.k.islah) * 0.12 + (S.oyuncu.rol === 'ikinci' ? 1 : 0));
 
   // bütçe

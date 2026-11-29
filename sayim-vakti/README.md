@@ -47,6 +47,19 @@ Kurum, kişi ve örgüt adları kurgusaldır. Kurgu; 5275 sayılı Ceza ve Güve
 - **Kurumda bir gün**: 06:30 kalkıştan 23:00 yatışa günlük akış; takvim günleri (24 Kasım Öğretmenler Günü, 10 Aralık İnsan Hakları Günü, Yılbaşı).
 - **Yeni olaylar**: drone ve duvar üstünden paket, kayıp anahtar, kamera kör noktası, elektrik kesintisi, sayım uyuşmazlığı, çamaşır torbasıyla taşıma, kar fırtınası; kalp krizi, doğal ölüm, infazın ertelenmesi, grip ve tahtakurusu, engelli mahkum; boşanma tebligatı, doğum, ailenin geçim derdi, camın arkasındaki çocuk; derbi gecesi, memleket kavgası, oda temsilcisi seçimi, çaylak usulü, turnuva, el emeği sergisi; farklı inanç ve ortak ibadet, yabancı uyruklu mahkum, ünlü mahkum; CPT, TİHEK, milletvekili, baro ve Anayasa Mahkemesi kararı; kurumda ifade, ÖSYM sınavı, toplu nakil, kantin zammı; tayin talebi, aday memurlar, hayat kurtaran memur, 24 saatlik nöbet tartışması; koğuştan canlı yayın ve idare bilgisayarına takılan USB.
 
+## Gündem (Kasım 2026)
+
+Oyun, 29 Kasım 2026 itibarıyla derlenen gerçek haberleri kaynak bağlantılarıyla gösterir ve bazılarını oyun olaylarına bağlar. Olayların kendisi kurgudur ve “Gündemden” işaretiyle gösterilir; gerçek kişiler oyunda karakter olarak yer almaz.
+
+- Cezaevi nüfusu ve doluluk (CTE, 2 Kasım 2026: 437.889 kişi, 72.131 tutuklu, yaklaşık %144 doluluk). Kurgusal kurum yaklaşık %119 dolulukla başlar.
+- 13. Yargı Paketi beklentisi ve af söylentileri; 12. Yargı Paketi (7589 sayılı Kanun) infaz indirimi içermeden yasalaştı.
+- 7595 sayılı Kanun: erteleme MGK kararına ve başvuruya bağlı; terör bloğunda başvuru dilekçeleri.
+- 7593 sayılı Kanun: “adli süreçteki çocuk”, çocuk kapalı ceza infaz kurumu; kabulde 18 yaş altı tespit ve sevk; 1 Aralık 2026’da yürürlüğe giren bıçak hükmü.
+- Hasta mahpuslar ve Adli Tıp raporları; kamera arşivine yetkisiz erişim ve mahremiyet; infaz ve koruma memurlarının özlük hakları ve 2026 alımı; kağıda emdirilmiş uyuşturucu; drone ile kaçakçılık; 11 yeni cezaevi projesi; denetimli serbestlik verileri.
+- Görüntülü görüşme altyapısı ve telefon hakkı (5275 md. 66, Yönetmelik md. 74).
+
+Haber kaynakları ve özetler `js/gundem.js` dosyasındadır. Resmî metinler için Resmî Gazete ve CTE esas alınmalıdır.
+
 ## Dosya yapısı
 
 - `index.html`, `style.css`: kabuk ve görsel kimlik
@@ -54,5 +67,6 @@ Kurum, kişi ve örgüt adları kurgusaldır. Kurgu; 5275 sayılı Ceza ve Güve
 - `js/motor.js`: simülasyon, eylemler, Türkçe ek motoru, kayıt
 - `js/yasam.js`: kabul, yargılama ve tahliye, revir, görüş kapısı, görevli hükümlüler, ödül, bina, takvim
 - `js/olaylar.js`, `js/olaylar2.js`: olaylar ve kriz masaları
+- `js/gundem.js`: gerçek haber derlemesi, gündem olayları, güncel mevzuat
 - `js/arayuz.js`: ekranlar, sekmeler, mini oyunlar
 - `araclar/paketle.mjs`: tek dosya paketleyici
